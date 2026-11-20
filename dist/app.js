@@ -97,6 +97,7 @@ import {ProjectEntryMemory} from './project-entry-memory.js';
 import {MediaLoader} from './media-loading.js';
 import {presentedImage,clearImageHandoffs} from './image-handoff.js';
 import {mountSettingProxies} from './settings-proxies.js';
+import {mountFocusReturn} from './focus-return.js';
 applyDefaultSettings();applyHeroGlimmer(document.documentElement,heroGlimmerOptions(readTextEffects()));
 applyActiveSettings(siteConfig.settings);
 mountProjectRouteAliases(window);
@@ -816,6 +817,7 @@ $('#contextualButtons').value=contextualButtons;$('#contextualButtons').onchange
 portfolioAssistant.setComposerGlowEnabled(showComposerGlow);$('#showComposerGlow').checked=showComposerGlow;$('#showComposerGlow').onchange=e=>{showComposerGlow=e.target.checked;portfolioAssistant.setComposerGlowEnabled(showComposerGlow);try{localStorage.setItem('prem-composer-glow',String(showComposerGlow));}catch{}};
 mountContextualPopovers({reduced:()=>reduce.matches,onRoute:id=>dispatchCommand({id:'project.open',target:id,source:'pointer'})});
 mountAgent({reduced:()=>reduce.matches});
+mountFocusReturn();
 characterButton=document.querySelector('.agent');
 if(characterButton){characterButton.addEventListener('click',()=>{if(characterButton.classList.contains('agent-assistant'))assistantLauncher.onclick();});characterButton.addEventListener('keydown',event=>{if(!characterButton.classList.contains('agent-assistant')||!['Enter',' '].includes(event.key))return;event.preventDefault();assistantLauncher.onclick();});}
 $('#characterAssistant').checked=characterAssistant;$('#characterAssistant').onchange=e=>{characterAssistant=e.target.checked;saveFlag('prem-character-assistant',characterAssistant);syncAssistantLauncher();};

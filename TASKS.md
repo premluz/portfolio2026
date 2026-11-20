@@ -14,6 +14,11 @@ Statuses: `todo`, `in-progress`, `blocked`, `done`, `dropped`. A task is `done` 
 
 ## Open
 
+### TASK-070 Owner decisions from the 2026-11-19 review
+- Status: todo
+- Tags: area/deploy, area/motion, area/design-system, kind/decision
+- Acceptance: the owner has decided each of: (a) authentication for `POST /api/site-config`, which today accepts writes from anyone; (b) whether the hidden mascot may load on demand (it costs about 2 s of main thread at load, but tests/visual/mascot-settings.spec.mjs asserts it renders while hidden); (c) muted text measured at 4.05 to 4.29:1; (d) analytics consent, `noindex`, and the light theme default; (e) the content-drift test failures.
+
 ### TASK-044 Services: six isometric illustrations and three hidden cards
 - Status: blocked
 - Tags: area/home, area/content
@@ -130,6 +135,11 @@ Statuses: `todo`, `in-progress`, `blocked`, `done`, `dropped`. A task is `done` 
 - Acceptance: a `porter-bg.jpg` (photo-only export) is added to dist/assets, linked with `backgroundMediaId` in both catalogs, `npm run images` run, and Porter shows it in the featured stage. Needs the image from the owner.
 
 ## Done
+
+### TASK-069 Review fixes: glow off layout, logo strip rest, keyboard focus return
+- Status: done
+- Tags: area/ambient, area/home, area/motion, kind/bug
+- Evidence: tests/focus-return.mjs passes (new); ambient-light, liquid-reveal and surface-hover still pass. Measured in Chromium at 1440×900 on 2026-11-19: hovering a card gives 0 layout shifts (45 shifts, 0.25 cumulative before) with the field still 230px outside the image on each side; `hero-logos-scroll` is paused on a project page and running again on home; Enter on a card then Escape returns focus to that card, a pointer open leaves it alone; no page errors.
 
 ### TASK-068 One drag feel for every carousel
 - Status: done

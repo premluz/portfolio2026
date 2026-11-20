@@ -64,10 +64,12 @@ server and the tests read them through `scripts/content-source.mjs`.
 
 A set can extend another, so it holds only what differs. `content/catalog2/index.json` is
 `{"extends": "catalog", "documents": ["projects/tracr.json"]}`: its listed documents replace the base's by id (keeping
-the base's place in the order) or, if new, follow it; `"remove": ["id"]` drops documents; and an `assets.json`,
-`presentations.json` or `layouts.json` in the set replaces the base's. Everything else is the base's, so a change
-to `catalog` reaches `catalog2` too. Removing an id the base lacks, listing and removing the same id, and sets
-extending each other in a circle stop the build.
+the base's place in the order) or, if new, follow it; `"remove": ["id"]` drops documents; `"order": ["id", ...]`
+puts those documents first, in that order, with every unlisted one keeping its place after them (list only project
+ids to reorder a site's projects); and an `assets.json`, `presentations.json` or `layouts.json` in the set replaces
+the base's, so a site can point its media at its own folders. Everything else is the base's, so a change to
+`catalog` reaches `catalog2` too. Removing an id the base lacks, listing and removing the same id, ordering an id the
+set lacks or the same id twice, and sets extending each other in a circle stop the build.
 
 Edit `content/catalog/`. `node scripts/build-content.mjs` validates it and
 checks local media, then generates:

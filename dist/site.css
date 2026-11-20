@@ -1172,8 +1172,10 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 [data-hover-effect~="glow"]>.surface-effect-layer{
  --ambient-spread:clamp(120px,17vw,230px);
  position:absolute;inset:auto;
- left:calc(var(--ambient-left,0px) - var(--ambient-spread));
- top:calc(var(--ambient-top,0px) - var(--ambient-spread));
+ /* The spring moves this every frame: translate keeps that off layout (left/top reflowed and shifted each frame). */
+ left:calc(-1 * var(--ambient-spread));
+ top:calc(-1 * var(--ambient-spread));
+ translate:var(--ambient-left,0px) var(--ambient-top,0px);
  width:calc(var(--ambient-width,100%) + var(--ambient-spread) + var(--ambient-spread));
  height:calc(var(--ambient-height,100%) + var(--ambient-spread) + var(--ambient-spread));
  z-index:0;pointer-events:none;
@@ -1746,6 +1748,9 @@ html[data-type-floor="on"] :is(.detail-caption-lead,.home-about-years,.content-m
 }
 /* One copy out of three (HERO_LOGO_COPIES in hero-logos.js). */
 @keyframes hero-logos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% / 3),0,0)}}
+
+/* Under a project page the home layer is kept but invisible: no reason to keep the strip moving. */
+.retained-home .hero-logos-track{animation-play-state:paused}
 
 /* home-about.css */
 .home-about{--home-about-years-column:5.375em;margin-top:var(--space-page-rhythm-md);width:100%;min-width:0;grid-column:1 / -1}

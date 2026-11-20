@@ -42,3 +42,6 @@
 }
 /* One copy out of three (HERO_LOGO_COPIES in hero-logos.js). */
 @keyframes hero-logos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% / 3),0,0)}}
+
+/* Under a project page the home layer is kept but invisible: no reason to keep the strip moving. */
+.retained-home .hero-logos-track{animation-play-state:paused}

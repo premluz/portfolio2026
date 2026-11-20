@@ -58,8 +58,10 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 [data-hover-effect~="glow"]>.surface-effect-layer{
  --ambient-spread:clamp(120px,17vw,230px);
  position:absolute;inset:auto;
- left:calc(var(--ambient-left,0px) - var(--ambient-spread));
- top:calc(var(--ambient-top,0px) - var(--ambient-spread));
+ /* The spring moves this every frame: translate keeps that off layout (left/top reflowed and shifted each frame). */
+ left:calc(-1 * var(--ambient-spread));
+ top:calc(-1 * var(--ambient-spread));
+ translate:var(--ambient-left,0px) var(--ambient-top,0px);
  width:calc(var(--ambient-width,100%) + var(--ambient-spread) + var(--ambient-spread));
  height:calc(var(--ambient-height,100%) + var(--ambient-spread) + var(--ambient-spread));
  z-index:0;pointer-events:none;

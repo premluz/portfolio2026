@@ -63,6 +63,14 @@ try{
  await fs.rm(path.join(dir,'catalog3/pages'),{recursive:true});await fs.rm(path.join(dir,'catalog3/projects'),{recursive:true});
  await write('catalog3/index.json',{extends:'catalog',documents:[],remove:['home']});
  assert.deepEqual((await readContentSource(dir,'catalog3')).documents,[merlin],'A set can drop documents');
+ await write('catalog3/index.json',{extends:'catalog',documents:[],order:['home']});
+ assert.deepEqual((await readContentSource(dir,'catalog3')).documents,[home,merlin],'Ordered ids lead and the rest keep their place');
+ await write('catalog3/index.json',{extends:'catalog',documents:[],remove:['home'],order:['home']});
+ await assert.rejects(readContentSource(dir,'catalog3'),/orders "home", which the set does not have/,'Ordering a removed document fails loudly');
+ await write('catalog3/index.json',{extends:'catalog',documents:[],order:['home','home']});
+ await assert.rejects(readContentSource(dir,'catalog3'),/orders "home" twice/);
+ await write('catalog3/index.json',{extends:'catalog',documents:[],order:'home'});
+ await assert.rejects(readContentSource(dir,'catalog3'),/"order" is a list of document ids/);
  await write('catalog3/index.json',{extends:'catalog',documents:[],remove:['nope']});
  await assert.rejects(readContentSource(dir,'catalog3'),/removes "nope", which catalog does not have/,'Removing something the base lacks fails loudly');
  await write('catalog3/projects/merlin.json',merlin2);

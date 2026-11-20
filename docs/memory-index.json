@@ -88,7 +88,7 @@
         "FRAMEWORK.md",
         "MEDIA_ASSETS.md"
       ],
-      "hash": "f28c175a70ff79848b8adf128248bfcacd3c6ccd",
+      "hash": "dd322784fd0edfb82cefff43a41d687ba87031fd",
       "items": []
     },
     {
@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "2d394b4904d8fbf2a01da6df997d1007d4b2f183",
+      "hash": "687f53f9d105f1ee2038a0354d5f157aaea57dbd",
       "items": []
     },
     {
@@ -333,8 +333,19 @@
         "PROJECT_STATE.md",
         "PROGRESS.md"
       ],
-      "hash": "2c0542ff36fc11ae87458622f2f3b52dfda1fed1",
+      "hash": "3329c8a9161dd3c02b7d43658d6aeb8ad67c66b0",
       "items": [
+        {
+          "id": "TASK-070",
+          "title": "Owner decisions from the 2026-11-19 review",
+          "status": "todo",
+          "tags": [
+            "area/deploy",
+            "area/motion",
+            "area/design-system",
+            "kind/decision"
+          ]
+        },
         {
           "id": "TASK-044",
           "title": "Services: six isometric illustrations and three hidden cards",
@@ -493,6 +504,17 @@
           "tags": [
             "area/images",
             "area/content"
+          ]
+        },
+        {
+          "id": "TASK-069",
+          "title": "Review fixes: glow off layout, logo strip rest, keyboard focus return",
+          "status": "done",
+          "tags": [
+            "area/ambient",
+            "area/home",
+            "area/motion",
+            "kind/bug"
           ]
         },
         {

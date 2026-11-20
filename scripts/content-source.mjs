@@ -80,9 +80,23 @@ async function extendSet(folder,index,documents,{contentDir,chain}){
   if(own.has(id))throw new Error(`${folder}/index.json both removes and lists "${id}"`);
  }
  const merged=base.documents.filter(doc=>!remove.includes(doc.id)).map(doc=>own.get(doc.id)??doc);
- const catalog={schemaVersion:index.schemaVersion??base.schemaVersion,documents:[...merged,...documents.filter(doc=>!ids.has(doc.id))]};
+ const combined=[...merged,...documents.filter(doc=>!ids.has(doc.id))];
+ const catalog={schemaVersion:index.schemaVersion??base.schemaVersion,documents:index.order===undefined?combined:applyOrder(folder,index.order,combined)};
  for(const [key,file] of Object.entries(SHARED_FILES))catalog[key]=await exists(path.join(folder,file))?await readJson(path.join(folder,file)):base[key];
  return catalog;
+}
+
+// A site can show the same documents in its own sequence without restating them: the ids in "order" lead, in that
+// order, and every unlisted document keeps its place after them. Listing only projects is enough to reorder projects.
+function applyOrder(folder,order,documents){
+ if(!Array.isArray(order)||!order.every(id=>typeof id==='string'))throw new Error(`${folder}/index.json: "order" is a list of document ids`);
+ const byId=new Map(documents.map(doc=>[doc.id,doc])),seen=new Set();
+ for(const id of order){
+  if(seen.has(id))throw new Error(`${folder}/index.json orders "${id}" twice`);
+  if(!byId.has(id))throw new Error(`${folder}/index.json orders "${id}", which the set does not have`);
+  seen.add(id);
+ }
+ return [...order.map(id=>byId.get(id)),...documents.filter(doc=>!seen.has(doc.id))];
 }
 
 /** Where a set's source lives, for messages and generated-file notes: content/<set>/ or content/<set>.json. */
