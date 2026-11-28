@@ -26,7 +26,7 @@ export function homeMarkup(documents,layout,{heroContent='timeline'}={}){
  const projects=documents.filter(doc=>!doc.body&&!doc.listOnly);
  const slot=(doc,index)=>`<div class="card-slot" data-slot="${doc.id}"><div class="card-placement">${card(doc,index,layout)}</div></div>`;
  const gallery=content.get('home')?.blocks.find(block=>block.id==='home-projects');
- return `<div class="homepage-layout">${homeHero({heroContent})}${homeOverviewMarkup()}${homeProductText(documents)}<div class="home-product-carousel" data-home-product-gallery hidden>${gallery?contentBlocks([gallery],2):''}</div>${filmstripMarkup(projects)}<div class="home-work">
+ return `<div class="homepage-layout">${homeHero({heroContent})}${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects"></div>${homeProductText(documents)}<div class="home-product-carousel" data-home-product-gallery hidden>${gallery?contentBlocks([gallery],2):''}</div>${filmstripMarkup(projects)}<div class="home-work">
  <h2 class="sr">Selected work & explorations</h2>
  <div class="gallery-grid" data-gallery>${projects.map((doc,index)=>slot(doc,index)).join('')}</div>
  <div class="grid info-grid" data-information hidden></div>
@@ -90,6 +90,11 @@ export class HomeLayout {
    element.dataset.cardCopyPosition=staged?'left':wide?oneColumn:this.multiColumnPosition;element.dataset.copyHover=String(!wide&&this.showCopyOnHover);
   });
  }
+ // Hero projects start off (ADR-005), so their code, scenes and images load only once the section is shown.
+ syncHeroProjects(){
+  const node=this.root.querySelector('[data-home-section="hero-projects"]');if(!node||node.hidden||this.heroProjectsLoading)return;
+  this.heroProjectsLoading=import('./hero-projects.js').then(module=>{if(this.dead)return;this.heroProjects=module.mountHeroProjects(node,{reduced:this.reduced});this.schedule();});
+ }
  setCopyHover(enabled){this.showCopyOnHover=!!enabled;this.syncCardComposition();}
  flush(immediate=false,dt=1){
   if(this.dead)return;
@@ -98,7 +103,7 @@ export class HomeLayout {
    if(this.layout==='masonry'){
     this.placeMasonry(count);
    }else for(const slot of this.gallery.children){slot.style.gridRow='';slot.style.gridColumn='';}
-   this.updateDescription();fitHeroToViewport(this.root,{carousel:this.heroCarousel});this.carousel.setEnabled(this.heroCarousel&&this.productDisplay==='cards');return;
+   this.syncHeroProjects();this.updateDescription();fitHeroToViewport(this.root,{carousel:this.heroCarousel});this.carousel.setEnabled(this.heroCarousel&&this.productDisplay==='cards');return;
   }
   this.gallery.dataset.columns=1;
   const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))||112;
@@ -131,8 +136,8 @@ export class HomeLayout {
   for(const item of items){const slot=this.slots.get(item.id),span=item.featured===true&&count>=3?2:1,current=slot.style.gridColumn?.match(/^(\d+) \/ span (\d+)$/),column=clamp(Number(current?.[1])||1,1,count-span+1);if(!current||Number(current[2])!==span||Number(current[1])!==column)slot.style.gridColumn=`${column} / span ${span}`;if(!matchHeights)slot.style.removeProperty('--masonry-card-height');}
   if(!matchHeights){
    const heights=Object.fromEntries(items.map(item=>[item.id,this.slots.get(item.id).querySelector('[data-card]').offsetHeight]));
-   const maximum=Math.max(1,...Object.values(heights));
-   for(const pose of masonryPlan(items,count,maximum,gap,8,heights)){const slot=this.slots.get(pose.id),row=`${pose.row} / span ${pose.rowSpan}`,column=`${pose.column} / span ${pose.columnSpan}`;if(slot.style.gridRow!==row)slot.style.gridRow=row;if(slot.style.gridColumn!==column)slot.style.gridColumn=column;}
+   const maximum=Math.max(1,...Object.values(heights)),row=parseFloat(getComputedStyle(this.gallery).gridAutoRows)||8;
+   for(const pose of masonryPlan(items,count,maximum,gap,row,heights)){const slot=this.slots.get(pose.id),rowSpan=`${pose.row} / span ${pose.rowSpan}`,column=`${pose.column} / span ${pose.columnSpan}`;if(slot.style.gridRow!==rowSpan)slot.style.gridRow=rowSpan;if(slot.style.gridColumn!==column)slot.style.gridColumn=column;}
    return;
   }
   if(byRatio){
@@ -196,5 +201,5 @@ export class HomeLayout {
  setHeroCarousel(enabled){this.heroCarousel=!!enabled;this.carousel.setEnabled(this.mode==='current'&&this.heroCarousel&&this.productDisplay==='cards');this.flush(true);}
  pause(){this.textListHover?.hide();this.timeline?.stop();this.carousel?.pause();this.paused=true;cancelAnimationFrame(this.raf);this.raf=0;}
  resume(){if(this.dead)return;this.paused=false;this.carousel.resume();this.schedule();}
- destroy(){this.stageReveal?.destroy();this.textListHover?.destroy();this.timeline?.destroy();this.carousel.destroy();this.dead=true;this.pause();clearTimeout(this.motionTimer);this.observer.disconnect();removeEventListener('scroll',this.scroll);removeEventListener('resize',this.resize);}
+ destroy(){this.heroProjects?.destroy();this.stageReveal?.destroy();this.textListHover?.destroy();this.timeline?.destroy();this.carousel.destroy();this.dead=true;this.pause();clearTimeout(this.motionTimer);this.observer.disconnect();removeEventListener('scroll',this.scroll);removeEventListener('resize',this.resize);}
 }

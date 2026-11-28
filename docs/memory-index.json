@@ -161,7 +161,7 @@
         "MOTION.md",
         "DESIGN_SYSTEM.md"
       ],
-      "hash": "e68eaaddd60908752fc20b833c2b440e3874dac0",
+      "hash": "d1be34d904a5ff5e735f7816717f10c4d4c2e882",
       "items": []
     },
     {
@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "687f53f9d105f1ee2038a0354d5f157aaea57dbd",
+      "hash": "3230ddefc829a214cd97160e20f24345bb8ea44a",
       "items": []
     },
     {
@@ -273,7 +273,7 @@
         "PROGRESS.md",
         "HANDOFF.md"
       ],
-      "hash": "4f2a8c3a4e176d126f01e70044a8eb395a6addc7",
+      "hash": "7e820c536432affa07df38cb6ace8e54f87f41d1",
       "items": [
         {
           "id": "Q-001",
@@ -333,8 +333,18 @@
         "PROJECT_STATE.md",
         "PROGRESS.md"
       ],
-      "hash": "3329c8a9161dd3c02b7d43658d6aeb8ad67c66b0",
+      "hash": "53dd20ceead92d1fd1bab7401372591122713baf",
       "items": [
+        {
+          "id": "TASK-071",
+          "title": "Hero projects: exploded interface views on the home page",
+          "status": "done",
+          "tags": [
+            "area/home",
+            "area/motion",
+            "area/images"
+          ]
+        },
         {
           "id": "TASK-070",
           "title": "Owner decisions from the 2026-11-19 review",
@@ -1017,6 +1027,28 @@
         "DESIGN_SYSTEM.md"
       ],
       "hash": "29ab9c4b118a4dfac9d69c5ef9af78d5c72dacfe",
+      "items": []
+    },
+    {
+      "path": "docs/EXPLODED_VIEW.md",
+      "id": null,
+      "title": "Exploded view and hero projects",
+      "type": "guide",
+      "status": "active",
+      "updated": "2026-11-28",
+      "summary": "How the exploded interface view is built (capture, scene, engine, decor), how it behaves on the home page, and how to add or retune a hero project.",
+      "tags": [
+        "area/home",
+        "area/motion",
+        "area/images",
+        "kind/feature"
+      ],
+      "related": [
+        "TASKS.md",
+        "PROGRESS.md",
+        "MOTION.md"
+      ],
+      "hash": "cb146c98d8aff48d6f3f0865a49753e9deb2467a",
       "items": []
     },
     {

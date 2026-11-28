@@ -1,0 +1,25 @@
+/* Exploded view (exploded-view.js): a full-viewport section whose interface comes apart in depth as it scrolls
+   into view; nothing pins. Geometry is set by the script from the scene; colour and size roles are the
+   --exploded-* tokens. A mirrored scene (every second hero project) leans the other way, so its title moves right. */
+.hero-projects{display:grid}
+.hero-projects[hidden]{display:none}
+.exploded-view{position:relative;height:100vh}
+.exploded-view-stage{position:relative;height:100%;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+/* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
+.exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
+.exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
+.exploded-view-copy{display:grid;justify-items:start;gap:var(--space-2);color:var(--ink);text-decoration:none}
+.exploded-view-title{margin:0;font-size:var(--exploded-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading)}
+.exploded-view-summary{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
+.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none}
+.exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
+.exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
+.exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim)}
+/* Side walls: each face is tinted by how squarely it meets the light (--exploded-shade, set per face). */
+.exploded-layer-edge{position:absolute;inset:0;transform-style:preserve-3d}
+.exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge))}
+/* Shadows lie flat on the ground layer and are clipped to it, so nothing floats past its edge. */
+.exploded-view-shadows{position:absolute;overflow:hidden;transform:translateZ(1px)}
+.exploded-view-shadows>i{position:absolute;opacity:0;background:var(--exploded-shadow);box-shadow:0 0 var(--exploded-shadow-blur) var(--exploded-shadow-blur) var(--exploded-shadow)}
+.exploded-view-action{position:relative;z-index:1}
+.exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}

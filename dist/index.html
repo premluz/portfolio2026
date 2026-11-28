@@ -69,7 +69,7 @@
 <label>Hero heading space <select id="heroHeadingSpace"><option value="default" selected>Default</option><option value="roomy">Roomy</option><option value="spacious">Spacious (hero)</option><option value="grand">Extra spacious (hero XL)</option><option value="stage">Stage (hero 2XL)</option></select></label>
 <label class="check"><input type="checkbox" data-home-section-control="available" checked> Available badge · above the hero heading</label>
 <label class="check"><input type="checkbox" data-home-section-control="strapline"> Strapline · one line under the hero heading</label>
-<label class="check"><input type="checkbox" data-home-section-control="overview"> At a glance · three columns under the hero</label>
+<label class="check"><input type="checkbox" data-home-section-control="overview"> At a glance · three columns under the hero</label><label class="check"><input type="checkbox" data-home-section-control="hero-projects"> Hero projects · full-viewport exploded views under the hero</label>
 <label class="check setting-retired"><input id="heroTimelineEnabled" type="checkbox" checked> Show hero timeline</label>
 <label class="check setting-retired"><input id="heroTimelineTextEnabled" type="checkbox" checked> Show timeline text</label>
 <label class="check"><input id="heroDescriptionEnabled" type="checkbox"> Show hero description</label>
@@ -117,6 +117,11 @@
 </div></details>
 <details class="developer-settings-group">
 <summary>Project details</summary><div class="developer-settings-content">
+<div class="setting-subsection">Caption · independent of the cards</div>
+<label>Client <select id="detailCaptionClient"><option value="cards" selected>Same as cards</option><option value="hidden">Hidden</option><option value="above">Above the title · wide tracking</option><option value="inline">Leads the title (Client. Title)</option><option value="line">Own line</option></select></label>
+<label>Title <select id="detailCaptionTitle"><option value="cards" selected>Same as cards</option><option value="title">Project title</option><option value="category">Category</option><option value="hidden">Hidden</option></select></label>
+<label>Description <select id="detailCaptionDescription"><option value="cards" selected>Same as cards</option><option value="description">Project description</option><option value="companyYear">Company and year (Gala · 2025)</option><option value="hidden">Hidden</option></select></label>
+<div class="setting-subsection">Page</div>
 <label class="check"><input id="showFullScreenOption" type="checkbox" checked> Show full screen option</label>
 <label class="check"><input id="detailHeadingBeside" type="checkbox"> Details title beside image</label>
 <label class="check"><input id="detailHeadingBody" type="checkbox"> Details title: body text size</label>
@@ -190,12 +195,12 @@
 <label>Client <select id="cardClientProxy" data-settings-scope="proxy"><option value="hidden">Hidden</option><option value="above">Above the title · wide tracking</option><option value="inline">Leads the title (Client. Title)</option><option value="line">Own line</option></select></label>
 <label>Title <select id="cardTitleProxy" data-settings-scope="proxy"><option value="title">Project title</option><option value="category">Category</option><option value="hidden">Hidden</option></select></label>
 <label>Description <select id="cardDescriptionProxy" data-settings-scope="proxy"><option value="description">Project description</option><option value="companyYear">Company and year (Gala · 2025)</option><option value="hidden">Hidden</option></select></label>
+<label class="check"><input id="cardStatus" type="checkbox"> Status pill · Launched, Building or R&amp;D</label>
+<label class="check"><input id="cardDetails" type="checkbox"> Results and tags · gradient description, discipline tags</label>
+<label class="check"><input id="cardHeadingStyle" type="checkbox" checked> Titles as headings (off = body text size)</label>
 <label class="check setting-retired"><input id="cardShowClient" type="checkbox" checked> Show client / company</label>
 <label class="check setting-retired"><input id="cardClientInline" type="checkbox"> Client leads the title (Client. Title)</label>
 <label class="check setting-retired"><input id="cardClientAbove" type="checkbox"> Client above the title · wide tracking (wins over inline)</label>
-<label class="check"><input id="cardHeadingStyle" type="checkbox" checked> Card titles as headings (off = regular body text size)</label>
-<label class="check"><input id="cardStatus" type="checkbox"> Card status · Launched, Building or R&amp;D</label>
-<label class="check"><input id="cardDetails" type="checkbox"> Card details · results and tags</label>
 <label class="check setting-retired"><input id="cardShowTitle" type="checkbox" checked> Show project title</label>
 <label class="check setting-retired"><input id="cardShowCategory" type="checkbox"> Show category instead of title</label>
 <label class="check setting-retired"><input id="cardShowDescription" type="checkbox" checked> Show project description</label>
@@ -205,7 +210,7 @@
 <label class="check"><input id="pageCardBackground" type="checkbox" checked> Page card background (project details, About, Contact, articles)</label>
 <label class="check"><input id="plainCards" type="checkbox"> Plain cards · remove the inner glow and reflections from cards (the card stays: see Card background)</label>
 <label class="check"><input id="hideCardColor" type="checkbox"> Hide card color</label>
-<label>Card hover <select id="cardHoverProxy" data-settings-scope="proxy"><option value="off">Off</option><option value="reveal">Liquid morph</option><option value="reveal-soft">Soft reveal · previous</option><option value="tint">Original colour hover</option><option value="glow">Ambient liquid glow</option></select></label>
+<label>Card hover <select id="cardHoverProxy" data-settings-scope="proxy"><option value="off">Off</option><option value="reveal">Liquid morph</option><option value="reveal-soft">Soft reveal · previous</option><option value="tint">Original colour hover</option><option value="glow">Ambient liquid glow</option><option value="caption">Bottom blur caption</option></select></label>
 <label class="check setting-retired"><input id="hideCardHover" type="checkbox"> Hide card hover</label>
 <label class="check"><input id="cardHoverVideo" type="checkbox" checked> Card hover video (off = keep image)</label>
 <label class="check"><input id="cardClickThroughOff" type="checkbox"> Disable card click-through (Home cards stay on Home)</label>
@@ -213,7 +218,7 @@
 <label class="check"><input id="masonryRatio" type="checkbox"> Card height follows the image ratio (masonry sizes every card from its hero ratio; no portrait special case)</label>
 <label class="check"><input id="typeFloor" type="checkbox"> Type floors (captions and notes at least 12px, reading text 16px at Medium, tabular figures, system-ui first)</label>
 <label class="check"><input id="detailRatioLayout" type="checkbox"> Project page layout follows the hero ratio (wide: media across, copy below; tall: copy beside a sticky image; square: even split)</label>
-<label class="setting-retired">Card hover effect <select id="cardHoverEffect"><option value="reveal">Liquid morph</option><option value="reveal-soft">Soft reveal · previous</option><option value="tint">Original colour hover</option><option value="glow">Ambient liquid glow</option></select></label>
+<label class="setting-retired">Card hover effect <select id="cardHoverEffect"><option value="reveal">Liquid morph</option><option value="reveal-soft">Soft reveal · previous</option><option value="tint">Original colour hover</option><option value="glow">Ambient liquid glow</option><option value="caption">Bottom blur caption</option></select></label>
 <div class="setting-subsection">Shape and spacing</div>
 <div id="cardPaddingSettings"><label class="check"><input id="cardPaddingSame" type="checkbox"> Same on all sides</label>
 <div id="cardPaddingAllSettings" hidden><label>All sides <output id="cardPaddingAllValue">56px</output><input id="cardPaddingAll" type="range" min="0" max="160" step="4" value="56"></label></div>

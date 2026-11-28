@@ -14,6 +14,11 @@ Statuses: `todo`, `in-progress`, `blocked`, `done`, `dropped`. A task is `done` 
 
 ## Open
 
+### TASK-071 Hero projects: exploded interface views on the home page
+- Status: done
+- Tags: area/home, area/motion, area/images
+- Evidence: 2026-11-28. Setting Content → Home → Hero projects (`hero-projects`, default off). tests/exploded-view.mjs passes; headless Chromium at 1440×900: the stage stays at the viewport top through the pin (scroll 690 → 1590), 7 layers and 189 edge faces built, no page errors, no horizontal overflow at 1440 and 390 wide; reduced motion gives one viewport at the finished pose; switched off, nothing is built. Scenes: Merlin (with View prototype), Vodafone IoT and Bastion (phone, with its bespoke 3D card). Open: the owner has not reviewed the compositions (pose, depths, title size) or the card's feel on a real pointer.
+
 ### TASK-070 Owner decisions from the 2026-11-19 review
 - Status: todo
 - Tags: area/deploy, area/motion, area/design-system, kind/decision

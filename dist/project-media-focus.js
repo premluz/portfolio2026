@@ -26,10 +26,11 @@ function youtubeEmbedUrl(value){
 }
 export class ProjectMediaFocus{
  constructor(root,{dock,duration=()=>400,reduced=()=>false}={}){this.root=root;this.dock=dock;this.duration=duration;this.reduced=reduced;this.animations=[];this.active=false;this.epoch=0;this.resize=()=>{if(this.active&&this.settled)this.layout();};addEventListener('resize',this.resize);}
- open(button,{prototypeUrl,prototypeTitle,detail=button.closest('.detail')}={}){
+ // Off a project page there is no `.detail`: the caller (a hero project stage) names the image to grow from and the element to hide.
+ open(button,{prototypeUrl,prototypeTitle,detail=button.closest('.detail'),source=detail?.querySelector('.visual img'),visual=detail?.querySelector('.visual')}={}){
   if(this.active)return;
-  const source=detail?.querySelector('.visual img');if(!source)return;
-  this.active=true;this.target=true;this.settled=false;this.trigger=button;this.source=source;this.sourceRect=source.getBoundingClientRect();this.portrait=detail.dataset.cardOrientation==='portrait';
+  if(!source)return;
+  this.active=true;this.target=true;this.settled=false;this.trigger=button;this.source=source;this.sourceRect=source.getBoundingClientRect();this.portrait=detail?.dataset.cardOrientation==='portrait';
   this.saved={visibility:source.style.visibility,inert:this.root.inert,overflow:document.body.style.overflow};
   this.layer=document.createElement('div');this.layer.className='project-media-focus';this.layer.setAttribute('role','dialog');this.layer.setAttribute('aria-modal','true');this.layer.setAttribute('aria-label',prototypeUrl?prototypeTitle||'Project prototype':'Project image full screen');
   this.image=document.createElement('img');this.image.src=source.currentSrc||source.src;this.image.alt=source.alt;this.image.className='project-media-focus-image';this.image.style.borderRadius=getComputedStyle(source).borderRadius;
@@ -46,13 +47,13 @@ export class ProjectMediaFocus{
   const r=this.sourceRect,t=this.rect,transform=`translate(${r.left-t.left}px,${r.top-t.top}px) scale(${r.width/t.width},${r.height/t.height})`;
   this.image.style.transformOrigin='0 0';this.image.style.transform=transform;
   // Hide the whole original frame, including any ripple canvas or hover video.
-  this.visual=detail.querySelector('.visual');this.visualVisibility=this.visual.style.visibility;this.visual.style.visibility='hidden';this.root.inert=true;document.body.style.overflow='hidden';
+  this.visual=visual;this.visualVisibility=this.visual.style.visibility;this.visual.style.visibility='hidden';this.root.inert=true;document.body.style.overflow='hidden';
   this.trapFocus=e=>{if(e.key==='Tab'){e.preventDefault();(this.frame&&document.activeElement===this.closeButton?this.frame:this.closeButton).focus();}};document.addEventListener('keydown',this.trapFocus);
   const duration=this.reduced()?0:Math.max(80,this.duration());
   this.imageAnimation=this.image.animate([{transform},{transform:'none'}],{duration,easing:EASE.settle,fill:'both'});this.animations.push(this.imageAnimation);
   descriptionExitTargets(this.root).forEach((node,index)=>this.animations.push(node.animate(mediaExitKeyframes(node,getComputedStyle(node).opacity),{duration:duration*.55,delay:Math.min(index*24,duration*.4),easing:EASE.leave,fill:'both'})));
   this.dock().setMediaFocus(true,{duration});
-  for(const node of detail.querySelectorAll(':scope>.liquid-skin,:scope>.surface-effect-layer'))this.animations.push(node.animate([{opacity:getComputedStyle(node).opacity},{opacity:0}],{duration,easing:'ease',fill:'both'}));
+  for(const node of detail?.querySelectorAll(':scope>.liquid-skin,:scope>.surface-effect-layer')??[])this.animations.push(node.animate([{opacity:getComputedStyle(node).opacity},{opacity:0}],{duration,easing:'ease',fill:'both'}));
   this.closeButton.focus({preventScroll:true});this.prototypeUrl=prototypeUrl;this.prototypeTitle=prototypeTitle||'Interactive project prototype';this.awaitEnd();
  }
  layout(){

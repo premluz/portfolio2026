@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {detailCaptionLines,detailCaptionInner,DEFAULT_CAPTION_FLAGS} from '../dist/detail-caption.js';
+import {detailCaptionFlags,readDetailCaptionChoices} from '../dist/detail-caption-settings.js';
 
 // The project page caption reads the Cards settings: title/category, company and year, then the authored intro and summary.
 const data={client:'Gala',title:'Made Web3 invisible',category:'Web3 film platform',summary:'End-to-end 0 → 1',year:'2025',intro:'I designed a decentralised platform'};
@@ -20,4 +21,14 @@ assert.equal(detailCaptionInner({eyebrow:'',title:'T',lead:'L',intro:'I',results
 const detailStyles=await readFile(new URL('../dist/project-media-focus.css',import.meta.url),'utf8');
 assert(detailStyles.includes('.detail-caption-lead{color:var(--eyebrow-ink)}'),'The detail client and year use the quieter eyebrow ink');
 assert(detailStyles.includes('.surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-caption{display:block;grid-column:1;grid-row:1;width:100%;max-width:var(--page-intro-width);margin:0 0 var(--space-page-rhythm-md)}')&&detailStyles.includes('.detail-caption :is(p,h2){margin:0;font-size:var(--font-size-project-summary);')&&detailStyles.includes('.detail-caption-title + .detail-caption-lead{margin-top:var(--space-title-eyebrow)}')&&detailStyles.includes('.detail-caption .detail-caption-results{margin-top:var(--space-hero-heading-content);')&&detailStyles.includes('.surface.detail[data-card-orientation]:not(.text-only-detail)>.project-summary{display:none;')&&detailStyles.includes('>.detail-layout>.description{grid-column:1;grid-row:3}')&&detailStyles.includes(':root[data-heading-style="editorial"] .detail-caption .detail-caption-title{font-size:var(--heading-title-size);'),'The detail caption uses the first-column width, matches the Home carousel rhythm before the image, keeps the card title rhythm, puts intro and summary above the image, then starts Context below it');
+// The page caption has its own Client, Title and Description menus; "cards" follows the Cards settings.
+const cardFlags=flags({showClient:false,showTitle:true,showDescription:true,companyYear:true});
+assert.deepEqual(detailCaptionFlags(cardFlags,{client:'cards',title:'cards',description:'cards'}),cardFlags,'Same as cards keeps the card flags');
+assert.deepEqual(detailCaptionLines(data,detailCaptionFlags(cardFlags,{client:'above',title:'category',description:'hidden'})),{eyebrow:'Gala',title:'Web3 film platform',lead:'',results:'',intro:'I designed a decentralised platform'},'Each page part overrides its card part');
+assert.equal(detailCaptionLines(data,detailCaptionFlags(flags({clientAbove:true}),{client:'inline'})).title,'Gala. Made Web3 invisible','Page inline client is not overruled by a card "above"');
+assert.throws(()=>detailCaptionFlags(cardFlags,{title:'nope'}),/no choice "nope"/,'An unknown choice fails loud');
+const store=values=>({getItem:key=>values[key]??null});
+assert.deepEqual(readDetailCaptionChoices(store({'prem-detail-caption-title':'hidden','prem-detail-caption-client':'bogus'})),{client:'cards',title:'hidden',description:'cards'},'Saved choices load; unknown or missing ones follow the cards');
+const cardDetailsCss=await readFile(new URL('../dist/card-details.css',import.meta.url),'utf8');
+assert(cardDetailsCss.includes('body.card-details.card-title-hidden.card-description-hidden:not(.card-status-shown):is(.card-client-hidden,.card-client-inline:not(.card-client-above)) .project-card.image-card>.card-copy>.card-tags{margin-top:0}'),'Tags shown alone sit where the title would');
 console.log('Detail caption passed: company position, title or category, results or company and year, hidden parts, fallbacks and escaping.');

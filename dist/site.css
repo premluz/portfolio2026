@@ -185,6 +185,14 @@
   --glass-card-glow-top: oklch(1 0 0 / .22);
   --glass-card-edge: inset 0 -1px 1px var(--glass-card-rim-bottom), inset 0 1px 1px var(--glass-card-rim-top), inset 0 -4px 4px var(--glass-card-glow-low), inset 0 28px 40px var(--glass-card-glow-top);
   --room-blur: 12px;
+  /* Card hover "caption": progressive blur (a blurred image copy, masked) over the image's lower band, with light text on a soft shade. */
+  --hover-caption-blur: 18px;
+  --hover-caption-band: 46%;
+  --hover-caption-mask: linear-gradient(to bottom, transparent calc(100% - var(--hover-caption-band)), var(--hover-caption-ink) calc(100% - var(--hover-caption-band) * .5));
+  --hover-caption-shade: oklch(0 0 0 / .32);
+  --hover-caption-ink: oklch(1 0 0);
+  --hover-caption-ink-soft: oklch(1 0 0 / .78);
+  --hover-caption-text-shadow: 0 1px 6px oklch(0 0 0 / .3);
   --room-shade: .18;
   --text-shadow: none;
 
@@ -414,12 +422,61 @@
   --content-column-start: 2;
   --overview-list-gap: 18px;
   --overview-label-width: 14ch;
+  /* Exploded view (exploded-view.css): camera, the oversized title, slab edges and shadows. */
+  --exploded-perspective: 2400px;
+  --exploded-copy-top: calc(var(--header-height) + var(--space-4));
+  --exploded-title-size: clamp(56px, 13vw, 240px);
+  --exploded-title-weight: 700;
+  --exploded-title-tracking: -.045em;
+  --exploded-title-leading: .9;
+  --exploded-edge-dark: oklch(.2 .012 299);
+  --exploded-edge-dark-lit: oklch(.4 .014 299);
+  --exploded-edge-light: oklch(.78 .004 106);
+  --exploded-edge-light-lit: oklch(.95 .003 106);
+  --exploded-rim: oklch(0 0 0 / .1);
+  --exploded-shadow: oklch(0 0 0 / .13);
+  --exploded-shadow-blur: 22px;
+  --exploded-ground-shadow: oklch(0 0 0 / .2);
+  --exploded-ground-drop: 60px;
+  --exploded-ground-blur: 120px;
+  --exploded-action-gap: var(--space-6);
+  /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
+  --bastion-card-width: clamp(220px, 21vw, 330px);
+  --bastion-card-width-narrow: 160px;
+  --bastion-card-aspect: 1.586;
+  --bastion-card-right: 7%;
+  --bastion-card-top: 52%;
+  --bastion-card-perspective: 1100px;
+  --bastion-card-rise: 120px;
+  --bastion-card-radius: 16px;
+  --bastion-card-depth: 2px;
+  --bastion-card-padding: 7%;
+  --bastion-card-chip-width: 14%;
+  --bastion-card-chip-radius: 4px;
+  --bastion-card-line-angle: -7deg;
+  --bastion-card-line-glow: 6px;
+  --bastion-card-shadow-blur: 26px;
+  --bastion-card-shadow-drop: 40px;
+  --bastion-card-face: linear-gradient(150deg, oklch(.27 .006 60), oklch(.15 .004 60) 55%, oklch(.11 .003 60));
+  --bastion-card-edge: oklch(.09 .003 60);
+  --bastion-card-rim: oklch(1 0 0 / .08);
+  --bastion-card-ink: oklch(.93 .005 60);
+  --bastion-card-muted: oklch(.7 .01 60);
+  --bastion-card-chip: linear-gradient(135deg, oklch(.78 .06 75), oklch(.58 .07 60));
+  --bastion-card-copper: oklch(.6 .17 54);
+  --bastion-card-gloss: oklch(1 0 0 / .32);
+  --bastion-card-sheen: oklch(1 0 0 / .07);
+  --bastion-card-shadow: oklch(0 0 0 / .35);
 }
 
 :root[data-theme="dark"] {
   --text-gradient-from: oklch(.78 .1 295);
   --text-gradient-to: oklch(.82 .08 195);
   color-scheme: dark;
+  /* Exploded view: on a dark page the ground slab's edge is lifted so its thickness still reads. */
+  --exploded-edge-dark: oklch(.34 .012 299);
+  --exploded-edge-dark-lit: oklch(.58 .014 299);
+  --exploded-ground-shadow: oklch(0 0 0 / .5);
   /* Dark theme: a neutral #121212 page under #151515 cards. The edge fades are built from --page, so they match it on all four sides. */
   --page: #121212;
   --page-rgb: 18, 18, 18;
@@ -686,7 +743,7 @@ main.home-canvas:not(.home-view-split) .homepage-layout>.home-work{margin-top:va
 @media(max-width:600px){.home-hero{padding:64px 4px 72px;gap:48px}.hero-about h1{margin-bottom:24px}.hero-copy{font-size:var(--font-size-hero-support);line-height:1.65}.hero-copy p+p{margin-top:8px}.hero-news h3{font-size:1rem}.hero-news li{padding:22px 0}.has-room .home-hero{padding:36px 24px;border-radius:32px}}
 
 /* Placement adapters share a flat collection of persistent card slots. */
-.gallery-grid{display:grid;grid-template-columns:repeat(var(--effective-columns,2),minmax(0,1fr));grid-auto-rows:8px;column-gap:var(--card-gap);align-items:start;margin-block:0;padding:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(var(--effective-columns,2),minmax(0,1fr));grid-auto-rows:1px;column-gap:var(--card-gap);align-items:start;margin-block:0;padding:0}
 .gallery-grid[data-layout="masonry"]{grid-auto-flow:row dense}
 .gallery-grid[data-columns="1"]{max-width:900px;margin-inline:auto}
 .card-slot,.card-placement{min-width:0;width:100%;margin:0;padding:0}
@@ -1244,6 +1301,27 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 [data-theme="dark"] [data-hover-effect~="glow"]>.surface-effect-layer.is-active::before{opacity:.36}
 [data-theme="dark"] [data-hover-effect~="glow"]>.surface-effect-layer.is-active::after{opacity:.34}
 
+/* "caption": no colour change; the image's lower band blurs and the card's title and description
+   surface inside it. hover-caption.js mounts the caption and a copy of the image; the copy is blurred
+   once and only its opacity animates. The frame may not clip its children, so the caption carries the
+   frame's radius itself. */
+.visual>.hover-caption{position:absolute;inset:0;z-index:3;border-radius:inherit;overflow:hidden;pointer-events:none;display:flex;align-items:flex-end;opacity:0;transition:opacity var(--surface-hover-out-duration) ease}
+.hover-caption>.hover-caption-image{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--hover-caption-fit,contain);object-position:var(--hover-caption-position,center);filter:blur(var(--hover-caption-blur));-webkit-mask-image:var(--hover-caption-mask);mask-image:var(--hover-caption-mask);transition:opacity var(--surface-hover-in-duration) ease}
+.hover-caption>.hover-caption-image:not([src]){display:none}
+/* A playing preview moves under a still copy, so the copy steps aside and the shade carries the text. */
+.visual.video-preview-playing>.hover-caption>.hover-caption-image{opacity:0}
+.hover-caption>.hover-caption-shade{position:absolute;inset:auto 0 0;height:var(--hover-caption-band);background:linear-gradient(to bottom,transparent,var(--hover-caption-shade))}
+.hover-caption>.hover-caption-text{position:relative;padding:var(--space-card-copy) var(--space-6);color:var(--hover-caption-ink);text-shadow:var(--hover-caption-text-shadow);transform:translateY(var(--space-2));transition:transform var(--surface-hover-out-duration) var(--ease-settle)}
+.hover-caption-title{margin:0;font-size:var(--card-heading-size);font-weight:var(--font-weight-strong);line-height:var(--line-height-card)}
+.hover-caption-summary{margin:var(--space-1) 0 0;font-size:var(--font-size-small);line-height:var(--line-height-label);color:var(--hover-caption-ink-soft)}
+[data-hover-effect~="caption"]:not([data-hover-disabled]):is(:focus-visible,.gesture-hover)>.visual>.hover-caption{opacity:1;transition-duration:var(--surface-hover-in-duration)}
+[data-hover-effect~="caption"]:not([data-hover-disabled]):is(:focus-visible,.gesture-hover)>.visual>.hover-caption>.hover-caption-text{transform:none;transition-duration:var(--surface-hover-in-duration)}
+@media(hover:hover) and (pointer:fine){
+ [data-hover-effect~="caption"]:not([data-hover-disabled]):hover>.visual>.hover-caption{opacity:1;transition-duration:var(--surface-hover-in-duration)}
+ [data-hover-effect~="caption"]:not([data-hover-disabled]):hover>.visual>.hover-caption>.hover-caption-text{transform:none;transition-duration:var(--surface-hover-in-duration)}
+}
+@media(prefers-reduced-motion:reduce){.visual>.hover-caption,.hover-caption>.hover-caption-image,.hover-caption>.hover-caption-text{transition:none!important;transform:none}}
+
 /* design-system.css */
 /* Five independent three-step presets. Tokens remain the source of truth;
    the existing image/card geometry controls are separate fine adjustments. */
@@ -1327,6 +1405,8 @@ button,input,select,textarea{font-family:var(--font-family-sans)}
 .detail-footer,.footer-note{font-size:var(--font-size-note);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-body)}
 .project-card[data-card-presentation="current"]:not([data-image-mode="bleed"])>.visual{margin-top:var(--space-text-media)}
 @media(min-width:601px){body.card-labels-hidden-desktop .image-card[data-image-mode="inset"]>.visual{margin-top:0}}
+body.card-client-hidden.card-title-hidden.card-description-hidden:not(.card-details,.card-status-shown) .project-card.image-card>.card-copy{display:none}
+body.card-client-hidden.card-title-hidden.card-description-hidden:not(.card-details,.card-status-shown) .project-card.image-card[data-card-presentation="current"]:not([data-image-mode="bleed"])>.visual{margin-top:0}
 
 .dock nav a{font-size:var(--font-size-note);font-weight:var(--font-weight-body);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-body);padding-inline:var(--space-3)}
 .project-menu button{font-size:var(--font-size-small);font-weight:var(--font-weight-body);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-body);padding:calc(var(--space-unit) * 2.5) var(--space-3)}
@@ -1462,9 +1542,9 @@ main:not(.wide-project-hero):not(.home-canvas)>.detail{margin-top:0;padding-top:
 #multiColumnCardPositionSetting[hidden],#cardCopyHoverSetting[hidden]{display:none}
 #multiColumnCardPosition{display:block;width:100%;font:inherit;color:var(--ink);background:var(--chrome);border:1px solid var(--card-rim);padding:10px;border-radius:12px;margin-top:12px}
 .homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-card-copy-position="bottom"]:not([data-image-mode="bleed"]){display:flex;flex-direction:column}
-.homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-card-copy-position="bottom"]:not([data-image-mode="bleed"])>.visual{position:relative;inset:auto;order:0;flex:none;margin:0 auto var(--space-card-copy);height:var(--card-image-frame-height,auto);max-width:100%}
+.homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-card-copy-position="bottom"]:not([data-image-mode="bleed"])>.visual{position:relative;inset:auto;order:0;flex:none;margin:0 auto;height:var(--card-image-frame-height,auto);max-width:100%}
 .homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-card-span="full"][data-card-copy-position="bottom"]:not([data-image-mode="bleed"])>.visual{margin-inline:0}
-.homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-card-copy-position="bottom"]:not([data-image-mode="bleed"])>.card-copy{position:relative;order:1;margin:0;color:var(--ink);text-shadow:none}
+.homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-card-copy-position="bottom"]:not([data-image-mode="bleed"])>.card-copy{position:relative;order:1;margin:var(--space-card-copy) 0 0;color:var(--ink);text-shadow:none}
 .homepage-layout:not(.home-view-split) .gallery-grid[data-copy-layout="multiple"] .image-card[data-image-mode="bleed"][data-card-copy-position="bottom"]>.card-copy{margin-top:auto}
 
 /* Hover-only titles remains in the card's layout and streams in word by word. */
@@ -3054,6 +3134,57 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .home-overview-label{color:var(--muted)}
 @media(max-width:700px){.home-overview-columns{grid-template-columns:minmax(0,1fr)}}
 
+/* exploded-view.css */
+/* Exploded view (exploded-view.js): a full-viewport section whose interface comes apart in depth as it scrolls
+   into view; nothing pins. Geometry is set by the script from the scene; colour and size roles are the
+   --exploded-* tokens. A mirrored scene (every second hero project) leans the other way, so its title moves right. */
+.hero-projects{display:grid}
+.hero-projects[hidden]{display:none}
+.exploded-view{position:relative;height:100vh}
+.exploded-view-stage{position:relative;height:100%;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+/* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
+.exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
+.exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
+.exploded-view-copy{display:grid;justify-items:start;gap:var(--space-2);color:var(--ink);text-decoration:none}
+.exploded-view-title{margin:0;font-size:var(--exploded-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading)}
+.exploded-view-summary{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
+.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none}
+.exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
+.exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
+.exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim)}
+/* Side walls: each face is tinted by how squarely it meets the light (--exploded-shade, set per face). */
+.exploded-layer-edge{position:absolute;inset:0;transform-style:preserve-3d}
+.exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge))}
+/* Shadows lie flat on the ground layer and are clipped to it, so nothing floats past its edge. */
+.exploded-view-shadows{position:absolute;overflow:hidden;transform:translateZ(1px)}
+.exploded-view-shadows>i{position:absolute;opacity:0;background:var(--exploded-shadow);box-shadow:0 0 var(--exploded-shadow-blur) var(--exploded-shadow-blur) var(--exploded-shadow)}
+.exploded-view-action{position:relative;z-index:1}
+.exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}
+
+/* bastion-card.css */
+/* Bastion's 3D payment card (bastion-card.js), only on Bastion's hero stage. The script writes the pose
+   (--bastion-card-rx/ry), the highlight point (--bastion-card-gx/gy) and the entrance (--bastion-card-enter, 0..1);
+   everything else is the --bastion-card-* tokens. Thickness is three stacked edge layers behind the face. */
+.bastion-card{position:absolute;right:var(--bastion-card-right);top:var(--bastion-card-top);width:var(--bastion-card-width);aspect-ratio:var(--bastion-card-aspect);perspective:var(--bastion-card-perspective);pointer-events:none;
+ --bastion-card-enter:0;--bastion-card-rx:0deg;--bastion-card-ry:0deg;--bastion-card-gx:50%;--bastion-card-gy:50%;
+ opacity:var(--bastion-card-enter);transform:translateY(calc((1 - var(--bastion-card-enter)) * var(--bastion-card-rise)))}
+.bastion-card-body{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--bastion-card-rx)) rotateY(var(--bastion-card-ry))}
+.bastion-card-face,.bastion-card-edge{position:absolute;inset:0;border-radius:var(--bastion-card-radius)}
+.bastion-card-edge{background:var(--bastion-card-edge)}
+.bastion-card-edge:nth-child(1){transform:translateZ(calc(var(--bastion-card-depth) * -1))}
+.bastion-card-edge:nth-child(2){transform:translateZ(calc(var(--bastion-card-depth) * -2))}
+.bastion-card-edge:nth-child(3){transform:translateZ(calc(var(--bastion-card-depth) * -3))}
+.bastion-card-face{overflow:hidden;display:grid;grid-template:"mark ." auto "chip ." 1fr "number ." auto / 1fr auto;padding:var(--bastion-card-padding);background:var(--bastion-card-face);box-shadow:inset 0 0 0 1px var(--bastion-card-rim);color:var(--bastion-card-ink);font-family:var(--font-family-sans)}
+.bastion-card-mark{grid-area:mark;font-size:var(--font-size-small);font-weight:var(--font-weight-strong);letter-spacing:var(--letter-spacing-label);text-transform:uppercase}
+.bastion-card-chip{grid-area:chip;align-self:center;width:var(--bastion-card-chip-width);aspect-ratio:4 / 3;border-radius:var(--bastion-card-chip-radius);background:var(--bastion-card-chip)}
+.bastion-card-number{grid-area:number;font-family:var(--font-family-mono);font-size:var(--font-size-small);letter-spacing:var(--letter-spacing-label);color:var(--bastion-card-muted)}
+/* The copper hairline crosses the card on a slant, like the line across Bastion's cube mark. */
+.bastion-card-line{position:absolute;left:0;right:0;top:58%;height:1px;background:var(--bastion-card-copper);box-shadow:0 0 var(--bastion-card-line-glow) var(--bastion-card-copper);transform:rotate(var(--bastion-card-line-angle));transform-origin:left center}
+.bastion-card-gloss{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle at var(--bastion-card-gx) var(--bastion-card-gy),var(--bastion-card-gloss) 0%,transparent 42%),linear-gradient(115deg,transparent 35%,var(--bastion-card-sheen) 48%,transparent 60%)}
+.bastion-card-shadow{position:absolute;inset:18% 10% -14%;border-radius:50%;background:var(--bastion-card-shadow);filter:blur(var(--bastion-card-shadow-blur));opacity:var(--bastion-card-enter);transform:translateY(var(--bastion-card-shadow-drop))}
+@media(max-width:700px){.bastion-card{right:var(--space-4);top:auto;bottom:var(--space-8);width:var(--bastion-card-width-narrow)}}
+
 /* card-details.css */
 /* Card client position "above", Card status and Card details (Settings → Cards). Each stacks the card copy in one column:
    status pill (Card status), client, title, results (gradient, see .text-gradient) and discipline tags (Card details). */
@@ -3068,6 +3199,8 @@ body.card-client-above:not(.card-client-hidden) .project-card.image-card>.card-c
 body.card-status-shown .project-card.image-card>.card-copy>.card-status{display:inline-flex;align-items:center;margin:0 0 var(--space-5);padding:var(--space-1) var(--space-3);border:1px solid var(--card-status-border);border-radius:999px;color:var(--eyebrow-ink);font-size:var(--font-size-small);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-body)}
 body.card-details .project-card.image-card>.card-copy>.card-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--card-tags-gap);margin:var(--space-6) 0 0}
 body.card-details.card-description-hidden .project-card.image-card>.card-copy>.card-tags{margin-top:var(--space-title-eyebrow)}
+/* Whichever single line shows sits where the title would: tags with nothing visible above them lose their top gap. */
+body.card-details.card-title-hidden.card-description-hidden:not(.card-status-shown):is(.card-client-hidden,.card-client-inline:not(.card-client-above)) .project-card.image-card>.card-copy>.card-tags{margin-top:0}
 
 /* note-cards.css */
 /* Note cards (card-renderer.js notesMarkup): under each featured project in Featured stage mode. They are always in the

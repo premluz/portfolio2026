@@ -8,7 +8,9 @@ export function fitHeroToViewport(root,{carousel=false}={}){
  const content=root.querySelector('.hero-about');
  const products=root.querySelector('[data-home-product-gallery]');
  const text=root.querySelector('[data-home-product-text]');
- const target=text&&!text.hidden?text:products&&!products.hidden?products.querySelector('.spatial-gallery-viewport'):carousel?root.querySelector('[data-hero-carousel]'):root.querySelector('[data-gallery] .card-slot .visual img')||root.querySelector('[data-gallery]');
+ const heroProjects=root.querySelector('[data-home-section="hero-projects"]');
+ // Whatever follows the hero is what peeks under it: the hero projects when they are on, else the product list.
+ const target=heroProjects&&!heroProjects.hidden?heroProjects:text&&!text.hidden?text:products&&!products.hidden?products.querySelector('.spatial-gallery-viewport'):carousel?root.querySelector('[data-hero-carousel]'):root.querySelector('[data-gallery] .card-slot .visual img')||root.querySelector('[data-gallery]');
  if(!content||!target)return;
  const rect=hero.getBoundingClientRect(),next=target.getBoundingClientRect();
  const space=heroViewportSpace({viewport:innerHeight,top:rect.top+scrollY,content:content.getBoundingClientRect().height,gap:next.top-rect.bottom});

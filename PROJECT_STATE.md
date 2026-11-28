@@ -32,6 +32,7 @@ A buildless native-module portfolio for Prem Luczak: authored HTML, CSS and ES m
 | Hero heading h1 (Content Home) | on | Current layout only; Flip and Flat keep it |
 | Available badge (Content Home) | on | The hero status pill; switch it off there |
 | Strapline, At a glance (Content Home) | off | Hero additions |
+| Hero projects (Content Home) | off | Full-viewport exploded interface views under the hero; Merlin only so far (TASK-071) |
 | Card status, Card details, Client above (Cards) | off | Status pill (Card status); gradient results and tag row (Card details); client on top in wide tracking |
 | Plain cards (Cards) | off | Removes skin, reflections, edge glow and note-card panels |
 | Control style (Design → Controls) | Glass | Ghost / Outline / Glass, with local Inherit overrides; the legacy published profile migrates to Ghost |

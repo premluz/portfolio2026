@@ -129,3 +129,24 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 [data-theme="dark"] [data-hover-effect~="glow"]>.surface-effect-layer{background:radial-gradient(ellipse 70% 72% at 50% 52%,color-mix(in oklab,var(--liquid-glow-b) 7%,transparent) 0%,color-mix(in oklab,var(--liquid-glow-b) 4%,transparent) 42%,transparent 84%)}
 [data-theme="dark"] [data-hover-effect~="glow"]>.surface-effect-layer.is-active::before{opacity:.36}
 [data-theme="dark"] [data-hover-effect~="glow"]>.surface-effect-layer.is-active::after{opacity:.34}
+
+/* "caption": no colour change; the image's lower band blurs and the card's title and description
+   surface inside it. hover-caption.js mounts the caption and a copy of the image; the copy is blurred
+   once and only its opacity animates. The frame may not clip its children, so the caption carries the
+   frame's radius itself. */
+.visual>.hover-caption{position:absolute;inset:0;z-index:3;border-radius:inherit;overflow:hidden;pointer-events:none;display:flex;align-items:flex-end;opacity:0;transition:opacity var(--surface-hover-out-duration) ease}
+.hover-caption>.hover-caption-image{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--hover-caption-fit,contain);object-position:var(--hover-caption-position,center);filter:blur(var(--hover-caption-blur));-webkit-mask-image:var(--hover-caption-mask);mask-image:var(--hover-caption-mask);transition:opacity var(--surface-hover-in-duration) ease}
+.hover-caption>.hover-caption-image:not([src]){display:none}
+/* A playing preview moves under a still copy, so the copy steps aside and the shade carries the text. */
+.visual.video-preview-playing>.hover-caption>.hover-caption-image{opacity:0}
+.hover-caption>.hover-caption-shade{position:absolute;inset:auto 0 0;height:var(--hover-caption-band);background:linear-gradient(to bottom,transparent,var(--hover-caption-shade))}
+.hover-caption>.hover-caption-text{position:relative;padding:var(--space-card-copy) var(--space-6);color:var(--hover-caption-ink);text-shadow:var(--hover-caption-text-shadow);transform:translateY(var(--space-2));transition:transform var(--surface-hover-out-duration) var(--ease-settle)}
+.hover-caption-title{margin:0;font-size:var(--card-heading-size);font-weight:var(--font-weight-strong);line-height:var(--line-height-card)}
+.hover-caption-summary{margin:var(--space-1) 0 0;font-size:var(--font-size-small);line-height:var(--line-height-label);color:var(--hover-caption-ink-soft)}
+[data-hover-effect~="caption"]:not([data-hover-disabled]):is(:focus-visible,.gesture-hover)>.visual>.hover-caption{opacity:1;transition-duration:var(--surface-hover-in-duration)}
+[data-hover-effect~="caption"]:not([data-hover-disabled]):is(:focus-visible,.gesture-hover)>.visual>.hover-caption>.hover-caption-text{transform:none;transition-duration:var(--surface-hover-in-duration)}
+@media(hover:hover) and (pointer:fine){
+ [data-hover-effect~="caption"]:not([data-hover-disabled]):hover>.visual>.hover-caption{opacity:1;transition-duration:var(--surface-hover-in-duration)}
+ [data-hover-effect~="caption"]:not([data-hover-disabled]):hover>.visual>.hover-caption>.hover-caption-text{transform:none;transition-duration:var(--surface-hover-in-duration)}
+}
+@media(prefers-reduced-motion:reduce){.visual>.hover-caption,.hover-caption>.hover-caption-image,.hover-caption>.hover-caption-text{transition:none!important;transform:none}}

@@ -184,6 +184,14 @@
   --glass-card-glow-top: oklch(1 0 0 / .22);
   --glass-card-edge: inset 0 -1px 1px var(--glass-card-rim-bottom), inset 0 1px 1px var(--glass-card-rim-top), inset 0 -4px 4px var(--glass-card-glow-low), inset 0 28px 40px var(--glass-card-glow-top);
   --room-blur: 12px;
+  /* Card hover "caption": progressive blur (a blurred image copy, masked) over the image's lower band, with light text on a soft shade. */
+  --hover-caption-blur: 18px;
+  --hover-caption-band: 46%;
+  --hover-caption-mask: linear-gradient(to bottom, transparent calc(100% - var(--hover-caption-band)), var(--hover-caption-ink) calc(100% - var(--hover-caption-band) * .5));
+  --hover-caption-shade: oklch(0 0 0 / .32);
+  --hover-caption-ink: oklch(1 0 0);
+  --hover-caption-ink-soft: oklch(1 0 0 / .78);
+  --hover-caption-text-shadow: 0 1px 6px oklch(0 0 0 / .3);
   --room-shade: .18;
   --text-shadow: none;
 
@@ -413,12 +421,61 @@
   --content-column-start: 2;
   --overview-list-gap: 18px;
   --overview-label-width: 14ch;
+  /* Exploded view (exploded-view.css): camera, the oversized title, slab edges and shadows. */
+  --exploded-perspective: 2400px;
+  --exploded-copy-top: calc(var(--header-height) + var(--space-4));
+  --exploded-title-size: clamp(56px, 13vw, 240px);
+  --exploded-title-weight: 700;
+  --exploded-title-tracking: -.045em;
+  --exploded-title-leading: .9;
+  --exploded-edge-dark: oklch(.2 .012 299);
+  --exploded-edge-dark-lit: oklch(.4 .014 299);
+  --exploded-edge-light: oklch(.78 .004 106);
+  --exploded-edge-light-lit: oklch(.95 .003 106);
+  --exploded-rim: oklch(0 0 0 / .1);
+  --exploded-shadow: oklch(0 0 0 / .13);
+  --exploded-shadow-blur: 22px;
+  --exploded-ground-shadow: oklch(0 0 0 / .2);
+  --exploded-ground-drop: 60px;
+  --exploded-ground-blur: 120px;
+  --exploded-action-gap: var(--space-6);
+  /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
+  --bastion-card-width: clamp(220px, 21vw, 330px);
+  --bastion-card-width-narrow: 160px;
+  --bastion-card-aspect: 1.586;
+  --bastion-card-right: 7%;
+  --bastion-card-top: 52%;
+  --bastion-card-perspective: 1100px;
+  --bastion-card-rise: 120px;
+  --bastion-card-radius: 16px;
+  --bastion-card-depth: 2px;
+  --bastion-card-padding: 7%;
+  --bastion-card-chip-width: 14%;
+  --bastion-card-chip-radius: 4px;
+  --bastion-card-line-angle: -7deg;
+  --bastion-card-line-glow: 6px;
+  --bastion-card-shadow-blur: 26px;
+  --bastion-card-shadow-drop: 40px;
+  --bastion-card-face: linear-gradient(150deg, oklch(.27 .006 60), oklch(.15 .004 60) 55%, oklch(.11 .003 60));
+  --bastion-card-edge: oklch(.09 .003 60);
+  --bastion-card-rim: oklch(1 0 0 / .08);
+  --bastion-card-ink: oklch(.93 .005 60);
+  --bastion-card-muted: oklch(.7 .01 60);
+  --bastion-card-chip: linear-gradient(135deg, oklch(.78 .06 75), oklch(.58 .07 60));
+  --bastion-card-copper: oklch(.6 .17 54);
+  --bastion-card-gloss: oklch(1 0 0 / .32);
+  --bastion-card-sheen: oklch(1 0 0 / .07);
+  --bastion-card-shadow: oklch(0 0 0 / .35);
 }
 
 :root[data-theme="dark"] {
   --text-gradient-from: oklch(.78 .1 295);
   --text-gradient-to: oklch(.82 .08 195);
   color-scheme: dark;
+  /* Exploded view: on a dark page the ground slab's edge is lifted so its thickness still reads. */
+  --exploded-edge-dark: oklch(.34 .012 299);
+  --exploded-edge-dark-lit: oklch(.58 .014 299);
+  --exploded-ground-shadow: oklch(0 0 0 / .5);
   /* Dark theme: a neutral #121212 page under #151515 cards. The edge fades are built from --page, so they match it on all four sides. */
   --page: #121212;
   --page-rgb: 18, 18, 18;
