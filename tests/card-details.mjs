@@ -5,7 +5,7 @@ import {cards} from '../dist/documents.js';
 
 // Projects carry a status and discipline tags into their card markup (hidden by CSS until Card status or Card details is on).
 const tracr=cards.find(item=>item.id==='tracr');
-assert.equal(tracr.projectStatus,'Launched');assert.deepEqual(tracr.disciplines,['Design system','Product','Brand']);
+assert.equal(tracr.projectStatus,'Launched');assert.deepEqual(tracr.disciplines,['Design system','Product strategy','Architecture']);
 const html=card(tracr,0,'regular',{link:false});
 assert(html.includes('<span class="card-status" data-status="launched">Launched</span>'),'Status pill is in the markup');
 assert(html.indexOf('card-status')<html.indexOf('card-client')&&html.indexOf('card-client')<html.indexOf('<h3>')&&html.indexOf('project-summary')<html.indexOf('card-tags'),'Order is status, client, title, results, tags');

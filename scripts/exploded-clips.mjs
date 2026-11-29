@@ -1,0 +1,63 @@
+// Records short looping clips of lifted panels for scripts/capture-exploded-layers.mjs.
+// A recipe's `clips` entry runs a flow in a fresh browser that records its screen, marks the moment the clip starts, then
+// cuts the panel's own rectangle out of the recording with ffmpeg (muted H.264, faststart). The still of the same layer stays
+// as its poster and as what reduced motion shows. Each clip must visibly move, or the recording stops and says so.
+// Chromium records the page at CSS pixels whatever size or device scale is asked for (a larger size only fills the top-left
+// corner), so a clip is 1× and a little softer than its 2× still.
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {runSteps,confirmIdentity} from './exploded-capture-shared.mjs';
+
+const run=promisify(execFile);
+const CRF=27;
+// Recording stops a little after the clip ends so the cut never runs past the last frame.
+const TAIL_MS=400;
+// Mean SSIM between the clip and itself shifted by MOTION_SHIFT seconds. A clip that never changes scores 1.
+const MOTION_SSIM=.995,MOTION_SHIFT=1;
+const even=value=>Math.max(2,Math.floor(value/2)*2);
+
+async function ffmpeg(args,what){
+ try{return await run('ffmpeg',['-y','-hide_banner',...args],{maxBuffer:1<<24});}
+ catch(error){throw new Error(`ffmpeg failed while ${what}: ${error.code==='ENOENT'?'ffmpeg is not installed (brew install ffmpeg)':(error.stderr||error.message).trim().split('\n').slice(-3).join(' | ')}`);}
+}
+// ffmpeg prints the mean SSIM on stderr; the second input starts MOTION_SHIFT seconds in, so frames are compared t against t+shift.
+async function assertMoves(file,id){
+ const {stderr}=await ffmpeg(['-i',file,'-ss',String(MOTION_SHIFT),'-i',file,'-lavfi','ssim','-f','null','-'],`checking motion in "${id}"`);
+ const ssim=Number(stderr.match(/All:([0-9.]+)/)?.[1]);
+ if(!Number.isFinite(ssim))throw new Error(`Could not read the motion score of clip "${id}"`);
+ if(ssim>MOTION_SSIM)throw new Error(`Clip "${id}" barely moves (similarity ${ssim.toFixed(4)}); a still serves it better, so drop it from the recipe`);
+}
+
+// One recording per clip entry, then one cut per layer it names. `layers` holds this scheme's still geometry.
+export async function recordClips({browser,spec,origin,project,out,scheme,layers,suffix}){
+ for(const clip of spec.clips||[]){
+  const size=spec.viewport;
+  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'exploded-clip-'));
+  try{
+   const context=await browser.newContext({viewport:spec.viewport,colorScheme:scheme,...spec.device,recordVideo:{dir,size}});
+   const page=await context.newPage(),began=Date.now();let marked=null;
+   const mark=()=>{marked=(Date.now()-began)/1000;};
+   await page.goto(new URL(clip.route,origin).href,{waitUntil:'load'});
+   await confirmIdentity(page,spec,origin,project);
+   await page.locator(clip.ready).first().waitFor();
+   await runSteps(page,clip.steps,{before:index=>{if(clip.from===index)mark();}});
+   if(marked===null)throw new Error(`Clip on ${clip.route}: \`from\` ${clip.from} is not a step index of ${clip.steps?.length??0} steps`);
+   const wait=marked*1000+clip.seconds*1000+TAIL_MS-(Date.now()-began);
+   if(wait>0)await page.waitForTimeout(wait);
+   await context.close();
+   const source=await page.video().path();
+   for(const id of clip.layers){
+    const layer=layers[id];if(!layer)throw new Error(`Clip names layer "${id}", which was not captured`);
+    const w=even(layer.width),h=even(layer.height),file=`${id}${suffix}.mp4`,speed=clip.speed??1;
+    // `speed` plays a long flow in a short loop (8 source seconds at speed 2 last 4); `hold` then freezes the last frame for that
+    // many seconds, so the finished state can be read before the loop restarts.
+    await ffmpeg(['-ss',marked.toFixed(2),'-t',String(clip.seconds),'-i',source,'-vf',`crop=${w}:${h}:${Math.round(layer.x)}:${Math.round(layer.y)},setpts=PTS/${speed}${clip.hold?`,tpad=stop_mode=clone:stop_duration=${clip.hold}`:''}`,'-an','-c:v','libx264','-preset','slow','-crf',String(CRF),'-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,file)],`cutting "${id}"`);
+    await assertMoves(path.join(out,file),id);
+    layer.clipSrc=`assets/exploded/${project}/${file}`;
+   }
+  }finally{await fs.rm(dir,{recursive:true,force:true});}
+ }
+}

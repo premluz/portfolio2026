@@ -3,6 +3,12 @@ import {EASE} from './motion-tokens.js';
 // The close control sits centred at the top or bottom edge (where the menu is), so the window leaves a band for it on
 // both sides instead of running underneath it.
 export const FOCUS_MAX_WIDTH=1200,FOCUS_EDGE_BAND=136;
+// A live prototype is used, not looked at, so it takes the whole screen but for the same margin on every side; Close floats
+// over the window's bottom edge rather than keeping a band of its own.
+export const PROTOTYPE_MARGIN=24;
+export function prototypeArea({width:vw,height:vh}){
+ return {left:PROTOTYPE_MARGIN,top:PROTOTYPE_MARGIN,width:Math.max(1,vw-PROTOTYPE_MARGIN*2),height:Math.max(1,vh-PROTOTYPE_MARGIN*2)};
+}
 export function focusedImageRect({width,height},{width:vw,height:vh},portrait=false){
  const band=Math.min(FOCUS_EDGE_BAND,vh*.18);
  const scale=Math.min((portrait?vw-48:Math.min(FOCUS_MAX_WIDTH,vw-48))/width,(vh-band*2)/height);
@@ -32,8 +38,11 @@ export class ProjectMediaFocus{
   if(!source)return;
   this.active=true;this.target=true;this.settled=false;this.trigger=button;this.source=source;this.sourceRect=source.getBoundingClientRect();this.portrait=detail?.dataset.cardOrientation==='portrait';
   this.saved={visibility:source.style.visibility,inert:this.root.inert,overflow:document.body.style.overflow};
+  const radius=getComputedStyle(source).borderRadius;
   this.layer=document.createElement('div');this.layer.className='project-media-focus';this.layer.setAttribute('role','dialog');this.layer.setAttribute('aria-modal','true');this.layer.setAttribute('aria-label',prototypeUrl?prototypeTitle||'Project prototype':'Project image full screen');
-  this.image=document.createElement('img');this.image.src=source.currentSrc||source.src;this.image.alt=source.alt;this.image.className='project-media-focus-image';this.image.style.borderRadius=getComputedStyle(source).borderRadius;
+  // A picture scaled up to a full-screen window only shows a crop of it, so a prototype grows an empty window of surface instead.
+  this.image=prototypeUrl?this.prototypeWindow():document.createElement('img');this.image.classList.add('project-media-focus-image');this.image.style.borderRadius=radius;
+  if(!prototypeUrl){this.image.src=source.currentSrc||source.src;this.image.alt=source.alt;}
   this.closeButton=document.createElement('button');this.closeButton.className='project-media-focus-close glass-surface';this.closeButton.type='button';this.closeButton.setAttribute('aria-label','Exit full screen');this.closeButton.dataset.tooltip='Exit full screen [Esc]';this.closeButton.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>';this.closeButton.onclick=()=>this.close();
   this.closeButton.id='project-media-focus-close';this.layer.setAttribute('aria-owns',this.closeButton.id);
   // Close never travels and is always at the bottom centre: with the menu at the bottom it grows in the dock's own centre; with
@@ -43,27 +52,44 @@ export class ProjectMediaFocus{
   this.layer.append(this.image);document.body.append(this.layer);
   if(topMenu){this.closeButton.classList.add('is-floating');document.body.append(this.closeButton);}
   else this.dock().el.append(this.closeButton);
-  document.documentElement.classList.add('media-focus-open');this.layout();
+  this.prototypeUrl=prototypeUrl;this.prototypeTitle=prototypeTitle||'Interactive project prototype';if(prototypeUrl)this.startPrototype();document.documentElement.classList.add('media-focus-open');this.layout();
   const r=this.sourceRect,t=this.rect,transform=`translate(${r.left-t.left}px,${r.top-t.top}px) scale(${r.width/t.width},${r.height/t.height})`;
   this.image.style.transformOrigin='0 0';this.image.style.transform=transform;
   // Hide the whole original frame, including any ripple canvas or hover video.
   this.visual=visual;this.visualVisibility=this.visual.style.visibility;this.visual.style.visibility='hidden';this.root.inert=true;document.body.style.overflow='hidden';
-  this.trapFocus=e=>{if(e.key==='Tab'){e.preventDefault();(this.frame&&document.activeElement===this.closeButton?this.frame:this.closeButton).focus();}};document.addEventListener('keydown',this.trapFocus);
+  this.trapFocus=e=>{if(e.key==='Tab'){e.preventDefault();(this.frameShown&&document.activeElement===this.closeButton?this.frame:this.closeButton).focus();}};document.addEventListener('keydown',this.trapFocus);
   const duration=this.reduced()?0:Math.max(80,this.duration());
   this.imageAnimation=this.image.animate([{transform},{transform:'none'}],{duration,easing:EASE.settle,fill:'both'});this.animations.push(this.imageAnimation);
   descriptionExitTargets(this.root).forEach((node,index)=>this.animations.push(node.animate(mediaExitKeyframes(node,getComputedStyle(node).opacity),{duration:duration*.55,delay:Math.min(index*24,duration*.4),easing:EASE.leave,fill:'both'})));
   this.dock().setMediaFocus(true,{duration});
   for(const node of detail?.querySelectorAll(':scope>.liquid-skin,:scope>.surface-effect-layer')??[])this.animations.push(node.animate([{opacity:getComputedStyle(node).opacity},{opacity:0}],{duration,easing:'ease',fill:'both'}));
-  this.closeButton.focus({preventScroll:true});this.prototypeUrl=prototypeUrl;this.prototypeTitle=prototypeTitle||'Interactive project prototype';this.awaitEnd();
+  this.closeButton.focus({preventScroll:true});this.awaitEnd();
  }
  layout(){
-  this.rect=focusedImageRect({width:this.source.naturalWidth||this.sourceRect.width,height:this.source.naturalHeight||this.sourceRect.height},{width:innerWidth,height:innerHeight},this.portrait);
+  const size={width:this.source.naturalWidth||this.sourceRect.width,height:this.source.naturalHeight||this.sourceRect.height},area=this.prototypeUrl?prototypeArea({width:innerWidth,height:innerHeight}):null;
+  this.rect=area||focusedImageRect(size,{width:innerWidth,height:innerHeight},this.portrait);
   for(const key of ['left','top','width','height'])this.image.style[key]=this.rect[key]+'px';
-  if(this.source.srcset){this.image.fetchPriority='high';this.image.sizes=Math.ceil(this.rect.width)+'px';this.image.srcset=this.source.srcset;}
+  if(!area&&this.source.srcset){this.image.fetchPriority='high';this.image.sizes=Math.ceil(this.rect.width)+'px';this.image.srcset=this.source.srcset;}
   if(this.settled&&this.imageAnimation){const r=this.sourceRect,t=this.rect;this.imageAnimation.effect.setKeyframes([{transform:`translate(${r.left-t.left}px,${r.top-t.top}px) scale(${r.width/t.width},${r.height/t.height})`},{transform:'none'}]);}
-  if(this.frame)for(const key of ['left','top','width','height'])this.frame.style[key]=this.rect[key]+'px';
  }
- awaitEnd(){const epoch=++this.epoch;Promise.all(this.animations.map(a=>a.finished.catch(()=>{}))).then(()=>{if(epoch!==this.epoch||!this.active)return;if(!this.target){this.destroy();return;}this.settled=true;this.image.style.transform='none';if(this.prototypeUrl&&!this.frame){this.frame=document.createElement('iframe');this.frame.className='project-media-focus-prototype';this.frame.title=this.prototypeTitle;this.frame.src=youtubeEmbedUrl(this.prototypeUrl);this.frame.style.borderRadius=this.image.style.borderRadius;this.frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; web-share');this.frame.setAttribute('allowfullscreen','');this.layer.append(this.frame);this.layout();this.releaseVideoKeys();}});}
+ awaitEnd(){const epoch=++this.epoch;Promise.all(this.animations.map(a=>a.finished.catch(()=>{}))).then(()=>{if(epoch!==this.epoch||!this.active)return;if(!this.target){this.destroy();return;}this.settled=true;this.image.style.transform='none';if(this.frame)this.revealPrototype();});}
+ // The window is the skeleton: a surface with the card's inner edge and a quick wash, growing while the prototype loads inside
+ // it, hidden. The live page fades in only once it has loaded and the window has landed.
+ prototypeWindow(){
+  const pane=document.createElement('div');pane.className='project-media-focus-window';
+  this.wash=document.createElement('div');this.wash.className='project-media-focus-wash';this.wash.setAttribute('aria-hidden','true');pane.append(this.wash);
+  return pane;
+ }
+ startPrototype(){
+  this.frame=document.createElement('iframe');this.frame.className='project-media-focus-prototype';this.frame.title=this.prototypeTitle;this.frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; web-share');this.frame.setAttribute('allowfullscreen','');
+  this.frameLoaded=false;this.frameShown=false;const frame=this.frame;frame.addEventListener('load',()=>{if(frame!==this.frame)return;this.frameLoaded=true;this.revealPrototype();},{once:true});
+  frame.src=youtubeEmbedUrl(this.prototypeUrl);this.image.append(frame);this.releaseVideoKeys();
+ }
+ revealPrototype(){
+  if(!this.settled||!this.frameLoaded||this.frameShown)return;this.frameShown=true;this.layer.classList.add('is-prototype-ready');
+  const wash=this.wash;this.wash=null;if(this.reduced()){wash.remove();return;}
+  this.frame.addEventListener('transitionend',()=>wash.remove(),{once:true});
+ }
  // A clicked YouTube player keeps keyboard focus and swallows Escape, so the page could no longer be closed with it. Focus goes back
  // to Close after a click in the video; the player is still driven with the mouse. Interactive prototypes keep their keyboard.
  releaseVideoKeys(){
@@ -71,6 +97,6 @@ export class ProjectMediaFocus{
   this.videoBlur=()=>setTimeout(()=>{if(this.frame&&document.activeElement===this.frame)this.closeButton.focus({preventScroll:true});},0);
   addEventListener('blur',this.videoBlur);
  }
- close(){if(!this.active||!this.target)return;removeEventListener('blur',this.videoBlur);this.target=false;this.settled=false;document.documentElement.classList.remove('media-focus-open');this.closeButton.classList.add('is-leaving');this.dock?.().setMediaFocus(false,{duration:this.duration(),returnFocus:this.trigger});this.frame?.remove();this.frame=null;if(this.reduced()){this.destroy();return;}for(const a of this.animations)a.reverse();this.awaitEnd();}
- destroy(){if(!this.active)return;this.active=false;++this.epoch;removeEventListener('blur',this.videoBlur);document.documentElement.classList.remove('media-focus-open');this.dock?.().setMediaFocus(false,{duration:this.duration()});document.removeEventListener('keydown',this.trapFocus);this.closeButton?.remove();this.animations.forEach(a=>a.cancel());this.animations=[];this.layer.remove();this.visual.style.visibility=this.visualVisibility;this.root.inert=this.saved.inert;document.body.style.overflow=this.saved.overflow;if(this.trigger.isConnected)this.trigger.focus({preventScroll:true});this.frame=null;}
+ close(){if(!this.active||!this.target)return;removeEventListener('blur',this.videoBlur);this.target=false;this.settled=false;document.documentElement.classList.remove('media-focus-open');this.closeButton.classList.add('is-leaving');this.dock?.().setMediaFocus(false,{duration:this.duration(),returnFocus:this.trigger});this.frame?.remove();this.frame=null;this.frameShown=false;if(this.reduced()){this.destroy();return;}for(const a of this.animations)a.reverse();this.awaitEnd();}
+ destroy(){if(!this.active)return;this.active=false;++this.epoch;removeEventListener('blur',this.videoBlur);document.documentElement.classList.remove('media-focus-open');this.dock?.().setMediaFocus(false,{duration:this.duration()});document.removeEventListener('keydown',this.trapFocus);this.closeButton?.remove();this.animations.forEach(a=>a.cancel());this.animations=[];this.layer.remove();this.visual.style.visibility=this.visualVisibility;this.root.inert=this.saved.inert;document.body.style.overflow=this.saved.overflow;if(this.trigger.isConnected)this.trigger.focus({preventScroll:true});this.frame=null;this.frameShown=false;this.wash=null;}
 }

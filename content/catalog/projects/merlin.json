@@ -2,19 +2,23 @@
   "id": "merlin",
   "slug": "merlin",
   "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-  "pageTitle": "Designed a financial workbench prototype with generative UI and assistant",
+  "pageTitle": "From R&D to a live AI financial workspace.",
   "name": "AI financial intelligence workspace",
   "client": "Merlin",
   "summary": "R&D • AI assistant • Generative UI • Prototype in code",
-  "category": "Financial intelligence · R&D",
+  "category": "AI financial intelligence · Live beta",
   "kind": "lab",
   "year": "2026",
   "projectStatus": "R&D",
   "disciplines": [
-    "Design system",
-    "Product",
-    "Visual language",
-    "Prototype"
+    "Generative UI",
+    "Agentic AI",
+    "Design system"
+  ],
+  "glance": [
+    {"label": "Role", "value": "Sole designer and builder"},
+    {"label": "Status", "value": "Live data, CSV portfolio import"},
+    {"label": "Built on", "value": "Component registry, 5 themes"}
   ],
   "shortCategory": "AI financial analysis",
   "homeCards": [
@@ -31,7 +35,7 @@
       "mediaId": "merlin-cover"
     }
   ],
-  "intro": "When an agent does the analysis, the interface should become part of the answer.",
+  "intro": "I designed and built a workspace where analysts follow the AI’s reasoning and keep working in the interfaces it assembles.",
   "context": "Financial intelligence platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
   "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted something analysts could trust, inspect and continue working in rather than a disposable response.",
   "role": "Sole designer and builder. Defined the product concept, interaction model, design system, motion and implementation.",
@@ -72,7 +76,7 @@
     }
   ],
   "prototype": {
-    "label": "View prototype",
+    "label": "Try Merlin",
     "url": "https://merlin-sazb.vercel.app/"
   }
 }

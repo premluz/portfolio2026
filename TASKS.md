@@ -14,10 +14,28 @@ Statuses: `todo`, `in-progress`, `blocked`, `done`, `dropped`. A task is `done` 
 
 ## Open
 
+### TASK-073 Reverse button: a section's primary CTA in the design system
+- Status: in-progress
+- Tags: area/design-system
+- Evidence: 2026-11-28. Tokens `--button-reverse-*` (dist/tokens.css), component `.button-reverse` and `[data-section-cta]` under `:root.section-cta-reverse` (dist/control-style.css), Contact LinkedIn marked as the primary action, setting Content → Contact → Reverse primary button (`prem-section-cta-reverse`, off, exported), #system specimen Buttons section, tests/button-reverse.mjs. Headless Chromium on #contact in light/dark × Ghost/Outline/Glass: fill/label 14.89:1 light, 17.22:1 dark, at least 10.48:1 on hover; with the setting off the variant styling returns.
+- Notes: also adopted by home hero project briefs (prototype action, else Read case study) and project pages (View prototype, else Watch prototype). Headless Chromium: 4 of 4 hero briefs carry one primary each at 14.89:1 light and 17.22:1 dark, Merlin's page at 14.89:1 and 16.93:1, no page errors. The toggle moved to Design → Controls. It is off by default and not yet in the published settings.
+
+### TASK-074 Hero project carousel: Merlin swaps portfolio and asset detail
+- Status: done
+- Tags: area/home, area/motion, area/images
+- Evidence: 2026-11-29. Setting Content → Home → *Hero project scenes* (`prem-exploded-carousel`, default off, exported). New capture `merlin-asset` (Zenith asset page, sidebar collapsed, 1760×990; chart, Key statistics, Analyst consensus, Why is this moving? lift; Stories & Analysis from below the fold floats in), about 296 KB in dark; scene `merlin-asset`; `heroProjectCarousels`. Engine split: pure `exploded-view.js`, DOM `exploded-stage.js` (one layer set per scene, `setMix`), `exploded-carousel.js` (picker, swap 700 ms `DURATION.explodedSwap`: collapse, flat cross-fade, explode; reversible; instant under reduced motion; second scene built once the first has exploded or on picker hover/focus). tests/exploded-view.mjs passes with swap, reversal, shared-plane and wiring checks. Headless Chromium 1440×900: two sets, second preloaded, Ask clip paused while hidden, focus image follows the shown scene, no errors, no horizontal overflow; reduced motion swaps at once.
+- Notes: owner taste calls: the picker sits over the slab's lower edge at 1440×900; the Stories & Analysis capture has a hover tint on its middle row (the capture's pointer position).
+
+### TASK-072 Hero project brief: copy and "Project at a glance" under each exploded view
+- Status: done
+- Tags: area/home, area/content
+- Evidence: 2026-11-28. `dist/hero-project-brief.js` renders category, pageTitle, intro, disciplines, actions and the new `glance` field (schema: at most three `{label, value}`) inside each exploded-view section. Owner copy written into merlin, vodafone-iot, tracr (both sets) and bastion. tests/hero-project-brief.mjs, tests/exploded-view.mjs and tests/card-details.mjs pass. Headless Chromium at 1440×900 and 390×844: four briefs directly under 100vh stages, three facts each, the panel on the left in mirrored sections, no horizontal overflow, no console errors. `npm run check`: 162 of 184; the 22 failures don't involve these fields.
+- Notes: the owner's "Watch demo" button for Merlin is not built (there is no video focus action), so Merlin shows Try Merlin + Read case study. Bastion has no live build, so it shows Read case study only. Merlin's label says "Live beta" while `projectStatus` stays `R&D`. catalog2 Tracr's glance Role is "Product designer" to match its `role`.
+
 ### TASK-071 Hero projects: exploded interface views on the home page
 - Status: done
 - Tags: area/home, area/motion, area/images
-- Evidence: 2026-11-28. Setting Content → Home → Hero projects (`hero-projects`, default off). tests/exploded-view.mjs passes; headless Chromium at 1440×900: the stage stays at the viewport top through the pin (scroll 690 → 1590), 7 layers and 189 edge faces built, no page errors, no horizontal overflow at 1440 and 390 wide; reduced motion gives one viewport at the finished pose; switched off, nothing is built. Scenes: Merlin (with View prototype), Vodafone IoT and Bastion (phone, with its bespoke 3D card). Open: the owner has not reviewed the compositions (pose, depths, title size) or the card's feel on a real pointer.
+- Evidence: 2026-11-28. Setting Content → Home → Hero projects (`hero-projects`, default off). tests/exploded-view.mjs passes; headless Chromium at 1440×900: the stage stays at the viewport top through the pin (scroll 690 → 1590), 7 layers and 189 edge faces built, no page errors, no horizontal overflow at 1440 and 390 wide; reduced motion gives one viewport at the finished pose; switched off, nothing is built. Scenes: Merlin (with View prototype; light and dark; the Ask pane plays a looping clip), Vodafone IoT, Bastion (phone, with its bespoke 3D card) and Tracr (table rows as drawers). Open: the owner has not reviewed the compositions (pose, depths, title size) or the card's feel on a real pointer.
 
 ### TASK-070 Owner decisions from the 2026-11-19 review
 - Status: todo

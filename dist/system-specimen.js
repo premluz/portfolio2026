@@ -42,10 +42,12 @@ export const SPECIMEN_BLOCKS=Object.freeze([
 const item=(kind,id,markup)=>`<div class="system-item" data-specimen-item="${escapeText(kind)}:${escapeText(id)}">${markup}</div>`;
 const section=(id,title,body)=>`<section class="system-section" data-specimen="${escapeText(id)}"><h2 class="system-heading">${escapeText(title)}</h2>${body}</section>`;
 
+// Buttons are inert <button>s, never links: Reverse beside a plain text button, as a section's primary and secondary actions.
+const BUTTONS=item('button','reverse',`<div class="footer-links contact-links"><button type="button" class="button-reverse">Primary action</button><button type="button">Secondary action</button></div>`);
 // The specimen page. Nothing here is a link or a project: ids are prefixed `specimen-` and no handler is bound to them.
 export function systemMarkup(){
  const cards=SPECIMEN_PROJECTS.map((p,index)=>item('card',p.id,`<div class="system-card-slot">${card(p,index,'regular')}</div>`)).join('');
  const pages=SPECIMEN_PROJECTS.filter(p=>p.id!=='specimen-bare').map(p=>item('page',p.id,cardDetail(p,'regular',{headingBesideImage:false}))).join('');
  const blocks=SPECIMEN_BLOCKS.map(block=>item('block',block.id,pageBlocksMarkup([block],{store}))).join('');
- return `<div class="system-specimen" data-system-specimen><header><h1 class="system-title">System specimen</h1><p class="system-lede">Every component below is drawn by the real renderer from synthetic content. Developer mode only.</p></header>${section('cards','Cards',`<div class="system-cards">${cards}</div>`)}${section('pages','Project pages',pages)}${section('blocks','Page blocks',`<div class="system-blocks">${blocks}</div>`)}</div>`;
+ return `<div class="system-specimen" data-system-specimen><header><h1 class="system-title">System specimen</h1><p class="system-lede">Every component below is drawn by the real renderer from synthetic content. Developer mode only.</p></header>${section('cards','Cards',`<div class="system-cards">${cards}</div>`)}${section('pages','Project pages',pages)}${section('blocks','Page blocks',`<div class="system-blocks">${blocks}</div>`)}${section('buttons','Buttons',BUTTONS)}</div>`;
 }

@@ -2,7 +2,7 @@ import {CONTROL_STYLES,CONTROL_GROUPS,CONTROL_STYLE_KEY,controlGroupKey,controlG
 
 const targets=[
  {group:'navigation',role:'container',selector:'#dock,.assistant-inline-composer'},
- {group:'projects',role:'surface',selector:'.header-detail-nav button,.detail-media-actions button,.project-media-focus-close'},
+ {group:'projects',role:'surface',selector:'.header-detail-nav button,.detail-media-actions button,.hero-project-actions :is(a,button),.project-media-focus-close'},
  {group:'suggestions',role:'surface',selector:'.ask-suggestions button'},
  {group:'carousels',role:'surface',selector:'.spatial-gallery-controls button,.card-rail-controls button,.hero-carousel-controls button'},
  {group:'navigation',role:'surface',selector:'#dock>.assistant-launcher,#dock .assistant-back'},

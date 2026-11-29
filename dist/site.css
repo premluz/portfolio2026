@@ -37,7 +37,18 @@
   --duration-toast-out: 200ms;
   --duration-tooltip-arrive: 240ms;
   --duration-detail-reveal: 220ms;
-  --duration-media-reveal: 420ms;
+  --duration-media-reveal: 650ms;
+  /* Hero carousel (exploded-carousel.js): blurred shadows step out as the cards start to slide and settle back as they land. */
+  --duration-exploded-shadow-out: 160ms;
+  --duration-exploded-shadow-in: 360ms;
+  --media-reveal-rise: 12px;
+  /* A prototype loading in the media focus: a quick wash keeps the window visibly busy, then the live page fades in. */
+  --duration-prototype-wash: 1100ms;
+  --duration-prototype-reveal: 360ms;
+  --prototype-loading-surface: var(--card-surface);
+  --prototype-loading-wash: oklch(1 0 0 / .5);
+  --prototype-loading-beam-cool: oklch(.78 .14 220 / .28);
+  --prototype-loading-beam-warm: oklch(.74 .14 310 / .22);
   --duration-logo-strip-loop: 60s;
   /* Draggable carousels: cards ease to their pressed size, the Drag cursor grows in, and the hero filmstrip arrives after the page reveal. */
   --duration-drag-press: 500ms;
@@ -147,6 +158,10 @@
   --glass-dark-button-glow: oklch(0.9499 0.0243 280.86 / .04);
   --glass-button-blur: 20px;
   --glass-button-press-scale: .92;
+  /* Reverse button: the section's primary action, painted in ink with page-coloured text; it flips with the theme because --ink and --page do. */
+  --button-reverse-fill: var(--ink);
+  --button-reverse-ink: var(--page);
+  --button-reverse-hover-fill: color-mix(in oklch, var(--ink) 86%, var(--page));
   --card-hover-scale: .985;
   /* Project cards lift on hover so they read as raised above their neighbours; controls keep the slight press above. */
   --card-lift-scale: 1.015;
@@ -338,7 +353,8 @@
   /* The QR code's corner squares reach the edge of its image, so only a hairline of rounding is safe. */
   --radius-qr: 4px;
   /* The close control that stands in for the top menu while a prototype or reel is open. */
-  --media-close-size: 48px;
+  --media-close-size: 96px;
+  --media-close-icon-size: 36px;
   --radius-visual-portrait: 29px;
   --radius-visual-flip: 26px;
   --radius-header-control: 18px;
@@ -434,12 +450,31 @@
   --exploded-edge-light: oklch(.78 .004 106);
   --exploded-edge-light-lit: oklch(.95 .003 106);
   --exploded-rim: oklch(0 0 0 / .1);
-  --exploded-shadow: oklch(0 0 0 / .13);
-  --exploded-shadow-blur: 22px;
+  --exploded-shadow: oklch(0 0 0 / .10);
+  /* Gaussian blur of the shadow rectangle, in capture pixels: it feathers both sides of the edge, so a lifted panel's
+     shadow reads as a soft pool, not a hard strip. */
+  --exploded-shadow-blur: 36px;
   --exploded-ground-shadow: oklch(0 0 0 / .2);
   --exploded-ground-drop: 60px;
   --exploded-ground-blur: 120px;
   --exploded-action-gap: var(--space-6);
+  /* Scene picker on a carousel stage (exploded-carousel.js): a quiet pill near the stage foot; the shown scene is a tint of ink,
+     so dark mode follows without twins. */
+  --exploded-carousel-bottom: var(--space-8);
+  --exploded-carousel-pad: var(--space-1);
+  --exploded-carousel-option-pad: var(--space-2) var(--space-4);
+  --exploded-carousel-pressed: color-mix(in oklab, var(--ink) 12%, transparent);
+  /* Hero project brief (hero-project-brief.js): copy beside a quiet "Project at a glance" panel. Fill and rules
+     come from --ink, so dark mode follows without twins. */
+  --hero-brief-gap: var(--space-12);
+  /* Space between the stage and its brief: tighter than --hero-gap, because the brief belongs to the view above it. */
+  --hero-brief-top: var(--space-8);
+  --hero-brief-panel-min: 280px;
+  --hero-brief-panel-max: 420px;
+  --hero-brief-copy-max: 60ch;
+  --hero-brief-panel-fill: color-mix(in oklab, var(--ink) 4%, transparent);
+  --hero-brief-rule: color-mix(in oklab, var(--ink) 10%, transparent);
+  --hero-brief-panel-radius: var(--radius-visual);
   /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
   --bastion-card-width: clamp(220px, 21vw, 330px);
   --bastion-card-width-narrow: 160px;
@@ -455,7 +490,7 @@
   --bastion-card-chip-radius: 4px;
   --bastion-card-line-angle: -7deg;
   --bastion-card-line-glow: 6px;
-  --bastion-card-shadow-blur: 26px;
+  --bastion-card-shadow-blur: 44px;
   --bastion-card-shadow-drop: 40px;
   --bastion-card-face: linear-gradient(150deg, oklch(.27 .006 60), oklch(.15 .004 60) 55%, oklch(.11 .003 60));
   --bastion-card-edge: oklch(.09 .003 60);
@@ -466,7 +501,7 @@
   --bastion-card-copper: oklch(.6 .17 54);
   --bastion-card-gloss: oklch(1 0 0 / .32);
   --bastion-card-sheen: oklch(1 0 0 / .07);
-  --bastion-card-shadow: oklch(0 0 0 / .35);
+  --bastion-card-shadow: oklch(0 0 0 / .24);
 }
 
 :root[data-theme="dark"] {
@@ -477,12 +512,19 @@
   --exploded-edge-dark: oklch(.34 .012 299);
   --exploded-edge-dark-lit: oklch(.58 .014 299);
   --exploded-ground-shadow: oklch(0 0 0 / .5);
+  /* The lifted layers' edges and the hairline rim dim with the page, or they glow as white outlines around dark panels. */
+  --exploded-edge-light: oklch(.27 .008 285);
+  --exploded-edge-light-lit: oklch(.46 .01 285);
+  --exploded-rim: oklch(1 0 0 / .1);
   /* Dark theme: a neutral #121212 page under #151515 cards. The edge fades are built from --page, so they match it on all four sides. */
   --page: #121212;
   --page-rgb: 18, 18, 18;
   --card-surface: #151515;
   --card-surface-end: #101010;
   --card-surface-rgb: 21, 21, 21;
+  --prototype-loading-wash: oklch(1 0 0 / .09);
+  --prototype-loading-beam-cool: oklch(.7 .13 220 / .24);
+  --prototype-loading-beam-warm: oklch(.66 .13 310 / .2);
   --card-hover-lightness: .27;
   --card-hover-chroma: .031;
   --card-hover-lightness-end: .145;
@@ -2214,7 +2256,7 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 .detail[data-card-orientation="portrait"] .detail-media-column>.visual{margin-inline:auto}
 .detail-layout>.description{grid-column:1;grid-row:1 / span 2}
 .detail-media-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;align-self:center}
-button.detail-media-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--font-size-body);line-height:1;cursor:pointer}
+:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--font-size-body);line-height:1;cursor:pointer}
 .detail-media-actions .detail-media-action{transition:background 180ms ease,color 180ms ease}
 .detail-media-action:focus-visible,.project-media-focus-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .detail-media-actions .detail-media-action svg,.project-media-focus-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -2223,6 +2265,20 @@ button.detail-media-action{display:inline-flex;align-items:center;justify-conten
 .project-media-focus{position:fixed;inset:0;z-index:120;isolation:isolate}
 .project-media-focus-image,.project-media-focus-prototype{position:absolute;object-fit:contain;max-width:none;max-height:none;margin:0;border:0}
 .project-media-focus-image{will-change:transform}
+/* A prototype grows as a window of surface with the card's inner edge, a quick wash and a soft beam crossing it while the page
+   loads inside, hidden; the live page fades in once loaded (project-media-focus.js). The edge is drawn above the page. */
+.project-media-focus-window{overflow:hidden;background:var(--prototype-loading-surface)}
+.project-media-focus-window::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--image-edge);pointer-events:none}
+.project-media-focus-wash{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+.project-media-focus-wash::before,.project-media-focus-wash::after{content:"";position:absolute;inset:0;transform:translateX(-100%)}
+.project-media-focus-wash::before{background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite}
+.project-media-focus-wash::after{background:linear-gradient(100deg,transparent 20%,var(--prototype-loading-beam-cool) 42%,var(--prototype-loading-beam-warm) 58%,transparent 80%);filter:blur(24px);animation:prototype-wash calc(var(--duration-prototype-wash) * 1.6) var(--ease-standard) infinite}
+@keyframes prototype-wash{to{transform:translateX(100%)}}
+.project-media-focus-window>.project-media-focus-prototype{inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+.project-media-focus.is-prototype-ready .project-media-focus-prototype{opacity:1;pointer-events:auto}
+.project-media-focus.is-prototype-ready .project-media-focus-wash{opacity:0}
+@media(prefers-reduced-motion:reduce){.project-media-focus-wash::before,.project-media-focus-wash::after{animation:none;opacity:0}}
+:root[data-animation="off"] .project-media-focus-wash::before,:root[data-animation="off"] .project-media-focus-wash::after{animation:none;opacity:0}
 #dock.dock-morph.is-media-focus{z-index:121}
 #dock.dock-morph.is-media-focus-active>:not(.dock-glass,.dock-outline,.project-media-focus-close),#dock.dock-morph.is-media-focus-active>:not(.dock-glass,.dock-outline,.project-media-focus-close) *{visibility:hidden;pointer-events:none}
 #dock.dock-morph.is-media-focus:not(.is-media-focus-active) .dock-content{opacity:var(--dock-return-reveal)}
@@ -2330,6 +2386,7 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 
 /* Close in the top-menu layout: a glass circle that fades in at the bottom centre, level with the bottom dock (same offset as .dock's --dock-bottom), with the right-aligned menu fading out. */
 .project-media-focus-close.is-floating{--media-close-position:translateX(-50%);position:fixed;z-index:123;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:var(--media-close-position);display:grid;place-items:center;width:var(--media-close-size);height:var(--media-close-size);padding:0;border-radius:50%;color:var(--body-ink);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color var(--nav-hover-out-duration) ease,transform var(--glass-button-press-duration) var(--glass-button-press-ease);animation:media-close-in var(--header-swap-duration) var(--ease-settle) both}
+.project-media-focus-close.is-floating svg{width:var(--media-close-icon-size);height:var(--media-close-icon-size)}
 .project-media-focus-close.is-floating.is-leaving{animation:media-close-out 150ms ease both;pointer-events:none}
 @keyframes media-close-in{from{opacity:0}to{opacity:1}}
 @keyframes media-close-out{from{opacity:1}to{opacity:0}}
@@ -2794,12 +2851,18 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 /* Media reveal (Settings → Images → Fade images in). An image fades in when its bytes arrive; one below the fold
    waits (data-media-waiting) until it scrolls into view, so content arrives softly the first time someone scrolls.
    media-loading.js sets the attributes. An animation rather than a transition, so each image keeps its own
-   transitions (hover zoom, morphs). Timing follows the house enter curve. */
+   transitions (hover zoom, morphs). Large surfaces arrive on the gentle curve; the settle curve front-loads opacity and
+   read as a pop. The frame rises, not the image: moving the image inside its clipped, rounded frame would bare a strip
+   at the bottom. Featured stages are left out because their frame already rises with its own reveal. */
 @keyframes media-reveal{from{opacity:0}}
+@keyframes media-reveal-rise{from{transform:translateY(var(--media-reveal-rise))}}
 :root[data-media-reveal="on"] img[data-media-waiting]{opacity:0}
-:root[data-media-reveal="on"] img[data-media-fade]{animation:media-reveal var(--duration-media-reveal) var(--ease-settle) both}
-:root[data-animation="off"] img[data-media-fade]{animation:none}
-@media(prefers-reduced-motion:reduce){img[data-media-fade]{animation:none}}
+:root[data-media-reveal="on"] img[data-media-fade]{animation:media-reveal var(--duration-media-reveal) var(--ease-gentle) both}
+:root[data-media-reveal="on"] .visual:not([data-feature-stage="true"]>.visual):has(img[data-media-waiting]){transform:translateY(var(--media-reveal-rise))}
+:root[data-media-reveal="on"] .visual:not([data-feature-stage="true"]>.visual):has(img[data-media-fade]){animation:media-reveal-rise var(--duration-media-reveal) var(--ease-gentle) both}
+:root[data-animation="off"] :is(img[data-media-fade],.visual:has(img[data-media-fade])){animation:none}
+:root[data-animation="off"] .visual:has(img[data-media-waiting]){transform:none}
+@media(prefers-reduced-motion:reduce){img[data-media-fade],.visual:has(img[data-media-fade]){animation:none}.visual:has(img[data-media-waiting]){transform:none}}
 
 /* menu-controls.css */
 /* Two persistent groups share the same icon switch and glass colour tokens. */
@@ -3140,8 +3203,8 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
    --exploded-* tokens. A mirrored scene (every second hero project) leans the other way, so its title moves right. */
 .hero-projects{display:grid}
 .hero-projects[hidden]{display:none}
-.exploded-view{position:relative;height:100vh}
-.exploded-view-stage{position:relative;height:100%;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+.exploded-view{position:relative}
+.exploded-view-stage{position:relative;height:100vh;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
 .exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
 .exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
@@ -3151,15 +3214,49 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
-.exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim)}
+.exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
 /* Side walls: each face is tinted by how squarely it meets the light (--exploded-shade, set per face). */
+.exploded-layer-clip{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;border-radius:inherit;opacity:0;transition:opacity var(--duration-media-reveal)}
+.exploded-layer-clip[data-playing="true"]{opacity:var(--exploded-fade,1)}
+/* A sliding set fades per frame; the clip's reveal transition would make it trail its still. */
+.exploded-view-set[data-sliding] .exploded-layer-clip{transition:none}
+/* Blurred shadows are the costly paint: they fade out as a slide starts, then leave paint entirely (visibility) until the cards
+   land. Measured: frame time p95 about 25 ms instead of 50 ms with them sliding. */
+.exploded-view-shadows{transition:opacity var(--duration-exploded-shadow-in) var(--ease-settle),visibility 0s}
+.exploded-view-set[data-sliding] .exploded-view-shadows{opacity:0;visibility:hidden;transition:opacity var(--duration-exploded-shadow-out) var(--ease-leave),visibility 0s var(--duration-exploded-shadow-out)}
 .exploded-layer-edge{position:absolute;inset:0;transform-style:preserve-3d}
-.exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge))}
+.exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge));opacity:var(--exploded-fade,1)}
 /* Shadows lie flat on the ground layer and are clipped to it, so nothing floats past its edge. */
 .exploded-view-shadows{position:absolute;overflow:hidden;transform:translateZ(1px)}
-.exploded-view-shadows>i{position:absolute;opacity:0;background:var(--exploded-shadow);box-shadow:0 0 var(--exploded-shadow-blur) var(--exploded-shadow-blur) var(--exploded-shadow)}
+.exploded-view-shadows>i{position:absolute;opacity:0;background:var(--exploded-shadow);filter:blur(var(--exploded-shadow-blur))}
 .exploded-view-action{position:relative;z-index:1}
+/* One set per scene (exploded-stage.js); a carousel shows one, or two while they slide past each other. --exploded-fade is set
+   per layer while sliding and read by its leaves, because opacity on a 3D layer would flatten its edges. */
+.exploded-view-set{position:absolute;inset:0;transform-style:preserve-3d}
+.exploded-view-set[hidden]{display:none}
+/* Scene picker (exploded-carousel.js), shown only while the setting is on. */
+.exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
+:root[data-exploded-carousel="on"] .exploded-carousel{display:flex}
+.exploded-carousel-option{padding:var(--exploded-carousel-option-pad);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--font-size-small);line-height:1;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+.exploded-carousel-option[aria-pressed="true"]{background:var(--exploded-carousel-pressed);color:var(--ink)}
 .exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}
+/* Brief under the stage (hero-project-brief.js): copy always on the left, the glance panel always on the right, whatever
+   way the stage leans. One column below the breakpoint. */
+.hero-project-brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(var(--hero-brief-panel-min),var(--hero-brief-panel-max));gap:var(--hero-brief-gap);align-items:start;padding-block:var(--hero-brief-top) var(--hero-gap)}
+.hero-project-copy{display:grid;justify-items:start;gap:var(--space-4);max-width:var(--hero-brief-copy-max)}
+.hero-project-label,.hero-project-headline,.hero-project-intro,.hero-project-tags{margin:0}
+/* Same heading role as the home hero h1 (size, weight, leading and tracking), so the two read as one family. */
+.hero-project-headline{font-size:var(--font-size-home-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
+.hero-project-intro{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
+.hero-project-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
+.hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+.hero-project-glance{display:grid;gap:var(--space-4);padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
+.hero-project-glance-title{margin:0}
+.hero-project-glance dl{display:grid;margin:0}
+.hero-project-fact{display:grid;gap:var(--space-1);padding-block:var(--space-4)}
+.hero-project-fact+.hero-project-fact{border-top:1px solid var(--hero-brief-rule)}
+.hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
+@media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}
 
 /* bastion-card.css */
 /* Bastion's 3D payment card (bastion-card.js), only on Bastion's hero stage. The script writes the pose
@@ -3182,7 +3279,7 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .bastion-card-line{position:absolute;left:0;right:0;top:58%;height:1px;background:var(--bastion-card-copper);box-shadow:0 0 var(--bastion-card-line-glow) var(--bastion-card-copper);transform:rotate(var(--bastion-card-line-angle));transform-origin:left center}
 .bastion-card-gloss{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
  background:radial-gradient(circle at var(--bastion-card-gx) var(--bastion-card-gy),var(--bastion-card-gloss) 0%,transparent 42%),linear-gradient(115deg,transparent 35%,var(--bastion-card-sheen) 48%,transparent 60%)}
-.bastion-card-shadow{position:absolute;inset:18% 10% -14%;border-radius:50%;background:var(--bastion-card-shadow);filter:blur(var(--bastion-card-shadow-blur));opacity:var(--bastion-card-enter);transform:translateY(var(--bastion-card-shadow-drop))}
+.bastion-card-shadow{position:absolute;inset:14% 3% -22%;border-radius:50%;background:var(--bastion-card-shadow);filter:blur(var(--bastion-card-shadow-blur));opacity:var(--bastion-card-enter);transform:translateY(var(--bastion-card-shadow-drop))}
 @media(max-width:700px){.bastion-card{right:var(--space-4);top:auto;bottom:var(--space-8);width:var(--bastion-card-width-narrow)}}
 
 /* card-details.css */
@@ -3301,6 +3398,9 @@ main:not(.home-view-split) .homepage-layout:has(.home-product-carousel:not([hidd
 :root #dock .has-selection-pill>.control-item:is(:hover,:focus-visible,.hover-trail,.active,[aria-pressed="true"]):not(:disabled){background:transparent;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.selection-pill{transition:none}}
 :root[data-animation="off"] .selection-pill{transition:none}
+/* Reverse: the one primary action in a section. It paints its own ink surface over whichever control variant the group uses; :not(.assistant-back) matches the variant rules' weight so this later rule wins. */
+:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta]):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
+:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta]):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}
 
 /* mobile.css */
 /* Keep editable text large enough to avoid Safari's automatic input zoom.

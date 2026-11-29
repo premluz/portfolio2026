@@ -23,7 +23,11 @@ export class HoverVideo {
   this.trigger=el.closest?.('.project-card')||el;
   this.hover=matchMedia('(hover: hover)');this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
   video.muted=true;video.defaultMuted=true;video.loop=false;video.playsInline=true;
-  this.enter=e=>{if(e?.pointerType!=='touch')this.play();};
+  // A project page shows its still image until the reader first scrolls; arriving scrolls to the top, which never counts.
+  this.awaitScroll=Boolean(el.closest?.('.detail'));
+  this.scrolled=()=>{if(!(globalThis.scrollY>0))return;this.awaitScroll=false;globalThis.removeEventListener?.('scroll',this.scrolled,{capture:true});this.sync();};
+  if(this.awaitScroll)globalThis.addEventListener?.('scroll',this.scrolled,{passive:true,capture:true});
+  this.enter=e=>{if(e?.pointerType!=='touch'&&!this.awaitScroll)this.play();};
   this.leave=()=>{};this.cancel=()=>this.stop();
   // Pressing an auto-playing clip (centred carousel card, detail) to open it must not blank it to the still image.
   this.press=()=>{if(!this.active||!this.automatic())this.stop();};this.visibility=()=>{if(document.hidden)this.stop();else this.sync();};
@@ -57,7 +61,7 @@ export class HoverVideo {
  automatic(){
   if(!this.visible())return false;
   if(this.viewing())return true;
-  if(this.el.closest?.('.detail'))return true;
+  if(this.el.closest?.('.detail'))return !this.awaitScroll;
   const item=this.el.closest?.('[data-gallery-item]');if(item)return item.getAttribute('aria-current')==='true';
   if(this.el.closest?.('.home-view-split'))return this.trigger.dataset?.videoSpotlight==='true'||this.el.closest?.('.card-placement')?.style.zIndex==='2';
   return false;
@@ -89,7 +93,7 @@ export class HoverVideo {
  }
  stop(){this.active=false;this.viewPlay=false;++this.generation;this.el.classList.remove('video-preview-playing');this.video.pause();}
  destroy(){
-  this.dead=true;this.stop();this.observer?.disconnect();previews.delete(this);if(!previews.size)watch(false);
+  this.dead=true;this.stop();this.observer?.disconnect();globalThis.removeEventListener?.('scroll',this.scrolled,{capture:true});previews.delete(this);if(!previews.size)watch(false);
   for(const [event,handler] of [['pointerenter',this.enter],['pointerleave',this.leave],['pointerdown',this.press],['focusin',this.enter],['focusout',this.leave]])this.trigger.removeEventListener(event,handler);
   this.listen(this.video,false);
   document.removeEventListener('visibilitychange',this.visibility);

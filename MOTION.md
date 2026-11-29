@@ -81,6 +81,7 @@ one deliberate overshoot curve; nothing else uses a literal.
 | Lab ripple | 1400ms; the page changes at 42% (`LAB_RIPPLE`) | One ring from the click point, colour-split by displacing each channel differently; the destination resumes the same ring. Reduced motion skips it. |
 | Featured stage reveal | card 490ms, photo 1400ms | Each time a stage is a quarter in view: the photo settles from 1.06 and the card rises 14px and grows from 0.94 (the simple-transition entrance), both on `gentle`. A stage that fully leaves resets instantly, so it replays on the next pass. |
 | Detail text reveal | 220ms each, 44ms step, 240ms cap | Facts and actions after the title and summary. |
+| Image reveal (Fade images in) | 650ms (`--duration-media-reveal`) on `gentle` | The image fades in while its `.visual` frame rises 12px (`--media-reveal-rise`). A below-the-fold image waits until it is in view. The frame moves, not the image, so no strip shows inside the rounded frame. Featured stages keep their own rise. |
 | Summary and title fade | 620ms | Fade mode of the summary stream. |
 | Home hero exit | `duration × 0.4`, 12% steps | Bottom-up: logo strip (when shown), description, heading, then badge. The return is the reverse, the strip last. |
 | Card content | in 220ms, out 180ms | Hover copy. |

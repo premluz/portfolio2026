@@ -192,18 +192,32 @@ export const catalog={
       "id": "bastion",
       "slug": "bastion",
       "title": "Mobile wallet with AI assistant and generative UI",
-      "pageTitle": "A wallet where you can ask, speak or tap and the interface adapts around the task",
+      "pageTitle": "An assistant that is one gesture from every screen, not a chat tab.",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
       "summary": "R&D • Design • Build",
-      "category": "AI wallet · R&D",
+      "category": "AI wallet · R&D prototype",
       "kind": "lab",
       "year": "2025",
       "projectStatus": "R&D",
       "disciplines": [
-        "Product",
-        "Visual language",
-        "Motion"
+        "Conversational UI",
+        "Generative UI",
+        "Mobile"
+      ],
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Sole designer and builder"
+        },
+        {
+          "label": "Platforms",
+          "value": "Web, PWA and iOS from one codebase"
+        },
+        {
+          "label": "Themes",
+          "value": "Dark and light from one component system"
+        }
       ],
       "shortCategory": "AI wallet",
       "homeCards": [
@@ -220,7 +234,7 @@ export const catalog={
           "mediaId": "bastion-cover"
         }
       ],
-      "intro": "I designed and built Bastion around a simple idea: the assistant shouldn’t be a feature you visit. It should be available from anywhere in the product.",
+      "intro": "I designed and built a mobile wallet where text and voice share one thread and sensitive actions get trust-aware confirmation.",
       "context": "Mobile prototype of a simulated crypto wallet combining holdings, markets and an AI assistant that can guide and perform financial tasks.",
       "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product people expect from a financial app.",
       "role": "Sole designer and builder. Defined the interaction model, visual language, motion and implementation across web, PWA and iOS from one codebase.",
@@ -296,7 +310,7 @@ export const catalog={
       "title": "Strategic redesign of fragmented blockchain platform",
       "name": "Blockchain traceability",
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
-      "category": "Blockchain traceability · Regulated supply chain",
+      "category": "Blockchain traceability",
       "kind": "shipped",
       "year": "2023",
       "projectStatus": "Launched",
@@ -304,6 +318,20 @@ export const catalog={
         "Design system",
         "Product",
         "Brand"
+      ],
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Product designer"
+        },
+        {
+          "label": "Result",
+          "value": "~2× faster dev and QA"
+        },
+        {
+          "label": "Architecture",
+          "value": "10 sections to 3"
+        }
       ],
       "shortCategory": "Blockchain traceability",
       "homeCards": [
@@ -390,8 +418,8 @@ export const catalog={
       ],
       "featured": true,
       "client": "Tracr",
-      "pageTitle": "Turned a design-system brief into a broader platform redesign",
-      "intro": "Tracr brought me in to introduce a design system. I discovered the deeper problem was fragmented architecture and interaction, so the remit expanded into product strategy and redesign.",
+      "pageTitle": "Hired for a design system. Redesigned the platform around it.",
+      "intro": "The real problem was fragmented architecture, so the remit grew into product strategy and an incremental redesign.",
       "challenge": "The live platform had inconsistent workflows, repeated solutions and low design maturity. Every improvement needed to ship incrementally while rebuilding stakeholder trust.",
       "prototype": {
         "label": "View prototype",
@@ -437,19 +465,32 @@ export const catalog={
       "id": "merlin",
       "slug": "merlin",
       "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-      "pageTitle": "Designed a financial workbench prototype with generative UI and assistant",
+      "pageTitle": "From R&D to a live AI financial workspace.",
       "name": "AI financial intelligence workspace",
       "client": "Merlin",
       "summary": "R&D • AI assistant • Generative UI • Prototype in code",
-      "category": "Financial intelligence · R&D",
+      "category": "AI financial intelligence · Live beta",
       "kind": "lab",
       "year": "2026",
       "projectStatus": "R&D",
       "disciplines": [
-        "Design system",
-        "Product",
-        "Visual language",
-        "Prototype"
+        "Generative UI",
+        "Agentic AI",
+        "Design system"
+      ],
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Sole designer and builder"
+        },
+        {
+          "label": "Status",
+          "value": "Live data, CSV portfolio import"
+        },
+        {
+          "label": "Built on",
+          "value": "Component registry, 5 themes"
+        }
       ],
       "shortCategory": "AI financial analysis",
       "homeCards": [
@@ -466,7 +507,7 @@ export const catalog={
           "mediaId": "merlin-cover"
         }
       ],
-      "intro": "When an agent does the analysis, the interface should become part of the answer.",
+      "intro": "I designed and built a workspace where analysts follow the AI’s reasoning and keep working in the interfaces it assembles.",
       "context": "Financial intelligence platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
       "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted something analysts could trust, inspect and continue working in rather than a disposable response.",
       "role": "Sole designer and builder. Defined the product concept, interaction model, design system, motion and implementation.",
@@ -551,7 +592,7 @@ export const catalog={
         }
       ],
       "prototype": {
-        "label": "View prototype",
+        "label": "Try Merlin",
         "url": "https://merlin-sazb.vercel.app/"
       },
       "aliases": [
@@ -598,14 +639,28 @@ export const catalog={
       "title": "Research-informed revamp of IoT connectivity platform for technical users",
       "name": "IoT connectivity",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
-      "category": "IoT connectivity · Enterprise",
+      "category": "Enterprise IoT platform",
       "kind": "shipped",
       "year": "2020",
       "projectStatus": "Launched",
       "disciplines": [
-        "Product",
-        "Interaction",
-        "Prototype"
+        "Research",
+        "Information architecture",
+        "Data-dense UI"
+      ],
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Senior product designer, one of three"
+        },
+        {
+          "label": "Result",
+          "value": "Operations from ~1 minute to under 10 seconds"
+        },
+        {
+          "label": "Scale",
+          "value": "240M+ devices, 180 markets"
+        }
       ],
       "shortCategory": "IoT connectivity",
       "homeCards": [
@@ -646,8 +701,8 @@ export const catalog={
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "Redesigned a fragmented IoT platform around one scalable interaction model",
-      "intro": "I redesigned an operational platform serving users with very different levels of expertise, frequency of use and operational needs.",
+      "pageTitle": "NPS −33 → +62 by redesigning for power users and occasional operators.",
+      "intro": "I redesigned an operational platform serving users with very different levels of expertise and frequency of use.",
       "challenge": "Years of feature additions had created fragmented workflows, inconsistent patterns and screens shared by experts and occasional operators alike. High-volume anomalies were hard to spot and no suitable design system existed.",
       "aliases": [
         "Vodafone",
@@ -1355,8 +1410,8 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "I design digital products, brand experiences, and scalable systems",
-      "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences. ",
+      "title": "Product designer for data-heavy, AI‑driven platforms. I design and ship in code.",
+      "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
           "id": "home-introduction",
@@ -1376,7 +1431,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "Hey, I'm Prem, a multidisciplinary designer with 10+ years of experience working with global brands. Technically fluent, I'm most useful when priorities shift, many hats are needed, and the way forward isn't clear. I value craft, simplicity, and accessibility."
+            "10+ years designing for technical users. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping AI products."
           ]
         },
         {

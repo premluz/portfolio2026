@@ -1,9 +1,15 @@
 /* Media reveal (Settings → Images → Fade images in). An image fades in when its bytes arrive; one below the fold
    waits (data-media-waiting) until it scrolls into view, so content arrives softly the first time someone scrolls.
    media-loading.js sets the attributes. An animation rather than a transition, so each image keeps its own
-   transitions (hover zoom, morphs). Timing follows the house enter curve. */
+   transitions (hover zoom, morphs). Large surfaces arrive on the gentle curve; the settle curve front-loads opacity and
+   read as a pop. The frame rises, not the image: moving the image inside its clipped, rounded frame would bare a strip
+   at the bottom. Featured stages are left out because their frame already rises with its own reveal. */
 @keyframes media-reveal{from{opacity:0}}
+@keyframes media-reveal-rise{from{transform:translateY(var(--media-reveal-rise))}}
 :root[data-media-reveal="on"] img[data-media-waiting]{opacity:0}
-:root[data-media-reveal="on"] img[data-media-fade]{animation:media-reveal var(--duration-media-reveal) var(--ease-settle) both}
-:root[data-animation="off"] img[data-media-fade]{animation:none}
-@media(prefers-reduced-motion:reduce){img[data-media-fade]{animation:none}}
+:root[data-media-reveal="on"] img[data-media-fade]{animation:media-reveal var(--duration-media-reveal) var(--ease-gentle) both}
+:root[data-media-reveal="on"] .visual:not([data-feature-stage="true"]>.visual):has(img[data-media-waiting]){transform:translateY(var(--media-reveal-rise))}
+:root[data-media-reveal="on"] .visual:not([data-feature-stage="true"]>.visual):has(img[data-media-fade]){animation:media-reveal-rise var(--duration-media-reveal) var(--ease-gentle) both}
+:root[data-animation="off"] :is(img[data-media-fade],.visual:has(img[data-media-fade])){animation:none}
+:root[data-animation="off"] .visual:has(img[data-media-waiting]){transform:none}
+@media(prefers-reduced-motion:reduce){img[data-media-fade],.visual:has(img[data-media-fade]){animation:none}.visual:has(img[data-media-waiting]){transform:none}}

@@ -3,8 +3,8 @@
    --exploded-* tokens. A mirrored scene (every second hero project) leans the other way, so its title moves right. */
 .hero-projects{display:grid}
 .hero-projects[hidden]{display:none}
-.exploded-view{position:relative;height:100vh}
-.exploded-view-stage{position:relative;height:100%;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+.exploded-view{position:relative}
+.exploded-view-stage{position:relative;height:100vh;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
 .exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
 .exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
@@ -14,12 +14,46 @@
 .exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
-.exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim)}
+.exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
 /* Side walls: each face is tinted by how squarely it meets the light (--exploded-shade, set per face). */
+.exploded-layer-clip{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;border-radius:inherit;opacity:0;transition:opacity var(--duration-media-reveal)}
+.exploded-layer-clip[data-playing="true"]{opacity:var(--exploded-fade,1)}
+/* A sliding set fades per frame; the clip's reveal transition would make it trail its still. */
+.exploded-view-set[data-sliding] .exploded-layer-clip{transition:none}
+/* Blurred shadows are the costly paint: they fade out as a slide starts, then leave paint entirely (visibility) until the cards
+   land. Measured: frame time p95 about 25 ms instead of 50 ms with them sliding. */
+.exploded-view-shadows{transition:opacity var(--duration-exploded-shadow-in) var(--ease-settle),visibility 0s}
+.exploded-view-set[data-sliding] .exploded-view-shadows{opacity:0;visibility:hidden;transition:opacity var(--duration-exploded-shadow-out) var(--ease-leave),visibility 0s var(--duration-exploded-shadow-out)}
 .exploded-layer-edge{position:absolute;inset:0;transform-style:preserve-3d}
-.exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge))}
+.exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge));opacity:var(--exploded-fade,1)}
 /* Shadows lie flat on the ground layer and are clipped to it, so nothing floats past its edge. */
 .exploded-view-shadows{position:absolute;overflow:hidden;transform:translateZ(1px)}
-.exploded-view-shadows>i{position:absolute;opacity:0;background:var(--exploded-shadow);box-shadow:0 0 var(--exploded-shadow-blur) var(--exploded-shadow-blur) var(--exploded-shadow)}
+.exploded-view-shadows>i{position:absolute;opacity:0;background:var(--exploded-shadow);filter:blur(var(--exploded-shadow-blur))}
 .exploded-view-action{position:relative;z-index:1}
+/* One set per scene (exploded-stage.js); a carousel shows one, or two while they slide past each other. --exploded-fade is set
+   per layer while sliding and read by its leaves, because opacity on a 3D layer would flatten its edges. */
+.exploded-view-set{position:absolute;inset:0;transform-style:preserve-3d}
+.exploded-view-set[hidden]{display:none}
+/* Scene picker (exploded-carousel.js), shown only while the setting is on. */
+.exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
+:root[data-exploded-carousel="on"] .exploded-carousel{display:flex}
+.exploded-carousel-option{padding:var(--exploded-carousel-option-pad);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--font-size-small);line-height:1;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+.exploded-carousel-option[aria-pressed="true"]{background:var(--exploded-carousel-pressed);color:var(--ink)}
 .exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}
+/* Brief under the stage (hero-project-brief.js): copy always on the left, the glance panel always on the right, whatever
+   way the stage leans. One column below the breakpoint. */
+.hero-project-brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(var(--hero-brief-panel-min),var(--hero-brief-panel-max));gap:var(--hero-brief-gap);align-items:start;padding-block:var(--hero-brief-top) var(--hero-gap)}
+.hero-project-copy{display:grid;justify-items:start;gap:var(--space-4);max-width:var(--hero-brief-copy-max)}
+.hero-project-label,.hero-project-headline,.hero-project-intro,.hero-project-tags{margin:0}
+/* Same heading role as the home hero h1 (size, weight, leading and tracking), so the two read as one family. */
+.hero-project-headline{font-size:var(--font-size-home-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
+.hero-project-intro{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
+.hero-project-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
+.hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+.hero-project-glance{display:grid;gap:var(--space-4);padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
+.hero-project-glance-title{margin:0}
+.hero-project-glance dl{display:grid;margin:0}
+.hero-project-fact{display:grid;gap:var(--space-1);padding-block:var(--space-4)}
+.hero-project-fact+.hero-project-fact{border-top:1px solid var(--hero-brief-rule)}
+.hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
+@media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}

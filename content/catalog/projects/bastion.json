@@ -2,18 +2,23 @@
   "id": "bastion",
   "slug": "bastion",
   "title": "Mobile wallet with AI assistant and generative UI",
-  "pageTitle": "A wallet where you can ask, speak or tap and the interface adapts around the task",
+  "pageTitle": "An assistant that is one gesture from every screen, not a chat tab.",
   "name": "Digital wallet with AI assistant",
   "client": "Bastion",
   "summary": "R&D • Design • Build",
-  "category": "AI wallet · R&D",
+  "category": "AI wallet · R&D prototype",
   "kind": "lab",
   "year": "2025",
   "projectStatus": "R&D",
   "disciplines": [
-    "Product",
-    "Visual language",
-    "Motion"
+    "Conversational UI",
+    "Generative UI",
+    "Mobile"
+  ],
+  "glance": [
+    {"label": "Role", "value": "Sole designer and builder"},
+    {"label": "Platforms", "value": "Web, PWA and iOS from one codebase"},
+    {"label": "Themes", "value": "Dark and light from one component system"}
   ],
   "shortCategory": "AI wallet",
   "homeCards": [
@@ -30,7 +35,7 @@
       "mediaId": "bastion-cover"
     }
   ],
-  "intro": "I designed and built Bastion around a simple idea: the assistant shouldn’t be a feature you visit. It should be available from anywhere in the product.",
+  "intro": "I designed and built a mobile wallet where text and voice share one thread and sensitive actions get trust-aware confirmation.",
   "context": "Mobile prototype of a simulated crypto wallet combining holdings, markets and an AI assistant that can guide and perform financial tasks.",
   "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product people expect from a financial app.",
   "role": "Sole designer and builder. Defined the interaction model, visual language, motion and implementation across web, PWA and iOS from one codebase.",

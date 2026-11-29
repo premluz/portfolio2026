@@ -6,14 +6,19 @@
   "title": "Research-informed revamp of IoT connectivity platform for technical users",
   "name": "IoT connectivity",
   "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
-  "category": "IoT connectivity · Enterprise",
+  "category": "Enterprise IoT platform",
   "kind": "shipped",
   "year": "2020",
   "projectStatus": "Launched",
   "disciplines": [
-    "Product",
-    "Interaction",
-    "Prototype"
+    "Research",
+    "Information architecture",
+    "Data-dense UI"
+  ],
+  "glance": [
+    {"label": "Role", "value": "Senior product designer, one of three"},
+    {"label": "Result", "value": "Operations from ~1 minute to under 10 seconds"},
+    {"label": "Scale", "value": "240M+ devices, 180 markets"}
   ],
   "shortCategory": "IoT connectivity",
   "homeCards": [
@@ -54,7 +59,7 @@
   ],
   "featured": true,
   "client": "Vodafone",
-  "pageTitle": "Redesigned a fragmented IoT platform around one scalable interaction model",
-  "intro": "I redesigned an operational platform serving users with very different levels of expertise, frequency of use and operational needs.",
+  "pageTitle": "NPS −33 → +62 by redesigning for power users and occasional operators.",
+  "intro": "I redesigned an operational platform serving users with very different levels of expertise and frequency of use.",
   "challenge": "Years of feature additions had created fragmented workflows, inconsistent patterns and screens shared by experts and occasional operators alike. High-volume anomalies were hard to spot and no suitable design system existed."
 }

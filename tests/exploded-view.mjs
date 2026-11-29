@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {layerSource,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
+import {clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
 import {extrusionFaces} from '../dist/gallery-extrusion.js';
-import {explodedScenes,heroProjectScenes} from '../dist/exploded-scenes.js';
+import {explodedScenes,heroProjectScenes,heroProjectCarousels} from '../dist/exploded-scenes.js';
+import {CAROUSEL_START,carouselTarget,swapMix,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
 import {explodedCaptures} from '../dist/exploded-captures.js';
 import {HOME_SECTION_DEFAULTS} from '../dist/home-sections.js';
 import {clientStyles} from '../scripts/client-styles.mjs';
@@ -17,6 +18,11 @@ assert.deepEqual([scene.width,scene.height],[1000,600]);
 assert.deepEqual({x:scene.layers[1].x,width:scene.layers[1].width,depth:scene.layers[1].depth,thickness:scene.layers[1].thickness,edge:scene.layers[1].edge},{x:100,width:300,depth:80,thickness:EXPLODED_DEFAULTS.thickness,edge:'light'});
 assert.equal(scene.layers[0].depth,0,'The first layer is the ground plane');
 assert.throws(()=>resolveScene({...authored,capture:'nope'},captures),/no capture "nope"/);
+{const drawer=resolveScene({...authored,layers:[{id:'base'},{id:'card',depth:100,shift:[10,5],overSlot:true}]},captures).layers[1];
+ assert.equal(drawer.shift[0],10,'overSlot leaves the sideways shift alone');
+ assert(Math.abs(drawer.shift[1]-(5+100*Math.tan(20*Math.PI/180)))<1e-9,'and slides it down the plane by depth × tan(rx) of the final pose');
+ const half=resolveScene({...authored,layers:[{id:'base'},{id:'card',depth:100,overSlot:.5}]},captures).layers[1];
+ assert(Math.abs(half.shift[1]-50*Math.tan(20*Math.PI/180))<1e-9,'A number cancels only that share of the climb');}
 {const straight=resolveScene({...authored,pose:{to:{rx:20,ry:-24,rz:5,y:.07}}},captures);
  assert.deepEqual(scenePose(straight,0),{rx:0,ry:0,rz:0,y:.07},'Without pose.from it starts straight-on at its final height');
  assert.deepEqual(scenePose(straight,1),{rx:20,ry:-24,rz:5,y:.07});}
@@ -48,6 +54,7 @@ assert.equal(smooth(scene.timing.explode[0],scene.timing.explode),0);
 assert(scene.timing.pose[0]<scene.timing.explode[0],'The slant leads the lift');
 assert.equal(layerTransform(scene.layers[1],0),'translate3d(0.0px,0.0px,0.0px)','At rest the layers reassemble the interface');
 assert.equal(layerTransform(scene.layers[1],1),'translate3d(10.0px,-20.0px,80.0px)');
+assert.equal(layerTransform(scene.layers[1],1,-300),'translate3d(-290.0px,-20.0px,80.0px)','A carousel slide moves a layer along the plane, on top of its own shift');
 assert.equal(shadowTransform(scene.layers[1],0,scene),'translate(0.0px,0.0px)');
 {const [x,y]=shadowTransform(scene.layers[1],1,scene).match(/-?[\d.]+(?=px)/g).map(Number);assert(x>10&&y>-20,'A shadow falls away from the light, further the higher the layer');}
 assert.equal(sceneScale(scene,{width:2000,height:1000}),Math.min(2000*scene.fit.width/1000,1000*scene.fit.height/600));
@@ -80,22 +87,71 @@ assert(!markup.includes('data-media-focus'),'Without a prototype there is no but
 // Theme: a layer with a dark twin shows it in dark; one without shows its single image in both themes.
 assert.equal(layerSource({src:'a.webp',darkSrc:'a.dark.webp'},'dark'),'a.dark.webp');
 assert.equal(layerSource({src:'a.webp',darkSrc:'a.dark.webp'},'light'),'a.webp');
+{const page=theme=>({documentElement:{dataset:{theme}}});
+ assert.equal(sceneTheme({},page('light')),'light','An unpinned scene follows the site');assert.equal(sceneTheme({},page('dark')),'dark');
+ assert.equal(sceneTheme({scheme:'dark'},page('light')),'dark','A scene pinned to dark stays dark on a light site');
+ assert.throws(()=>resolveScene({...explodedScenes.merlin,scheme:'dusk'},explodedCaptures),/scheme "dusk"/,'An unknown scheme fails loud');
+ const merlin=explodedScenes.merlin;assert.equal(merlin.scheme,'dark','Merlin always shows its dark captures');
+ assert(resolveScene(merlin,explodedCaptures).layers.every(layer=>layer.darkSrc&&layer.edge==='dark'),'Every Merlin layer has a dark twin and dark edges');}
 assert.equal(layerSource({src:'a.webp'},'dark'),'a.webp','No twin: the one image serves both themes');
 
+// Clips follow the theme like stills; a layer without one has none, and the still is always the poster underneath.
+assert.equal(clipSource({src:'a.webp'},'light'),undefined);
+assert.equal(clipSource({src:'a.webp',clip:{src:'a.mp4',darkSrc:'a.dark.mp4'}},'dark'),'a.dark.mp4');
+assert.equal(clipSource({src:'a.webp',clip:{src:'a.mp4',darkSrc:'a.dark.mp4'}},'light'),'a.mp4');
+assert.equal(clipSource({src:'a.webp',clip:{src:'a.mp4'}},'dark'),'a.mp4','No dark clip: the one clip serves both themes');
+
 // Shipped scenes resolve against the shipped captures, and every layer image exists.
-for(const id of heroProjectScenes){
+for(const id of [...heroProjectScenes,...Object.values(heroProjectCarousels).flat()]){
  const shipped=resolveScene(explodedScenes[id],explodedCaptures);
  assert.equal(shipped.layers[0].depth,0);assert(shipped.layers.slice(1).every(layer=>layer.depth>0),'Every lifted layer has a depth');
- for(const layer of shipped.layers){await access(new URL(layer.src,dist));if(layer.darkSrc)await access(new URL(layer.darkSrc,dist));}
+ for(const layer of shipped.layers){await access(new URL(layer.src,dist));if(layer.darkSrc)await access(new URL(layer.darkSrc,dist));
+  if(layer.clip){await access(new URL(layer.clip.src,dist));if(layer.clip.darkSrc)await access(new URL(layer.clip.darkSrc,dist));}}
  // A project is dark for every layer or for none: a half-dark scene would flash its light panels on a dark page.
  const twins=shipped.layers.filter(layer=>layer.darkSrc).length;
  assert(twins===0||twins===shipped.layers.length,`${id}: ${twins} of ${shipped.layers.length} layers have a dark twin; capture them all or none`);
+ const clips=shipped.layers.filter(layer=>layer.clip),darkClips=clips.filter(layer=>layer.clip.darkSrc).length;
+ assert(twins===0?darkClips===0:darkClips===clips.length,`${id}: clips must be dark exactly where the stills are (${darkClips} of ${clips.length} have a dark clip)`);
+ assert(clips.every(layer=>layer.src),'Every clip has its still as the poster');
 }
+
+// Carousel: a click slides the shown scene out along the plane and the next one in on the same line, card by card.
+{const two=[{width:1000,layers:[{},{},{}]},{width:1000,layers:[{},{}]}],distance=SLIDE.travel*1000;
+ assert.deepEqual(swapMix(CAROUSEL_START,two),[{index:0,layers:[{x:0,fade:1},{x:0,fade:1},{x:0,fade:1}]}],'Settled, one scene is shown at home');
+ const go=carouselTarget(CAROUSEL_START,1);assert.deepEqual(go,{from:0,to:1,s:0,aim:1});
+ const [out0,in0]=swapMix(go,two);
+ assert(out0.layers.every(layer=>layer.x===0&&layer.fade===1)&&in0.layers.every(layer=>layer.x===distance&&layer.fade===0),'Forward: the next scene waits on the right, invisible');
+ const [out1,in1]=swapMix({...go,s:1-1e-9},two);
+ assert(out1.layers.every(layer=>Math.abs(layer.x+distance)<1e-3),'and the shown scene leaves to the left');
+ assert(in1.layers.every(layer=>Math.abs(layer.x)<1e-3),'while the next one arrives home');
+ assert.deepEqual(swapMix({...go,s:1},two),[{index:1,layers:[{x:0,fade:1},{x:0,fade:1}]}]);
+ const back=swapMix({from:1,to:0,s:.999999,aim:1},two);assert(back[0].layers[0].x>0,'Back to an earlier scene runs the other way');
+ const mid=slideProgress(3,.3);assert(mid[2]>mid[1]&&mid[1]>mid[0],'The highest card leads, the ground follows');
+ assert(slideProgress(30,.999999).every(p=>p>.99)&&slideProgress(30,1e-6).every(p=>p<.01),'Many layers still all start and finish inside the swap');
+ assert.deepEqual(carouselTarget({...go,s:.3},0),{...go,s:.3,aim:0},'A click back mid-swap plays the same swap back from where it is');
+ assert.equal(carouselTarget(go,1),go,'Clicking the scene it is going to changes nothing');
+ assert.deepEqual(carouselTarget({from:0,to:1,s:.5,aim:1},2),{from:0,to:1,s:.5,aim:1},'A third scene waits for the swap to finish');
+ assert.deepEqual(carouselTarget({from:0,to:1,s:0,aim:0},1),{from:0,to:1,s:0,aim:1},'Played all the way back, it rests on the first scene and a click starts afresh');}
+{const carousel=Object.values(heroProjectCarousels).map(ids=>ids.map(id=>resolveScene(explodedScenes[id],explodedCaptures)));
+ for(const scenes of carousel)assertCarousel(scenes);
+ assert.deepEqual(Object.keys(heroProjectCarousels),['merlin'],'Only Merlin has a carousel for now');
+ const [first,second]=carousel[0];
+ assert.throws(()=>assertCarousel([first,{...second,pose:{...second.pose,to:{rx:1}}}]),/differs .* in pose/,'Scenes in one carousel share the pose');
+ assert.throws(()=>assertCarousel([first,{...second,width:10}]),/differs .* in width/);
+ assert.throws(()=>assertCarousel([first,{...second,label:''}]),/no label/);
+ const picker=carouselMarkup([first,second],'M&M');
+ assert.match(picker,/role="group" aria-label="M&amp;M views"/);
+ assert.match(picker,/aria-pressed="true">Portfolio<\/button>.*aria-pressed="false">Asset detail<\/button>/,'The first scene starts pressed');
+ assert.match(explodedViewMarkup(first,{href:'#m',title:'M',controls:picker}),/data-exploded-scene aria-hidden="true"><\/div><div class="exploded-carousel/,'The picker sits on the stage, after the scene');}
 
 // Wiring: off by default (ADR-005), controlled from index.html, styled through the shared stylesheet list.
 assert.equal(HOME_SECTION_DEFAULTS['hero-projects'],false);
 assert.match(await readFile(new URL('index.html',dist),'utf8'),/data-home-section-control="hero-projects"/);
 assert(clientStyles.includes('exploded-view.css'));
+{const [index,defaults,transfer,app]=await Promise.all(['index.html','default-settings.js','settings-transfer.js','app.js'].map(file=>readFile(new URL(file,dist),'utf8')));
+ assert(index.includes('id="explodedCarousel"')&&defaults.includes("'prem-exploded-carousel':'false'")&&transfer.includes("explodedCarousel:'prem-exploded-carousel'"),'The carousel setting is off by default, persisted and exported');
+ assert(app.includes("dataset.explodedCarousel=explodedCarousel?'on':'off'"));
+ assert.match(await readFile(new URL('exploded-view.css',dist),'utf8'),/\.exploded-carousel\{[^}]*display:none/,'The picker is hidden unless the setting is on');}
 const layout=await readFile(new URL('home-layout.js',dist),'utf8');
 assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects"></div>'),'Hero projects follow the hero');
 assert(layout.includes("import('./hero-projects.js')")&&!/^import .*hero-projects/m.test(layout),'The section is off by default, so its code stays out of the first load');

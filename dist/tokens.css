@@ -36,7 +36,18 @@
   --duration-toast-out: 200ms;
   --duration-tooltip-arrive: 240ms;
   --duration-detail-reveal: 220ms;
-  --duration-media-reveal: 420ms;
+  --duration-media-reveal: 650ms;
+  /* Hero carousel (exploded-carousel.js): blurred shadows step out as the cards start to slide and settle back as they land. */
+  --duration-exploded-shadow-out: 160ms;
+  --duration-exploded-shadow-in: 360ms;
+  --media-reveal-rise: 12px;
+  /* A prototype loading in the media focus: a quick wash keeps the window visibly busy, then the live page fades in. */
+  --duration-prototype-wash: 1100ms;
+  --duration-prototype-reveal: 360ms;
+  --prototype-loading-surface: var(--card-surface);
+  --prototype-loading-wash: oklch(1 0 0 / .5);
+  --prototype-loading-beam-cool: oklch(.78 .14 220 / .28);
+  --prototype-loading-beam-warm: oklch(.74 .14 310 / .22);
   --duration-logo-strip-loop: 60s;
   /* Draggable carousels: cards ease to their pressed size, the Drag cursor grows in, and the hero filmstrip arrives after the page reveal. */
   --duration-drag-press: 500ms;
@@ -146,6 +157,10 @@
   --glass-dark-button-glow: oklch(0.9499 0.0243 280.86 / .04);
   --glass-button-blur: 20px;
   --glass-button-press-scale: .92;
+  /* Reverse button: the section's primary action, painted in ink with page-coloured text; it flips with the theme because --ink and --page do. */
+  --button-reverse-fill: var(--ink);
+  --button-reverse-ink: var(--page);
+  --button-reverse-hover-fill: color-mix(in oklch, var(--ink) 86%, var(--page));
   --card-hover-scale: .985;
   /* Project cards lift on hover so they read as raised above their neighbours; controls keep the slight press above. */
   --card-lift-scale: 1.015;
@@ -337,7 +352,8 @@
   /* The QR code's corner squares reach the edge of its image, so only a hairline of rounding is safe. */
   --radius-qr: 4px;
   /* The close control that stands in for the top menu while a prototype or reel is open. */
-  --media-close-size: 48px;
+  --media-close-size: 96px;
+  --media-close-icon-size: 36px;
   --radius-visual-portrait: 29px;
   --radius-visual-flip: 26px;
   --radius-header-control: 18px;
@@ -433,12 +449,31 @@
   --exploded-edge-light: oklch(.78 .004 106);
   --exploded-edge-light-lit: oklch(.95 .003 106);
   --exploded-rim: oklch(0 0 0 / .1);
-  --exploded-shadow: oklch(0 0 0 / .13);
-  --exploded-shadow-blur: 22px;
+  --exploded-shadow: oklch(0 0 0 / .10);
+  /* Gaussian blur of the shadow rectangle, in capture pixels: it feathers both sides of the edge, so a lifted panel's
+     shadow reads as a soft pool, not a hard strip. */
+  --exploded-shadow-blur: 36px;
   --exploded-ground-shadow: oklch(0 0 0 / .2);
   --exploded-ground-drop: 60px;
   --exploded-ground-blur: 120px;
   --exploded-action-gap: var(--space-6);
+  /* Scene picker on a carousel stage (exploded-carousel.js): a quiet pill near the stage foot; the shown scene is a tint of ink,
+     so dark mode follows without twins. */
+  --exploded-carousel-bottom: var(--space-8);
+  --exploded-carousel-pad: var(--space-1);
+  --exploded-carousel-option-pad: var(--space-2) var(--space-4);
+  --exploded-carousel-pressed: color-mix(in oklab, var(--ink) 12%, transparent);
+  /* Hero project brief (hero-project-brief.js): copy beside a quiet "Project at a glance" panel. Fill and rules
+     come from --ink, so dark mode follows without twins. */
+  --hero-brief-gap: var(--space-12);
+  /* Space between the stage and its brief: tighter than --hero-gap, because the brief belongs to the view above it. */
+  --hero-brief-top: var(--space-8);
+  --hero-brief-panel-min: 280px;
+  --hero-brief-panel-max: 420px;
+  --hero-brief-copy-max: 60ch;
+  --hero-brief-panel-fill: color-mix(in oklab, var(--ink) 4%, transparent);
+  --hero-brief-rule: color-mix(in oklab, var(--ink) 10%, transparent);
+  --hero-brief-panel-radius: var(--radius-visual);
   /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
   --bastion-card-width: clamp(220px, 21vw, 330px);
   --bastion-card-width-narrow: 160px;
@@ -454,7 +489,7 @@
   --bastion-card-chip-radius: 4px;
   --bastion-card-line-angle: -7deg;
   --bastion-card-line-glow: 6px;
-  --bastion-card-shadow-blur: 26px;
+  --bastion-card-shadow-blur: 44px;
   --bastion-card-shadow-drop: 40px;
   --bastion-card-face: linear-gradient(150deg, oklch(.27 .006 60), oklch(.15 .004 60) 55%, oklch(.11 .003 60));
   --bastion-card-edge: oklch(.09 .003 60);
@@ -465,7 +500,7 @@
   --bastion-card-copper: oklch(.6 .17 54);
   --bastion-card-gloss: oklch(1 0 0 / .32);
   --bastion-card-sheen: oklch(1 0 0 / .07);
-  --bastion-card-shadow: oklch(0 0 0 / .35);
+  --bastion-card-shadow: oklch(0 0 0 / .24);
 }
 
 :root[data-theme="dark"] {
@@ -476,12 +511,19 @@
   --exploded-edge-dark: oklch(.34 .012 299);
   --exploded-edge-dark-lit: oklch(.58 .014 299);
   --exploded-ground-shadow: oklch(0 0 0 / .5);
+  /* The lifted layers' edges and the hairline rim dim with the page, or they glow as white outlines around dark panels. */
+  --exploded-edge-light: oklch(.27 .008 285);
+  --exploded-edge-light-lit: oklch(.46 .01 285);
+  --exploded-rim: oklch(1 0 0 / .1);
   /* Dark theme: a neutral #121212 page under #151515 cards. The edge fades are built from --page, so they match it on all four sides. */
   --page: #121212;
   --page-rgb: 18, 18, 18;
   --card-surface: #151515;
   --card-surface-end: #101010;
   --card-surface-rgb: 21, 21, 21;
+  --prototype-loading-wash: oklch(1 0 0 / .09);
+  --prototype-loading-beam-cool: oklch(.7 .13 220 / .24);
+  --prototype-loading-beam-warm: oklch(.66 .13 310 / .2);
   --card-hover-lightness: .27;
   --card-hover-chroma: .031;
   --card-hover-lightness-end: .145;

@@ -40,33 +40,6 @@ export const explodedCaptures={
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/allocation.dark.webp"
    },
-   "zenith": {
-    "src": "assets/exploded/merlin/zenith.webp",
-    "x": 1304,
-    "y": 562,
-    "width": 208,
-    "height": 246,
-    "radius": 12,
-    "darkSrc": "assets/exploded/merlin/zenith.dark.webp"
-   },
-   "brightlane": {
-    "src": "assets/exploded/merlin/brightlane.webp",
-    "x": 1528,
-    "y": 562,
-    "width": 208,
-    "height": 246,
-    "radius": 12,
-    "darkSrc": "assets/exploded/merlin/brightlane.dark.webp"
-   },
-   "composer": {
-    "src": "assets/exploded/merlin/composer.webp",
-    "x": 1296,
-    "y": 864,
-    "width": 448,
-    "height": 94,
-    "radius": 28,
-    "darkSrc": "assets/exploded/merlin/composer.dark.webp"
-   },
    "ask": {
     "src": "assets/exploded/merlin/ask.webp",
     "x": 1280,
@@ -74,7 +47,11 @@ export const explodedCaptures={
     "width": 480,
     "height": 937,
     "radius": 0,
-    "darkSrc": "assets/exploded/merlin/ask.dark.webp"
+    "darkSrc": "assets/exploded/merlin/ask.dark.webp",
+    "clip": {
+     "src": "assets/exploded/merlin/ask.mp4",
+     "darkSrc": "assets/exploded/merlin/ask.dark.mp4"
+    }
    },
    "base": {
     "src": "assets/exploded/merlin/base.webp",
@@ -201,6 +178,88 @@ export const explodedCaptures={
     "width": 328,
     "height": 480,
     "radius": 28
+   }
+  }
+ },
+ "tracr": {
+  "width": 1440,
+  "height": 900,
+  "layers": {
+   "drawer": {
+    "src": "assets/exploded/tracr/drawer.webp",
+    "x": 720,
+    "y": 0,
+    "width": 720,
+    "height": 900,
+    "radius": 0
+   },
+   "base": {
+    "src": "assets/exploded/tracr/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900,
+    "radius": 0
+   }
+  }
+ },
+ "merlin-asset": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "chart": {
+    "src": "assets/exploded/merlin-asset/chart.webp",
+    "x": 88,
+    "y": 137,
+    "width": 1088,
+    "height": 397,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-asset/chart.dark.webp"
+   },
+   "stats": {
+    "src": "assets/exploded/merlin-asset/stats.webp",
+    "x": 88,
+    "y": 550,
+    "width": 1088,
+    "height": 170,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-asset/stats.dark.webp"
+   },
+   "consensus": {
+    "src": "assets/exploded/merlin-asset/consensus.webp",
+    "x": 1192,
+    "y": 137,
+    "width": 544,
+    "height": 190,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-asset/consensus.dark.webp"
+   },
+   "moving": {
+    "src": "assets/exploded/merlin-asset/moving.webp",
+    "x": 1192,
+    "y": 343,
+    "width": 544,
+    "height": 294,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-asset/moving.dark.webp"
+   },
+   "stories": {
+    "src": "assets/exploded/merlin-asset/stories.webp",
+    "x": 88,
+    "y": 1158,
+    "width": 536,
+    "height": 278,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-asset/stories.dark.webp"
+   },
+   "base": {
+    "src": "assets/exploded/merlin-asset/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/merlin-asset/base.dark.webp"
    }
   }
  }

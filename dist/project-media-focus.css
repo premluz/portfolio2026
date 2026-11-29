@@ -9,7 +9,7 @@
 .detail[data-card-orientation="portrait"] .detail-media-column>.visual{margin-inline:auto}
 .detail-layout>.description{grid-column:1;grid-row:1 / span 2}
 .detail-media-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;align-self:center}
-button.detail-media-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--font-size-body);line-height:1;cursor:pointer}
+:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--font-size-body);line-height:1;cursor:pointer}
 .detail-media-actions .detail-media-action{transition:background 180ms ease,color 180ms ease}
 .detail-media-action:focus-visible,.project-media-focus-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .detail-media-actions .detail-media-action svg,.project-media-focus-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -18,6 +18,20 @@ button.detail-media-action{display:inline-flex;align-items:center;justify-conten
 .project-media-focus{position:fixed;inset:0;z-index:120;isolation:isolate}
 .project-media-focus-image,.project-media-focus-prototype{position:absolute;object-fit:contain;max-width:none;max-height:none;margin:0;border:0}
 .project-media-focus-image{will-change:transform}
+/* A prototype grows as a window of surface with the card's inner edge, a quick wash and a soft beam crossing it while the page
+   loads inside, hidden; the live page fades in once loaded (project-media-focus.js). The edge is drawn above the page. */
+.project-media-focus-window{overflow:hidden;background:var(--prototype-loading-surface)}
+.project-media-focus-window::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--image-edge);pointer-events:none}
+.project-media-focus-wash{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+.project-media-focus-wash::before,.project-media-focus-wash::after{content:"";position:absolute;inset:0;transform:translateX(-100%)}
+.project-media-focus-wash::before{background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite}
+.project-media-focus-wash::after{background:linear-gradient(100deg,transparent 20%,var(--prototype-loading-beam-cool) 42%,var(--prototype-loading-beam-warm) 58%,transparent 80%);filter:blur(24px);animation:prototype-wash calc(var(--duration-prototype-wash) * 1.6) var(--ease-standard) infinite}
+@keyframes prototype-wash{to{transform:translateX(100%)}}
+.project-media-focus-window>.project-media-focus-prototype{inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+.project-media-focus.is-prototype-ready .project-media-focus-prototype{opacity:1;pointer-events:auto}
+.project-media-focus.is-prototype-ready .project-media-focus-wash{opacity:0}
+@media(prefers-reduced-motion:reduce){.project-media-focus-wash::before,.project-media-focus-wash::after{animation:none;opacity:0}}
+:root[data-animation="off"] .project-media-focus-wash::before,:root[data-animation="off"] .project-media-focus-wash::after{animation:none;opacity:0}
 #dock.dock-morph.is-media-focus{z-index:121}
 #dock.dock-morph.is-media-focus-active>:not(.dock-glass,.dock-outline,.project-media-focus-close),#dock.dock-morph.is-media-focus-active>:not(.dock-glass,.dock-outline,.project-media-focus-close) *{visibility:hidden;pointer-events:none}
 #dock.dock-morph.is-media-focus:not(.is-media-focus-active) .dock-content{opacity:var(--dock-return-reveal)}
@@ -125,6 +139,7 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 
 /* Close in the top-menu layout: a glass circle that fades in at the bottom centre, level with the bottom dock (same offset as .dock's --dock-bottom), with the right-aligned menu fading out. */
 .project-media-focus-close.is-floating{--media-close-position:translateX(-50%);position:fixed;z-index:123;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:var(--media-close-position);display:grid;place-items:center;width:var(--media-close-size);height:var(--media-close-size);padding:0;border-radius:50%;color:var(--body-ink);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color var(--nav-hover-out-duration) ease,transform var(--glass-button-press-duration) var(--glass-button-press-ease);animation:media-close-in var(--header-swap-duration) var(--ease-settle) both}
+.project-media-focus-close.is-floating svg{width:var(--media-close-icon-size);height:var(--media-close-icon-size)}
 .project-media-focus-close.is-floating.is-leaving{animation:media-close-out 150ms ease both;pointer-events:none}
 @keyframes media-close-in{from{opacity:0}to{opacity:1}}
 @keyframes media-close-out{from{opacity:1}to{opacity:0}}

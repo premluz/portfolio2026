@@ -77,6 +77,7 @@ share one selection pill, an independent element behind the labels
 the hovered or keyboard-focused one over `--selection-pill-duration`, and returns
 when the pointer leaves; the items themselves carry no highlight. It moves
 without animation under reduced motion or with site animation off.
+**Reverse** (`.button-reverse`, tokens `--button-reverse-*`) is a section's one primary action: an ink fill with page-coloured text, so it flips with the theme. It overrides whichever control variant its group uses. Mark the primary action with `data-section-cta`; **Design → Controls → Reverse primary buttons** (`prem-section-cta-reverse`, off by default) paints it as Reverse. Primaries: Contact's LinkedIn; each home hero project brief's prototype action, or Read case study without one; each project page's View prototype, or Watch prototype without one. Measured contrast is 14.9:1 light and 17.2:1 dark at rest, at least 10.5:1 on hover. Like the nav, every one of these buttons scales to `--card-hover-scale` on hover and `--glass-button-press-scale` while pressed (the shared `control-surface` behaviour). The `#system` specimen shows it under Buttons, and `tests/button-reverse.mjs` covers it.
 Footer contact controls follow the global/Utilities variant. Their text-labels-versus-icons option changes presentation only, including for older saved profiles.
 
 Project details use an unlabeled three-sentence context introduction, followed

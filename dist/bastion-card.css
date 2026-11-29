@@ -18,5 +18,5 @@
 .bastion-card-line{position:absolute;left:0;right:0;top:58%;height:1px;background:var(--bastion-card-copper);box-shadow:0 0 var(--bastion-card-line-glow) var(--bastion-card-copper);transform:rotate(var(--bastion-card-line-angle));transform-origin:left center}
 .bastion-card-gloss{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
  background:radial-gradient(circle at var(--bastion-card-gx) var(--bastion-card-gy),var(--bastion-card-gloss) 0%,transparent 42%),linear-gradient(115deg,transparent 35%,var(--bastion-card-sheen) 48%,transparent 60%)}
-.bastion-card-shadow{position:absolute;inset:18% 10% -14%;border-radius:50%;background:var(--bastion-card-shadow);filter:blur(var(--bastion-card-shadow-blur));opacity:var(--bastion-card-enter);transform:translateY(var(--bastion-card-shadow-drop))}
+.bastion-card-shadow{position:absolute;inset:14% 3% -22%;border-radius:50%;background:var(--bastion-card-shadow);filter:blur(var(--bastion-card-shadow-blur));opacity:var(--bastion-card-enter);transform:translateY(var(--bastion-card-shadow-drop))}
 @media(max-width:700px){.bastion-card{right:var(--space-4);top:auto;bottom:var(--space-8);width:var(--bastion-card-width-narrow)}}

@@ -88,7 +88,7 @@
         "FRAMEWORK.md",
         "MEDIA_ASSETS.md"
       ],
-      "hash": "dd322784fd0edfb82cefff43a41d687ba87031fd",
+      "hash": "e8d45660b9a6fe10dc23e44538559aaaa277b719",
       "items": []
     },
     {
@@ -138,7 +138,7 @@
         "FRAMEWORK.md",
         "MOTION.md"
       ],
-      "hash": "d9c99f80c4fb8b5802d97ee8063de8610f0d9ab1",
+      "hash": "69da9b62eb67d4c59de32fd7f5d2cc506c520bf3",
       "items": []
     },
     {
@@ -234,7 +234,7 @@
         "FRAMEWORK.md",
         "DESIGN_SYSTEM.md"
       ],
-      "hash": "2b9dfdaa8d3d75a9ee828891797ddccde13d6961",
+      "hash": "192e7b5326f3d1567867e5469d6a13b9d69daada",
       "items": []
     },
     {
@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "3230ddefc829a214cd97160e20f24345bb8ea44a",
+      "hash": "89b56336f25a949e79560521390d8bbfd76790f7",
       "items": []
     },
     {
@@ -333,8 +333,35 @@
         "PROJECT_STATE.md",
         "PROGRESS.md"
       ],
-      "hash": "53dd20ceead92d1fd1bab7401372591122713baf",
+      "hash": "5bd16b56f096d7cec5defde5d396d1347df3a8c1",
       "items": [
+        {
+          "id": "TASK-073",
+          "title": "Reverse button: a section's primary CTA in the design system",
+          "status": "in-progress",
+          "tags": [
+            "area/design-system"
+          ]
+        },
+        {
+          "id": "TASK-074",
+          "title": "Hero project carousel: Merlin swaps portfolio and asset detail",
+          "status": "done",
+          "tags": [
+            "area/home",
+            "area/motion",
+            "area/images"
+          ]
+        },
+        {
+          "id": "TASK-072",
+          "title": "Hero project brief: copy and \"Project at a glance\" under each exploded view",
+          "status": "done",
+          "tags": [
+            "area/home",
+            "area/content"
+          ]
+        },
         {
           "id": "TASK-071",
           "title": "Hero projects: exploded interface views on the home page",
@@ -1035,7 +1062,7 @@
       "title": "Exploded view and hero projects",
       "type": "guide",
       "status": "active",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "summary": "How the exploded interface view is built (capture, scene, engine, decor), how it behaves on the home page, and how to add or retune a hero project.",
       "tags": [
         "area/home",
@@ -1048,7 +1075,7 @@
         "PROGRESS.md",
         "MOTION.md"
       ],
-      "hash": "cb146c98d8aff48d6f3f0865a49753e9deb2467a",
+      "hash": "f5afa3ad5cef95838ab13442156539252d6fd7b5",
       "items": []
     },
     {

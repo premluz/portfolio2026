@@ -32,7 +32,7 @@
       "id": "bastion",
       "type": "portfolio-item",
       "title": "Mobile wallet with AI assistant and generative UI",
-      "pageTitle": "A wallet where you can ask, speak or tap and the interface adapts around the task",
+      "pageTitle": "An assistant that is one gesture from every screen, not a chat tab.",
       "summary": "R&D • Design • Build",
       "domains": [
         "AI",
@@ -58,7 +58,7 @@
       "id": "tracr",
       "type": "portfolio-item",
       "title": "Strategic redesign of fragmented blockchain platform",
-      "pageTitle": "Turned a design-system brief into a broader platform redesign",
+      "pageTitle": "Hired for a design system. Redesigned the platform around it.",
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
       "domains": [
         "Enterprise",
@@ -83,7 +83,7 @@
       "id": "merlin",
       "type": "portfolio-item",
       "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-      "pageTitle": "Designed a financial workbench prototype with generative UI and assistant",
+      "pageTitle": "From R&D to a live AI financial workspace.",
       "summary": "R&D • AI assistant • Generative UI • Prototype in code",
       "domains": [
         "AI",
@@ -108,7 +108,7 @@
       "id": "vodafone-iot",
       "type": "portfolio-item",
       "title": "Research-informed revamp of IoT connectivity platform for technical users",
-      "pageTitle": "Redesigned a fragmented IoT platform around one scalable interaction model",
+      "pageTitle": "NPS −33 → +62 by redesigning for power users and occasional operators.",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "domains": [
         "Enterprise",
@@ -266,9 +266,9 @@
     {
       "id": "home",
       "type": "page",
-      "title": "I design digital products, brand experiences, and scalable systems",
-      "pageTitle": "I design digital products, brand experiences, and scalable systems",
-      "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences. ",
+      "title": "Product designer for data-heavy, AI‑driven platforms. I design and ship in code.",
+      "pageTitle": "Product designer for data-heavy, AI‑driven platforms. I design and ship in code.",
+      "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "domains": [],
       "capabilities": [],
       "tags": [],

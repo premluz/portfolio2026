@@ -7,23 +7,38 @@
 // `appears` is for a panel from another screen: it has no place on the base, so it fades in as it lifts.
 export const explodedScenes=Object.freeze({
  merlin:{
-  id:'merlin',documentId:'merlin',capture:'merlin',
+  id:'merlin',documentId:'merlin',capture:'merlin',label:'Portfolio',
+  // Always its dark captures, whatever the site theme, so it sits with Bastion and Tracr; edges are dark to match.
+  scheme:'dark',
   // Captured at 1760 wide, so it may fill more of the stage than the default to keep its text readable.
   fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
   pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
-  // The portfolio with the sidebar collapsed and the Ask pane answering "hottest crypto this week". The pane is its
-  // own slab; its two asset cards and the composer lift further out of it. The price chart comes from Zenith's page.
+  // The portfolio with the sidebar collapsed and the Ask pane answering "hottest crypto this week". The pane lifts as one
+  // object, rounded like Merlin's cards (its own edge is square). The price chart comes from Zenith's page.
   layers:[
    {id:'base',thickness:40,radius:22,edge:'dark'},
-   {id:'overview',depth:46},
-   {id:'value',depth:84},
-   {id:'risk',depth:128,shift:[18,-10]},
-   {id:'allocation',depth:176,shift:[34,6]},
-   {id:'ask',depth:110,thickness:16,shift:[60,0]},
-   {id:'composer',depth:180,shift:[74,8]},
-   {id:'zenith',depth:240,shift:[70,-14]},
-   {id:'brightlane',depth:285,shift:[88,-22]},
-   {id:'price',depth:320,thickness:14,x:-260,y:560,appears:true}
+   {id:'overview',depth:46,edge:'dark'},
+   {id:'value',depth:84,edge:'dark'},
+   {id:'risk',depth:128,shift:[18,-10],edge:'dark'},
+   {id:'allocation',depth:176,shift:[34,6],edge:'dark'},
+   {id:'ask',depth:150,thickness:16,radius:12,shift:[60,0],edge:'dark'},
+   {id:'price',depth:320,thickness:14,x:-260,y:560,appears:true,edge:'dark'}
+  ]
+ },
+ // Merlin's second carousel scene (heroProjectCarousels): Zenith's asset page, same plane, pose and fit as the portfolio so the
+ // swap keeps one footprint. Stories & Analysis comes from lower down the page (no hole on the base), so it floats in.
+ 'merlin-asset':{
+  id:'merlin-asset',documentId:'merlin',capture:'merlin-asset',label:'Asset detail',
+  scheme:'dark',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'dark'},
+   {id:'stats',depth:46,edge:'dark'},
+   {id:'chart',depth:96,edge:'dark'},
+   {id:'consensus',depth:150,shift:[18,-10],edge:'dark'},
+   {id:'moving',depth:190,shift:[34,6],edge:'dark'},
+   {id:'stories',depth:310,thickness:14,x:-280,y:740,appears:true,edge:'dark'}
   ]
  },
  // The analytics screen with its KPI row lifting card by card, and the home page's Total SIMs card alongside.
@@ -53,7 +68,22 @@ export const explodedScenes=Object.freeze({
    {id:'investments',depth:130,shift:[10,-6]},
    {id:'transfer',depth:220,thickness:12,x:-360,y:400,appears:true}
   ]
+ },
+ // Tracr's inventory table taken apart: the frame (sidebar, header, tabs, toolbar, column header, footer) lifts a little,
+ // and four rows that carry its story rise highest, each over its own slot (overSlot .6, tuned for the stage perspective) and slid out to the side
+ // like a drawer: all clear, Locked, Missing check, Transferring.
+ tracr:{
+  id:'tracr',documentId:'tracr',capture:'tracr',
+  pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'dark'},
+   // The Transfer drawer lifts as one rounded object, like Merlin's Ask pane (its own edge is square).
+   {id:'drawer',depth:150,thickness:16,radius:12,shift:[60,0],edge:'dark'}
+  ]
  }
 });
 // Projects shown as full-viewport exploded views on the home page, in order. Every second one leans the other way.
-export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion']);
+export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr']);
+// Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
+// the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
+export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-asset'])});

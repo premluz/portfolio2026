@@ -6,7 +6,7 @@
   "title": "Strategic redesign of fragmented blockchain platform",
   "name": "Blockchain traceability",
   "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
-  "category": "Blockchain traceability · Regulated supply chain",
+  "category": "Blockchain traceability",
   "kind": "shipped",
   "year": "2023",
   "projectStatus": "Launched",
@@ -14,6 +14,11 @@
     "Design system",
     "Product",
     "Brand"
+  ],
+  "glance": [
+    {"label": "Role", "value": "Product designer"},
+    {"label": "Result", "value": "~2× faster dev and QA"},
+    {"label": "Architecture", "value": "10 sections to 3"}
   ],
   "shortCategory": "Blockchain traceability",
   "homeCards": [
@@ -66,8 +71,8 @@
   ],
   "featured": true,
   "client": "Tracr",
-  "pageTitle": "Turned a design-system brief into a broader platform redesign",
-  "intro": "Tracr brought me in to introduce a design system. I discovered the deeper problem was fragmented architecture and interaction, so the remit expanded into product strategy and redesign.",
+  "pageTitle": "Hired for a design system. Redesigned the platform around it.",
+  "intro": "The real problem was fragmented architecture, so the remit grew into product strategy and an incremental redesign.",
   "challenge": "The live platform had inconsistent workflows, repeated solutions and low design maturity. Every improvement needed to ship incrementally while rebuilding stakeholder trust.",
   "prototype": {
     "label": "View prototype",

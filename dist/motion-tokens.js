@@ -22,7 +22,10 @@ export const DURATION=Object.freeze({
  // Share of a card morph by which copy with nowhere to land has faded out; going back, the home hero waits for it.
  returnCopyFade:.42,
  // One leg of the service card art, rest to pose or back: slow enough to read as assembling, not twitching.
- serviceArtLeg:900
+ serviceArtLeg:900,
+ // A hero project's scene swap (exploded-carousel.js): the cards slide out along the plane as the next scene slides in.
+ // Long enough to follow the cards' staggered paths, short enough that a second click does not feel blocked.
+ explodedSwap:850
 });
 export const DISTANCE=Object.freeze({
  // Small, consistent travel: motion suggests direction, it never carries content across the screen.
