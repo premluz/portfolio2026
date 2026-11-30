@@ -6,10 +6,9 @@
 // `route` is resolved against the origin, so it is a hash for hash-routed apps and a path for the others.
 // `identity` proves the origin serves this app (a selector, or the document title); `hide` lists overlays such as
 // developer widgets that must not appear in any layer, and each must match, so a stale entry is noticed.
-// A screen without a base may set its own taller `viewport` (same width) for a panel that does not fit the still's screen.
 // `device` adds browser-context options for phone captures (isMobile, hasTouch); `gpu` launches the browser on the GPU (see the runner). A screen's `steps` drive a flow before
 // it is captured: `press` a button by its accessible name, `type` into the first text box (or the one named `into`) and send, `choose` a visible
-// option by its exact text, `wait` until a text is visible, `key` presses a key (Escape closes a menu whose close target is unreliable to click). Each waits for its target, so a scripted flow needs no delays.
+// option by its exact text, `wait` until a text is visible. Each waits for its target, so a scripted flow needs no delays.
 // `hover` glides the pointer to the one visible element a selector matches (at `at`, shares of its box) over `glide` ms,
 // waits for `expect` text (a tooltip proving the target) and rests `dwell` ms: timed, because it is for clips. A clip with
 // `cursor` draws a pointer, since recorded video has none. `themeStorage` names the storage key an app reads its theme from
@@ -30,13 +29,7 @@ const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_ec
 // the visible-only matching skips.
 const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
 const BASTION_PERPS=['btc','eth','hype'];
-const BASTION_MENU=['Profile','Chats','Watchlist','History','Settings','Help & support'];
 const BASTION_MORTGAGE='Top up the mortgage account, it’s short for today’s repayment.';
-// The transcript stays pinned to its bottom, so on the 852 screen the review card's top sits under the header. The card's
-// still and clip are taken on a taller screen of the same width, where it fits whole and holds still through every stage.
-const BASTION_TALL={width:393,height:1000};
-const BASTION_REVIEW='[data-payment-card="review"]';
-const BASTION_TOP_UP=[{press:'Open assistant'},{choose:BASTION_MORTGAGE},{choose:'Money balance'}];
 const CAPTURES={
  merlin:{
   // 1760×990 is wide enough for the portfolio's full card layout beside the open Ask pane.
@@ -115,8 +108,9 @@ const CAPTURES={
     .map(([country,x,y])=>({hover:FOOTPRINT_MAP,at:[x,y],glide:650,expect:country,dwell:900}))
   ],from:0,seconds:8,hold:.6,layers:['footprint']}]
  },
- // Bastion's phone scenes, dark only. Home: the whole screen plays the account menu (it opens, the pointer runs down the items
- // and back up, Escape closes it), so no home panel lifts out of it; Explore's three big perps cards float beside it instead.
+ // Bastion, dark only: a phone whose whole screen plays the assistant journey (open it, tap the mortgage suggestion, read the
+ // answer, pick Money balance, Confirm, Transfer complete), so no home panel lifts out of it; Explore's three big perps cards
+ // float beside it instead.
  bastion:{
   ...BASTION,
   screens:[
@@ -124,27 +118,11 @@ const CAPTURES={
    {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))}
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:'[aria-label="Open account menu"]',glide:500,dwell:300},{press:'Open account menu'},
-   ...BASTION_MENU.concat(BASTION_MENU.slice(0,-1).reverse()).map(name=>({hover:`role=button[name="${name}"s]`,at:[.3,.5],glide:260,dwell:140})),
-   {key:'Escape'}
-  ],from:0,seconds:10.2,hold:.6,layers:['base']}]
- },
- // AI assistant: the screen plays the mortgage scenario chosen from the suggestions, the reasoning and the source choice card,
- // which holds a second before the loop restarts. The review card floats beside it and plays Confirm, Sending… and the check.
- 'bastion-assistant':{
-  ...BASTION,
-  screens:[
-   {route:'/',ready:'.astryx-card',base:'base',steps:[{press:'Open assistant'},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'}],lift:[]},
-   {route:'/',ready:'.astryx-card',viewport:BASTION_TALL,steps:[...BASTION_TOP_UP,{wait:'Confirm'}],lift:[{id:'review',selector:`${BASTION_REVIEW} .astryx-card`}]}
-  ],
-  clips:[
-   {route:'/',ready:'.astryx-card',cursor:true,steps:[
-    {press:'Open assistant'},{hover:`text="${BASTION_MORTGAGE}"`,glide:600,dwell:300},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'}
-   ],from:1,seconds:6.6,hold:1,layers:['base']},
-   {route:'/',ready:'.astryx-card',cursor:true,viewport:BASTION_TALL,steps:[
-    ...BASTION_TOP_UP,{wait:'Confirm'},{hover:`${BASTION_REVIEW} [data-payment-action="accept"]`,glide:600,dwell:300},{press:'Confirm'},{wait:'Transfer complete'}
-   ],from:4,seconds:5.8,hold:1.4,layers:['review']}
-  ]
+   {hover:'[aria-label="Open assistant"]',glide:500,dwell:1000},{press:'Open assistant'},
+   {hover:`text="${BASTION_MORTGAGE}"`,glide:600,dwell:300},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'},
+   {hover:'[data-approval-card="top-up-source"] :text-is("Money balance")',glide:600,dwell:500},{choose:'Money balance'},{wait:'Confirm'},
+   {hover:'[data-payment-card="review"] [data-payment-action="accept"]',glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'}
+  ],from:0,seconds:13.7,hold:1.5,layers:['base']}]
  },
  // Tracr is one dense table with no cards, so its layers are the page's own structure plus four rows that tell its story
  // (all clear, Locked, Missing check, Transferring), matched by their carat value. Dark only. Vite moves it off 5173 when

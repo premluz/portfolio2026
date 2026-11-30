@@ -37,7 +37,7 @@ body:has(.hero-carousel-stage:not([hidden])){overflow-x:clip}
 }
 
 .drag-cursor{
-  --drag-cursor-size:100px;--drag-cursor-blur:8px;
+  --drag-cursor-size:100px;--drag-cursor-blur:8px;--drag-cursor-icon-size:20px;
   position:fixed;left:0;top:0;z-index:9999;width:var(--drag-cursor-size);height:var(--drag-cursor-size);margin:calc(var(--drag-cursor-size) / -2);
   display:grid;place-items:center;border-radius:var(--radius-pill);
   background:color-mix(in oklch,var(--ink) 55%,transparent);color:var(--card-surface);box-shadow:0 12px 32px var(--nav-shadow);
@@ -51,4 +51,7 @@ body:has(.hero-carousel-stage:not([hidden])){overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.drag-cursor.is-pressed{transform:none}}
 :root[data-animation="off"] .drag-cursor.is-pressed{transform:none}
 @media(hover:none){.drag-cursor{display:none}}
+.drag-cursor-icon{display:block;width:var(--drag-cursor-icon-size);height:var(--drag-cursor-icon-size)}
+.drag-cursor:has(.drag-cursor-icon){grid-template-rows:auto auto;align-content:center;gap:var(--space-1)}
+.drag-cursor-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 body[data-detail-edge]{cursor:pointer}

@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "0fc86714de70eae2748804d1fb7c09990ebf8e9f",
+      "hash": "7817a5fa45c5acd1e87f8759f7a87f99afa0d061",
       "items": []
     },
     {
@@ -333,7 +333,7 @@
         "PROJECT_STATE.md",
         "PROGRESS.md"
       ],
-      "hash": "0d6adf386b848d26a61f9ab0fad07f9a6176b22f",
+      "hash": "b2a691a5781bd07146810ee2bcf1b58fb3f4bb5a",
       "items": [
         {
           "id": "TASK-073",
@@ -341,6 +341,15 @@
           "status": "in-progress",
           "tags": [
             "area/design-system"
+          ]
+        },
+        {
+          "id": "TASK-077",
+          "title": "Per-project click-through (NDA projects stay on Home)",
+          "status": "done",
+          "tags": [
+            "area/home",
+            "kind/feature"
           ]
         },
         {
@@ -1094,7 +1103,7 @@
         "PROGRESS.md",
         "MOTION.md"
       ],
-      "hash": "c27536dcf38d3f6bc4998b6009330a17b7d47316",
+      "hash": "54d20e09daffdd1e191ab55833be2ac32e791996",
       "items": []
     },
     {

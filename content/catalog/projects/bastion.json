@@ -20,7 +20,7 @@
     {"label": "Features", "value": "Voice assistant, screens that build themselves, confirm transfers and trades inside the chat"}
   ],
   "outcomes": [
-    {"id": "platforms", "metric": "AI-first wallet", "claim": "Workign prototype"}
+    {"id": "platforms", "metric": "AI-first wallet", "claim": "Working prototype"}
   ],
   "shortCategory": "AI wallet",
   "homeCards": [

@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {lockedProjectLink,PROJECT_LINK_SELECTOR,ProjectClickThrough,NDA_CURSOR_LABEL,LOCK_ICON} from '../dist/project-click-through.js';
+import {heroProjectsMarkup} from '../dist/hero-projects.js';
+
+// A minimal element: closest() answers for the one selector the module uses.
+const link=(attrs,matches=true)=>({dataset:{...attrs.dataset},getAttribute:name=>attrs[name]??null,closest:selector=>selector===PROJECT_LINK_SELECTOR&&matches?link.self:null});
+const card=link({dataset:{contentCard:'merlin'},href:'#merlin'});link.self=card;
+const locked=id=>id==='merlin';
+assert.equal(lockedProjectLink(card,locked),card,'A locked project card is caught');
+assert.equal(lockedProjectLink(card,()=>false),null,'An open project card is left alone');
+const read=link({dataset:{},href:'#merlin'});link.self=read;
+assert.equal(lockedProjectLink(read,locked),read,'A hash link (Read more, exploded copy) is caught by its route');
+assert.equal(lockedProjectLink({closest:()=>null},locked),null,'Anything else is left alone');
+assert.equal(lockedProjectLink(null,locked),null);
+for(const part of ['[data-content-card]','.exploded-view-copy','.exploded-view-scene','.hero-project-read'])assert(PROJECT_LINK_SELECTOR.includes(part),`${part} is covered`);
+assert(PROJECT_LINK_SELECTOR.startsWith('.homepage-layout'),'Only Home surfaces are stopped');
+
+// Click: stopped before route handlers, in the capture phase; cursor reads NDA under the lock.
+{
+ const listeners={},root={addEventListener:(type,fn,capture)=>{listeners[type]={fn,capture};},removeEventListener:()=>{}};
+ const doc={createElement:()=>({classList:{add(){},remove(){},toggle(){}},style:{},setAttribute(){},isConnected:true}),body:{append(){}}};
+ const win={matchMedia:()=>({matches:true}),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
+ const guard=new ProjectClickThrough(root,{isLocked:locked,doc,win});
+ assert.equal(listeners.click.capture,true,'Click is heard in the capture phase');
+ link.self=card;let prevented=0,stopped=0;
+ listeners.click.fn({target:card,preventDefault:()=>prevented++,stopPropagation:()=>stopped++});
+ assert.equal(prevented+stopped,2,'A locked click is cancelled and stopped');
+ listeners.pointermove.fn({pointerType:'mouse',target:card,clientX:1,clientY:2});
+ const html=guard.follower.cursor.innerHTML;
+ assert(html.includes(LOCK_ICON)&&html.includes(`<span>${NDA_CURSOR_LABEL}</span>`)&&html.indexOf(LOCK_ICON)<html.indexOf(NDA_CURSOR_LABEL),'The cursor shows the lock above NDA');
+ assert.equal(card.dataset.clickThrough,'off','The hovered card hides the pointer');
+ listeners.pointerleave.fn();assert(!('clickThrough' in card.dataset),'Leaving restores it');
+}
+
+// The exploded hero brief drops Read more for a locked project.
+{
+ const store={get:id=>({id,client:'C',title:'T'})},scene={id:'s',documentId:'merlin',mirrored:false,layers:[]};
+ let markup='';try{markup=heroProjectsMarkup([{scene}],store,{clickThrough:id=>!locked(id)});}catch(error){throw new Error('heroProjectsMarkup failed on a minimal scene',{cause:error});}
+ assert(!markup.includes('hero-project-read'),'Locked hero project has no Read more');
+}
+console.log('Project click-through passed: locked links caught, click stopped in capture, NDA lock cursor, Read more dropped.');

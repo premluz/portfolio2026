@@ -36,7 +36,6 @@ export async function runSteps(page,steps=[],{before=()=>{}}={}){
   else if(step.choose)await page.getByText(step.choose,{exact:true}).filter({visible:true}).last().click();
   else if(step.hover)await hover(page,step,pointer);
   else if(step.wait)await page.getByText(step.wait,{exact:true}).filter({visible:true}).first().waitFor();
-  else if(step.key)await page.keyboard.press(step.key);
   else throw new Error(`Unknown step ${JSON.stringify(step)}`);
  }
 }

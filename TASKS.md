@@ -20,6 +20,12 @@ Statuses: `todo`, `in-progress`, `blocked`, `done`, `dropped`. A task is `done` 
 - Evidence: 2026-11-28. Tokens `--button-reverse-*` (dist/tokens.css), component `.button-reverse` and `[data-section-cta]` under `:root.section-cta-reverse` (dist/control-style.css), Contact LinkedIn marked as the primary action, setting Content → Contact → Reverse primary button (`prem-section-cta-reverse`, off, exported), #system specimen Buttons section, tests/button-reverse.mjs. Headless Chromium on #contact in light/dark × Ghost/Outline/Glass: fill/label 14.89:1 light, 17.22:1 dark, at least 10.48:1 on hover; with the setting off the variant styling returns.
 - Notes: also adopted by home hero project briefs (prototype action, else Read case study) and project pages (View prototype, else Watch prototype). Headless Chromium: 4 of 4 hero briefs carry one primary each at 14.89:1 light and 17.22:1 dark, Merlin's page at 14.89:1 and 16.93:1, no page errors. The toggle moved to Design → Controls. It is off by default and not yet in the published settings.
 
+### TASK-077 Per-project click-through (NDA projects stay on Home)
+- Status: done
+- Tags: area/home, kind/feature
+- Acceptance: Content › Portfolio gives every project a "Click-through" switch (on by default, `prem-project-click-through`, exported as `portfolioClick.<id>`). Off: Home cards, the exploded hero's copy and scene do not open the project; the exploded brief drops "Read more" (the prototype button stays); the shared circular cursor reads "NDA" under a lock icon over those surfaces.
+- Evidence: 2026-11-30. `tests/project-click-through.mjs`, `tests/portfolio-grid.mjs`, `tests/hero-project-brief.mjs` pass. Headless Chrome, dev server, merlin and bastion off: merlin hero has no Read more (vodafone keeps it), cursor shows NDA + lock, clicks on merlin hero and bastion card leave the hash empty, another card opens `#galachain`. 164 of 188 test files pass; the 24 failures are identical with this change reverted.
+
 ### TASK-076 Button size drives header, navigation and footer
 - Status: done
 - Tags: area/design-system, kind/feature

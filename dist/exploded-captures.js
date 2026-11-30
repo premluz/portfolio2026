@@ -343,33 +343,5 @@ export const explodedCaptures={
     "darkSrc": "assets/exploded/vodafone-iot-analytics/base.dark.webp"
    }
   }
- },
- "bastion-assistant": {
-  "width": 393,
-  "height": 852,
-  "layers": {
-   "base": {
-    "src": "assets/exploded/bastion-assistant/base.webp",
-    "x": 0,
-    "y": 0,
-    "width": 393,
-    "height": 852,
-    "radius": 0,
-    "clip": {
-     "src": "assets/exploded/bastion-assistant/base.mp4"
-    }
-   },
-   "review": {
-    "src": "assets/exploded/bastion-assistant/review.webp",
-    "x": 8,
-    "y": 87,
-    "width": 377,
-    "height": 553,
-    "radius": 28,
-    "clip": {
-     "src": "assets/exploded/bastion-assistant/review.mp4"
-    }
-   }
-  }
  }
 };

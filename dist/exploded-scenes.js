@@ -71,29 +71,17 @@ export const explodedScenes=Object.freeze({
    {id:'anomalies',depth:68,shift:[10,-6]}
   ]
  },
- // Bastion's two carousel scenes (heroProjectCarousels): a phone whose whole screen plays a loop, with cards from other screens
- // floating beside it. Tall, so its fit keeps the phone clear of the scene picker at the stage foot.
- // Home: the account menu opens, the pointer runs through it and it closes; Explore's three big perps cards float in a column.
+ // A phone whose whole screen plays the assistant journey, from opening it to Transfer complete; Explore's three big perps
+ // cards float side by side to its right. Tall, so its fit keeps the phone clear of the stage foot.
  bastion:{
-  id:'bastion',documentId:'bastion',capture:'bastion',label:'Home',
-  fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.42},
+  id:'bastion',documentId:'bastion',capture:'bastion',
+  fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.4},
   pose:{to:{rx:16,ry:-24,rz:6,y:-.03}},
   layers:[
    {id:'base',thickness:34,radius:56,edge:'dark'},
-   {id:'btc',depth:160,thickness:12,x:-200,y:60,appears:true,edge:'dark'},
-   {id:'eth',depth:220,thickness:12,x:-220,y:330,appears:true,edge:'dark'},
-   {id:'hype',depth:280,thickness:12,x:-200,y:600,appears:true,edge:'dark'}
-  ]
- },
- // AI assistant: the mortgage top-up chosen from the suggestions, reasoned through to the source choice card; the review card
- // floats beside it and plays Confirm, Sending… and the check.
- 'bastion-assistant':{
-  id:'bastion-assistant',documentId:'bastion',capture:'bastion-assistant',label:'AI assistant',
-  fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.42},
-  pose:{to:{rx:16,ry:-24,rz:6,y:-.03}},
-  layers:[
-   {id:'base',thickness:34,radius:56,edge:'dark'},
-   {id:'review',depth:220,thickness:12,x:-400,y:150,appears:true,edge:'dark'}
+   {id:'btc',depth:160,thickness:12,x:320,y:120,appears:true,edge:'dark'},
+   {id:'eth',depth:200,thickness:12,x:490,y:120,appears:true,edge:'dark'},
+   {id:'hype',depth:240,thickness:12,x:660,y:120,appears:true,edge:'dark'}
   ]
  },
  // Tracr's inventory table taken apart: the frame (sidebar, header, tabs, toolbar, column header, footer) lifts a little,
@@ -116,4 +104,4 @@ export const explodedScenes=Object.freeze({
 export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
-export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics']),bastion:Object.freeze(['bastion','bastion-assistant'])});
+export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics'])});

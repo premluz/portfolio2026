@@ -46,11 +46,6 @@ async function locate(item){
  return found;
 }
 async function captureScreen(screen,out,layers,suffix){
- if(screen.viewport){
-  if(screen.base)throw new Error(`Screen ${screen.route}: a base screen cannot set its own viewport; the base is the scene's size`);
-  if(screen.viewport.width!==spec.viewport.width)throw new Error(`Screen ${screen.route}: viewport width ${screen.viewport.width} differs from ${spec.viewport.width}`);
- }
- await page.setViewportSize(screen.viewport??spec.viewport);
  await page.goto(new URL(screen.route,origin).href,{waitUntil:'load'});await page.reload({waitUntil:'load'});
  await confirmIdentity(page,spec,origin,project);
  await page.locator(screen.ready).first().waitFor();await runSteps(screen.steps);await page.waitForTimeout(spec.settleMs);

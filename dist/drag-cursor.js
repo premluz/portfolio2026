@@ -14,9 +14,10 @@ export class FollowCursor{
   if(this.available)this.cursor=cursorNode(doc);
  }
  get visible(){return !!this.current;}
- show(x,y,label){
+ // `icon` is trusted module markup (an inline SVG constant) drawn above the label; callers never pass content text.
+ show(x,y,label,{icon=''}={}){
   if(!this.cursor)return;
-  if(this.cursor.textContent!==label)this.cursor.textContent=label;
+  if(this.label!==label||this.icon!==icon){this.label=label;this.icon=icon;if(icon)this.cursor.innerHTML=`<span class="drag-cursor-icon">${icon}</span><span>${label}</span>`;else this.cursor.textContent=label;}
   if(!this.current){this.target=this.current={x,y};this.paint();this.cursor.classList.remove('is-leaving');this.cursor.classList.add('is-visible');}
  }
  move(x,y){if(!this.current)return;this.target={x,y};this.wake();}

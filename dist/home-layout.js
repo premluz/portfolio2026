@@ -41,8 +41,8 @@ export const HOME_LAYOUTS=Object.freeze(['masonry','regular','alternating']);
 export const readHomeLayout=value=>HOME_LAYOUTS.includes(value)?value:'masonry';
 export function alternatingSpan(index,count){return index%3===0||index===count-1&&index%3===1?'full':'half';}
 export class HomeLayout {
- constructor(root,documents,{mode='current',layout='masonry',columns=2,oneColumnPosition='top',multiColumnPosition='top',showCopyOnHover=false,productDisplay='cards',heroContent='timeline',timelineMode='cursor',heroCarousel=false,featuredLarger=true,reduced=()=>false,onMotion=()=>{},arrange=documents=>documents,heroProjects=()=>[]}={}){
-  this.root=root;this.heroProjectIds=heroProjects;this.heroContent=normalizeHeroContent(heroContent);this.timelineMode=timelineMode;this.documents=documents;this.reduced=reduced;this.onMotion=onMotion;this.arrange=arrange;
+ constructor(root,documents,{mode='current',layout='masonry',columns=2,oneColumnPosition='top',multiColumnPosition='top',showCopyOnHover=false,productDisplay='cards',heroContent='timeline',timelineMode='cursor',heroCarousel=false,featuredLarger=true,reduced=()=>false,onMotion=()=>{},arrange=documents=>documents,heroProjects=()=>[],clickThrough=()=>true}={}){
+  this.root=root;this.heroProjectIds=heroProjects;this.clickThrough=clickThrough;this.heroContent=normalizeHeroContent(heroContent);this.timelineMode=timelineMode;this.documents=documents;this.reduced=reduced;this.onMotion=onMotion;this.arrange=arrange;
   this.gallery=root.querySelector('[data-gallery]');this.information=root.querySelector('[data-information]');
   this.slots=new Map([...root.querySelectorAll('[data-slot]')].map(slot=>[slot.dataset.slot,slot]));
   this.heroCarousel=!!heroCarousel;this.carousel=new HeroCarousel(root,{reduced});
@@ -95,9 +95,9 @@ export class HomeLayout {
  }
  // Hero projects start off (ADR-005): their code, scenes and images load only once a project is set to Exploded hero.
  syncHeroProjects(){
-  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.join(' ');if(!node||key===this.heroProjectsKey)return;
+  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.map(id=>this.clickThrough(id)?id:id+':locked').join(' ');if(!node||key===this.heroProjectsKey)return;
   this.heroProjectsKey=key;this.heroProjects?.destroy();this.heroProjects=null;node.hidden=!ids.length;if(!ids.length)return;
-  this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced});this.schedule();return module;});
+  this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced,clickThrough:this.clickThrough});this.schedule();return module;});
  }
  setCopyHover(enabled){this.showCopyOnHover=!!enabled;this.syncCardComposition();}
  flush(immediate=false,dt=1){

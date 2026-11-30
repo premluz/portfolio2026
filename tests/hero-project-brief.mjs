@@ -20,6 +20,10 @@ assert.match(markup,/<dd>Sole &quot;designer&quot;<\/dd>/);
 assert.match(markup,/<strong class="hero-project-metric-value">25M\+<\/strong><span class="hero-project-metric-claim">Customers &lt;served&gt;<\/span>/,'The lead metric is the first outcome with a metric, escaped');
 assert(markup.indexOf('hero-project-metric')<markup.indexOf('hero-project-fact'),'The metric sits above the facts');
 assert(!/style=/.test(markup),'No inline styles in markup');
+{const locked=heroProjectBriefMarkup(doc,{readMore:false});
+ assert(!locked.includes('hero-project-read')&&!locked.includes(READ_CASE_STUDY),'Click-through off drops Read more');
+ assert(locked.includes('data-media-focus="prototype"'),'The prototype button stays');
+ assert(!heroProjectBriefMarkup({id:'bare',title:'T'},{readMore:false}).includes('hero-project-actions'),'No empty actions row');}
 
 {const bare=heroProjectBriefMarkup({id:'bare',title:'Fallback'});
  assert.match(bare,/hero-project-headline">Fallback</,'Without pageTitle the card title stands in');

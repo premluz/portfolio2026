@@ -25,11 +25,11 @@ function heroViews(documentIds){
  });
 }
 
-export function heroProjectsMarkup(views,store=content){
+export function heroProjectsMarkup(views,store=content,{clickThrough=()=>true}={}){
  return views.map(({scene,carousel})=>{
   const doc=store.get(scene.documentId);if(!doc)throw new Error(`Hero project scene "${scene.id}" references missing document ${scene.documentId}`);
   const title=doc.client||doc.name;
-  return explodedViewMarkup(scene,{href:'#'+doc.id,title,controls:carousel?carouselMarkup(carousel,title):'',after:heroProjectBriefMarkup(doc)});
+  return explodedViewMarkup(scene,{href:'#'+doc.id,title,controls:carousel?carouselMarkup(carousel,title):'',after:heroProjectBriefMarkup(doc,{readMore:clickThrough(doc.id)})});
  }).join('');
 }
 function mountDecor(view,name,options,decors){
@@ -38,7 +38,7 @@ function mountDecor(view,name,options,decors){
 }
 export function mountHeroProjects(root,documentIds,options){
  const shown=heroViews(documentIds),byScene=new Map(shown.map(entry=>[entry.scene.id,entry]));
- root.innerHTML=heroProjectsMarkup(shown);const decors=[],pickers=[];
+ root.innerHTML=heroProjectsMarkup(shown,content,options);const decors=[],pickers=[];
  const views=[...root.querySelectorAll('[data-exploded-view]')].map(node=>{
   const {scene,carousel}=byScene.get(node.dataset.explodedView),view=new ExplodedView(node,scene,options);
   if(scene.decor)mountDecor(view,scene.decor,options,decors);

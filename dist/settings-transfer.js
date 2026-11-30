@@ -2,7 +2,7 @@ import {designSettingControls} from './design-system.js';
 import {MASCOT_STORAGE_KEYS} from './mascot-settings.js';
 import {READER_TEXT_KEY,READER_TEXT_SIZES,normalizeReaderTextSize} from './site-preferences.js';
 import {TEXT_EFFECTS_KEY} from './text-effects-settings.js';
-import {GRID_PROJECTS_KEY,GRID_ORDER_KEY,MAX_GRID_RANK,PROJECT_CONTROL_PREFIX,ORDER_CONTROL_PREFIX,PROJECT_DISPLAY_KEY,DISPLAY_CONTROL_PREFIX} from './portfolio-grid.js';
+import {GRID_PROJECTS_KEY,GRID_ORDER_KEY,MAX_GRID_RANK,PROJECT_CONTROL_PREFIX,ORDER_CONTROL_PREFIX,PROJECT_DISPLAY_KEY,DISPLAY_CONTROL_PREFIX,CLICK_THROUGH_KEY,CLICK_CONTROL_PREFIX} from './portfolio-grid.js';
 
 const FORMAT='prem-portfolio-settings';
 const VERSION=1;
@@ -38,6 +38,7 @@ export function settingsSchema(panel,root=document){
   if(input.dataset.heroCarouselControl){key='heroCarousel.'+input.dataset.heroCarouselControl;storage='prem-hero-carousel-settings';path=input.dataset.heroCarouselControl;}
   if(input.dataset.portfolioProjectControl){key=PROJECT_CONTROL_PREFIX+input.dataset.portfolioProjectControl;storage=GRID_PROJECTS_KEY;path=input.dataset.portfolioProjectControl;}
   if(input.dataset.portfolioDisplayControl){key=DISPLAY_CONTROL_PREFIX+input.dataset.portfolioDisplayControl;storage=PROJECT_DISPLAY_KEY;path=input.dataset.portfolioDisplayControl;}
+  if(input.dataset.portfolioClickControl){key=CLICK_CONTROL_PREFIX+input.dataset.portfolioClickControl;storage=CLICK_THROUGH_KEY;path=input.dataset.portfolioClickControl;}
   if(motionIds.includes(key)){storage=motionKey;path=key;}
   if(/^cardPadding(Top|Right|Bottom|Left)$/.test(key)){storage='prem-card-padding-'+key.slice(11).toLowerCase();nullable=['cardPaddingRight','cardPaddingLeft'].includes(key);}
   if(key==='cardBackground'){storage='prem-hide-card-background';invert=true;}
