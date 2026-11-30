@@ -29,7 +29,7 @@ assert(app.includes("classList.toggle('section-cta-reverse',sectionCtaReverse)")
 // Each hero brief and project page marks exactly one primary: the prototype when there is one, otherwise the next action.
 const primaries=markup=>[...markup.matchAll(/<(?:a|button)\b[^>]*\bdata-section-cta\b[^>]*>([^<]*)/g)].map(match=>match[1]);
 assert.deepEqual(primaries(heroProjectBriefMarkup({id:'p',title:'P',prototype:{url:'https://example.com',label:'Try P'}})),['Try P'],'Hero brief: the prototype is primary');
-assert.deepEqual(primaries(heroProjectBriefMarkup({id:'p',title:'P'})),['Read case study'],'Hero brief without a prototype: Read case study is primary');
+assert.deepEqual(primaries(heroProjectBriefMarkup({id:'p',title:'P'})),['Read more'],'Hero brief without a prototype: Read more is primary');
 const page=fields=>cardDetail({id:'p',documentId:'p',title:'P',name:'P',role:'r',context:'c',keyWork:'k',image:'assets/specimen/wide.svg',cardRatio:2.33,...fields},'regular',{});
 assert.deepEqual(primaries(page({prototype:{url:'https://example.com'},watchPrototype:{url:'v.mp4'}})),['View prototype'],'Project page: View prototype is primary');
 assert.deepEqual(primaries(page({watchPrototype:{url:'v.mp4',label:'Watch it'}})),['Watch it'],'Project page without a live prototype: Watch prototype is primary');

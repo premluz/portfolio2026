@@ -192,7 +192,7 @@ export const catalog={
       "id": "bastion",
       "slug": "bastion",
       "title": "Mobile wallet with AI assistant and generative UI",
-      "pageTitle": "An assistant that is one gesture from every screen, not a chat tab.",
+      "pageTitle": "Designed and built digital wallet with AI assistant and generative UI.",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
       "summary": "R&D • Design • Build",
@@ -211,12 +211,15 @@ export const catalog={
           "value": "Sole designer and builder"
         },
         {
-          "label": "Platforms",
-          "value": "Web, PWA and iOS from one codebase"
-        },
+          "label": "Features",
+          "value": "oice assistant, screens that build themselves, confirm transfers and trades inside the chat"
+        }
+      ],
+      "outcomes": [
         {
-          "label": "Themes",
-          "value": "Dark and light from one component system"
+          "id": "platforms",
+          "metric": "AI-first wallet",
+          "claim": "Workign prototype"
         }
       ],
       "shortCategory": "AI wallet",
@@ -236,7 +239,7 @@ export const catalog={
       ],
       "intro": "I designed and built a mobile wallet where text and voice share one thread and sensitive actions get trust-aware confirmation.",
       "context": "Mobile prototype of a simulated crypto wallet combining holdings, markets and an AI assistant that can guide and perform financial tasks.",
-      "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product people expect from a financial app.",
+      "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product peWle expect from a financial app.",
       "role": "Sole designer and builder. Defined the interaction model, visual language, motion and implementation across web, PWA and iOS from one codebase.",
       "keyWork": "Unified text and voice in one persistent interaction model, designed confirmation and ambiguity-handling flows for sensitive actions, and built the UI from reusable recipes and tokens across dark and light themes.",
       "impact": "Assistant one gesture from every screen • Text + voice in one thread • Trust-aware financial flows • Dark + light themes from one component system",
@@ -325,12 +328,15 @@ export const catalog={
           "value": "Product designer"
         },
         {
-          "label": "Result",
-          "value": "~2× faster dev and QA"
-        },
-        {
           "label": "Architecture",
           "value": "10 sections to 3"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "velocity",
+          "metric": "~2×",
+          "claim": "Faster development and QA"
         }
       ],
       "shortCategory": "Blockchain traceability",
@@ -465,7 +471,7 @@ export const catalog={
       "id": "merlin",
       "slug": "merlin",
       "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-      "pageTitle": "From R&D to a live AI financial workspace.",
+      "pageTitle": "From R&D to a live AI financial workspace",
       "name": "AI financial intelligence workspace",
       "client": "Merlin",
       "summary": "R&D • AI assistant • Generative UI • Prototype in code",
@@ -484,12 +490,15 @@ export const catalog={
           "value": "Sole designer and builder"
         },
         {
-          "label": "Status",
-          "value": "Live data, CSV portfolio import"
-        },
+          "label": "Features",
+          "value": "Reasoning trail, generated screens, portfolio import, live data"
+        }
+      ],
+      "outcomes": [
         {
-          "label": "Built on",
-          "value": "Component registry, 5 themes"
+          "id": "themes",
+          "metric": "0 → MVP",
+          "claim": "Live market data, AI that builds the screen"
         }
       ],
       "shortCategory": "AI financial analysis",
@@ -645,21 +654,24 @@ export const catalog={
       "projectStatus": "Launched",
       "disciplines": [
         "Research",
-        "Information architecture",
-        "Data-dense UI"
+        "IA and IxD",
+        "Prototype"
       ],
       "glance": [
         {
           "label": "Role",
-          "value": "Senior product designer, one of three"
+          "value": "Senior product designer, 1 of 3"
         },
         {
           "label": "Result",
-          "value": "Operations from ~1 minute to under 10 seconds"
-        },
+          "value": "Operations from ~1 min to under 10s"
+        }
+      ],
+      "outcomes": [
         {
-          "label": "Scale",
-          "value": "240M+ devices, 180 markets"
+          "id": "scale",
+          "metric": "240M+",
+          "claim": "Devices across 180 markets"
         }
       ],
       "shortCategory": "IoT connectivity",
@@ -677,11 +689,11 @@ export const catalog={
           "mediaId": "vodafone-cover"
         }
       ],
-      "context": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale.",
+      "context": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale. Used by different sectors, with very different goals, skills and how often they log in.",
       "role": "Senior product designer, one of three alongside a design manager. Owned research, IA, interaction design, UI, prototyping, testing and delivery support.",
       "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
       "keyWork": "Reframed users around power and occasional behaviour, designed a configurable dashboard and unified key workflows through contextual actions and progressive disclosure.",
-      "impact": "NPS −33 → +62 • Operations reduced from ~1 minute to under 10 seconds • Complex workflows opened to non-technical users without losing specialist depth",
+      "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
       "heroMediaId": "vodafone-cover",
       "hoverVideoId": "vodafone-walkthrough",
       "blocks": [
@@ -697,13 +709,166 @@ export const catalog={
             "columns": 2,
             "mediaFit": "contain"
           }
+        },
+        {
+          "id": "vodafone-iot-decision-types",
+          "type": "text",
+          "label": "Decision",
+          "title": "Two behavioural types instead of many roles",
+          "paragraphs": [
+            "My first idea was to design around roles. I dropped it. Roles are for permissions, so I used two behavioural types: power and occasional users. We lose some role detail, but the experience gets simpler and scales better. Architecture, onboarding, dashboard and workflows all grew from this."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "vodafone-iot-assets-row-1",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "vodafone-iot-asset-2",
+              "type": "image",
+              "mediaId": "vodiot-asset-02",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vodafone-iot-decision-ia",
+          "type": "text",
+          "label": "Decision",
+          "title": "IA from how operators work",
+          "paragraphs": [
+            "The dashboard structure came from how operators described their own workflows in research. Grouping follows what they check first and what they check together, not how the backend stores data."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "vodafone-iot-assets-row-2",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "vodafone-iot-asset-1",
+              "type": "image",
+              "mediaId": "vodiot-asset-01",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            },
+            {
+              "id": "vodafone-iot-asset-3",
+              "type": "image",
+              "mediaId": "vodiot-asset-03",
+              "title": "",
+              "caption": ""
+            },
+            {
+              "id": "vodafone-iot-asset-7",
+              "type": "image",
+              "mediaId": "vodiot-asset-07",
+              "title": "",
+              "caption": ""
+            }
+          ]
+        },
+        {
+          "id": "vodafone-iot-decision-help",
+          "type": "text",
+          "label": "Decision",
+          "title": "Help in context",
+          "paragraphs": [
+            "Occasional users get plain explanations on hover, and onboarding happens in the interface at the moment someone needs it. Power users act on a SIM straight from lists and detail views through contextual menus, with no extra screens. Failed operations are surfaced with drill-down, and the dashboard is configurable."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "vodafone-iot-assets-row-3",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "vodafone-iot-asset-4",
+              "type": "image",
+              "mediaId": "vodiot-asset-04",
+              "title": "",
+              "caption": ""
+            },
+            {
+              "id": "vodafone-iot-asset-5",
+              "type": "image",
+              "mediaId": "vodiot-asset-05",
+              "title": "",
+              "caption": ""
+            },
+            {
+              "id": "vodafone-iot-asset-6",
+              "type": "image",
+              "mediaId": "vodiot-asset-06",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vodafone-iot-testing",
+          "type": "text",
+          "label": "Testing",
+          "title": "Most early ideas failed, cheaply",
+          "paragraphs": [
+            "Most of my early information architecture and dashboard ideas failed in testing and were dropped before dev time went in. That meant staying low fidelity longer than was comfortable."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "vodafone-iot-testimonial",
+          "type": "quote",
+          "label": "Testimonial",
+          "text": "Przemek can work solo or collaboratively with others and is a good team player who is open to feedback and criticism. He always seeks to validate his designs with the team, and stakeholders and conducts User Testing sessions.",
+          "attribution": "Venessa Bennett, Design Manager at Vodafone",
+          "layout": {
+            "columns": 2
+          },
+          "evidenceIds": [
+            "vodafone-iot-testimonial"
+          ]
         }
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "NPS −33 → +62 by redesigning for power users and occasional operators.",
-      "intro": "I redesigned an operational platform serving users with very different levels of expertise and frequency of use.",
-      "challenge": "Years of feature additions had created fragmented workflows, inconsistent patterns and screens shared by experts and occasional operators alike. High-volume anomalies were hard to spot and no suitable design system existed.",
+      "pageTitle": "NPS −33 → +62 via research-informed revamp of IoT connectivity platform",
+      "intro": "I redesigned an operational platform serving users with very different levels of expertise, frequency of use and operational needs.",
+      "challenge": "One operator told me in research they dread opening the tool for their daily work. The platform had grown on feature requests, with no shared model. Teams built their own patterns, there was no design system, experts and occasional users shared the same screens, and anomalies in high volume data were hard to spot.",
+      "lesson": "Delivery plans were too optimistic and we had to descope. Next time I’d push for simplicity earlier.",
       "aliases": [
         "Vodafone",
         "Voda phone",
@@ -734,9 +899,18 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "NPS −33 → +62 • Operations reduced from ~1 minute to under 10 seconds • Complex workflows opened to non-technical users without losing specialist depth",
+          "text": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
           "provenance": {
             "kind": "author-provided"
+          }
+        },
+        {
+          "id": "vodafone-iot-testimonial",
+          "kind": "quote",
+          "text": "Przemek can work solo or collaboratively with others and is a good team player who is open to feedback and criticism. He always seeks to validate his designs with the team, and stakeholders and conducts User Testing sessions.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
           }
         }
       ]
@@ -1410,7 +1584,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer for data-heavy, AI‑driven platforms. I design and ship in code.",
+      "title": "Product designer for data‑heavy platforms.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -1839,9 +2013,19 @@ export const catalog={
       "revision": 1,
       "blocks": [
         {
+          "id": "quote-santi",
+          "type": "quote",
+          "text": "He ramped up incredibly quickly. He’s a calm, collaborative partner who brings strong product judgment and is great at turning ambiguous problems into clear direction for the team.",
+          "attribution": "Santiago Jaramillo",
+          "label": "Head of Product at Gala",
+          "evidenceIds": [
+            "quote-santi"
+          ]
+        },
+        {
           "id": "quote-gabriele",
           "type": "quote",
-          "text": "Especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance.",
+          "text": "Especially good at tackling complex, trust-sensitive problems with very little steer. A real talent for bringing clarity to ambiguous, fast-moving environments.",
           "attribution": "Paul Wilsher",
           "label": "Product Manager at Gala",
           "evidenceIds": [
@@ -1851,7 +2035,7 @@ export const catalog={
         {
           "id": "quote-matt",
           "type": "quote",
-          "text": "Exceptional technical depth. He played a key role in creating and scaling the design system at Tracr.",
+          "text": "He played a key role in creating and scaling the design system at Tracr. He’s someone you can rely on to solve complex problems thoughtfully and systematically.",
           "attribution": "Matt Bindoff",
           "label": "Lead Engineer at Tracr",
           "evidenceIds": [
@@ -1871,9 +2055,18 @@ export const catalog={
       ],
       "evidence": [
         {
+          "id": "quote-santi",
+          "kind": "quote",
+          "text": "He ramped up incredibly quickly. He’s a calm, collaborative partner who brings strong product judgment and is great at turning ambiguous problems into clear direction for the team.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
+          }
+        },
+        {
           "id": "quote-gabriele",
           "kind": "quote",
-          "text": "Especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance.",
+          "text": "Especially good at tackling complex, trust-sensitive problems with very little steer. A real talent for bringing clarity to ambiguous, fast-moving environments.",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"
@@ -1882,7 +2075,7 @@ export const catalog={
         {
           "id": "quote-matt",
           "kind": "quote",
-          "text": "Exceptional technical depth. He played a key role in creating and scaling the design system at Tracr.",
+          "text": "He played a key role in creating and scaling the design system at Tracr. He’s someone you can rely on to solve complex problems thoughtfully and systematically.",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"
@@ -2986,8 +3179,71 @@ export const catalog={
       "status": "published",
       "url": "assets/vodafoneiot.mp4",
       "alt": "",
-      "width": 1440,
-      "height": 900
+      "width": 1920,
+      "height": 1440
+    },
+    {
+      "id": "vodiot-asset-01",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-01.png",
+      "alt": "IoT Portal dashboard with total SIMs, network health, items needing attention and recent operations",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "vodiot-asset-02",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-02.png",
+      "alt": "Research map of user roles grouped into two behavioural types: novice user and power user",
+      "width": 6400,
+      "height": 4800
+    },
+    {
+      "id": "vodiot-asset-03",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-03.png",
+      "alt": "Close-up of the network health gauge and the needs attention list surfacing session failures, unusual data usage and silent SIMs",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "vodiot-asset-04",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-04.png",
+      "alt": "SIM list with 14,400 SIMs selected and the contextual actions drawer open",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "vodiot-asset-05",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-05.png",
+      "alt": "Change state drawer validating SIMs before the action runs, with valid SIMs, state conflicts and pending actions",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "vodiot-asset-06",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-06.png",
+      "alt": "Analytics KPI tiles and the global footprint map with session success by country",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "vodiot-asset-07",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/vodiot-asset-07.png",
+      "alt": "Countries table and service profile connection bars from the dashboard",
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "tracr-hero",

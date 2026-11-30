@@ -112,6 +112,8 @@
   --nav-hover-out-duration: 420ms;
   /* The selection pill glides between connected items and settles without overshoot. */
   --selection-pill-duration: 360ms;
+  /* Hover and focus on a connected item that is not selected: a faint share of the pill fill, so it never reads as selected. */
+  --selection-hover-opacity: .45;
   /* The header swaps its avatar and name for Go Back and Previous/Next one element after another: each moves
      --header-swap-shift over --header-swap-duration, starting --header-swap-step after the one before. */
   --header-swap-duration: 240ms;
@@ -124,6 +126,15 @@
   --control-size-sm: 32px;
   --control-size-md: 36px;
   --control-size-lg: 44px;
+  /* Button scale for action pills (hero project and project detail actions); Settings → Button size picks the step, md by default. */
+  --button-height-sm: 32px;
+  --button-height-md: 40px;
+  --button-height-lg: 48px;
+  --button-height-xl: 56px;
+  --button-padding-x-sm: 12px;
+  --button-padding-x-md: 16px;
+  --button-padding-x-lg: 22px;
+  --button-padding-x-xl: 28px;
   --nav-height: 48px;
   --nav-main-width: 252px;
   --nav-context-width: 120px;
@@ -143,6 +154,8 @@
   --ease-leave: cubic-bezier(.4,0,1,1);
   --ease-press: cubic-bezier(.2,.8,.2,1);
   --ease-standard: cubic-bezier(.4,0,.2,1);
+  /* easeOutBack: one small overshoot past the rest position, then settle. */
+  --ease-overshoot: cubic-bezier(.34,1.56,.64,1);
   /* Glass button: lit top/bottom rims, darker side rims and an inner glow instead of a drop shadow. */
   --glass-button-sheen: oklch(1 0 0 / .2);
   --glass-button-body-top: rgba(var(--card-surface-rgb), .88);
@@ -308,6 +321,8 @@
   --space-hero-heading-gap: var(--space-4);
   --space-text-media: var(--space-8);
   --space-card-copy: var(--space-4);
+  /* A card's title to its summary: the title's tight heading line leaves the summary almost touching it without this. */
+  --space-card-title-summary: var(--space-2);
   --space-paragraph: var(--space-5);
   --space-detail-columns: clamp(var(--space-8), 4vw, calc(var(--space-unit) * 20));
   --space-hero-top: clamp(calc(var(--space-unit) * 24), 17vh, calc(var(--space-unit) * 48));
@@ -354,6 +369,14 @@
   --radius-qr: 4px;
   /* The close control that stands in for the top menu while a prototype or reel is open. */
   --media-close-size: 96px;
+  --media-close-bottom: 8px;
+  /* Same recipe as the interaction guide's backdrop, so every full-screen layer dims the page alike. */
+  --media-focus-scrim-tint: 82%;
+  --media-focus-scrim-blur: 12px;
+  --media-close-travel: 50%;
+  --media-close-enter-scale: .9;
+  --media-close-in-duration: 360ms;
+  --media-close-out-duration: 200ms;
   --media-close-icon-size: 36px;
   --radius-visual-portrait: 29px;
   --radius-visual-flip: 26px;
@@ -441,6 +464,9 @@
   /* Exploded view (exploded-view.css): camera, the oversized title, slab edges and shadows. */
   --exploded-perspective: 2400px;
   --exploded-copy-top: calc(var(--header-height) + var(--space-4));
+  --exploded-stage-height: 100vh;
+  /* Phones: header, title and picker (the fixed part) plus the width-bound scene, which is about half the viewport width. */
+  --exploded-stage-height-narrow: calc(340px + 50vw);
   --exploded-title-size: clamp(56px, 13vw, 240px);
   --exploded-title-weight: 700;
   --exploded-title-tracking: -.045em;
@@ -462,7 +488,6 @@
      so dark mode follows without twins. */
   --exploded-carousel-bottom: var(--space-8);
   --exploded-carousel-pad: var(--space-1);
-  --exploded-carousel-option-pad: var(--space-2) var(--space-4);
   --exploded-carousel-pressed: color-mix(in oklab, var(--ink) 12%, transparent);
   /* Hero project brief (hero-project-brief.js): copy beside a quiet "Project at a glance" panel. Fill and rules
      come from --ink, so dark mode follows without twins. */
@@ -475,6 +500,11 @@
   --hero-brief-panel-fill: color-mix(in oklab, var(--ink) 4%, transparent);
   --hero-brief-rule: color-mix(in oklab, var(--ink) 10%, transparent);
   --hero-brief-panel-radius: var(--radius-visual);
+  /* The brief headline and lead metric share the testimonial quote's heading size. */
+  --hero-brief-headline-size: var(--heading-article-size);
+  --hero-brief-metric-size: var(--heading-article-size);
+  --hero-brief-metric-weight: var(--font-weight-heading);
+  --hero-brief-metric-leading: 1;
   /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
   --bastion-card-width: clamp(220px, 21vw, 330px);
   --bastion-card-width-narrow: 160px;
@@ -493,7 +523,7 @@
   --bastion-card-shadow-blur: 44px;
   --bastion-card-shadow-drop: 40px;
   --bastion-card-face: linear-gradient(150deg, oklch(.27 .006 60), oklch(.15 .004 60) 55%, oklch(.11 .003 60));
-  --bastion-card-edge: oklch(.09 .003 60);
+  --bastion-card-edge: var(--exploded-edge-dark);
   --bastion-card-rim: oklch(1 0 0 / .08);
   --bastion-card-ink: oklch(.93 .005 60);
   --bastion-card-muted: oklch(.7 .01 60);
@@ -690,6 +720,15 @@ header .theme-toggle{margin-left:auto;padding:10px 16px;border-radius:18px;backg
 #settings{background:var(--panel);color:var(--ink);border-color:#ffffff29}#settings label,#settings p{color:var(--muted)}#replay{background:var(--chrome);color:var(--ink)}.setting-section{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;margin:22px 0 14px;color:var(--muted)}.theme-choices{display:flex;padding:4px;border-radius:16px;background:var(--chrome);gap:4px}.theme-choices button{width:50%;padding:10px;border-radius:12px;background:none;color:var(--muted)}.theme-choices button.active{background:rgba(var(--glass-rgb),.8);color:var(--ink)}
 .content-set-status{margin:var(--space-1) 0 0;color:var(--muted);font-size:var(--font-size-caption);line-height:var(--line-height-label)}
 .content-set-status:empty{display:none}
+.portfolio-project-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
+.portfolio-project-list li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);font-size:var(--font-size-small)}
+#settings .portfolio-project-list label{flex:1;margin:0}
+.portfolio-project-list li[data-dragging]{opacity:.6}
+.portfolio-project-handle{flex:none;padding:var(--space-1);border:0;background:transparent;color:var(--muted);font:inherit;line-height:1;cursor:grab;touch-action:none}
+.portfolio-project-handle::before{content:"⠿"}
+.portfolio-project-handle:focus-visible{outline:2px solid currentColor}
+li[data-dragging] .portfolio-project-handle{cursor:grabbing}
+.portfolio-project-list small{color:var(--muted);font-size:var(--font-size-caption)}
 .room-upload{border:1px dashed #938aab88;border-radius:18px;padding:8px;margin-top:18px}.room-upload #chooseRoom{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;width:100%;padding:18px 8px;font-size:14px;color:var(--ink)}.room-upload small{font-size:var(--font-size-note);color:var(--muted)}#roomName{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#removeRoom{background:var(--chrome);padding:9px;border-radius:11px;width:100%;font-size:12px;color:var(--ink)}#roomStatus:empty{display:none}
 .room-drop-overlay{position:fixed;inset:18px;z-index:90;border:2px dashed #c1a3ff;border-radius:30px;background:#171322a6;pointer-events:none;align-items:center;justify-content:center;color:white;font-size:30px}.room-drop-overlay:not([hidden]){display:flex}.room-drop-overlay span{padding:22px 30px;background:#ffffff14;border-radius:24px}
 @media(max-width:600px){header{gap:12px}.discipline{display:none}.room-drop-overlay{font-size:22px}.has-room .intro h1{font-size:28px}}
@@ -1504,6 +1543,10 @@ header .discipline{--swap-in:1;--swap-out:3}
 .brand-name,.brand-role{display:block}
 .brand-name{transition:color var(--nav-hover-in-duration) ease-out}
 :root.brand-avatar-hidden header .brand{display:none}
+/* Hide navigation (dev setting): the menu dock goes, except as the chat composer, and the logo centres in the header. */
+:root.nav-hidden #dock:not(.is-composer){display:none}
+:root.nav-hidden header{justify-content:center}
+:root.brand-role-hidden header .brand-role{display:none}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 /* The role sits one step quieter than the name, on the same tone as eyebrows. */
@@ -1669,6 +1712,7 @@ main.home-canvas:not(.home-view-split) .home-hero{--hero-padding:min(var(--space
 .project-card.image-card>.card-copy>.card-client{grid-column:1;grid-row:1;max-width:none;margin:0;font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-body);color:var(--eyebrow-ink);text-wrap:pretty;overflow-wrap:anywhere}
 .project-card.image-card>.card-copy>h3{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none}
 .project-card.image-card>.card-copy>.project-summary{grid-column:2;grid-row:2;min-width:0}
+body:not(.card-title-hidden) .project-card.image-card>.card-copy>h3+.project-summary{margin-top:var(--space-card-title-summary)}
 .project-card.image-card>.card-copy:not(:has(.card-client)){grid-template-columns:minmax(0,1fr)}
 .project-card.image-card>.card-copy:not(:has(.card-client))>h3,.project-card.image-card>.card-copy:not(:has(.card-client))>.project-summary{grid-column:1}
 @media(max-width:600px){.project-card.image-card>.card-copy>.card-client{font-size:var(--font-size-small);line-height:var(--line-height-body)}}
@@ -2256,13 +2300,21 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 .detail[data-card-orientation="portrait"] .detail-media-column>.visual{margin-inline:auto}
 .detail-layout>.description{grid-column:1;grid-row:1 / span 2}
 .detail-media-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;align-self:center}
-:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--font-size-body);line-height:1;cursor:pointer}
+:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--button-height);padding:0 var(--button-padding-x);border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--button-font-size);line-height:1;cursor:pointer}
+/* Button size: the step is resolved on the button itself so the type size follows its own subtree (reader text scale). */
+.detail-media-action{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
+:root[data-button-size="sm"] .detail-media-action{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}
+:root[data-button-size="lg"] .detail-media-action{--button-height:var(--button-height-lg);--button-padding-x:var(--button-padding-x-lg)}
+:root[data-button-size="xl"] .detail-media-action{--button-height:var(--button-height-xl);--button-padding-x:var(--button-padding-x-xl)}
 .detail-media-actions .detail-media-action{transition:background 180ms ease,color 180ms ease}
 .detail-media-action:focus-visible,.project-media-focus-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .detail-media-actions .detail-media-action svg,.project-media-focus-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.detail-media-actions [data-media-focus=fullscreen]{width:40px;padding:10px}
+.detail-media-actions [data-media-focus=fullscreen]{width:var(--button-height);padding:0}
 .detail.heading-beside-image>.detail-layout>.detail-media-column{grid-column:2;grid-row:1 / span 6}
 .project-media-focus{position:fixed;inset:0;z-index:120;isolation:isolate}
+/* The root is the scroller (html clips overflow-x, so body overflow never reaches the viewport): lock it, not just body. */
+:root.media-focus-open{overflow:hidden}
+.project-media-focus-scrim{position:absolute;inset:0;background:color-mix(in oklab,var(--page) var(--media-focus-scrim-tint),transparent);backdrop-filter:blur(var(--media-focus-scrim-blur));-webkit-backdrop-filter:blur(var(--media-focus-scrim-blur))}
 .project-media-focus-image,.project-media-focus-prototype{position:absolute;object-fit:contain;max-width:none;max-height:none;margin:0;border:0}
 .project-media-focus-image{will-change:transform}
 /* A prototype grows as a window of surface with the card's inner edge, a quick wash and a soft beam crossing it while the page
@@ -2385,11 +2437,14 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 .surface.detail[data-card-orientation="landscape"]:not(.text-only-detail){--image-max-width-landscape:100000px}
 
 /* Close in the top-menu layout: a glass circle that fades in at the bottom centre, level with the bottom dock (same offset as .dock's --dock-bottom), with the right-aligned menu fading out. */
-.project-media-focus-close.is-floating{--media-close-position:translateX(-50%);position:fixed;z-index:123;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:var(--media-close-position);display:grid;place-items:center;width:var(--media-close-size);height:var(--media-close-size);padding:0;border-radius:50%;color:var(--body-ink);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color var(--nav-hover-out-duration) ease,transform var(--glass-button-press-duration) var(--glass-button-press-ease);animation:media-close-in var(--header-swap-duration) var(--ease-settle) both}
+.project-media-focus-close.is-floating{--media-close-position:translateX(-50%);position:fixed;z-index:123;left:50%;bottom:max(var(--media-close-bottom),env(safe-area-inset-bottom));transform:var(--media-close-position);display:grid;place-items:center;width:var(--media-close-size);height:var(--media-close-size);padding:0;border-radius:50%;color:var(--body-ink);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color var(--nav-hover-out-duration) ease,transform var(--glass-button-press-duration) var(--glass-button-press-ease);animation:media-close-in var(--media-close-in-duration) var(--ease-overshoot) both}
 .project-media-focus-close.is-floating svg{width:var(--media-close-icon-size);height:var(--media-close-icon-size)}
-.project-media-focus-close.is-floating.is-leaving{animation:media-close-out 150ms ease both;pointer-events:none}
-@keyframes media-close-in{from{opacity:0}to{opacity:1}}
-@keyframes media-close-out{from{opacity:1}to{opacity:0}}
+.project-media-focus-close.is-floating.is-leaving{animation:media-close-out var(--media-close-out-duration) var(--ease-settle) both;pointer-events:none}
+@keyframes media-close-in{from{opacity:0;translate:0 var(--media-close-travel);scale:var(--media-close-enter-scale)}to{opacity:1;translate:0 0;scale:1}}
+@keyframes media-close-out{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:0 var(--media-close-travel);scale:var(--media-close-enter-scale)}}
+@keyframes media-close-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes media-close-fade-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.project-media-focus-close.is-floating{animation-name:media-close-fade-in;animation-timing-function:ease}.project-media-focus-close.is-floating.is-leaving{animation-name:media-close-fade-out}}
 :root[data-animation="off"] .project-media-focus-close.is-floating{animation:none}
 :root[data-nav-position="top"] #dock.is-media-focus{opacity:var(--dock-return-reveal,1)}
 /* Previous, Next and Go Back leave and return one after another, like the other header controls, while a prototype is open. */
@@ -2491,6 +2546,12 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
 .home-writing-row:is(:hover,:focus-visible){color:var(--ink)}
 @media(max-width:900px){.home-writing{grid-template-columns:1fr}.home-writing>h2,.home-writing-list{grid-column:1}}
 @media(max-width:600px){.content-table,.content-table tbody,.content-table tr,.content-table td{display:block}.content-table thead{display:none}.content-table td{padding:var(--space-2) 0;border-top:0}.content-table tr{padding:var(--space-3) 0;border-top:1px solid var(--dock-outline)}.content-table td:first-child{font-weight:var(--font-weight-heading)}}
+.article-section>.content-block-eyebrow{margin:0 0 var(--space-2);font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink);text-transform:uppercase}
+.article-section>.content-block-eyebrow+h2{margin-top:0}
+.article-section[data-block-type="quote"]>.home-testimonials{margin-top:0}
+.article-section[data-block-type="quote"] .home-testimonial blockquote p{quotes:"\201C" "\201D"}
+.article-section[data-block-type="quote"] .home-testimonial blockquote p::before{content:open-quote}
+.article-section[data-block-type="quote"] .home-testimonial blockquote p::after{content:close-quote}
 
 /* badge.css */
 /* Status badge: the tone supplies the functional status colour; the fill fades it out to the right like the reference. */
@@ -2564,14 +2625,19 @@ body:has(.hero-carousel-stage:not([hidden])){overflow-x:clip}
 .drag-cursor{
   --drag-cursor-size:100px;--drag-cursor-blur:8px;
   position:fixed;left:0;top:0;z-index:9999;width:var(--drag-cursor-size);height:var(--drag-cursor-size);margin:calc(var(--drag-cursor-size) / -2);
-  display:grid;place-items:center;border:1px solid var(--ink);border-radius:var(--radius-pill);
+  display:grid;place-items:center;border-radius:var(--radius-pill);
   background:color-mix(in oklch,var(--ink) 55%,transparent);color:var(--card-surface);box-shadow:0 12px 32px var(--nav-shadow);
   backdrop-filter:blur(var(--drag-cursor-blur));-webkit-backdrop-filter:blur(var(--drag-cursor-blur));
   font-size:14px;font-weight:var(--font-weight-label);pointer-events:none;
-  opacity:0;visibility:hidden;scale:.01;transition:opacity var(--duration-drag-cursor) var(--ease-gentle),scale var(--duration-drag-cursor) var(--ease-gentle),visibility var(--duration-drag-cursor) step-end
+  opacity:0;visibility:hidden;scale:.01;transition:opacity var(--duration-drag-cursor) var(--ease-gentle),scale var(--duration-drag-cursor) var(--ease-gentle),visibility var(--duration-drag-cursor) step-end,transform var(--glass-button-press-duration) var(--glass-button-press-ease)
 }
-.drag-cursor.is-visible{opacity:1;visibility:visible;scale:1;transition-timing-function:var(--ease-gentle),var(--ease-gentle),step-start}
+.drag-cursor.is-visible{opacity:1;visibility:visible;scale:1;transition-timing-function:var(--ease-gentle),var(--ease-gentle),step-start,var(--glass-button-press-ease)}
+/* Press uses transform, separate from the show/hide `scale`, so pressing never fights the entrance. */
+.drag-cursor.is-pressed{transform:scale(var(--glass-button-press-scale));transition-duration:var(--duration-drag-cursor),var(--duration-drag-cursor),var(--duration-drag-cursor),var(--glass-button-press-in-duration)}
+@media(prefers-reduced-motion:reduce){.drag-cursor.is-pressed{transform:none}}
+:root[data-animation="off"] .drag-cursor.is-pressed{transform:none}
 @media(hover:none){.drag-cursor{display:none}}
+body[data-detail-edge]{cursor:pointer}
 
 /* portfolio-assistant.css */
 #askToggle{width:40px;height:40px;display:grid;place-items:center;padding:0;color:var(--muted);border-radius:var(--radius-header-control);background:linear-gradient(145deg,rgba(var(--nav-glass-rgb),calc(var(--nav-glass-alpha) + .14)),rgba(var(--nav-glass-rgb),var(--nav-glass-alpha)));backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 1px 0 var(--nav-highlight),0 6px 22px var(--nav-shadow);border:1px solid var(--nav-rim)}
@@ -2671,7 +2737,7 @@ button.glass-surface:is(:hover,:focus-visible):not(:active),#dock .composer-sugg
 :root[data-nav-position="top"] #dock{left:auto;right:calc((100vw - min(100vw, var(--nav-shell-width))) / 2 + var(--nav-gutter));transform:none}
 :root[data-nav-position="top"] #dock>.assistant-launcher{left:auto;right:calc(100% + var(--nav-section-gap))}
 /* Plain navigation has no visible pill, so the last link's text (not its padding) meets the content edge. */
-:root[data-nav-position="top"] #dock.control-ghost:not(.is-composer){right:calc((100vw - min(100vw, var(--nav-shell-width))) / 2 + var(--nav-gutter) - var(--composer-control-inset) - min(calc(var(--nav-item-padding) + 5px), 16px))}
+:root[data-nav-position="top"] #dock.control-ghost:not(.is-composer){right:calc((100vw - min(100vw, var(--nav-shell-width))) / 2 + var(--nav-gutter) - var(--composer-control-inset) - var(--nav-item-padding-x, min(calc(var(--nav-item-padding) + 5px), 16px)))}
 @media(max-width:750px) and (pointer:coarse){:is(#dock,.assistant-inline-composer) .assistant-composer input{font-size:max(16px,var(--composer-font-size))}}
 
 .corner-controls{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:44;display:flex;align-items:center;gap:8px}.corner-controls[hidden]{display:none!important}
@@ -2890,16 +2956,31 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 #interactionFeedback{position:fixed;inset:auto 24px 24px auto;transform:none;z-index:150;max-width:min(320px,calc(100vw - 32px));padding:12px 16px;border-radius:16px;border:1px solid color-mix(in oklch,var(--ink) 7%,transparent);background:color-mix(in oklch,var(--page) 75%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 8px 32px #0000000a;font-size:var(--font-size-small);line-height:var(--line-height-label);color:var(--body-ink);pointer-events:none}
 #interactionFeedback[hidden]{display:none}
 @media(max-width:600px){#interactionFeedback{right:16px;bottom:calc(var(--nav-height) + var(--dock-bottom,20px) + 16px)}}
-/* Control size: nav items, footer and contact pills, rail and carousel arrows and glass buttons share one height.
+/* Control size: glass utility buttons outside the header, dock, footer and carousel arrows share one height.
    Phones keep the touch size from mobile.css. */
 @media(min-width:651px){
  :root[data-control-size="sm"]{--nav-icon-size:var(--control-size-sm)}
  :root[data-control-size="md"]{--nav-icon-size:var(--control-size-md)}
  :root[data-control-size="lg"]{--nav-icon-size:var(--control-size-lg)}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) #dock{--nav-height:calc(var(--nav-icon-size) + 2 * var(--control-glass-inset))}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.glass-utility-button,button.detail-media-action){min-height:var(--nav-icon-size);padding-block:0}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.spatial-gallery-controls button,.corner-controls #settingsToggle,header #settingsToggle,#askToggle){width:var(--nav-icon-size);height:var(--nav-icon-size)}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) .footer-links :is(a,button){height:var(--nav-icon-size);padding-block:0}
+ :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.glass-utility-button){min-height:var(--nav-icon-size);padding-block:0}
+}
+/* Button size: header, navigation, footer and carousel arrow controls follow the same sm–xl scale as the action pills, so they always match.
+   Scoped to those regions so the value outranks Control size by inheritance; phones keep the touch size. */
+@media(min-width:651px){
+ :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-md)}
+ :root[data-button-size="sm"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-sm)}
+ :root[data-button-size="lg"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-lg)}
+ :root[data-button-size="xl"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-xl)}
+ /* Nav items widen with their height (the pill padding scale), so a taller item stays a pill, not a circle. */
+ #dock{--nav-item-padding-x:var(--button-padding-x-md)}
+ :root[data-button-size="sm"] #dock{--nav-item-padding-x:var(--button-padding-x-sm)}
+ :root[data-button-size="lg"] #dock{--nav-item-padding-x:var(--button-padding-x-lg)}
+ :root[data-button-size="xl"] #dock{--nav-item-padding-x:var(--button-padding-x-xl)}
+ #dock nav a{padding-inline:var(--nav-item-padding-x)}
+ #dock{--nav-height:calc(var(--nav-icon-size) + 2 * var(--control-glass-inset))}
+ :is(.corner-controls #settingsToggle,header #settingsToggle,#askToggle){width:var(--nav-icon-size);height:var(--nav-icon-size);min-height:var(--nav-icon-size);padding-block:0}
+ .spatial-gallery-controls button{width:var(--nav-icon-size);height:var(--nav-icon-size);min-height:var(--nav-icon-size);padding-block:0}
+ :is(.site-footer[data-links="text"] .footer-links,.footer-links) :is(a,button){height:var(--nav-icon-size);min-height:var(--nav-icon-size);padding-block:0}
 }
 
 /* composer-controls.css */
@@ -3204,14 +3285,14 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-projects{display:grid}
 .hero-projects[hidden]{display:none}
 .exploded-view{position:relative}
-.exploded-view-stage{position:relative;height:100vh;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+.exploded-view-stage{position:relative;height:var(--exploded-stage-height);perspective:var(--exploded-perspective);perspective-origin:50% 40%}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
 .exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
 .exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
 .exploded-view-copy{display:grid;justify-items:start;gap:var(--space-2);color:var(--ink);text-decoration:none}
 .exploded-view-title{margin:0;font-size:var(--exploded-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading)}
 .exploded-view-summary{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
-.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none}
+.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;cursor:pointer}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
 .exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
@@ -3222,8 +3303,9 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .exploded-view-set[data-sliding] .exploded-layer-clip{transition:none}
 /* Blurred shadows are the costly paint: they fade out as a slide starts, then leave paint entirely (visibility) until the cards
    land. Measured: frame time p95 about 25 ms instead of 50 ms with them sliding. */
-.exploded-view-shadows{transition:opacity var(--duration-exploded-shadow-in) var(--ease-settle),visibility 0s}
-.exploded-view-set[data-sliding] .exploded-view-shadows{opacity:0;visibility:hidden;transition:opacity var(--duration-exploded-shadow-out) var(--ease-leave),visibility 0s var(--duration-exploded-shadow-out)}
+.exploded-view-shadows{transition:opacity var(--duration-exploded-shadow-in) var(--ease-settle),visibility}
+/* Visibility stays visible for a transition's whole length, so this hides it only once the fade is done. */
+.exploded-view-set[data-sliding] .exploded-view-shadows{opacity:0;visibility:hidden;transition:opacity var(--duration-exploded-shadow-out) var(--ease-leave),visibility var(--duration-exploded-shadow-out)}
 .exploded-layer-edge{position:absolute;inset:0;transform-style:preserve-3d}
 .exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge));opacity:var(--exploded-fade,1)}
 /* Shadows lie flat on the ground layer and are clipped to it, so nothing floats past its edge. */
@@ -3237,7 +3319,12 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 /* Scene picker (exploded-carousel.js), shown only while the setting is on. */
 .exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
 :root[data-exploded-carousel="on"] .exploded-carousel{display:flex}
-.exploded-carousel-option{padding:var(--exploded-carousel-option-pad);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--font-size-small);line-height:1;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+.exploded-carousel-option{display:inline-flex;align-items:center;min-height:var(--button-height);padding:0 var(--button-padding-x);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--button-font-size);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+/* Button size: the scene options follow the same steps as the action pills (project-media-focus.css). */
+.exploded-carousel-option{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
+:root[data-button-size="sm"] .exploded-carousel-option{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}
+:root[data-button-size="lg"] .exploded-carousel-option{--button-height:var(--button-height-lg);--button-padding-x:var(--button-padding-x-lg)}
+:root[data-button-size="xl"] .exploded-carousel-option{--button-height:var(--button-height-xl);--button-padding-x:var(--button-padding-x-xl)}
 .exploded-carousel-option[aria-pressed="true"]{background:var(--exploded-carousel-pressed);color:var(--ink)}
 .exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}
 /* Brief under the stage (hero-project-brief.js): copy always on the left, the glance panel always on the right, whatever
@@ -3246,17 +3333,24 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-project-copy{display:grid;justify-items:start;gap:var(--space-4);max-width:var(--hero-brief-copy-max)}
 .hero-project-label,.hero-project-headline,.hero-project-intro,.hero-project-tags{margin:0}
 /* Same heading role as the home hero h1 (size, weight, leading and tracking), so the two read as one family. */
-.hero-project-headline{font-size:var(--font-size-home-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
+.hero-project-headline{font-size:var(--hero-brief-headline-size);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
 .hero-project-intro{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .hero-project-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
 .hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
-.hero-project-glance{display:grid;gap:var(--space-4);padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
-.hero-project-glance-title{margin:0}
+.hero-project-glance{display:grid;padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
 .hero-project-glance dl{display:grid;margin:0}
+.hero-project-metric{display:grid;gap:var(--space-2);margin:0;padding-bottom:var(--space-4);border-bottom:1px solid var(--hero-brief-rule)}
+.hero-project-metric-value{font-size:var(--hero-brief-metric-size);font-weight:var(--hero-brief-metric-weight);line-height:var(--hero-brief-metric-leading);letter-spacing:var(--letter-spacing-heading);color:var(--ink)}
+.hero-project-metric-claim{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .hero-project-fact{display:grid;gap:var(--space-1);padding-block:var(--space-4)}
 .hero-project-fact+.hero-project-fact{border-top:1px solid var(--hero-brief-rule)}
+/* Every rule has the same space above and below it; the last fact ends on the panel inset alone, matching the top. */
+.hero-project-fact:last-child{padding-bottom:0}
+.hero-project-glance>dl:first-child>.hero-project-fact:first-child{padding-top:0}
 .hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
 @media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}
+/* A phone-width scene is width-bound and far shorter than the viewport, so a full-height stage leaves empty bands around it. */
+@media (max-width: 750px){.exploded-view-stage{height:var(--exploded-stage-height-narrow)}}
 
 /* bastion-card.css */
 /* Bastion's 3D payment card (bastion-card.js), only on Bastion's hero stage. The script writes the pose
@@ -3396,11 +3490,17 @@ main:not(.home-view-split) .homepage-layout:has(.home-product-carousel:not([hidd
 .selection-pill[data-shown="true"]{opacity:1}
 .selection-pill[data-instant="true"]{transition:none}
 :root #dock .has-selection-pill>.control-item:is(:hover,:focus-visible,.hover-trail,.active,[aria-pressed="true"]):not(:disabled){background:transparent;box-shadow:none}
+/* The pill marks the selection only. A hovered or focused item that is not selected gets a faint wash of the same fill on its
+   own layer, so the pill never leaves the selection; it moves only when the selection does. */
+:root #dock .has-selection-pill>.control-item{position:relative;isolation:isolate}
+:root #dock .has-selection-pill>.control-item::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--control-item-fill);opacity:0;pointer-events:none;transition:opacity var(--nav-hover-out-duration) ease-out}
+:root #dock .has-selection-pill>.control-item:focus-visible:not(:disabled,.active,[aria-pressed="true"])::before{opacity:var(--selection-hover-opacity);transition-duration:var(--nav-hover-in-duration)}
+@media(hover:hover) and (pointer:fine){:root #dock .has-selection-pill>.control-item:is(:hover,.hover-trail):not(:disabled,.active,[aria-pressed="true"])::before{opacity:var(--selection-hover-opacity);transition-duration:var(--nav-hover-in-duration)}}
 @media(prefers-reduced-motion:reduce){.selection-pill{transition:none}}
 :root[data-animation="off"] .selection-pill{transition:none}
 /* Reverse: the one primary action in a section. It paints its own ink surface over whichever control variant the group uses; :not(.assistant-back) matches the variant rules' weight so this later rule wins. */
-:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta]):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
-:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta]):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}
+:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
+:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}
 
 /* mobile.css */
 /* Keep editable text large enough to avoid Safari's automatic input zoom.

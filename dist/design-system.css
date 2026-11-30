@@ -137,6 +137,10 @@ header .discipline{--swap-in:1;--swap-out:3}
 .brand-name,.brand-role{display:block}
 .brand-name{transition:color var(--nav-hover-in-duration) ease-out}
 :root.brand-avatar-hidden header .brand{display:none}
+/* Hide navigation (dev setting): the menu dock goes, except as the chat composer, and the logo centres in the header. */
+:root.nav-hidden #dock:not(.is-composer){display:none}
+:root.nav-hidden header{justify-content:center}
+:root.brand-role-hidden header .brand-role{display:none}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 /* The role sits one step quieter than the name, on the same tone as eyebrows. */
@@ -302,6 +306,7 @@ main.home-canvas:not(.home-view-split) .home-hero{--hero-padding:min(var(--space
 .project-card.image-card>.card-copy>.card-client{grid-column:1;grid-row:1;max-width:none;margin:0;font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-body);color:var(--eyebrow-ink);text-wrap:pretty;overflow-wrap:anywhere}
 .project-card.image-card>.card-copy>h3{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none}
 .project-card.image-card>.card-copy>.project-summary{grid-column:2;grid-row:2;min-width:0}
+body:not(.card-title-hidden) .project-card.image-card>.card-copy>h3+.project-summary{margin-top:var(--space-card-title-summary)}
 .project-card.image-card>.card-copy:not(:has(.card-client)){grid-template-columns:minmax(0,1fr)}
 .project-card.image-card>.card-copy:not(:has(.card-client))>h3,.project-card.image-card>.card-copy:not(:has(.card-client))>.project-summary{grid-column:1}
 @media(max-width:600px){.project-card.image-card>.card-copy>.card-client{font-size:var(--font-size-small);line-height:var(--line-height-body)}}

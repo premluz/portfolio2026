@@ -2,7 +2,7 @@
   "id": "merlin",
   "slug": "merlin",
   "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-  "pageTitle": "From R&D to a live AI financial workspace.",
+  "pageTitle": "From R&D to a live AI financial workspace",
   "name": "AI financial intelligence workspace",
   "client": "Merlin",
   "summary": "R&D • AI assistant • Generative UI • Prototype in code",
@@ -17,8 +17,10 @@
   ],
   "glance": [
     {"label": "Role", "value": "Sole designer and builder"},
-    {"label": "Status", "value": "Live data, CSV portfolio import"},
-    {"label": "Built on", "value": "Component registry, 5 themes"}
+    {"label": "Features", "value": "Reasoning trail, generated screens, portfolio import, live data"}
+  ],
+  "outcomes": [
+    {"id": "themes", "metric": "0 → MVP", "claim": "Live market data, AI that builds the screen"}
   ],
   "shortCategory": "AI financial analysis",
   "homeCards": [

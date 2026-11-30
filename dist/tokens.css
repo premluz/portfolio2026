@@ -111,6 +111,8 @@
   --nav-hover-out-duration: 420ms;
   /* The selection pill glides between connected items and settles without overshoot. */
   --selection-pill-duration: 360ms;
+  /* Hover and focus on a connected item that is not selected: a faint share of the pill fill, so it never reads as selected. */
+  --selection-hover-opacity: .45;
   /* The header swaps its avatar and name for Go Back and Previous/Next one element after another: each moves
      --header-swap-shift over --header-swap-duration, starting --header-swap-step after the one before. */
   --header-swap-duration: 240ms;
@@ -123,6 +125,15 @@
   --control-size-sm: 32px;
   --control-size-md: 36px;
   --control-size-lg: 44px;
+  /* Button scale for action pills (hero project and project detail actions); Settings → Button size picks the step, md by default. */
+  --button-height-sm: 32px;
+  --button-height-md: 40px;
+  --button-height-lg: 48px;
+  --button-height-xl: 56px;
+  --button-padding-x-sm: 12px;
+  --button-padding-x-md: 16px;
+  --button-padding-x-lg: 22px;
+  --button-padding-x-xl: 28px;
   --nav-height: 48px;
   --nav-main-width: 252px;
   --nav-context-width: 120px;
@@ -142,6 +153,8 @@
   --ease-leave: cubic-bezier(.4,0,1,1);
   --ease-press: cubic-bezier(.2,.8,.2,1);
   --ease-standard: cubic-bezier(.4,0,.2,1);
+  /* easeOutBack: one small overshoot past the rest position, then settle. */
+  --ease-overshoot: cubic-bezier(.34,1.56,.64,1);
   /* Glass button: lit top/bottom rims, darker side rims and an inner glow instead of a drop shadow. */
   --glass-button-sheen: oklch(1 0 0 / .2);
   --glass-button-body-top: rgba(var(--card-surface-rgb), .88);
@@ -307,6 +320,8 @@
   --space-hero-heading-gap: var(--space-4);
   --space-text-media: var(--space-8);
   --space-card-copy: var(--space-4);
+  /* A card's title to its summary: the title's tight heading line leaves the summary almost touching it without this. */
+  --space-card-title-summary: var(--space-2);
   --space-paragraph: var(--space-5);
   --space-detail-columns: clamp(var(--space-8), 4vw, calc(var(--space-unit) * 20));
   --space-hero-top: clamp(calc(var(--space-unit) * 24), 17vh, calc(var(--space-unit) * 48));
@@ -353,6 +368,14 @@
   --radius-qr: 4px;
   /* The close control that stands in for the top menu while a prototype or reel is open. */
   --media-close-size: 96px;
+  --media-close-bottom: 8px;
+  /* Same recipe as the interaction guide's backdrop, so every full-screen layer dims the page alike. */
+  --media-focus-scrim-tint: 82%;
+  --media-focus-scrim-blur: 12px;
+  --media-close-travel: 50%;
+  --media-close-enter-scale: .9;
+  --media-close-in-duration: 360ms;
+  --media-close-out-duration: 200ms;
   --media-close-icon-size: 36px;
   --radius-visual-portrait: 29px;
   --radius-visual-flip: 26px;
@@ -440,6 +463,9 @@
   /* Exploded view (exploded-view.css): camera, the oversized title, slab edges and shadows. */
   --exploded-perspective: 2400px;
   --exploded-copy-top: calc(var(--header-height) + var(--space-4));
+  --exploded-stage-height: 100vh;
+  /* Phones: header, title and picker (the fixed part) plus the width-bound scene, which is about half the viewport width. */
+  --exploded-stage-height-narrow: calc(340px + 50vw);
   --exploded-title-size: clamp(56px, 13vw, 240px);
   --exploded-title-weight: 700;
   --exploded-title-tracking: -.045em;
@@ -461,7 +487,6 @@
      so dark mode follows without twins. */
   --exploded-carousel-bottom: var(--space-8);
   --exploded-carousel-pad: var(--space-1);
-  --exploded-carousel-option-pad: var(--space-2) var(--space-4);
   --exploded-carousel-pressed: color-mix(in oklab, var(--ink) 12%, transparent);
   /* Hero project brief (hero-project-brief.js): copy beside a quiet "Project at a glance" panel. Fill and rules
      come from --ink, so dark mode follows without twins. */
@@ -474,6 +499,11 @@
   --hero-brief-panel-fill: color-mix(in oklab, var(--ink) 4%, transparent);
   --hero-brief-rule: color-mix(in oklab, var(--ink) 10%, transparent);
   --hero-brief-panel-radius: var(--radius-visual);
+  /* The brief headline and lead metric share the testimonial quote's heading size. */
+  --hero-brief-headline-size: var(--heading-article-size);
+  --hero-brief-metric-size: var(--heading-article-size);
+  --hero-brief-metric-weight: var(--font-weight-heading);
+  --hero-brief-metric-leading: 1;
   /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
   --bastion-card-width: clamp(220px, 21vw, 330px);
   --bastion-card-width-narrow: 160px;
@@ -492,7 +522,7 @@
   --bastion-card-shadow-blur: 44px;
   --bastion-card-shadow-drop: 40px;
   --bastion-card-face: linear-gradient(150deg, oklch(.27 .006 60), oklch(.15 .004 60) 55%, oklch(.11 .003 60));
-  --bastion-card-edge: oklch(.09 .003 60);
+  --bastion-card-edge: var(--exploded-edge-dark);
   --bastion-card-rim: oklch(1 0 0 / .08);
   --bastion-card-ink: oklch(.93 .005 60);
   --bastion-card-muted: oklch(.7 .01 60);

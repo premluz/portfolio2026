@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {runSteps,confirmIdentity} from './exploded-capture-shared.mjs';
+import {runSteps,confirmIdentity,applyTheme,hideOverlays} from './exploded-capture-shared.mjs';
 
 const run=promisify(execFile);
 const CRF=27;
@@ -18,6 +18,24 @@ const TAIL_MS=400;
 // Mean SSIM between the clip and itself shifted by MOTION_SHIFT seconds. A clip that never changes scores 1.
 const MOTION_SSIM=.995,MOTION_SHIFT=1;
 const even=value=>Math.max(2,Math.floor(value/2)*2);
+// Recorded video has no pointer, so a clip with `cursor` draws one: a plain arrow, dark with a light rim so it reads on either
+// theme, its tip on the pointer. It appears with the first move and never takes events.
+const CURSOR_PATH='M1 1v16l4.5-4.3 2.8 6.3 2.6-1.1-2.7-6.2H14z',CURSOR_SIZE=20,CURSOR_FILL='black',CURSOR_RIM='white';
+async function drawCursor(context){
+ await context.addInitScript(([d,size,fill,rim])=>{
+  addEventListener('mousemove',event=>{
+   let cursor=document.getElementById('exploded-clip-cursor');
+   if(!cursor){
+    cursor=document.createElementNS('http://www.w3.org/2000/svg','svg');cursor.id='exploded-clip-cursor';
+    cursor.setAttribute('viewBox','0 0 20 20');cursor.setAttribute('width',size);cursor.setAttribute('height',size);
+    cursor.innerHTML=`<path d="${d}" fill="${fill}" stroke="${rim}" stroke-width="1.2" stroke-linejoin="round"/>`;
+    Object.assign(cursor.style,{position:'fixed',left:0,top:0,zIndex:2147483647,pointerEvents:'none'});
+    document.documentElement.append(cursor);
+   }
+   cursor.style.transform=`translate(${event.clientX}px,${event.clientY}px)`;
+  },{capture:true,passive:true});
+ },[CURSOR_PATH,CURSOR_SIZE,CURSOR_FILL,CURSOR_RIM]);
+}
 
 async function ffmpeg(args,what){
  try{return await run('ffmpeg',['-y','-hide_banner',...args],{maxBuffer:1<<24});}
@@ -34,15 +52,21 @@ async function assertMoves(file,id){
 // One recording per clip entry, then one cut per layer it names. `layers` holds this scheme's still geometry.
 export async function recordClips({browser,spec,origin,project,out,scheme,layers,suffix}){
  for(const clip of spec.clips||[]){
-  const size=spec.viewport;
+  // A clip may record a taller screen than the still (`viewport`, same width) so a panel running below the still's fold is
+  // whole in the recording; the panel boxes stay valid only because the app lays out by width alone.
+  const size=clip.viewport??spec.viewport;
+  if(size.width!==spec.viewport.width)throw new Error(`Clip on ${clip.route}: viewport width ${size.width} differs from the still's ${spec.viewport.width}`);
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'exploded-clip-'));
   try{
-   const context=await browser.newContext({viewport:spec.viewport,colorScheme:scheme,...spec.device,recordVideo:{dir,size}});
+   const context=await browser.newContext({viewport:size,colorScheme:scheme,...spec.device,recordVideo:{dir,size}});
+   await applyTheme(context,spec,scheme);if(clip.cursor)await drawCursor(context);
    const page=await context.newPage(),began=Date.now();let marked=null;
    const mark=()=>{marked=(Date.now()-began)/1000;};
    await page.goto(new URL(clip.route,origin).href,{waitUntil:'load'});
    await confirmIdentity(page,spec,origin,project);
-   await page.locator(clip.ready).first().waitFor();
+   // Settled like the still, so a flow starts on the finished layout (Vodafone's rows matched twice before it settled).
+   await page.locator(clip.ready).first().waitFor();await page.waitForTimeout(spec.settleMs);
+   await hideOverlays(page,spec,clip.route);
    await runSteps(page,clip.steps,{before:index=>{if(clip.from===index)mark();}});
    if(marked===null)throw new Error(`Clip on ${clip.route}: \`from\` ${clip.from} is not a step index of ${clip.steps?.length??0} steps`);
    const wait=marked*1000+clip.seconds*1000+TAIL_MS-(Date.now()-began);

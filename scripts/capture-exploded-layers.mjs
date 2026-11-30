@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
 import {CAPTURES} from './exploded-recipes.mjs';
 import {recordClips} from './exploded-clips.mjs';
-import {runSteps as runStepsOn,confirmIdentity} from './exploded-capture-shared.mjs';
+import {runSteps as runStepsOn,confirmIdentity,applyTheme,hideOverlays} from './exploded-capture-shared.mjs';
 
 const WEBP_QUALITY=.92;
 
@@ -46,10 +46,8 @@ async function captureScreen(screen,out,layers,suffix){
  await page.goto(new URL(screen.route,origin).href,{waitUntil:'load'});await page.reload({waitUntil:'load'});
  await confirmIdentity(page,spec,origin,project);
  await page.locator(screen.ready).first().waitFor();await runSteps(screen.steps);await page.waitForTimeout(spec.settleMs);
- for(const hidden of spec.hide){
-  const found=page.locator(hidden);if(!await found.count())throw new Error(`hide: nothing matches ${hidden} on ${screen.route}`);
-  await found.evaluateAll(nodes=>{for(const node of nodes)node.style.visibility='hidden';});
- }
+ // A screen may name its own overlays (Tracr's popover screen has no drawer backdrop to hide).
+ await hideOverlays(page,{hide:screen.hide??spec.hide},screen.route);
  for(const item of screen.lift){
   // An element screenshot scrolls a panel taller than the screen into view; measure every panel from the top.
   await page.evaluate(()=>scrollTo(0,0));
@@ -78,6 +76,7 @@ await fs.mkdir(out,{recursive:true});
 try{
  for(const scheme of spec.schemes||['light']){
   const context=await browser.newContext({viewport:spec.viewport,deviceScaleFactor:spec.scale,colorScheme:scheme,...spec.device});
+  await applyTheme(context,spec,scheme);
   page=await context.newPage();encoder=await context.newPage();byScheme[scheme]={};
   const suffix=scheme==='light'?'':'.'+scheme;
   for(const screen of spec.screens)await captureScreen(screen,out,byScheme[scheme],suffix);

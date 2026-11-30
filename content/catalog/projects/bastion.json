@@ -2,7 +2,7 @@
   "id": "bastion",
   "slug": "bastion",
   "title": "Mobile wallet with AI assistant and generative UI",
-  "pageTitle": "An assistant that is one gesture from every screen, not a chat tab.",
+  "pageTitle": "Designed and built digital wallet with AI assistant and generative UI.",
   "name": "Digital wallet with AI assistant",
   "client": "Bastion",
   "summary": "R&D • Design • Build",
@@ -17,8 +17,10 @@
   ],
   "glance": [
     {"label": "Role", "value": "Sole designer and builder"},
-    {"label": "Platforms", "value": "Web, PWA and iOS from one codebase"},
-    {"label": "Themes", "value": "Dark and light from one component system"}
+    {"label": "Features", "value": "Voice assistant, screens that build themselves, confirm transfers and trades inside the chat"}
+  ],
+  "outcomes": [
+    {"id": "platforms", "metric": "AI-first wallet", "claim": "Workign prototype"}
   ],
   "shortCategory": "AI wallet",
   "homeCards": [
@@ -37,7 +39,7 @@
   ],
   "intro": "I designed and built a mobile wallet where text and voice share one thread and sensitive actions get trust-aware confirmation.",
   "context": "Mobile prototype of a simulated crypto wallet combining holdings, markets and an AI assistant that can guide and perform financial tasks.",
-  "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product people expect from a financial app.",
+  "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product peWle expect from a financial app.",
   "role": "Sole designer and builder. Defined the interaction model, visual language, motion and implementation across web, PWA and iOS from one codebase.",
   "keyWork": "Unified text and voice in one persistent interaction model, designed confirmation and ambiguity-handling flows for sensitive actions, and built the UI from reusable recipes and tokens across dark and light themes.",
   "impact": "Assistant one gesture from every screen • Text + voice in one thread • Trust-aware financial flows • Dark + light themes from one component system",

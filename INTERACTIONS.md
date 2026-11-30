@@ -164,3 +164,7 @@ voice remain available. Recognition and comfort still need real-device testing.
 - Apple: https://developer.apple.com/videos/play/wwdc2023/10073/
 - Microsoft: https://learn.microsoft.com/en-us/windows/mixed-reality/design/point-and-commit
 - Jog scrolling: https://developer.apple.com/design/human-interface-guidelines/scroll-views
+
+## Labelled pointer cursor
+
+One trailing circle (`FollowCursor` in `drag-cursor.js`) is shared by every surface that names what the pointer will do. It only shows on devices with real hover and has no outline. Carousels show **Drag**. On project pages, with Project details → Edge cursor on (`prem-detail-edge-cursor`, off by default, exported), `detail-edge-cursor.js` adds page turns: the left 12% of the screen shows **Previous**, the right 12% shows **Next**, and the top 25% of the screen, full width (it wins over both side bands), shows **Back**. A click there sends the same `project.previous`, `project.next` and `navigation.back` commands as the dock. Links, buttons, form fields, media, carousels, the dock, settings and dialogs keep their own clicks. Ending a text selection never turns the page, and nothing happens during a transition or while full screen is open.

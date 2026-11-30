@@ -41,6 +41,15 @@ header .theme-toggle{margin-left:auto;padding:10px 16px;border-radius:18px;backg
 #settings{background:var(--panel);color:var(--ink);border-color:#ffffff29}#settings label,#settings p{color:var(--muted)}#replay{background:var(--chrome);color:var(--ink)}.setting-section{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;margin:22px 0 14px;color:var(--muted)}.theme-choices{display:flex;padding:4px;border-radius:16px;background:var(--chrome);gap:4px}.theme-choices button{width:50%;padding:10px;border-radius:12px;background:none;color:var(--muted)}.theme-choices button.active{background:rgba(var(--glass-rgb),.8);color:var(--ink)}
 .content-set-status{margin:var(--space-1) 0 0;color:var(--muted);font-size:var(--font-size-caption);line-height:var(--line-height-label)}
 .content-set-status:empty{display:none}
+.portfolio-project-list{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
+.portfolio-project-list li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);font-size:var(--font-size-small)}
+#settings .portfolio-project-list label{flex:1;margin:0}
+.portfolio-project-list li[data-dragging]{opacity:.6}
+.portfolio-project-handle{flex:none;padding:var(--space-1);border:0;background:transparent;color:var(--muted);font:inherit;line-height:1;cursor:grab;touch-action:none}
+.portfolio-project-handle::before{content:"⠿"}
+.portfolio-project-handle:focus-visible{outline:2px solid currentColor}
+li[data-dragging] .portfolio-project-handle{cursor:grabbing}
+.portfolio-project-list small{color:var(--muted);font-size:var(--font-size-caption)}
 .room-upload{border:1px dashed #938aab88;border-radius:18px;padding:8px;margin-top:18px}.room-upload #chooseRoom{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;width:100%;padding:18px 8px;font-size:14px;color:var(--ink)}.room-upload small{font-size:var(--font-size-note);color:var(--muted)}#roomName{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#removeRoom{background:var(--chrome);padding:9px;border-radius:11px;width:100%;font-size:12px;color:var(--ink)}#roomStatus:empty{display:none}
 .room-drop-overlay{position:fixed;inset:18px;z-index:90;border:2px dashed #c1a3ff;border-radius:30px;background:#171322a6;pointer-events:none;align-items:center;justify-content:center;color:white;font-size:30px}.room-drop-overlay:not([hidden]){display:flex}.room-drop-overlay span{padding:22px 30px;background:#ffffff14;border-radius:24px}
 @media(max-width:600px){header{gap:12px}.discipline{display:none}.room-drop-overlay{font-size:22px}.has-room .intro h1{font-size:28px}}

@@ -4,14 +4,14 @@
 .hero-projects{display:grid}
 .hero-projects[hidden]{display:none}
 .exploded-view{position:relative}
-.exploded-view-stage{position:relative;height:100vh;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+.exploded-view-stage{position:relative;height:var(--exploded-stage-height);perspective:var(--exploded-perspective);perspective-origin:50% 40%}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
 .exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
 .exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
 .exploded-view-copy{display:grid;justify-items:start;gap:var(--space-2);color:var(--ink);text-decoration:none}
 .exploded-view-title{margin:0;font-size:var(--exploded-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading)}
 .exploded-view-summary{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
-.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none}
+.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;cursor:pointer}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
 .exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
@@ -22,8 +22,9 @@
 .exploded-view-set[data-sliding] .exploded-layer-clip{transition:none}
 /* Blurred shadows are the costly paint: they fade out as a slide starts, then leave paint entirely (visibility) until the cards
    land. Measured: frame time p95 about 25 ms instead of 50 ms with them sliding. */
-.exploded-view-shadows{transition:opacity var(--duration-exploded-shadow-in) var(--ease-settle),visibility 0s}
-.exploded-view-set[data-sliding] .exploded-view-shadows{opacity:0;visibility:hidden;transition:opacity var(--duration-exploded-shadow-out) var(--ease-leave),visibility 0s var(--duration-exploded-shadow-out)}
+.exploded-view-shadows{transition:opacity var(--duration-exploded-shadow-in) var(--ease-settle),visibility}
+/* Visibility stays visible for a transition's whole length, so this hides it only once the fade is done. */
+.exploded-view-set[data-sliding] .exploded-view-shadows{opacity:0;visibility:hidden;transition:opacity var(--duration-exploded-shadow-out) var(--ease-leave),visibility var(--duration-exploded-shadow-out)}
 .exploded-layer-edge{position:absolute;inset:0;transform-style:preserve-3d}
 .exploded-layer-edge>i{position:absolute;transform-origin:0 0;backface-visibility:hidden;background:color-mix(in oklab,var(--exploded-edge-lit) calc(var(--exploded-shade) * 100%),var(--exploded-edge));opacity:var(--exploded-fade,1)}
 /* Shadows lie flat on the ground layer and are clipped to it, so nothing floats past its edge. */
@@ -37,7 +38,12 @@
 /* Scene picker (exploded-carousel.js), shown only while the setting is on. */
 .exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
 :root[data-exploded-carousel="on"] .exploded-carousel{display:flex}
-.exploded-carousel-option{padding:var(--exploded-carousel-option-pad);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--font-size-small);line-height:1;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+.exploded-carousel-option{display:inline-flex;align-items:center;min-height:var(--button-height);padding:0 var(--button-padding-x);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--button-font-size);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+/* Button size: the scene options follow the same steps as the action pills (project-media-focus.css). */
+.exploded-carousel-option{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
+:root[data-button-size="sm"] .exploded-carousel-option{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}
+:root[data-button-size="lg"] .exploded-carousel-option{--button-height:var(--button-height-lg);--button-padding-x:var(--button-padding-x-lg)}
+:root[data-button-size="xl"] .exploded-carousel-option{--button-height:var(--button-height-xl);--button-padding-x:var(--button-padding-x-xl)}
 .exploded-carousel-option[aria-pressed="true"]{background:var(--exploded-carousel-pressed);color:var(--ink)}
 .exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}
 /* Brief under the stage (hero-project-brief.js): copy always on the left, the glance panel always on the right, whatever
@@ -46,14 +52,21 @@
 .hero-project-copy{display:grid;justify-items:start;gap:var(--space-4);max-width:var(--hero-brief-copy-max)}
 .hero-project-label,.hero-project-headline,.hero-project-intro,.hero-project-tags{margin:0}
 /* Same heading role as the home hero h1 (size, weight, leading and tracking), so the two read as one family. */
-.hero-project-headline{font-size:var(--font-size-home-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
+.hero-project-headline{font-size:var(--hero-brief-headline-size);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
 .hero-project-intro{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .hero-project-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
 .hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
-.hero-project-glance{display:grid;gap:var(--space-4);padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
-.hero-project-glance-title{margin:0}
+.hero-project-glance{display:grid;padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
 .hero-project-glance dl{display:grid;margin:0}
+.hero-project-metric{display:grid;gap:var(--space-2);margin:0;padding-bottom:var(--space-4);border-bottom:1px solid var(--hero-brief-rule)}
+.hero-project-metric-value{font-size:var(--hero-brief-metric-size);font-weight:var(--hero-brief-metric-weight);line-height:var(--hero-brief-metric-leading);letter-spacing:var(--letter-spacing-heading);color:var(--ink)}
+.hero-project-metric-claim{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .hero-project-fact{display:grid;gap:var(--space-1);padding-block:var(--space-4)}
 .hero-project-fact+.hero-project-fact{border-top:1px solid var(--hero-brief-rule)}
+/* Every rule has the same space above and below it; the last fact ends on the panel inset alone, matching the top. */
+.hero-project-fact:last-child{padding-bottom:0}
+.hero-project-glance>dl:first-child>.hero-project-fact:first-child{padding-top:0}
 .hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
 @media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}
+/* A phone-width scene is width-bound and far shorter than the viewport, so a full-height stage leaves empty bands around it. */
+@media (max-width: 750px){.exploded-view-stage{height:var(--exploded-stage-height-narrow)}}

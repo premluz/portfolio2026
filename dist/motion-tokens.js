@@ -9,7 +9,9 @@ export const EASE=Object.freeze({
  // Press: direct manipulation feedback, quick in and springy out.
  press:'cubic-bezier(.2,.8,.2,1)',
  // Standard: something already on screen changing in place (a preview showing or hiding).
- standard:'cubic-bezier(.4,0,.2,1)'
+ standard:'cubic-bezier(.4,0,.2,1)',
+ // Overshoot (easeOutBack): a small control arriving with one slight bounce past rest, e.g. the full-screen close.
+ overshoot:'cubic-bezier(.34,1.56,.64,1)'
 });
 export const DURATION=Object.freeze({
  // Exits are always shorter than entrances: the user has already decided to go.

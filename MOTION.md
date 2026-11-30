@@ -64,6 +64,7 @@ checks the two agree and that stylesheets use roles, not literal curves.
 | `leave` | `cubic-bezier(.4,0,1,1)` | Exits only. Never for arrivals. |
 | `press` | `cubic-bezier(.2,.8,.2,1)` | Direct manipulation: button press and release, the pointer-tracking hover pill. |
 | `standard` | `cubic-bezier(.4,0,.2,1)` | Something already on screen changing in place (a preview showing or hiding, About page details). |
+| `overshoot` | `cubic-bezier(.34,1.56,.64,1)` | A small control arriving with one slight bounce past rest (the full-screen close rising in). Never on large surfaces or exits. |
 
 In stylesheets use `var(--ease-settle)` and so on. The About illustrations keep
 one deliberate overshoot curve; nothing else uses a literal.

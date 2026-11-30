@@ -41,18 +41,34 @@ export const explodedScenes=Object.freeze({
    {id:'stories',depth:310,thickness:14,x:-280,y:740,appears:true,edge:'dark'}
   ]
  },
- // The analytics screen with its KPI row lifting card by card, and the home page's Total SIMs card alongside.
+ // Vodafone's two carousel scenes (heroProjectCarousels), both following the site theme. Landscape 1760×990 like Merlin, so the
+ // same fit; the lower panels run past the base's edge and stick out below it. Operations and the map play hover loops (clips) and lift
+ // highest; the other cards stay near the surface, as in Merlin.
  'vodafone-iot':{
-  id:'vodafone-iot',documentId:'vodafone-iot',capture:'vodafone-iot',
+  id:'vodafone-iot',documentId:'vodafone-iot',capture:'vodafone-iot',label:'Home',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
   pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
   layers:[
-   {id:'base',thickness:40,radius:22,edge:'dark'},
-   {id:'footprint',depth:60},
-   {id:'active',depth:110,shift:[0,-12]},
-   {id:'usage',depth:150,shift:[8,-18]},
-   {id:'sessions',depth:190,shift:[16,-24]},
-   {id:'anomalies',depth:230,shift:[24,-30]},
-   {id:'total-sims',depth:290,thickness:14,x:-250,y:440,appears:true}
+   {id:'base',thickness:40,radius:22},
+   {id:'total-sims',depth:24},
+   {id:'health',depth:40},
+   {id:'attention',depth:64,shift:[10,-6]},
+   {id:'usage',depth:32},
+   {id:'operations',depth:120,thickness:14,shift:[30,6]}
+  ]
+ },
+ 'vodafone-iot-analytics':{
+  id:'vodafone-iot-analytics',documentId:'vodafone-iot',capture:'vodafone-iot-analytics',label:'Analytics',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
+  layers:[
+   {id:'base',thickness:40,radius:22},
+   {id:'footprint',depth:120,thickness:14,shift:[30,6]},
+   {id:'health',depth:56},
+   {id:'active',depth:24},
+   {id:'usage',depth:36},
+   {id:'sessions',depth:50},
+   {id:'anomalies',depth:68,shift:[10,-6]}
   ]
  },
  // A phone: the home screen as the device, the assistant's finished $50 transfer to Daniel floating beside it, and
@@ -63,10 +79,10 @@ export const explodedScenes=Object.freeze({
   pose:{to:{rx:16,ry:-24,rz:6,y:.04}},
   layers:[
    {id:'base',thickness:34,radius:56,edge:'dark'},
-   {id:'mortgage',depth:50},
-   {id:'money',depth:90,shift:[-10,-6]},
-   {id:'investments',depth:130,shift:[10,-6]},
-   {id:'transfer',depth:220,thickness:12,x:-360,y:400,appears:true}
+   {id:'mortgage',depth:50,edge:'dark'},
+   {id:'money',depth:90,shift:[-10,-6],edge:'dark'},
+   {id:'investments',depth:130,shift:[10,-6],edge:'dark'},
+   {id:'transfer',depth:220,thickness:12,x:-360,y:400,appears:true,edge:'dark'}
   ]
  },
  // Tracr's inventory table taken apart: the frame (sidebar, header, tabs, toolbar, column header, footer) lifts a little,
@@ -78,7 +94,10 @@ export const explodedScenes=Object.freeze({
   layers:[
    {id:'base',thickness:40,radius:22,edge:'dark'},
    // The Transfer drawer lifts as one rounded object, like Merlin's Ask pane (its own edge is square).
-   {id:'drawer',depth:150,thickness:16,radius:12,shift:[60,0],edge:'dark'}
+   {id:'drawer',depth:150,thickness:16,radius:12,shift:[60,0],edge:'dark'},
+   // The failed lab-eligibility hover popover opens where the drawer sits, so it floats in front of it, drifting back
+   // toward the table it belongs to. It had no hole in the base, so it fades in as it lifts.
+   {id:'lab',depth:280,thickness:10,shift:[-140,0],appears:true,edge:'dark'}
   ]
  }
 });
@@ -86,4 +105,4 @@ export const explodedScenes=Object.freeze({
 export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
-export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-asset'])});
+export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics'])});

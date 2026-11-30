@@ -6,17 +6,24 @@
   "summary": "Feedback from collaborators at PlayStation, Tracr, Vodafone and Gala.",
   "revision": 1,
   "blocks": [
+     {
+      "id": "quote-santi",
+      "type": "quote",
+      "text": "He ramped up incredibly quickly. He’s a calm, collaborative partner who brings strong product judgment and is great at turning ambiguous problems into clear direction for the team.",
+      "attribution": "Santiago Jaramillo",
+      "label": "Head of Product at Gala"
+    },
     {
       "id": "quote-gabriele",
       "type": "quote",
-      "text": "Especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance.",
+      "text": "Especially good at tackling complex, trust-sensitive problems with very little steer. A real talent for bringing clarity to ambiguous, fast-moving environments.",
       "attribution": "Paul Wilsher",
       "label": "Product Manager at Gala"
     },
     {
       "id": "quote-matt",
       "type": "quote",
-      "text": "Exceptional technical depth. He played a key role in creating and scaling the design system at Tracr.",
+      "text": "He played a key role in creating and scaling the design system at Tracr. He’s someone you can rely on to solve complex problems thoughtfully and systematically.",
       "attribution": "Matt Bindoff",
       "label": "Lead Engineer at Tracr"
     }, 

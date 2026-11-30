@@ -88,7 +88,7 @@
         "FRAMEWORK.md",
         "MEDIA_ASSETS.md"
       ],
-      "hash": "e8d45660b9a6fe10dc23e44538559aaaa277b719",
+      "hash": "fd2297105b0cbdf6c3c4859ecc809997bfd6d454",
       "items": []
     },
     {
@@ -138,7 +138,7 @@
         "FRAMEWORK.md",
         "MOTION.md"
       ],
-      "hash": "69da9b62eb67d4c59de32fd7f5d2cc506c520bf3",
+      "hash": "7f9781d00607439f8afc80cd2bbd0328a48c3fa2",
       "items": []
     },
     {
@@ -196,7 +196,7 @@
         "area/motion"
       ],
       "related": [],
-      "hash": "5a2b77ee33066737480529f421242e3a3ceb6cbe",
+      "hash": "2057855f782336e9e8d62a0951620143889e7648",
       "items": []
     },
     {
@@ -234,7 +234,7 @@
         "FRAMEWORK.md",
         "DESIGN_SYSTEM.md"
       ],
-      "hash": "192e7b5326f3d1567867e5469d6a13b9d69daada",
+      "hash": "13c6a5d79aac37c7c6562e067670597341545514",
       "items": []
     },
     {
@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "89b56336f25a949e79560521390d8bbfd76790f7",
+      "hash": "050f52f722cbbcdc6891d3661d183c3a75d5ddb9",
       "items": []
     },
     {
@@ -273,7 +273,7 @@
         "PROGRESS.md",
         "HANDOFF.md"
       ],
-      "hash": "7e820c536432affa07df38cb6ace8e54f87f41d1",
+      "hash": "f3c7fdff6611ca7f52a4af3bc17893f9af8be8a0",
       "items": [
         {
           "id": "Q-001",
@@ -333,7 +333,7 @@
         "PROJECT_STATE.md",
         "PROGRESS.md"
       ],
-      "hash": "5bd16b56f096d7cec5defde5d396d1347df3a8c1",
+      "hash": "0d6adf386b848d26a61f9ab0fad07f9a6176b22f",
       "items": [
         {
           "id": "TASK-073",
@@ -341,6 +341,25 @@
           "status": "in-progress",
           "tags": [
             "area/design-system"
+          ]
+        },
+        {
+          "id": "TASK-076",
+          "title": "Button size drives header, navigation and footer",
+          "status": "done",
+          "tags": [
+            "area/design-system",
+            "kind/feature"
+          ]
+        },
+        {
+          "id": "TASK-075",
+          "title": "Vodafone hero: Home and Analytics scenes with hover clips, light and dark",
+          "status": "done",
+          "tags": [
+            "area/home",
+            "area/motion",
+            "area/images"
           ]
         },
         {
@@ -1075,7 +1094,7 @@
         "PROGRESS.md",
         "MOTION.md"
       ],
-      "hash": "f5afa3ad5cef95838ab13442156539252d6fd7b5",
+      "hash": "c766aa614ab30275aa1f78b549370abdfaa717ae",
       "items": []
     },
     {

@@ -26,7 +26,7 @@ export function homeMarkup(documents,layout,{heroContent='timeline'}={}){
  const projects=documents.filter(doc=>!doc.body&&!doc.listOnly);
  const slot=(doc,index)=>`<div class="card-slot" data-slot="${doc.id}"><div class="card-placement">${card(doc,index,layout)}</div></div>`;
  const gallery=content.get('home')?.blocks.find(block=>block.id==='home-projects');
- return `<div class="homepage-layout">${homeHero({heroContent})}${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects"></div>${homeProductText(documents)}<div class="home-product-carousel" data-home-product-gallery hidden>${gallery?contentBlocks([gallery],2):''}</div>${filmstripMarkup(projects)}<div class="home-work">
+ return `<div class="homepage-layout">${homeHero({heroContent})}${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects" hidden></div>${homeProductText(documents)}<div class="home-product-carousel" data-home-product-gallery hidden>${gallery?contentBlocks([gallery],2):''}</div>${filmstripMarkup(projects)}<div class="home-work">
  <h2 class="sr">Selected work & explorations</h2>
  <div class="gallery-grid" data-gallery>${projects.map((doc,index)=>slot(doc,index)).join('')}</div>
  <div class="grid info-grid" data-information hidden></div>
@@ -41,8 +41,8 @@ export const HOME_LAYOUTS=Object.freeze(['masonry','regular','alternating']);
 export const readHomeLayout=value=>HOME_LAYOUTS.includes(value)?value:'masonry';
 export function alternatingSpan(index,count){return index%3===0||index===count-1&&index%3===1?'full':'half';}
 export class HomeLayout {
- constructor(root,documents,{mode='current',layout='masonry',columns=2,oneColumnPosition='top',multiColumnPosition='top',showCopyOnHover=false,productDisplay='cards',heroContent='timeline',timelineMode='cursor',heroCarousel=false,featuredLarger=true,reduced=()=>false,onMotion=()=>{}}={}){
-  this.root=root;this.heroContent=normalizeHeroContent(heroContent);this.timelineMode=timelineMode;this.documents=documents;this.reduced=reduced;this.onMotion=onMotion;
+ constructor(root,documents,{mode='current',layout='masonry',columns=2,oneColumnPosition='top',multiColumnPosition='top',showCopyOnHover=false,productDisplay='cards',heroContent='timeline',timelineMode='cursor',heroCarousel=false,featuredLarger=true,reduced=()=>false,onMotion=()=>{},arrange=documents=>documents,heroProjects=()=>[]}={}){
+  this.root=root;this.heroProjectIds=heroProjects;this.heroContent=normalizeHeroContent(heroContent);this.timelineMode=timelineMode;this.documents=documents;this.reduced=reduced;this.onMotion=onMotion;this.arrange=arrange;
   this.gallery=root.querySelector('[data-gallery]');this.information=root.querySelector('[data-information]');
   this.slots=new Map([...root.querySelectorAll('[data-slot]')].map(slot=>[slot.dataset.slot,slot]));
   this.heroCarousel=!!heroCarousel;this.carousel=new HeroCarousel(root,{reduced});
@@ -62,12 +62,15 @@ export class HomeLayout {
  setProductDisplay(value){this.textListHover?.hide();this.productDisplay=['carousel','text'].includes(value)?value:'cards';const page=this.root.querySelector('.homepage-layout');if(page)page.dataset.productDisplay=this.productDisplay;const carousel=this.root.querySelector('[data-home-product-gallery]');if(carousel)carousel.hidden=this.productDisplay!=='carousel';const text=this.root.querySelector('[data-home-product-text]');if(text)text.hidden=this.productDisplay!=='text';const work=this.root.querySelector('.home-work');if(work)work.hidden=this.productDisplay!=='cards';}
  apply({mode=this.mode,layout=this.layout,columns=this.columns,oneColumnPosition=this.oneColumnPosition,multiColumnPosition=this.multiColumnPosition,showCopyOnHover=this.showCopyOnHover}={}){
   this.carousel.setEnabled(false);
+  // `arrange` gives the shown documents in grid order; a left-out project's slot leaves the DOM, so placement,
+  // composition and the flip focus all skip it.
+  this.arranged=this.arrange(this.documents);const shown=new Set(this.arranged.map(doc=>doc.id));
   this.pause();this.mode=this.productDisplay!=='cards'?'current':['flip','flat'].includes(mode)?mode:'current';this.layout=readHomeLayout(layout);this.columns=clamp(Number(columns)||2,1,4);
   this.oneColumnPosition=['top','bottom','left','right','alternating'].includes(oneColumnPosition)?oneColumnPosition:'top';
   this.multiColumnPosition=['top','bottom'].includes(multiColumnPosition)?multiColumnPosition:'top';this.showCopyOnHover=!!showCopyOnHover;
   this.root.classList.toggle('home-view-split',this.mode!=='current');this.root.classList.toggle('home-view-flip',this.mode==='flip');this.root.classList.toggle('home-view-flat',this.mode==='flat');this.gallery.style.setProperty('--gallery-columns',this.columns);
   this.gallery.dataset.layout=this.layout==='masonry'?'masonry':'regular';this.gallery.dataset.arrangement=this.layout;this.syncCardComposition();
-  for(const doc of this.documents){const slot=this.slots.get(doc.id),carrier=slot.firstElementChild,element=slot.querySelector('[data-card]');
+  for(const doc of [...this.arranged,...this.documents.filter(doc=>!shown.has(doc.id))]){const slot=this.slots.get(doc.id),carrier=slot.firstElementChild,element=slot.querySelector('[data-card]');if(!shown.has(doc.id)){slot.remove();continue;}
    element.dataset.cardLayout=this.gallery.dataset.layout;element.dataset.cardOrientation=doc.cardAspect||'landscape';element.dataset.cardPresentation=this.mode==='flip'?'flip':'current';
    slot.style.gridRow='';slot.style.gridColumn='';slot.style.removeProperty('--masonry-card-height');carrier.style.transform='';carrier.style.opacity='';carrier.style.zIndex='';
    (this.mode!=='current'||!doc.body?this.gallery:this.information).append(slot);
@@ -81,7 +84,7 @@ export class HomeLayout {
   if(!this.gallery)return;
   // The featured stage owns the whole row, so it forces one column over both the column count and alternating rows.
   const alternating=this.mode==='current'&&this.layout==='alternating'&&!this.featureStage,multi=alternating||this.mode==='current'&&this.columns>1&&!this.featureStage;this.gallery.dataset.copyLayout=multi?'multiple':'single';
-  const projects=this.documents.filter(doc=>!doc.body&&this.slots.get(doc.id)?.querySelector('[data-card]'));let wideIndex=0;
+  const projects=(this.arranged||this.documents).filter(doc=>!doc.body&&this.slots.get(doc.id)?.querySelector('[data-card]'));let wideIndex=0;
   projects.forEach((doc,index)=>{const slot=this.slots.get(doc.id),element=slot.querySelector('[data-card]'),span=alternating?alternatingSpan(index,projects.length):null,wide=!multi||span==='full';
    // The wide row is a larger, left-aligned image with its description underneath.
    const oneColumn=alternating?'bottom':this.oneColumnPosition==='alternating'?(wideIndex%2?'right':'left'):this.oneColumnPosition;if(wide)wideIndex++;
@@ -90,10 +93,11 @@ export class HomeLayout {
    element.dataset.cardCopyPosition=staged?'left':wide?oneColumn:this.multiColumnPosition;element.dataset.copyHover=String(!wide&&this.showCopyOnHover);
   });
  }
- // Hero projects start off (ADR-005), so their code, scenes and images load only once the section is shown.
+ // Hero projects start off (ADR-005): their code, scenes and images load only once a project is set to Exploded hero.
  syncHeroProjects(){
-  const node=this.root.querySelector('[data-home-section="hero-projects"]');if(!node||node.hidden||this.heroProjectsLoading)return;
-  this.heroProjectsLoading=import('./hero-projects.js').then(module=>{if(this.dead)return;this.heroProjects=module.mountHeroProjects(node,{reduced:this.reduced});this.schedule();});
+  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.join(' ');if(!node||key===this.heroProjectsKey)return;
+  this.heroProjectsKey=key;this.heroProjects?.destroy();this.heroProjects=null;node.hidden=!ids.length;if(!ids.length)return;
+  this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced});this.schedule();return module;});
  }
  setCopyHover(enabled){this.showCopyOnHover=!!enabled;this.syncCardComposition();}
  flush(immediate=false,dt=1){
@@ -108,7 +112,8 @@ export class HomeLayout {
   this.gallery.dataset.columns=1;
   const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'))||112;
   const focus=header+(innerHeight-header)*.5;
-  const reads=[...this.slots].map(([id,slot])=>{const rect=slot.getBoundingClientRect();return {id,slot,offset:(rect.top+rect.height/2-focus)/Math.max(1,rect.height)};});
+  const shown=new Set((this.arranged||this.documents).map(doc=>doc.id));
+  const reads=[...this.slots].filter(([id])=>shown.has(id)).map(([id,slot])=>{const rect=slot.getBoundingClientRect();return {id,slot,offset:(rect.top+rect.height/2-focus)/Math.max(1,rect.height)};});
   const best=reads.reduce((a,b)=>Math.abs(a.offset)<Math.abs(b.offset)?a:b),previous=reads.find(item=>item.id===this.activeId);
   const oldActive=this.activeId;if(!previous||Math.abs(previous.offset)-Math.abs(best.offset)>.12)this.activeId=best.id;
   for(const {id,slot} of reads)slot.querySelector('[data-card]').dataset.videoSpotlight=String(id===this.activeId);

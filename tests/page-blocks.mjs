@@ -47,8 +47,11 @@ assert.throws(()=>contentModel.assert(withBlocks({id:'empty',type:'section',titl
 const project=structuredClone(store.getCard('playstation')),withBody={...project,bodyBlocks:blocks.slice(0,2)};
 const page=cardDetail(withBody);
 assert(page.indexOf('</dl></div></div><div class="page-blocks">')>0&&page.indexOf('Key work')>page.indexOf('detail-fact'),'The block list follows the facts');
-assert(!cardDetail({...project,bodyBlocks:[]}).includes('page-blocks'),'A project with no extra blocks gets no empty list');
+assert(!cardDetail({...project,challenge:'',bodyBlocks:[]}).includes('page-blocks'),'A project with no extra blocks gets no empty list');
 assert(!project.bodyBlocks.some(b=>b.mediaId==='playstation-walkthrough'),'The walkthrough video that feeds the card hover is not a body block');
+const story=cardDetail({...project,challenge:'Hard start.',lesson:'Simplify sooner.',bodyBlocks:[{id:'t',type:'quote',label:'Testimonial',text:'Great work.',attribution:'A Person'}]});
+assert(story.includes('<h2>Challenge</h2><p>Hard start.</p>')&&story.indexOf('<h2>What it taught me</h2><p>Simplify sooner.</p>')<story.indexOf('data-component="testimonials"'),'Challenge opens the page, then the lesson, with testimonials last');
+assert(story.includes('<p class="eyebrow content-block-eyebrow">Testimonial</p><section class="home-content-section home-testimonials"')&&story.includes('<figure class="home-testimonial is-featured">')&&!story.includes('testimonial-role')&&!/home-testimonials[^>]*><h2/.test(story),'A body quote uses the home testimonial component under its label as an eyebrow, with no empty heading or role');
 // Two to a row: a section with layout.columns 2 marks itself and defaults to the page width; one column stays plain.
 const two=pageBlocksMarkup([{id:'pair',type:'section',layout:{columns:2},items:[{id:'l',type:'image',mediaId:'playstation-content'},{id:'r',type:'image',mediaId:'playstation-content'}]}],{store});
 assert(two.startsWith('<div class="page-block-group" data-block-type="section" data-block-columns="2" data-block-width="page">'),'A two-column section spans the page unless it sets a width');

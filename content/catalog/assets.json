@@ -282,6 +282,55 @@
     "alt": ""
   },
   {
+    "id": "vodiot-asset-01",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-01.png",
+    "alt": "IoT Portal dashboard with total SIMs, network health, items needing attention and recent operations"
+  },
+  {
+    "id": "vodiot-asset-02",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-02.png",
+    "alt": "Research map of user roles grouped into two behavioural types: novice user and power user"
+  },
+  {
+    "id": "vodiot-asset-03",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-03.png",
+    "alt": "Close-up of the network health gauge and the needs attention list surfacing session failures, unusual data usage and silent SIMs"
+  },
+  {
+    "id": "vodiot-asset-04",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-04.png",
+    "alt": "SIM list with 14,400 SIMs selected and the contextual actions drawer open"
+  },
+  {
+    "id": "vodiot-asset-05",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-05.png",
+    "alt": "Change state drawer validating SIMs before the action runs, with valid SIMs, state conflicts and pending actions"
+  },
+  {
+    "id": "vodiot-asset-06",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-06.png",
+    "alt": "Analytics KPI tiles and the global footprint map with session success by country"
+  },
+  {
+    "id": "vodiot-asset-07",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/vodiot-asset-07.png",
+    "alt": "Countries table and service profile connection bars from the dashboard"
+  },
+  {
     "id": "tracr-hero",
     "type": "image",
     "status": "published",

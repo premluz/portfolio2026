@@ -79,6 +79,7 @@ const markup=explodedViewMarkup(scene,{href:'#demo',eyebrow:'R&D',title:'A <b>',
 assert.match(markup,/<section class="exploded-view" data-exploded-view="demo" data-exploded-mirrored="false" aria-labelledby="exploded-demo-title">/);
 assert.match(markup,/<a class="exploded-view-copy" href="#demo">/);assert.match(markup,/A &lt;b&gt;/);
 assert.match(markup,/data-exploded-scene aria-hidden="true"/);
+assert.match(markup,/<a class="exploded-view-scene" href="#demo" tabindex="-1" data-exploded-scene/,'Clicking the exploded scene opens the project, without adding a second tab stop');
 assert(!/style=/.test(markup),'No inline styles in markup');
 assert(!markup.includes('data-media-focus'),'Without a prototype there is no button');
 {const withPrototype=explodedViewMarkup(scene,{href:'#demo',title:'T',action:{label:'View "x"',url:'https://example.test/?a=1&b=2'}});
@@ -134,7 +135,7 @@ for(const id of [...heroProjectScenes,...Object.values(heroProjectCarousels).fla
  assert.deepEqual(carouselTarget({from:0,to:1,s:0,aim:0},1),{from:0,to:1,s:0,aim:1},'Played all the way back, it rests on the first scene and a click starts afresh');}
 {const carousel=Object.values(heroProjectCarousels).map(ids=>ids.map(id=>resolveScene(explodedScenes[id],explodedCaptures)));
  for(const scenes of carousel)assertCarousel(scenes);
- assert.deepEqual(Object.keys(heroProjectCarousels),['merlin'],'Only Merlin has a carousel for now');
+ assert.deepEqual(Object.keys(heroProjectCarousels),['merlin','vodafone-iot'],'Merlin and Vodafone have carousels');
  const [first,second]=carousel[0];
  assert.throws(()=>assertCarousel([first,{...second,pose:{...second.pose,to:{rx:1}}}]),/differs .* in pose/,'Scenes in one carousel share the pose');
  assert.throws(()=>assertCarousel([first,{...second,width:10}]),/differs .* in width/);
@@ -142,17 +143,16 @@ for(const id of [...heroProjectScenes,...Object.values(heroProjectCarousels).fla
  const picker=carouselMarkup([first,second],'M&M');
  assert.match(picker,/role="group" aria-label="M&amp;M views"/);
  assert.match(picker,/aria-pressed="true">Portfolio<\/button>.*aria-pressed="false">Asset detail<\/button>/,'The first scene starts pressed');
- assert.match(explodedViewMarkup(first,{href:'#m',title:'M',controls:picker}),/data-exploded-scene aria-hidden="true"><\/div><div class="exploded-carousel/,'The picker sits on the stage, after the scene');}
+ assert.match(explodedViewMarkup(first,{href:'#m',title:'M',controls:picker}),/data-exploded-scene aria-hidden="true"><\/a><div class="exploded-carousel/,'The picker sits on the stage, after the scene');}
 
 // Wiring: off by default (ADR-005), controlled from index.html, styled through the shared stylesheet list.
-assert.equal(HOME_SECTION_DEFAULTS['hero-projects'],false);
-assert.match(await readFile(new URL('index.html',dist),'utf8'),/data-home-section-control="hero-projects"/);
+assert(!Object.hasOwn(HOME_SECTION_DEFAULTS,'hero-projects'),'The hero section follows Content › Portfolio, not a Home switch');
 assert(clientStyles.includes('exploded-view.css'));
 {const [index,defaults,transfer,app]=await Promise.all(['index.html','default-settings.js','settings-transfer.js','app.js'].map(file=>readFile(new URL(file,dist),'utf8')));
  assert(index.includes('id="explodedCarousel"')&&defaults.includes("'prem-exploded-carousel':'false'")&&transfer.includes("explodedCarousel:'prem-exploded-carousel'"),'The carousel setting is off by default, persisted and exported');
  assert(app.includes("dataset.explodedCarousel=explodedCarousel?'on':'off'"));
  assert.match(await readFile(new URL('exploded-view.css',dist),'utf8'),/\.exploded-carousel\{[^}]*display:none/,'The picker is hidden unless the setting is on');}
 const layout=await readFile(new URL('home-layout.js',dist),'utf8');
-assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects"></div>'),'Hero projects follow the hero');
+assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects" hidden></div>'),'Hero projects follow the hero, hidden until a project is set to Exploded hero');
 assert(layout.includes("import('./hero-projects.js')")&&!/^import .*hero-projects/m.test(layout),'The section is off by default, so its code stays out of the first load');
 console.log('exploded-view: ok');

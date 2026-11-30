@@ -39,8 +39,14 @@
 .selection-pill[data-shown="true"]{opacity:1}
 .selection-pill[data-instant="true"]{transition:none}
 :root #dock .has-selection-pill>.control-item:is(:hover,:focus-visible,.hover-trail,.active,[aria-pressed="true"]):not(:disabled){background:transparent;box-shadow:none}
+/* The pill marks the selection only. A hovered or focused item that is not selected gets a faint wash of the same fill on its
+   own layer, so the pill never leaves the selection; it moves only when the selection does. */
+:root #dock .has-selection-pill>.control-item{position:relative;isolation:isolate}
+:root #dock .has-selection-pill>.control-item::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--control-item-fill);opacity:0;pointer-events:none;transition:opacity var(--nav-hover-out-duration) ease-out}
+:root #dock .has-selection-pill>.control-item:focus-visible:not(:disabled,.active,[aria-pressed="true"])::before{opacity:var(--selection-hover-opacity);transition-duration:var(--nav-hover-in-duration)}
+@media(hover:hover) and (pointer:fine){:root #dock .has-selection-pill>.control-item:is(:hover,.hover-trail):not(:disabled,.active,[aria-pressed="true"])::before{opacity:var(--selection-hover-opacity);transition-duration:var(--nav-hover-in-duration)}}
 @media(prefers-reduced-motion:reduce){.selection-pill{transition:none}}
 :root[data-animation="off"] .selection-pill{transition:none}
 /* Reverse: the one primary action in a section. It paints its own ink surface over whichever control variant the group uses; :not(.assistant-back) matches the variant rules' weight so this later rule wins. */
-:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta]):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
-:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta]):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}
+:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
+:is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}

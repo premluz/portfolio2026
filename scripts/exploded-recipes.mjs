@@ -8,11 +8,30 @@
 // developer widgets that must not appear in any layer, and each must match, so a stale entry is noticed.
 // `device` adds browser-context options for phone captures (isMobile, hasTouch). A screen's `steps` drive a flow before
 // it is captured: `press` a button by its accessible name, `type` into the first text box (or the one named `into`) and send, `choose` a visible
-// option by its exact text, `wait` until a text is visible. Each waits for its target, so a scripted flow needs no delays.
+// option by its exact text, `wait` until a text is visible, `key` presses a key (Escape closes a menu whose close target is unreliable to click). Each waits for its target, so a scripted flow needs no delays.
+// `hover` glides the pointer to the one visible element a selector matches (at `at`, shares of its box) over `glide` ms,
+// waits for `expect` text (a tooltip proving the target) and rests `dwell` ms: timed, because it is for clips. A clip with
+// `cursor` draws a pointer, since recorded video has none. `themeStorage` names the storage key an app reads its theme from
+// when it does not follow the system scheme; each scheme's capture writes it before load.
 // `schemes` (default light only) lists the colour schemes to capture. Each runs in a browser set to that scheme, so an app
 // that follows the system scheme themes itself. A dark capture is written beside the light one as `<id>.dark.webp` and
 // recorded as that layer's `darkSrc`. Both runs must find every panel at the same position and size (within a pixel), or the
 // capture stops: the scene's depths and shifts are shared between themes, so a layout that differs would jump on a theme switch.
+const VODAFONE={
+ origin:'http://localhost:5176/',identity:{title:'Vodafone IoT Platform'},hide:['#root details.fixed'],headingSelector:'h2,[data-slot="card-title"]',
+ schemes:['light','dark'],themeStorage:'vf-iot-theme',viewport:{width:1760,height:990},scale:2,settleMs:2500
+};
+// Clips record a taller screen so Operations and the map, which run below the 990 fold, are whole in the recording.
+const VODAFONE_CLIP_VIEWPORT={width:1760,height:1240};
+const OPERATION_ROWS='[data-slot="card"]:has(h2:text-is("Operations")) tbody tr';
+const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_echarts_instance_]';
+// Bastion is a phone app with no routes: every screen is in-app state at '/'. Its live app keeps hidden copies of pages, which
+// the visible-only matching skips.
+const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,device:{isMobile:true,hasTouch:true}};
+const BASTION_PERPS=['btc','eth','hype'];
+const BASTION_MENU=['Profile','Chats','Watchlist','History','Settings','Help & support'];
+const BASTION_MORTGAGE='Top up the mortgage account, it’s short for today’s repayment.';
+const BASTION_TOP_UP=[{press:'Open assistant'},{choose:BASTION_MORTGAGE},{choose:'Money balance'}];
 const CAPTURES={
  merlin:{
   // 1760×990 is wide enough for the portfolio's full card layout beside the open Ask pane.
@@ -51,36 +70,75 @@ const CAPTURES={
    ]}
   ]
  },
+ // Vodafone's two carousel scenes share Merlin's landscape 1760×990. The lower panels run past the fold, so they are photographed
+ // whole and stick out below the base.
+ // The app keeps its theme in storage (`vf-iot-theme`), not the system scheme, so `themeStorage` sets it for each scheme.
  'vodafone-iot':{
-  origin:'http://localhost:5176/',identity:{title:'Vodafone IoT Platform'},hide:['#root details.fixed'],headingSelector:'h2,[data-slot="card-title"]',viewport:{width:1440,height:900},scale:2,settleMs:2500,
+  ...VODAFONE,
+  screens:[
+   {route:'/',ready:'[data-slot="card"]',base:'base',lift:[
+    {id:'total-sims',selector:'[data-slot="card"]',heading:'Total SIMs'},
+    {id:'health',selector:'[data-slot="card"]',heading:'Network health'},
+    {id:'attention',selector:'[data-slot="card"]',heading:'Needs attention'},
+    {id:'usage',selector:'[data-slot="card"]',heading:'Service usage'},
+    {id:'operations',selector:'[data-slot="card"]',heading:'Operations'}
+   ]}
+  ],
+  // Operations as a loop: the pointer climbs the rows from the bottom, each lighting up, then rests on the failed Change State
+  // flag until its breakdown opens.
+  clips:[{route:'/',ready:'[data-slot="card"]',cursor:true,viewport:VODAFONE_CLIP_VIEWPORT,steps:[
+   ...[6,5,4,3,2,1].map(row=>({hover:`${OPERATION_ROWS}:nth-child(${row})`,at:[.62,.5],glide:320,dwell:380})),
+   {hover:`${OPERATION_ROWS}:has-text("Change State") [data-slot="popover-trigger"]`,glide:520,expect:'Operation failed',dwell:1600}
+  ],from:0,seconds:7.4,hold:1,layers:['operations']}]
+ },
+ 'vodafone-iot-analytics':{
+  ...VODAFONE,
   screens:[
    {route:'/analytics',ready:'[data-slot="card"]',base:'base',lift:[
     {id:'active',selector:'[data-slot="card"]',heading:'Active SIMs'},
     {id:'usage',selector:'[data-slot="card"]',heading:'Data usage'},
     {id:'sessions',selector:'[data-slot="card"]',heading:'Session success rate'},
     {id:'anomalies',selector:'[data-slot="card"]',heading:'SIMs with anomalies'},
-    {id:'footprint',selector:'[data-slot="card"]',heading:'Global footprint'}
-   ]},
-   {route:'/',ready:'[data-slot="card"]',lift:[
-    {id:'total-sims',selector:'[data-slot="card"]',heading:'Total SIMs'}
+    {id:'footprint',selector:'[data-slot="card"]',heading:'Global footprint'},
+    {id:'health',selector:'[data-slot="card"]',heading:'Network health'}
    ]}
-  ]
+  ],
+  // The map as a loop: the pointer tours the markets, each tooltip proving the bubble it rests on. Points are shares of the
+  // chart's box (bubbles are canvas, not elements); Spain is left out because its bubble sits under Portugal's.
+  clips:[{route:'/analytics',ready:'[data-slot="card"]',cursor:true,viewport:VODAFONE_CLIP_VIEWPORT,steps:[
+   ...[['US',.226,.408],['UK',.495,.31],['Germany',.529,.328],['Romania',.569,.366],['Italy',.535,.387]]
+    .map(([country,x,y])=>({hover:FOOTPRINT_MAP,at:[x,y],glide:650,expect:country,dwell:900}))
+  ],from:0,seconds:8,hold:.6,layers:['footprint']}]
  },
+ // Bastion's phone scenes, dark only. Home: the whole screen plays the account menu (it opens, the pointer runs down the items
+ // and back up, Escape closes it), so no home panel lifts out of it; Explore's three big perps cards float beside it instead.
  bastion:{
-  origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,device:{isMobile:true,hasTouch:true},
+  ...BASTION,
   screens:[
-   {route:'/',ready:'.astryx-card',base:'base',lift:[
-    {id:'money',selector:'.astryx-card[data-roomy]',heading:'Money'},
-    {id:'investments',selector:'.astryx-card[data-roomy]',heading:'Investments'},
-    {id:'mortgage',selector:'[data-attention-item="mortgage"]'}
-   ]},
-   {route:'/',ready:'.astryx-card',steps:[
-    {press:'Open assistant'},{type:'Send $50 to Daniel for coffee'},
-    {choose:'Daniel Smith'},{press:'Continue'},{choose:'Consolidate your stable USD balances'},{press:'Continue'},
-    {press:'Confirm'},{wait:'Transfer complete'}
-   ],lift:[
-    {id:'transfer',selector:'[data-payment-card="sent"] .astryx-card',heading:'Transfer complete'}
-   ]}
+   {route:'/',ready:'.astryx-card',base:'base',lift:[]},
+   {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"]`}))}
+  ],
+  clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
+   {hover:'[aria-label="Open account menu"]',glide:500,dwell:300},{press:'Open account menu'},
+   ...BASTION_MENU.concat(BASTION_MENU.slice(0,-1).reverse()).map(name=>({hover:`role=button[name="${name}"s]`,at:[.3,.5],glide:260,dwell:140})),
+   {key:'Escape'}
+  ],from:0,seconds:9,hold:.6,layers:['base']}]
+ },
+ // AI assistant: the screen plays the mortgage scenario chosen from the suggestions, the reasoning and the source choice card,
+ // which holds a second before the loop restarts. The review card floats beside it and plays Confirm, Sending… and the check.
+ 'bastion-assistant':{
+  ...BASTION,
+  screens:[
+   {route:'/',ready:'.astryx-card',base:'base',steps:[{press:'Open assistant'},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'}],lift:[]},
+   {route:'/',ready:'.astryx-card',steps:[...BASTION_TOP_UP,{wait:'Top up account'}],lift:[{id:'review',selector:'[data-payment-card="review"]'}]}
+  ],
+  clips:[
+   {route:'/',ready:'.astryx-card',cursor:true,steps:[
+    {press:'Open assistant'},{hover:`text="${BASTION_MORTGAGE}"`,glide:600,dwell:300},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'}
+   ],from:1,seconds:8.5,hold:1,layers:['base']},
+   {route:'/',ready:'.astryx-card',cursor:true,steps:[
+    ...BASTION_TOP_UP,{wait:'Top up account'},{hover:'[data-payment-card="review"] [data-payment-action="accept"]',glide:600,dwell:300},{press:'Confirm'},{wait:'Transfer complete'}
+   ],from:4,seconds:7.6,hold:1.4,layers:['review']}
   ]
  },
  // Tracr is one dense table with no cards, so its layers are the page's own structure plus four rows that tell its story
@@ -93,6 +151,13 @@ const CAPTURES={
    // object, like Merlin's Ask pane. Its blurred backdrop is hidden so the page behind reads sharp.
    {route:'/inventory/polished?scenario=1',ready:'tbody tr',steps:[{press:'Transfer'},{wait:'Eligible for transfer now'}],base:'base',lift:[
     {id:'drawer',selector:'[role="dialog"]'}
+   ]},
+   // The lab-eligibility hover popover for a failed row, on the same table without the drawer (so no backdrop to hide).
+   // It opens under the drawer's area, so the scene floats it in front rather than over a hole.
+   {route:'/inventory/polished?scenario=1',ready:'tbody tr',hide:[],steps:[
+    {hover:':nth-match(button[aria-label="Lab eligibility failed: scan report not processable"], 1)',expect:'Scan report not processable'}
+   ],lift:[
+    {id:'lab',selector:'[data-slot="hover-popover-content"]'}
    ]}
   ]
  }

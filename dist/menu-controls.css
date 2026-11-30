@@ -23,14 +23,29 @@
 #interactionFeedback{position:fixed;inset:auto 24px 24px auto;transform:none;z-index:150;max-width:min(320px,calc(100vw - 32px));padding:12px 16px;border-radius:16px;border:1px solid color-mix(in oklch,var(--ink) 7%,transparent);background:color-mix(in oklch,var(--page) 75%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 8px 32px #0000000a;font-size:var(--font-size-small);line-height:var(--line-height-label);color:var(--body-ink);pointer-events:none}
 #interactionFeedback[hidden]{display:none}
 @media(max-width:600px){#interactionFeedback{right:16px;bottom:calc(var(--nav-height) + var(--dock-bottom,20px) + 16px)}}
-/* Control size: nav items, footer and contact pills, rail and carousel arrows and glass buttons share one height.
+/* Control size: glass utility buttons outside the header, dock, footer and carousel arrows share one height.
    Phones keep the touch size from mobile.css. */
 @media(min-width:651px){
  :root[data-control-size="sm"]{--nav-icon-size:var(--control-size-sm)}
  :root[data-control-size="md"]{--nav-icon-size:var(--control-size-md)}
  :root[data-control-size="lg"]{--nav-icon-size:var(--control-size-lg)}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) #dock{--nav-height:calc(var(--nav-icon-size) + 2 * var(--control-glass-inset))}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.glass-utility-button,button.detail-media-action){min-height:var(--nav-icon-size);padding-block:0}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.spatial-gallery-controls button,.corner-controls #settingsToggle,header #settingsToggle,#askToggle){width:var(--nav-icon-size);height:var(--nav-icon-size)}
- :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) .footer-links :is(a,button){height:var(--nav-icon-size);padding-block:0}
+ :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.glass-utility-button){min-height:var(--nav-icon-size);padding-block:0}
+}
+/* Button size: header, navigation, footer and carousel arrow controls follow the same sm–xl scale as the action pills, so they always match.
+   Scoped to those regions so the value outranks Control size by inheritance; phones keep the touch size. */
+@media(min-width:651px){
+ :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-md)}
+ :root[data-button-size="sm"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-sm)}
+ :root[data-button-size="lg"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-lg)}
+ :root[data-button-size="xl"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-xl)}
+ /* Nav items widen with their height (the pill padding scale), so a taller item stays a pill, not a circle. */
+ #dock{--nav-item-padding-x:var(--button-padding-x-md)}
+ :root[data-button-size="sm"] #dock{--nav-item-padding-x:var(--button-padding-x-sm)}
+ :root[data-button-size="lg"] #dock{--nav-item-padding-x:var(--button-padding-x-lg)}
+ :root[data-button-size="xl"] #dock{--nav-item-padding-x:var(--button-padding-x-xl)}
+ #dock nav a{padding-inline:var(--nav-item-padding-x)}
+ #dock{--nav-height:calc(var(--nav-icon-size) + 2 * var(--control-glass-inset))}
+ :is(.corner-controls #settingsToggle,header #settingsToggle,#askToggle){width:var(--nav-icon-size);height:var(--nav-icon-size);min-height:var(--nav-icon-size);padding-block:0}
+ .spatial-gallery-controls button{width:var(--nav-icon-size);height:var(--nav-icon-size);min-height:var(--nav-icon-size);padding-block:0}
+ :is(.site-footer[data-links="text"] .footer-links,.footer-links) :is(a,button){height:var(--nav-icon-size);min-height:var(--nav-icon-size);padding-block:0}
 }

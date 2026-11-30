@@ -39,11 +39,16 @@ body:has(.hero-carousel-stage:not([hidden])){overflow-x:clip}
 .drag-cursor{
   --drag-cursor-size:100px;--drag-cursor-blur:8px;
   position:fixed;left:0;top:0;z-index:9999;width:var(--drag-cursor-size);height:var(--drag-cursor-size);margin:calc(var(--drag-cursor-size) / -2);
-  display:grid;place-items:center;border:1px solid var(--ink);border-radius:var(--radius-pill);
+  display:grid;place-items:center;border-radius:var(--radius-pill);
   background:color-mix(in oklch,var(--ink) 55%,transparent);color:var(--card-surface);box-shadow:0 12px 32px var(--nav-shadow);
   backdrop-filter:blur(var(--drag-cursor-blur));-webkit-backdrop-filter:blur(var(--drag-cursor-blur));
   font-size:14px;font-weight:var(--font-weight-label);pointer-events:none;
-  opacity:0;visibility:hidden;scale:.01;transition:opacity var(--duration-drag-cursor) var(--ease-gentle),scale var(--duration-drag-cursor) var(--ease-gentle),visibility var(--duration-drag-cursor) step-end
+  opacity:0;visibility:hidden;scale:.01;transition:opacity var(--duration-drag-cursor) var(--ease-gentle),scale var(--duration-drag-cursor) var(--ease-gentle),visibility var(--duration-drag-cursor) step-end,transform var(--glass-button-press-duration) var(--glass-button-press-ease)
 }
-.drag-cursor.is-visible{opacity:1;visibility:visible;scale:1;transition-timing-function:var(--ease-gentle),var(--ease-gentle),step-start}
+.drag-cursor.is-visible{opacity:1;visibility:visible;scale:1;transition-timing-function:var(--ease-gentle),var(--ease-gentle),step-start,var(--glass-button-press-ease)}
+/* Press uses transform, separate from the show/hide `scale`, so pressing never fights the entrance. */
+.drag-cursor.is-pressed{transform:scale(var(--glass-button-press-scale));transition-duration:var(--duration-drag-cursor),var(--duration-drag-cursor),var(--duration-drag-cursor),var(--glass-button-press-in-duration)}
+@media(prefers-reduced-motion:reduce){.drag-cursor.is-pressed{transform:none}}
+:root[data-animation="off"] .drag-cursor.is-pressed{transform:none}
 @media(hover:none){.drag-cursor{display:none}}
+body[data-detail-edge]{cursor:pointer}

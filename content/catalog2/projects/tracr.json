@@ -17,8 +17,10 @@
   ],
   "glance": [
     {"label": "Role", "value": "Product designer"},
-    {"label": "Result", "value": "~2× faster dev and QA"},
     {"label": "Architecture", "value": "10 sections to 3"}
+  ],
+  "outcomes": [
+    {"id": "velocity", "metric": "~2×", "claim": "Faster development and QA"}
   ],
   "shortCategory": "Blockchain traceability",
   "homeCards": [

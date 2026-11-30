@@ -74,64 +74,66 @@ export const explodedCaptures={
   }
  },
  "vodafone-iot": {
-  "width": 1440,
-  "height": 900,
+  "width": 1760,
+  "height": 990,
   "layers": {
-   "active": {
-    "src": "assets/exploded/vodafone-iot/active.webp",
+   "total-sims": {
+    "src": "assets/exploded/vodafone-iot/total-sims.webp",
     "x": 248,
-    "y": 192,
-    "width": 274,
-    "height": 248,
-    "radius": 4.8
+    "y": 260,
+    "width": 480,
+    "height": 396,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot/total-sims.dark.webp"
+   },
+   "health": {
+    "src": "assets/exploded/vodafone-iot/health.webp",
+    "x": 752,
+    "y": 260,
+    "width": 480,
+    "height": 396,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot/health.dark.webp"
+   },
+   "attention": {
+    "src": "assets/exploded/vodafone-iot/attention.webp",
+    "x": 1256,
+    "y": 260,
+    "width": 480,
+    "height": 396,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot/attention.dark.webp"
    },
    "usage": {
     "src": "assets/exploded/vodafone-iot/usage.webp",
-    "x": 546,
-    "y": 192,
-    "width": 274,
-    "height": 248,
-    "radius": 4.8
-   },
-   "sessions": {
-    "src": "assets/exploded/vodafone-iot/sessions.webp",
-    "x": 844,
-    "y": 192,
-    "width": 274,
-    "height": 248,
-    "radius": 4.8
-   },
-   "anomalies": {
-    "src": "assets/exploded/vodafone-iot/anomalies.webp",
-    "x": 1142,
-    "y": 192,
-    "width": 274,
-    "height": 248,
-    "radius": 4.8
-   },
-   "footprint": {
-    "src": "assets/exploded/vodafone-iot/footprint.webp",
     "x": 248,
-    "y": 464,
-    "width": 1168,
-    "height": 564,
-    "radius": 4.8
+    "y": 680,
+    "width": 732,
+    "height": 515,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot/usage.dark.webp"
+   },
+   "operations": {
+    "src": "assets/exploded/vodafone-iot/operations.webp",
+    "x": 1004,
+    "y": 680,
+    "width": 732,
+    "height": 515,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot/operations.dark.webp",
+    "clip": {
+     "src": "assets/exploded/vodafone-iot/operations.mp4",
+     "darkSrc": "assets/exploded/vodafone-iot/operations.dark.mp4"
+    }
    },
    "base": {
     "src": "assets/exploded/vodafone-iot/base.webp",
     "x": 0,
     "y": 0,
-    "width": 1440,
-    "height": 900,
-    "radius": 0
-   },
-   "total-sims": {
-    "src": "assets/exploded/vodafone-iot/total-sims.webp",
-    "x": 248,
-    "y": 392,
-    "width": 572,
-    "height": 584,
-    "radius": 4.8
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/vodafone-iot/base.dark.webp"
    }
   }
  },
@@ -200,6 +202,14 @@ export const explodedCaptures={
     "width": 1440,
     "height": 900,
     "radius": 0
+   },
+   "lab": {
+    "src": "assets/exploded/tracr/lab.webp",
+    "x": 711,
+    "y": 612,
+    "width": 320,
+    "height": 264,
+    "radius": 6
    }
   }
  },
@@ -260,6 +270,79 @@ export const explodedCaptures={
     "height": 990,
     "radius": 0,
     "darkSrc": "assets/exploded/merlin-asset/base.dark.webp"
+   }
+  }
+ },
+ "vodafone-iot-analytics": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "active": {
+    "src": "assets/exploded/vodafone-iot-analytics/active.webp",
+    "x": 248,
+    "y": 192,
+    "width": 354,
+    "height": 269,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/active.dark.webp"
+   },
+   "usage": {
+    "src": "assets/exploded/vodafone-iot-analytics/usage.webp",
+    "x": 626,
+    "y": 192,
+    "width": 354,
+    "height": 269,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/usage.dark.webp"
+   },
+   "sessions": {
+    "src": "assets/exploded/vodafone-iot-analytics/sessions.webp",
+    "x": 1004,
+    "y": 192,
+    "width": 354,
+    "height": 269,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/sessions.dark.webp"
+   },
+   "anomalies": {
+    "src": "assets/exploded/vodafone-iot-analytics/anomalies.webp",
+    "x": 1382,
+    "y": 192,
+    "width": 354,
+    "height": 269,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/anomalies.dark.webp"
+   },
+   "footprint": {
+    "src": "assets/exploded/vodafone-iot-analytics/footprint.webp",
+    "x": 248,
+    "y": 485,
+    "width": 984,
+    "height": 556,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/footprint.dark.webp",
+    "clip": {
+     "src": "assets/exploded/vodafone-iot-analytics/footprint.mp4",
+     "darkSrc": "assets/exploded/vodafone-iot-analytics/footprint.dark.mp4"
+    }
+   },
+   "health": {
+    "src": "assets/exploded/vodafone-iot-analytics/health.webp",
+    "x": 1256,
+    "y": 485,
+    "width": 480,
+    "height": 556,
+    "radius": 4.8,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/health.dark.webp"
+   },
+   "base": {
+    "src": "assets/exploded/vodafone-iot-analytics/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/vodafone-iot-analytics/base.dark.webp"
    }
   }
  }

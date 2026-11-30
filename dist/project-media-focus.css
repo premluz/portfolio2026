@@ -9,13 +9,21 @@
 .detail[data-card-orientation="portrait"] .detail-media-column>.visual{margin-inline:auto}
 .detail-layout>.description{grid-column:1;grid-row:1 / span 2}
 .detail-media-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;align-self:center}
-:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:10px 16px;border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--font-size-body);line-height:1;cursor:pointer}
+:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--button-height);padding:0 var(--button-padding-x);border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--button-font-size);line-height:1;cursor:pointer}
+/* Button size: the step is resolved on the button itself so the type size follows its own subtree (reader text scale). */
+.detail-media-action{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
+:root[data-button-size="sm"] .detail-media-action{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}
+:root[data-button-size="lg"] .detail-media-action{--button-height:var(--button-height-lg);--button-padding-x:var(--button-padding-x-lg)}
+:root[data-button-size="xl"] .detail-media-action{--button-height:var(--button-height-xl);--button-padding-x:var(--button-padding-x-xl)}
 .detail-media-actions .detail-media-action{transition:background 180ms ease,color 180ms ease}
 .detail-media-action:focus-visible,.project-media-focus-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .detail-media-actions .detail-media-action svg,.project-media-focus-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.detail-media-actions [data-media-focus=fullscreen]{width:40px;padding:10px}
+.detail-media-actions [data-media-focus=fullscreen]{width:var(--button-height);padding:0}
 .detail.heading-beside-image>.detail-layout>.detail-media-column{grid-column:2;grid-row:1 / span 6}
 .project-media-focus{position:fixed;inset:0;z-index:120;isolation:isolate}
+/* The root is the scroller (html clips overflow-x, so body overflow never reaches the viewport): lock it, not just body. */
+:root.media-focus-open{overflow:hidden}
+.project-media-focus-scrim{position:absolute;inset:0;background:color-mix(in oklab,var(--page) var(--media-focus-scrim-tint),transparent);backdrop-filter:blur(var(--media-focus-scrim-blur));-webkit-backdrop-filter:blur(var(--media-focus-scrim-blur))}
 .project-media-focus-image,.project-media-focus-prototype{position:absolute;object-fit:contain;max-width:none;max-height:none;margin:0;border:0}
 .project-media-focus-image{will-change:transform}
 /* A prototype grows as a window of surface with the card's inner edge, a quick wash and a soft beam crossing it while the page
@@ -138,11 +146,14 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 .surface.detail[data-card-orientation="landscape"]:not(.text-only-detail){--image-max-width-landscape:100000px}
 
 /* Close in the top-menu layout: a glass circle that fades in at the bottom centre, level with the bottom dock (same offset as .dock's --dock-bottom), with the right-aligned menu fading out. */
-.project-media-focus-close.is-floating{--media-close-position:translateX(-50%);position:fixed;z-index:123;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:var(--media-close-position);display:grid;place-items:center;width:var(--media-close-size);height:var(--media-close-size);padding:0;border-radius:50%;color:var(--body-ink);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color var(--nav-hover-out-duration) ease,transform var(--glass-button-press-duration) var(--glass-button-press-ease);animation:media-close-in var(--header-swap-duration) var(--ease-settle) both}
+.project-media-focus-close.is-floating{--media-close-position:translateX(-50%);position:fixed;z-index:123;left:50%;bottom:max(var(--media-close-bottom),env(safe-area-inset-bottom));transform:var(--media-close-position);display:grid;place-items:center;width:var(--media-close-size);height:var(--media-close-size);padding:0;border-radius:50%;color:var(--body-ink);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color var(--nav-hover-out-duration) ease,transform var(--glass-button-press-duration) var(--glass-button-press-ease);animation:media-close-in var(--media-close-in-duration) var(--ease-overshoot) both}
 .project-media-focus-close.is-floating svg{width:var(--media-close-icon-size);height:var(--media-close-icon-size)}
-.project-media-focus-close.is-floating.is-leaving{animation:media-close-out 150ms ease both;pointer-events:none}
-@keyframes media-close-in{from{opacity:0}to{opacity:1}}
-@keyframes media-close-out{from{opacity:1}to{opacity:0}}
+.project-media-focus-close.is-floating.is-leaving{animation:media-close-out var(--media-close-out-duration) var(--ease-settle) both;pointer-events:none}
+@keyframes media-close-in{from{opacity:0;translate:0 var(--media-close-travel);scale:var(--media-close-enter-scale)}to{opacity:1;translate:0 0;scale:1}}
+@keyframes media-close-out{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:0 var(--media-close-travel);scale:var(--media-close-enter-scale)}}
+@keyframes media-close-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes media-close-fade-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.project-media-focus-close.is-floating{animation-name:media-close-fade-in;animation-timing-function:ease}.project-media-focus-close.is-floating.is-leaving{animation-name:media-close-fade-out}}
 :root[data-animation="off"] .project-media-focus-close.is-floating{animation:none}
 :root[data-nav-position="top"] #dock.is-media-focus{opacity:var(--dock-return-reveal,1)}
 /* Previous, Next and Go Back leave and return one after another, like the other header controls, while a prototype is open. */

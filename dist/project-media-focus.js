@@ -15,6 +15,15 @@ export function focusedImageRect({width,height},{width:vw,height:vh},portrait=fa
  const w=width*Math.max(.01,scale),h=height*Math.max(.01,scale);
  return {left:(vw-w)/2,top:(vh-h)/2,width:w,height:h};
 }
+// The focus grows out of the control that was pressed, so it reads as coming from the click. One scale, never stretched to the
+// control's shape (that would squash the picture), just large enough to cover the control, centred on it.
+export function originTransform(origin,target){
+ const scale=Math.max(origin.width/target.width,origin.height/target.height,.01);
+ const x=origin.left+origin.width/2-(target.left+target.width*scale/2),y=origin.top+origin.height/2-(target.top+target.height*scale/2);
+ return `translate(${x}px,${y}px) scale(${scale})`;
+}
+// It is born at the control's size, so it fades up over the first part of the growth instead of appearing as a solid speck.
+export const ORIGIN_FADE_SHARE=.3;
 export function descriptionExitTargets(root){
  return [...root.querySelectorAll('.detail>.detail-caption,.detail>.project-client,.detail>h1,.detail>.project-summary,[data-detail-fact],.detail-project-qr,.detail-media-actions,.detail-footer,.story')]
   .sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top);
@@ -36,7 +45,7 @@ export class ProjectMediaFocus{
  open(button,{prototypeUrl,prototypeTitle,detail=button.closest('.detail'),source=detail?.querySelector('.visual img'),visual=detail?.querySelector('.visual')}={}){
   if(this.active)return;
   if(!source)return;
-  this.active=true;this.target=true;this.settled=false;this.trigger=button;this.source=source;this.sourceRect=source.getBoundingClientRect();this.portrait=detail?.dataset.cardOrientation==='portrait';
+  this.active=true;this.target=true;this.settled=false;this.trigger=button;this.source=source;this.sourceRect=source.getBoundingClientRect();const pressed=button.getBoundingClientRect();this.originRect=pressed.width&&pressed.height?pressed:this.sourceRect;this.portrait=detail?.dataset.cardOrientation==='portrait';
   this.saved={visibility:source.style.visibility,inert:this.root.inert,overflow:document.body.style.overflow};
   const radius=getComputedStyle(source).borderRadius;
   this.layer=document.createElement('div');this.layer.className='project-media-focus';this.layer.setAttribute('role','dialog');this.layer.setAttribute('aria-modal','true');this.layer.setAttribute('aria-label',prototypeUrl?prototypeTitle||'Project prototype':'Project image full screen');
@@ -49,17 +58,20 @@ export class ProjectMediaFocus{
   // the menu on top (right-aligned) it appears in place there while the menu fades. Keyboard focus must not pop the tooltip open.
   this.closeButton.dataset.tooltipPointerOnly='';
   const topMenu=document.documentElement.dataset.navPosition==='top';
-  this.layer.append(this.image);document.body.append(this.layer);
+  this.scrim=document.createElement('div');this.scrim.className='project-media-focus-scrim';this.scrim.setAttribute('aria-hidden','true');
+  this.layer.append(this.scrim,this.image);document.body.append(this.layer);
   if(topMenu){this.closeButton.classList.add('is-floating');document.body.append(this.closeButton);}
   else this.dock().el.append(this.closeButton);
   this.prototypeUrl=prototypeUrl;this.prototypeTitle=prototypeTitle||'Interactive project prototype';if(prototypeUrl)this.startPrototype();document.documentElement.classList.add('media-focus-open');this.layout();
-  const r=this.sourceRect,t=this.rect,transform=`translate(${r.left-t.left}px,${r.top-t.top}px) scale(${r.width/t.width},${r.height/t.height})`;
+  const transform=originTransform(this.originRect,this.rect);
   this.image.style.transformOrigin='0 0';this.image.style.transform=transform;
-  // Hide the whole original frame, including any ripple canvas or hover video.
-  this.visual=visual;this.visualVisibility=this.visual.style.visibility;this.visual.style.visibility='hidden';this.root.inert=true;document.body.style.overflow='hidden';
+  this.visual=visual;this.visualVisibility=this.visual.style.visibility;this.root.inert=true;document.body.style.overflow='hidden';
   this.trapFocus=e=>{if(e.key==='Tab'){e.preventDefault();(this.frameShown&&document.activeElement===this.closeButton?this.frame:this.closeButton).focus();}};document.addEventListener('keydown',this.trapFocus);
   const duration=this.reduced()?0:Math.max(80,this.duration());
-  this.imageAnimation=this.image.animate([{transform},{transform:'none'}],{duration,easing:EASE.settle,fill:'both'});this.animations.push(this.imageAnimation);
+  this.animations.push(this.scrim.animate([{opacity:0},{opacity:1}],{duration,easing:EASE.settle,fill:'both'}));
+  this.imageAnimation=this.image.animate(this.growKeyframes(transform),{duration,easing:EASE.settle,fill:'both'});this.animations.push(this.imageAnimation);
+  // The original frame (with any ripple canvas or hover video) leaves with the page rather than vanishing, since nothing flies out of it.
+  this.animations.push(this.visual.animate([{opacity:getComputedStyle(this.visual).opacity},{opacity:0}],{duration:duration*.55,easing:EASE.leave,fill:'both'}));
   descriptionExitTargets(this.root).forEach((node,index)=>this.animations.push(node.animate(mediaExitKeyframes(node,getComputedStyle(node).opacity),{duration:duration*.55,delay:Math.min(index*24,duration*.4),easing:EASE.leave,fill:'both'})));
   this.dock().setMediaFocus(true,{duration});
   for(const node of detail?.querySelectorAll(':scope>.liquid-skin,:scope>.surface-effect-layer')??[])this.animations.push(node.animate([{opacity:getComputedStyle(node).opacity},{opacity:0}],{duration,easing:'ease',fill:'both'}));
@@ -70,8 +82,9 @@ export class ProjectMediaFocus{
   this.rect=area||focusedImageRect(size,{width:innerWidth,height:innerHeight},this.portrait);
   for(const key of ['left','top','width','height'])this.image.style[key]=this.rect[key]+'px';
   if(!area&&this.source.srcset){this.image.fetchPriority='high';this.image.sizes=Math.ceil(this.rect.width)+'px';this.image.srcset=this.source.srcset;}
-  if(this.settled&&this.imageAnimation){const r=this.sourceRect,t=this.rect;this.imageAnimation.effect.setKeyframes([{transform:`translate(${r.left-t.left}px,${r.top-t.top}px) scale(${r.width/t.width},${r.height/t.height})`},{transform:'none'}]);}
+  if(this.settled&&this.imageAnimation)this.imageAnimation.effect.setKeyframes(this.growKeyframes(originTransform(this.originRect,this.rect)));
  }
+ growKeyframes(transform){return [{transform,opacity:0},{opacity:1,offset:ORIGIN_FADE_SHARE},{transform:'none',opacity:1}];}
  awaitEnd(){const epoch=++this.epoch;Promise.all(this.animations.map(a=>a.finished.catch(()=>{}))).then(()=>{if(epoch!==this.epoch||!this.active)return;if(!this.target){this.destroy();return;}this.settled=true;this.image.style.transform='none';if(this.frame)this.revealPrototype();});}
  // The window is the skeleton: a surface with the card's inner edge and a quick wash, growing while the prototype loads inside
  // it, hidden. The live page fades in only once it has loaded and the window has landed.

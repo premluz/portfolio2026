@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {focusedImageRect,descriptionExitTargets,mediaExitKeyframes,ProjectMediaFocus} from '../dist/project-media-focus.js';
+import {focusedImageRect,descriptionExitTargets,mediaExitKeyframes,ProjectMediaFocus,originTransform} from '../dist/project-media-focus.js';
+{const target={left:100,top:50,width:1000,height:500},button={left:500,top:700,width:200,height:40};const [x,y,s]=originTransform(button,target).match(/-?[\d.]+/g).map(Number);assert.equal(s,.2,'The focus starts one uniform scale, just covering the pressed control');assert.equal(target.left+x+target.width*s/2,600);assert.equal(target.top+y+target.height*s/2,720,'and centred on it, so it grows from the click.');}
 import {contentModel} from '../dist/content/model.js';
 import {catalog} from '../dist/content/catalog.js';
 import {createContentStore} from '../dist/content/provider.js';

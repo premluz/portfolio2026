@@ -7,11 +7,15 @@ import {BLOCK_WIDTHS} from './content/model.js';
 import {blockRenderers,captionText,header,media} from './content-blocks.js';
 import {imageMarkup,posterSource} from './media-loading.js';
 import {card} from './card-renderer.js';
+import {testimonialsMarkup} from './home-testimonials.js';
 
 const caption=b=>captionText(b)?`<figcaption class="block-caption">${captionText(b)}</figcaption>`:'';
 // Plain figures, not the card-style .visual frames of the grid pages: a body image keeps its own proportions. The frame
 // is what Design → Images → "Wrap images and videos in cards" turns into a card; the caption stays outside it.
 const framed=(media,b)=>`<figure class="block-media"><div class="block-media-frame">${media}</div>${caption(b)}</figure>`;
+// A quote in a page body is a testimonial, drawn by the home page's testimonial component so both follow the same
+// Design settings. Its label is the section eyebrow here, not the speaker's role, so it is kept off the figure.
+const testimonial=b=>header({label:b.label})+testimonialsMarkup({id:b.id||'testimonial',title:b.title||'',blocks:[{...b,label:''}]});
 const figure={
  image:(b,store)=>{
   const asset=media(b,{store}),url=safeHref(asset?.url,{asset:true});
@@ -32,7 +36,7 @@ function sectionMarkup(b,store){
 
 function blockMarkup(b,store){
  if(b.type==='section')return sectionMarkup(b,store);
- const render=figure[b.type]?(block=>figure[b.type](block,store)):Object.hasOwn(blockRenderers,b.type)?(block=>blockRenderers[b.type](block,{store,renderCard:card,render:item=>blockMarkup(item,store)})):null;
+ const render=b.type==='quote'?testimonial:figure[b.type]?(block=>figure[b.type](block,store)):Object.hasOwn(blockRenderers,b.type)?(block=>blockRenderers[b.type](block,{store,renderCard:card,render:item=>blockMarkup(item,store)})):null;
  const width=figure[b.type]&&BLOCK_WIDTHS.includes(b.layout?.width)?` data-block-width="${b.layout.width}"`:'';
  const span=figure[b.type]&&b.layout?.span===2?' data-block-span="2"':'';
  return `<section class="article-section" data-block-type="${escapeText(b.type)}"${width}${span}>${render?render(b):'<p>Content type unavailable.</p>'}</section>`;
