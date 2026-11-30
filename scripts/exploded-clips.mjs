@@ -66,7 +66,8 @@ export async function recordClips({browser,spec,origin,project,out,scheme,layers
    await confirmIdentity(page,spec,origin,project);
    // Settled like the still, so a flow starts on the finished layout (Vodafone's rows matched twice before it settled).
    await page.locator(clip.ready).first().waitFor();await page.waitForTimeout(spec.settleMs);
-   await hideOverlays(page,spec,clip.route);
+   // A clip may name its own overlays, as a screen may (Tracr's backdrop appears only after its steps open the drawer).
+   await hideOverlays(page,{hide:clip.hide??spec.hide},clip.route);
    await runSteps(page,clip.steps,{before:index=>{if(clip.from===index)mark();}});
    if(marked===null)throw new Error(`Clip on ${clip.route}: \`from\` ${clip.from} is not a step index of ${clip.steps?.length??0} steps`);
    const wait=marked*1000+clip.seconds*1000+TAIL_MS-(Date.now()-began);

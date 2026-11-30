@@ -22,7 +22,10 @@ const originFlag=flags.indexOf('--origin'),origin=originFlag<0?spec.origin:flags
 if(!origin)throw new Error('--origin needs a URL');
 
 const SAME_PX=1;
-const browser=await chromium.launch();
+// Headless Chromium renders WebGL in software; an app with a live 3D element (Bastion's orb) then stalls for seconds per frame,
+// so its recipe sets `gpu` and the browser draws on the machine's GPU instead.
+const GPU_ARGS=['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist'];
+const browser=await chromium.launch(spec.gpu?{args:GPU_ARGS}:{});
 let page,encoder;
 
 // Chromium encodes the WebP itself, so the capture needs no image tooling beyond Playwright.
@@ -43,6 +46,11 @@ async function locate(item){
  return found;
 }
 async function captureScreen(screen,out,layers,suffix){
+ if(screen.viewport){
+  if(screen.base)throw new Error(`Screen ${screen.route}: a base screen cannot set its own viewport; the base is the scene's size`);
+  if(screen.viewport.width!==spec.viewport.width)throw new Error(`Screen ${screen.route}: viewport width ${screen.viewport.width} differs from ${spec.viewport.width}`);
+ }
+ await page.setViewportSize(screen.viewport??spec.viewport);
  await page.goto(new URL(screen.route,origin).href,{waitUntil:'load'});await page.reload({waitUntil:'load'});
  await confirmIdentity(page,spec,origin,project);
  await page.locator(screen.ready).first().waitFor();await runSteps(screen.steps);await page.waitForTimeout(spec.settleMs);

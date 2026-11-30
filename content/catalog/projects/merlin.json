@@ -78,7 +78,7 @@
     }
   ],
   "prototype": {
-    "label": "Try Merlin",
+    "label": "View prototype",
     "url": "https://merlin-sazb.vercel.app/"
   }
 }

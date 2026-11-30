@@ -27,7 +27,12 @@ export async function runSteps(page,steps=[],{before=()=>{}}={}){
  for(const [index,step] of steps.entries()){
   before(index);
   if(step.press)await page.getByRole('button',{name:step.press,exact:true}).filter({visible:true}).last().click();
-  else if(step.type){await (step.into?page.getByRole('textbox',{name:step.into,exact:true}):page.getByRole('textbox').first()).fill(step.type);await page.keyboard.press('Enter');}
+  else if(step.type){
+   const box=step.into?page.getByRole('textbox',{name:step.into,exact:true}):page.getByRole('textbox').first();
+   // `delay` types key by key so a clip shows the text arriving; otherwise the box is filled at once.
+   if(step.delay){await box.click();await box.pressSequentially(step.type,{delay:step.delay});}else await box.fill(step.type);
+   await page.keyboard.press('Enter');
+  }
   else if(step.choose)await page.getByText(step.choose,{exact:true}).filter({visible:true}).last().click();
   else if(step.hover)await hover(page,step,pointer);
   else if(step.wait)await page.getByText(step.wait,{exact:true}).filter({visible:true}).first().waitFor();

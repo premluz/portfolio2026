@@ -6,7 +6,8 @@
 // `route` is resolved against the origin, so it is a hash for hash-routed apps and a path for the others.
 // `identity` proves the origin serves this app (a selector, or the document title); `hide` lists overlays such as
 // developer widgets that must not appear in any layer, and each must match, so a stale entry is noticed.
-// `device` adds browser-context options for phone captures (isMobile, hasTouch). A screen's `steps` drive a flow before
+// A screen without a base may set its own taller `viewport` (same width) for a panel that does not fit the still's screen.
+// `device` adds browser-context options for phone captures (isMobile, hasTouch); `gpu` launches the browser on the GPU (see the runner). A screen's `steps` drive a flow before
 // it is captured: `press` a button by its accessible name, `type` into the first text box (or the one named `into`) and send, `choose` a visible
 // option by its exact text, `wait` until a text is visible, `key` presses a key (Escape closes a menu whose close target is unreliable to click). Each waits for its target, so a scripted flow needs no delays.
 // `hover` glides the pointer to the one visible element a selector matches (at `at`, shares of its box) over `glide` ms,
@@ -27,10 +28,14 @@ const OPERATION_ROWS='[data-slot="card"]:has(h2:text-is("Operations")) tbody tr'
 const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_echarts_instance_]';
 // Bastion is a phone app with no routes: every screen is in-app state at '/'. Its live app keeps hidden copies of pages, which
 // the visible-only matching skips.
-const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,device:{isMobile:true,hasTouch:true}};
+const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
 const BASTION_PERPS=['btc','eth','hype'];
 const BASTION_MENU=['Profile','Chats','Watchlist','History','Settings','Help & support'];
 const BASTION_MORTGAGE='Top up the mortgage account, it’s short for today’s repayment.';
+// The transcript stays pinned to its bottom, so on the 852 screen the review card's top sits under the header. The card's
+// still and clip are taken on a taller screen of the same width, where it fits whole and holds still through every stage.
+const BASTION_TALL={width:393,height:1000};
+const BASTION_REVIEW='[data-payment-card="review"]';
 const BASTION_TOP_UP=[{press:'Open assistant'},{choose:BASTION_MORTGAGE},{choose:'Money balance'}];
 const CAPTURES={
  merlin:{
@@ -116,13 +121,13 @@ const CAPTURES={
   ...BASTION,
   screens:[
    {route:'/',ready:'.astryx-card',base:'base',lift:[]},
-   {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"]`}))}
+   {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))}
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
    {hover:'[aria-label="Open account menu"]',glide:500,dwell:300},{press:'Open account menu'},
    ...BASTION_MENU.concat(BASTION_MENU.slice(0,-1).reverse()).map(name=>({hover:`role=button[name="${name}"s]`,at:[.3,.5],glide:260,dwell:140})),
    {key:'Escape'}
-  ],from:0,seconds:9,hold:.6,layers:['base']}]
+  ],from:0,seconds:10.2,hold:.6,layers:['base']}]
  },
  // AI assistant: the screen plays the mortgage scenario chosen from the suggestions, the reasoning and the source choice card,
  // which holds a second before the loop restarts. The review card floats beside it and plays Confirm, Sending… and the check.
@@ -130,15 +135,15 @@ const CAPTURES={
   ...BASTION,
   screens:[
    {route:'/',ready:'.astryx-card',base:'base',steps:[{press:'Open assistant'},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'}],lift:[]},
-   {route:'/',ready:'.astryx-card',steps:[...BASTION_TOP_UP,{wait:'Top up account'}],lift:[{id:'review',selector:'[data-payment-card="review"]'}]}
+   {route:'/',ready:'.astryx-card',viewport:BASTION_TALL,steps:[...BASTION_TOP_UP,{wait:'Confirm'}],lift:[{id:'review',selector:`${BASTION_REVIEW} .astryx-card`}]}
   ],
   clips:[
    {route:'/',ready:'.astryx-card',cursor:true,steps:[
     {press:'Open assistant'},{hover:`text="${BASTION_MORTGAGE}"`,glide:600,dwell:300},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'}
-   ],from:1,seconds:8.5,hold:1,layers:['base']},
-   {route:'/',ready:'.astryx-card',cursor:true,steps:[
-    ...BASTION_TOP_UP,{wait:'Top up account'},{hover:'[data-payment-card="review"] [data-payment-action="accept"]',glide:600,dwell:300},{press:'Confirm'},{wait:'Transfer complete'}
-   ],from:4,seconds:7.6,hold:1.4,layers:['review']}
+   ],from:1,seconds:6.6,hold:1,layers:['base']},
+   {route:'/',ready:'.astryx-card',cursor:true,viewport:BASTION_TALL,steps:[
+    ...BASTION_TOP_UP,{wait:'Confirm'},{hover:`${BASTION_REVIEW} [data-payment-action="accept"]`,glide:600,dwell:300},{press:'Confirm'},{wait:'Transfer complete'}
+   ],from:4,seconds:5.8,hold:1.4,layers:['review']}
   ]
  },
  // Tracr is one dense table with no cards, so its layers are the page's own structure plus four rows that tell its story
@@ -159,7 +164,15 @@ const CAPTURES={
    ],lift:[
     {id:'lab',selector:'[data-slot="hover-popover-content"]'}
    ]}
-  ]
+  ],
+  // The drawer as a loop: Continue to Details, a shipment name and recipient typed, Confirm, processing, then the result held.
+  // `seconds` runs past the success animation (2.2 s, the check draws last), so the held frame shows the check.
+  // The backdrop only exists once the steps open the drawer, and the cut is the drawer alone, so nothing needs hiding.
+  clips:[{route:'/inventory/polished?scenario=1',ready:'tbody tr',hide:[],steps:[
+   {press:'Transfer'},{wait:'Eligible for transfer now'},{press:'Continue'},
+   {type:'Test',into:'Shipment name',delay:110},{type:'Test',into:'Recipient URL',delay:110},
+   {press:'Confirm transfer'},{wait:'Transfer successful'}
+  ],from:2,seconds:8,hold:1,layers:['drawer']}]
  }
 };
 export {CAPTURES};

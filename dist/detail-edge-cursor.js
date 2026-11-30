@@ -1,7 +1,8 @@
 import {FollowCursor} from './drag-cursor.js';
 // On a project page the screen edges are page turns: the left band goes to the previous project, the right band to the next,
-// and the whole top band goes back. The shared labelled cursor names what a click there will do.
-export const DETAIL_EDGE=Object.freeze({side:.12,backHeight:.25});
+// The top band used to go back; at the owner's request it is off (height 0) so only the sides turn pages, and Back stays
+// in the header. Set backHeight above 0 to bring it back. The shared labelled cursor names what a click there will do.
+export const DETAIL_EDGE=Object.freeze({side:.12,backHeight:0});
 export const DETAIL_EDGE_LABELS=Object.freeze({previous:'Previous',next:'Next',back:'Back'});
 export const DETAIL_EDGE_COMMANDS=Object.freeze({previous:'project.previous',next:'project.next',back:'navigation.back'});
 // Controls, media and draggable carousels keep their own pointer meaning; an edge never steals a click from them.

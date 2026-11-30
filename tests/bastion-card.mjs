@@ -30,9 +30,8 @@ assert.match(markup,/^<div class="bastion-card" aria-hidden="true">/,'Decoration
 assert.equal((markup.match(/bastion-card-edge/g)||[]).length,3,'Three edge layers give it thickness');
 assert(!/style=/.test(markup),'No inline styles in markup');
 
-// Bespoke to Bastion: only its scene names the decor, and the loader knows it.
-assert.deepEqual(heroProjectScenes.filter(id=>explodedScenes[id].decor),['bastion']);
-assert.equal(explodedScenes.bastion.decor,'bastion-card');
+// Bastion's scenes dropped the card for its Explore and assistant loops, so no hero scene names it; the loader still knows it.
+assert.deepEqual(heroProjectScenes.filter(id=>explodedScenes[id].decor),[]);
 assert.match(await readFile(new URL('../dist/hero-projects.js',import.meta.url),'utf8'),/'bastion-card':\(\)=>import\('\.\/bastion-card\.js'\)/);
 assert(clientStyles.includes('bastion-card.css'));
 console.log('bastion-card: ok');

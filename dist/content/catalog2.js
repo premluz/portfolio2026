@@ -212,7 +212,7 @@ export const catalog={
         },
         {
           "label": "Features",
-          "value": "oice assistant, screens that build themselves, confirm transfers and trades inside the chat"
+          "value": "Voice assistant, screens that build themselves, confirm transfers and trades inside the chat"
         }
       ],
       "outcomes": [
@@ -428,8 +428,7 @@ export const catalog={
       "intro": "The real problem was fragmented architecture, so the remit grew into product strategy and an incremental redesign.",
       "challenge": "The live platform had inconsistent workflows, repeated solutions and low design maturity. Every improvement needed to ship incrementally while rebuilding stakeholder trust.",
       "prototype": {
-        "label": "View prototype",
-        "url": "https://tracr-beryl.vercel.app/"
+        "label": "View prototype"
       },
       "aliases": [
         "Tracr",
@@ -601,7 +600,7 @@ export const catalog={
         }
       ],
       "prototype": {
-        "label": "Try Merlin",
+        "label": "View prototype",
         "url": "https://merlin-sazb.vercel.app/"
       },
       "aliases": [

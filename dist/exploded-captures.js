@@ -141,44 +141,39 @@ export const explodedCaptures={
   "width": 393,
   "height": 852,
   "layers": {
-   "money": {
-    "src": "assets/exploded/bastion/money.webp",
-    "x": 8,
-    "y": 392,
-    "width": 185,
-    "height": 160,
-    "radius": 28
-   },
-   "investments": {
-    "src": "assets/exploded/bastion/investments.webp",
-    "x": 201,
-    "y": 392,
-    "width": 185,
-    "height": 160,
-    "radius": 28
-   },
-   "mortgage": {
-    "src": "assets/exploded/bastion/mortgage.webp",
-    "x": 34,
-    "y": 692,
-    "width": 325,
-    "height": 58,
-    "radius": 9999
-   },
    "base": {
     "src": "assets/exploded/bastion/base.webp",
     "x": 0,
     "y": 0,
     "width": 393,
     "height": 852,
-    "radius": 0
+    "radius": 0,
+    "clip": {
+     "src": "assets/exploded/bastion/base.mp4"
+    }
    },
-   "transfer": {
-    "src": "assets/exploded/bastion/transfer.webp",
-    "x": 33,
-    "y": -68,
-    "width": 328,
-    "height": 480,
+   "btc": {
+    "src": "assets/exploded/bastion/btc.webp",
+    "x": 17,
+    "y": 529,
+    "width": 160,
+    "height": 242,
+    "radius": 28
+   },
+   "eth": {
+    "src": "assets/exploded/bastion/eth.webp",
+    "x": 189,
+    "y": 529,
+    "width": 160,
+    "height": 242,
+    "radius": 28
+   },
+   "hype": {
+    "src": "assets/exploded/bastion/hype.webp",
+    "x": 361,
+    "y": 529,
+    "width": 160,
+    "height": 242,
     "radius": 28
    }
   }
@@ -193,7 +188,10 @@ export const explodedCaptures={
     "y": 0,
     "width": 720,
     "height": 900,
-    "radius": 0
+    "radius": 0,
+    "clip": {
+     "src": "assets/exploded/tracr/drawer.mp4"
+    }
    },
    "base": {
     "src": "assets/exploded/tracr/base.webp",
@@ -343,6 +341,34 @@ export const explodedCaptures={
     "height": 990,
     "radius": 0,
     "darkSrc": "assets/exploded/vodafone-iot-analytics/base.dark.webp"
+   }
+  }
+ },
+ "bastion-assistant": {
+  "width": 393,
+  "height": 852,
+  "layers": {
+   "base": {
+    "src": "assets/exploded/bastion-assistant/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 393,
+    "height": 852,
+    "radius": 0,
+    "clip": {
+     "src": "assets/exploded/bastion-assistant/base.mp4"
+    }
+   },
+   "review": {
+    "src": "assets/exploded/bastion-assistant/review.webp",
+    "x": 8,
+    "y": 87,
+    "width": 377,
+    "height": 553,
+    "radius": 28,
+    "clip": {
+     "src": "assets/exploded/bastion-assistant/review.mp4"
+    }
    }
   }
  }

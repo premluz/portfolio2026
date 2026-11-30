@@ -348,7 +348,7 @@ main.addEventListener('click',event=>{if(cardClickThroughOff&&event.target.close
 $('#detailHeroVideo').onchange=e=>{detailHeroVideo=e.target.checked;saveFlag('prem-detail-hero-video',detailHeroVideo);applyDetailHeadingStyle();};
 let contactTitle=readFlag('prem-contact-title');document.documentElement.classList.toggle('contact-title-hidden',!contactTitle);
 $('#contactTitle').checked=contactTitle;$('#contactTitle').onchange=e=>{contactTitle=e.target.checked;document.documentElement.classList.toggle('contact-title-hidden',!contactTitle);saveFlag('prem-contact-title',contactTitle);};
-// Off by default (ADR-005): project pages turn at the screen edges (Previous, Next) and go back from the top-left corner.
+// Off by default (ADR-005): project pages turn at the side edges (Previous, Next).
 let detailEdgeCursor=readFlag('prem-detail-edge-cursor');$('#detailEdgeCursor').checked=detailEdgeCursor;$('#detailEdgeCursor').onchange=e=>{detailEdgeCursor=e.target.checked;try{localStorage.setItem('prem-detail-edge-cursor',String(detailEdgeCursor));}catch(error){console.warn('Preference prem-detail-edge-cursor could not be saved',error);}};
 new DetailEdgeCursor(document.body,{active:()=>detailEdgeCursor&&projectIds.includes(current)&&!busy&&!navigationPreparing&&!mediaFocus.active,dispatch:id=>dispatchCommand({id,source:'pointer'})});
 let sectionCtaReverse=readFlag('prem-section-cta-reverse');document.documentElement.classList.toggle('section-cta-reverse',sectionCtaReverse);

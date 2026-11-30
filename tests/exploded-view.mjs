@@ -135,7 +135,7 @@ for(const id of [...heroProjectScenes,...Object.values(heroProjectCarousels).fla
  assert.deepEqual(carouselTarget({from:0,to:1,s:0,aim:0},1),{from:0,to:1,s:0,aim:1},'Played all the way back, it rests on the first scene and a click starts afresh');}
 {const carousel=Object.values(heroProjectCarousels).map(ids=>ids.map(id=>resolveScene(explodedScenes[id],explodedCaptures)));
  for(const scenes of carousel)assertCarousel(scenes);
- assert.deepEqual(Object.keys(heroProjectCarousels),['merlin','vodafone-iot'],'Merlin and Vodafone have carousels');
+ assert.deepEqual(Object.keys(heroProjectCarousels),['merlin','vodafone-iot','bastion'],'Merlin, Vodafone and Bastion have carousels');
  const [first,second]=carousel[0];
  assert.throws(()=>assertCarousel([first,{...second,pose:{...second.pose,to:{rx:1}}}]),/differs .* in pose/,'Scenes in one carousel share the pose');
  assert.throws(()=>assertCarousel([first,{...second,width:10}]),/differs .* in width/);
