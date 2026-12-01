@@ -626,10 +626,10 @@ let hideBrandAvatar=readFlag('prem-hide-brand-avatar'),brandOneLine=readFlag('pr
 function applyBrandOptions(){const root=document.documentElement;root.classList.toggle('brand-avatar-hidden',hideBrandAvatar);root.classList.toggle('brand-one-line',brandOneLine);root.classList.toggle('brand-scrolls',!pinBrand);$('#hideBrandAvatar').checked=hideBrandAvatar;$('#brandOneLine').checked=brandOneLine;$('#pinBrand').checked=pinBrand;}
 applyBrandOptions();
 $('#hideBrandAvatar').onchange=e=>{hideBrandAvatar=e.target.checked;saveFlag('prem-hide-brand-avatar',hideBrandAvatar);applyBrandOptions();};$('#brandOneLine').onchange=e=>{brandOneLine=e.target.checked;saveFlag('prem-brand-one-line',brandOneLine);applyBrandOptions();};$('#pinBrand').onchange=e=>{pinBrand=e.target.checked;saveFlag('prem-pin-brand',pinBrand);applyBrandOptions();};
-let navHidden=readFlag('prem-nav-hidden'),hideBrandRole=readFlag('prem-brand-role-hidden');
-function applyHeaderChrome(){const root=document.documentElement;root.classList.toggle('nav-hidden',navHidden);root.classList.toggle('brand-role-hidden',hideBrandRole);$('#navHidden').checked=navHidden;$('#hideBrandRole').checked=hideBrandRole;}
+let navHidden=readFlag('prem-nav-hidden'),hideBrandRole=readFlag('prem-brand-role-hidden'),brandHero=readFlag('prem-brand-hero');
+function applyHeaderChrome(){const root=document.documentElement;root.classList.toggle('nav-hidden',navHidden);root.classList.toggle('brand-role-hidden',hideBrandRole);root.classList.toggle('brand-hero',brandHero);$('#navHidden').checked=navHidden;$('#brandHero').checked=brandHero;$('#hideBrandRole').checked=hideBrandRole;}
 applyHeaderChrome();
-$('#navHidden').onchange=e=>{navHidden=e.target.checked;saveFlag('prem-nav-hidden',navHidden);applyHeaderChrome();};$('#hideBrandRole').onchange=e=>{hideBrandRole=e.target.checked;saveFlag('prem-brand-role-hidden',hideBrandRole);applyHeaderChrome();};
+$('#navHidden').onchange=e=>{navHidden=e.target.checked;saveFlag('prem-nav-hidden',navHidden);applyHeaderChrome();};$('#hideBrandRole').onchange=e=>{hideBrandRole=e.target.checked;saveFlag('prem-brand-role-hidden',hideBrandRole);applyHeaderChrome();};$('#brandHero').onchange=e=>{brandHero=e.target.checked;saveFlag('prem-brand-hero',brandHero);applyHeaderChrome();};
 let cardInstantHover=readFlag('prem-card-instant-hover');
 function applyInstantHover(){document.documentElement.dataset.hoverInstant=cardInstantHover?'on':'off';$('#cardInstantHover').checked=cardInstantHover;}
 applyInstantHover();
