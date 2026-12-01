@@ -103,4 +103,16 @@ console.log('Media loading passed: visible hero priority, hidden/below-fold defe
  const count=loads.length,late=img('late',1000);loader.refresh({querySelectorAll:selector=>selector.includes('data-media-src]')?[late]:[]});assert.equal(loads.length,count,'Leads are chosen once per view, not on every refresh');
  frames.splice(0).forEach(fn=>fn());assert.deepEqual(loads.at(-1),['late','low'],'A later on-screen image loads through the normal queue');
  loader.destroy();
+
+ // First grid card wins primary over a hidden card backdrop, and an active hero-projects section reserves high-priority budget.
+ const workLoads=[],work={};
+ const makeWorkImg=(name,width,{backdrop=false}={})=>{const node={name,tagName:'IMG',isConnected:true,style:{},dataset:{mediaSrc:name+'.webp'},attributes:{},hasAttribute(){return false;},setAttribute(){},removeAttribute(){},closest(sel){if(sel==='.card-backdrop')return backdrop?{}:null;if(sel==='.home-work:not([hidden])')return work;return null;},getBoundingClientRect:()=>({top:100,bottom:400,left:0,right:width,width,height:300})};Object.defineProperty(node,'src',{set(){workLoads.push([name,this.fetchPriority]);}});return node;};
+ const card1Backdrop=makeWorkImg('card1-bg',1440,{backdrop:true}),card1=makeWorkImg('card1',400),card2=makeWorkImg('card2',700);
+ work.querySelector=()=>card1;
+ const workLoader=new MediaLoader({environment:env});
+ workLoader.refresh({querySelector:()=>({getBoundingClientRect:()=>({top:0,bottom:600,left:0,right:900,width:900,height:600}),closest:()=>null,isConnected:true}),querySelectorAll:sel=>sel.includes('data-media-src]')?[card1Backdrop,card1,card2]:[]});
+ assert.equal(workLoads.length,0,'Visible hero-projects holds off grid lead promotion so Hero Project #0 loads first');
+ workLoader.refresh({querySelector:()=>null,querySelectorAll:sel=>sel.includes('data-media-src]')?[card1Backdrop,card2,card1]:[]});
+ assert.deepEqual(workLoads,[['card1','high'],['card2','high']],'Card #1 visual leads ahead of a larger Card #2 even when Card #1 has a backdrop node before it');
+ workLoader.destroy();
 }

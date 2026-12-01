@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
+import {EXPLODED_FLAT_MEDIA,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
 import {extrusionFaces} from '../dist/gallery-extrusion.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from '../dist/exploded-scenes.js';
 import {CAROUSEL_START,carouselTarget,swapMix,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
@@ -155,4 +155,16 @@ assert(clientStyles.includes('exploded-view.css'));
 const layout=await readFile(new URL('home-layout.js',dist),'utf8');
 assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects" hidden></div>'),'Hero projects follow the hero, hidden until a project is set to Exploded hero');
 assert(layout.includes("import('./hero-projects.js')")&&!/^import .*hero-projects/m.test(layout),'The section is off by default, so its code stays out of the first load');
+
+// Ghost loader and flat 2D mobile geometry: out-of-frame floating layers drop on phones, and 2D transforms avoid 3D planes.
+assert.match(markup,/data-exploded-ghost aria-hidden="true"/,'Every exploded stage renders a ghost frame while layer stills load');
+assert.match(explodedGhostMarkup({tall:true}),/data-exploded-shape="tall"/,'Tall phone captures get a phone-proportioned ghost');
+{const merlin=resolveScene(explodedScenes.merlin,explodedCaptures),bastion=resolveScene(explodedScenes.bastion,explodedCaptures);
+ assert(sceneLayers(merlin,false).some(l=>l.appears)&&sceneLayers(merlin,true).every(l=>!l.appears),'Flat mobile mode drops appears-only floating panels while keeping all slot layers');
+ assert.equal(sceneLayers(bastion,true).length,1,'Bastion flat mode keeps its phone screen and drops side-floating perps cards');
+ assert(sceneScale(bastion,{width:390,height:535},{flat:true})>sceneScale(bastion,{width:390,height:535}),'Tall phone captures use fuller width once side-floating cards are dropped');
+ assert.equal(flatSceneTransform(merlin,.25,600),'translate(-50%,calc(-50% + 42.0px)) scale(0.2500)');
+ assert.equal(flatLayerTransform(0),'','Settled flat layers carry no per-layer transform');
+ assert.equal(flatLayerTransform(-120),'translateX(-120.0px)','Carousel slides still move along X in flat mode');
+ assert(EXPLODED_FLAT_MEDIA.includes('max-width: 750px'));}
 console.log('exploded-view: ok');

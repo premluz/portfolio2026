@@ -39,8 +39,8 @@ function mountDecor(view,name,options,decors){
 export function mountHeroProjects(root,documentIds,options){
  const shown=heroViews(documentIds),byScene=new Map(shown.map(entry=>[entry.scene.id,entry]));
  root.innerHTML=heroProjectsMarkup(shown,content,options);const decors=[],pickers=[];
- const views=[...root.querySelectorAll('[data-exploded-view]')].map(node=>{
-  const {scene,carousel}=byScene.get(node.dataset.explodedView),view=new ExplodedView(node,scene,options);
+ const views=[...root.querySelectorAll('[data-exploded-view]')].map((node,index)=>{
+  const {scene,carousel}=byScene.get(node.dataset.explodedView),view=new ExplodedView(node,scene,{...options,priority:index===0});
   if(scene.decor)mountDecor(view,scene.decor,options,decors);
   if(carousel)pickers.push(new ExplodedCarousel(view,carousel,options));
   return view;

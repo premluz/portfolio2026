@@ -17,6 +17,7 @@ import {flipPose,masonryMinimumHeight,masonryPlan,clamp} from './placement.js';
 import {masonryRatioOn,measureRatioHeights} from './masonry-ratio.js';
 import {createStageReveal} from './feature-stage-reveal.js';
 import {homeOverviewMarkup} from './home-overview.js';
+let heroProjectsModule=null;
 
 export function homeProductText(documents){
  const independent=['rios','bastion','merlin','porter'],unique=documents.filter(doc=>!doc.body&&!doc.sourceProjectId),groups=[['Projects',unique.filter(doc=>!independent.includes(doc.id))],['Independent and R&D',independent.map(id=>unique.find(doc=>doc.id===id)).filter(Boolean)]];
@@ -97,7 +98,11 @@ export class HomeLayout {
  syncHeroProjects(){
   const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.map(id=>this.clickThrough(id)?id:id+':locked').join(' ');if(!node||key===this.heroProjectsKey)return;
   this.heroProjectsKey=key;this.heroProjects?.destroy();this.heroProjects=null;node.hidden=!ids.length;if(!ids.length)return;
-  this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced,clickThrough:this.clickThrough});this.schedule();return module;});
+  const mount=module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced,clickThrough:this.clickThrough});this.schedule();return module;};
+  // Once loaded, mount in the same frame: Back restores the home scroll and freezes the page for its return motion
+  // straight after this flush, so views mounted a tick later are missing from that height and the scroll clamps.
+  if(heroProjectsModule){mount(heroProjectsModule);return;}
+  this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{heroProjectsModule=module;return mount(module);});
  }
  setCopyHover(enabled){this.showCopyOnHover=!!enabled;this.syncCardComposition();}
  flush(immediate=false,dt=1){

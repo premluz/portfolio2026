@@ -8,7 +8,7 @@
   "template": "home",
   "status": "published",
   "slug": "work",
-  "title": "Product designer for data‑heavy platforms.",
+  "title": "Technically Fluent Product Designer",
   "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
   "blocks": [
     {
@@ -29,7 +29,7 @@
       "id": "home-description",
       "type": "text",
       "paragraphs": [
-        "10+ years designing for technical users. Close to the code, deep in craft. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping AI products."
+        "10+ years leading design on complex systems and workflows. Close to the code, deep in craft. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping AI products."
       ]
     },
     {

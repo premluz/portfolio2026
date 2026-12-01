@@ -484,6 +484,19 @@
   --exploded-ground-shadow: oklch(0 0 0 / .2);
   --exploded-ground-drop: 60px;
   --exploded-ground-blur: 120px;
+  --exploded-ground-drop-flat: 20px;
+  --exploded-ground-blur-flat: 44px;
+  /* Ghost stage shown while an exploded scene's code or layer stills load; reuses the prototype window's wash sweep. */
+  --exploded-ghost-width: min(76%, 1120px);
+  --exploded-ghost-width-narrow: 90%;
+  --exploded-ghost-width-tall: min(44%, 280px);
+  --exploded-ghost-aspect: 16 / 9;
+  --exploded-ghost-aspect-tall: 393 / 852;
+  --exploded-ghost-radius: 22px;
+  --exploded-ghost-radius-tall: 36px;
+  --exploded-ghost-surface: color-mix(in oklab, var(--ink) 4%, var(--card-surface));
+  --exploded-ghost-slot: color-mix(in oklab, var(--ink) 5%, transparent);
+  --exploded-ghost-slot-radius: 10px;
   --exploded-action-gap: var(--space-6);
   /* Scene picker on a carousel stage (exploded-carousel.js): a quiet pill near the stage foot; the shown scene is a tint of ink,
      so dark mode follows without twins. */
@@ -547,6 +560,8 @@
   --exploded-edge-light: oklch(.27 .008 285);
   --exploded-edge-light-lit: oklch(.46 .01 285);
   --exploded-rim: oklch(1 0 0 / .1);
+  --exploded-ghost-surface: color-mix(in oklab, var(--ink) 5%, var(--card-surface));
+  --exploded-ghost-slot: color-mix(in oklab, var(--ink) 7%, transparent);
   /* Dark theme: a neutral #121212 page under #151515 cards. The edge fades are built from --page, so they match it on all four sides. */
   --page: #121212;
   --page-rgb: 18, 18, 18;

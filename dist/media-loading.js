@@ -52,10 +52,17 @@ export class MediaLoader{
  fades(node){return !node.closest?.('.card-backdrop')&&!node.closest?.('.visual')?.querySelector?.('.morph-image-bridge')&&this.revealing();}
  wait(node){if(!this.seen||node.tagName!=='IMG'||!this.fades(node))return;const r=node.getBoundingClientRect();if(r.height>0&&r.top>=this.env.innerHeight){node.setAttribute('data-media-waiting','');this.seen.observe(node);}}
  reveal(node){this.seen?.unobserve(node);if(!node.hasAttribute('data-media-waiting'))return;if(!node.hasAttribute('data-media-pending'))node.setAttribute('data-media-fade','');node.removeAttribute('data-media-waiting');}
- visible(node){return node.isConnected!==false&&!node.closest('[hidden],[aria-hidden="true"],.flow-shell,.transition-clone')&&this.env.getComputedStyle(node).visibility!=='hidden';}
+ visible(node){
+  if(node.isConnected===false||node.closest('[hidden],[aria-hidden="true"],.flow-shell,.transition-clone,[data-gallery]:not([data-arrangement])'))return false;
+  const heroMount=node.ownerDocument?.querySelector?.('[data-home-section="hero-projects"]:not([hidden]):empty');
+  if(heroMount&&heroMount.compareDocumentPosition?.(node)&4)return false;
+  return this.env.getComputedStyle(node).visibility!=='hidden';
+ }
  onScreen(node){if(!this.visible(node))return false;const r=node.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<this.env.innerHeight&&r.right>0&&r.left<this.env.innerWidth;}
  lead(root){
   this.leads=this.leads.filter(node=>node.isConnected!==false);if(this.leads.length)return;
+  const heroProjects=root?.querySelector?.('[data-home-section="hero-projects"]:not([hidden])');
+  if(heroProjects&&this.onScreen(heroProjects))return;
   const {innerWidth:width,innerHeight:height}=this.env;
   const area=node=>{const r=node.getBoundingClientRect();return Math.max(0,Math.min(r.right,width)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,height)-Math.max(r.top,0));};
   const onScreen=[...root?.querySelectorAll?.('img[data-media-src]')||[]].filter(node=>!node.closest('.card-backdrop')&&this.onScreen(node));
@@ -63,7 +70,13 @@ export class MediaLoader{
   for(const node of this.leads)this.load(node,true);
  }
  near(node){if(!this.visible(node))return false;const r=node.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>-160&&r.top<this.env.innerHeight+160&&r.right>-160&&r.left<this.env.innerWidth+160;}
- primary(node){return !!node.closest('.detail-media-column,[aria-current="true"]')||!!node.closest('.home-work')&&node===node.closest('.home-work').querySelector('img');}
+ primary(node){
+  if(node.closest('.detail-media-column,[aria-current="true"]'))return true;
+  const gallery=node.closest('[data-home-product-gallery]:not([hidden])');
+  if(gallery)return node===gallery.querySelector?.('.visual img,img:not(.card-backdrop img)');
+  const work=node.closest('.home-work:not([hidden])');
+  return !!work&&node===work.querySelector?.('.visual img,img:not(.card-backdrop img)');
+ }
  load(node,high=false){
   if(!node.dataset.mediaSrc)return;
   node.fetchPriority=high?'high':'low';node.loading='eager';

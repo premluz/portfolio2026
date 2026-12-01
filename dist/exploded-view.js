@@ -48,16 +48,26 @@ export function resolveScene(scene,captures){
  return {...EXPLODED_DEFAULTS,mirrored:false,...scene,pose,width:capture.width,height:capture.height,layers};
 }
 // 0 as the section's top reaches the bottom of the viewport, 1 as it reaches the top.
+export const EXPLODED_FLAT_MEDIA='(max-width: 750px), (hover: none) and (pointer: coarse) and (max-width: 900px)';
+export const sceneLayers=(scene,flat=false)=>flat?scene.layers.filter((layer,index)=>index===0||!layer.appears):scene.layers;
 export function explodedProgress({top,viewport}){return viewport>0?clamp((viewport-top)/viewport,0,1):0;}
 export function scenePose(scene,p){const t=smooth(p,scene.timing.pose);return Object.fromEntries(POSE_KEYS.map(key=>[key,mix(scene.pose.from[key]??0,scene.pose.to[key]??0,t)]));}
-export function sceneScale(scene,stage){const share=stage.width<scene.fit.narrowBelow?scene.fit.narrowWidth:scene.fit.width;return Math.min(stage.width*share/scene.width,stage.height*scene.fit.height/scene.height);}
+export function sceneScale(scene,stage,{flat=false}={}){
+ const share=flat&&scene.height>scene.width?.88:stage.width<scene.fit.narrowBelow?scene.fit.narrowWidth:scene.fit.width;
+ return Math.min(stage.width*share/scene.width,stage.height*scene.fit.height/scene.height);
+}
 // `pose.y` is a share of the stage height, so the rise reads the same on every screen.
 export function sceneTransform(pose,scale,stageHeight){
  const s=scale.toFixed(4);
  return `translate3d(-50%,calc(-50% + ${(pose.y*stageHeight).toFixed(1)}px),0) scale3d(${s},${s},${s}) rotateX(${pose.rx.toFixed(2)}deg) rotateY(${pose.ry.toFixed(2)}deg) rotateZ(${pose.rz.toFixed(2)}deg)`;
 }
+export function flatSceneTransform(scene,scale,stageHeight){
+ const y=((scene.pose.to.y??0)*stageHeight).toFixed(1),s=scale.toFixed(4);
+ return `translate(-50%,calc(-50% + ${y}px)) scale(${s})`;
+}
 // `dx` slides a layer along the plane's own x axis (a carousel swap), so it travels with the slant.
 export function layerTransform(layer,e,dx=0){return `translate3d(${(layer.shift[0]*e+dx).toFixed(1)}px,${(layer.shift[1]*e).toFixed(1)}px,${(layer.depth*e).toFixed(1)}px)`;}
+export const flatLayerTransform=(dx=0)=>dx?`translateX(${dx.toFixed(1)}px)`:'';
 export function shadowTransform(layer,e,scene,dx=0){
  const reach=layer.depth*e*scene.shadowReach;
  return `translate(${(layer.shift[0]*e-scene.light[0]*reach+dx).toFixed(1)}px,${(layer.shift[1]*e-scene.light[1]*reach).toFixed(1)}px)`;
@@ -92,7 +102,8 @@ export function faceShade(turn,scene){
 // `action` is an optional prototype: the button reuses the project page's full-screen prototype dialog (project-media-focus.js).
 // `controls` is markup placed on the stage, over the scene (a carousel's scene picker).
 // The scene is a second, pointer-only link to the same page as the title: the title stays the one link keyboards and screen readers meet.
+export const explodedGhostMarkup=({tall=false}={})=>`<div class="exploded-view-ghost"${tall?' data-exploded-shape="tall"':''} data-exploded-ghost aria-hidden="true"><span class="exploded-view-ghost-wash"></span><span class="exploded-view-ghost-bar"></span><span class="exploded-view-ghost-grid"><i></i><i></i><i></i></span></div>`;
 export function explodedViewMarkup(scene,{href,eyebrow='',title,summary='',action=null,controls='',after=''}){
- const id='exploded-'+escapeText(scene.id)+'-title';
- return `<section class="exploded-view" data-exploded-view="${escapeText(scene.id)}" data-exploded-mirrored="${scene.mirrored}" aria-labelledby="${id}"><div class="exploded-view-stage"><div class="exploded-view-head"><a class="exploded-view-copy" href="${escapeText(href)}">${eyebrow?`<span class="exploded-view-eyebrow text-eyebrow">${escapeText(eyebrow)}</span>`:''}<h2 class="exploded-view-title" id="${id}">${escapeText(title)}</h2>${summary?`<span class="exploded-view-summary">${escapeText(summary)}</span>`:''}</a>${action?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-media-focus="prototype" data-prototype-url="${escapeText(action.url)}" data-prototype-title="${escapeText(action.label)}">${escapeText(action.label)}</button>`:''}</div><a class="exploded-view-scene" href="${escapeText(href)}" tabindex="-1" data-exploded-scene aria-hidden="true"></a>${controls}</div>${after}</section>`;
+ const id='exploded-'+escapeText(scene.id)+'-title',ghost=explodedGhostMarkup({tall:scene.height>scene.width});
+ return `<section class="exploded-view" data-exploded-view="${escapeText(scene.id)}" data-exploded-mirrored="${scene.mirrored}" aria-labelledby="${id}"><div class="exploded-view-stage"><div class="exploded-view-head"><a class="exploded-view-copy" href="${escapeText(href)}">${eyebrow?`<span class="exploded-view-eyebrow text-eyebrow">${escapeText(eyebrow)}</span>`:''}<h2 class="exploded-view-title" id="${id}">${escapeText(title)}</h2>${summary?`<span class="exploded-view-summary">${escapeText(summary)}</span>`:''}</a>${action?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-media-focus="prototype" data-prototype-url="${escapeText(action.url)}" data-prototype-title="${escapeText(action.label)}">${escapeText(action.label)}</button>`:''}</div>${ghost}<a class="exploded-view-scene" href="${escapeText(href)}" tabindex="-1" data-exploded-scene aria-hidden="true"></a>${controls}</div>${after}</section>`;
 }

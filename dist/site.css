@@ -485,6 +485,19 @@
   --exploded-ground-shadow: oklch(0 0 0 / .2);
   --exploded-ground-drop: 60px;
   --exploded-ground-blur: 120px;
+  --exploded-ground-drop-flat: 20px;
+  --exploded-ground-blur-flat: 44px;
+  /* Ghost stage shown while an exploded scene's code or layer stills load; reuses the prototype window's wash sweep. */
+  --exploded-ghost-width: min(76%, 1120px);
+  --exploded-ghost-width-narrow: 90%;
+  --exploded-ghost-width-tall: min(44%, 280px);
+  --exploded-ghost-aspect: 16 / 9;
+  --exploded-ghost-aspect-tall: 393 / 852;
+  --exploded-ghost-radius: 22px;
+  --exploded-ghost-radius-tall: 36px;
+  --exploded-ghost-surface: color-mix(in oklab, var(--ink) 4%, var(--card-surface));
+  --exploded-ghost-slot: color-mix(in oklab, var(--ink) 5%, transparent);
+  --exploded-ghost-slot-radius: 10px;
   --exploded-action-gap: var(--space-6);
   /* Scene picker on a carousel stage (exploded-carousel.js): a quiet pill near the stage foot; the shown scene is a tint of ink,
      so dark mode follows without twins. */
@@ -548,6 +561,8 @@
   --exploded-edge-light: oklch(.27 .008 285);
   --exploded-edge-light-lit: oklch(.46 .01 285);
   --exploded-rim: oklch(1 0 0 / .1);
+  --exploded-ghost-surface: color-mix(in oklab, var(--ink) 5%, var(--card-surface));
+  --exploded-ghost-slot: color-mix(in oklab, var(--ink) 7%, transparent);
   /* Dark theme: a neutral #121212 page under #151515 cards. The edge fades are built from --page, so they match it on all four sides. */
   --page: #121212;
   --page-rgb: 18, 18, 18;
@@ -3303,6 +3318,10 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
    --exploded-* tokens. A mirrored scene (every second hero project) leans the other way, so its title moves right. */
 .hero-projects{display:grid}
 .hero-projects[hidden]{display:none}
+/* Reserve the first stage and show a ghost slab while hero-projects.js imports, so lower grid cards stay below the fold. */
+.hero-projects:not([hidden]):empty{position:relative;min-height:var(--exploded-stage-height);overflow:hidden}
+.hero-projects:not([hidden]):empty::before,.exploded-view-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--exploded-ghost-width);aspect-ratio:var(--exploded-ghost-aspect);max-height:68%;border-radius:var(--exploded-ghost-radius);background:var(--exploded-ghost-surface);box-shadow:inset 0 0 0 1px var(--exploded-rim);overflow:hidden;pointer-events:none}
+.hero-projects:not([hidden]):empty::before{content:""}
 .exploded-view{position:relative}
 .exploded-view-stage{position:relative;height:var(--exploded-stage-height);perspective:var(--exploded-perspective);perspective-origin:50% 40%}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
@@ -3311,7 +3330,20 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .exploded-view-copy{display:grid;justify-items:start;gap:var(--space-2);color:var(--ink);text-decoration:none}
 .exploded-view-title{margin:0;font-size:var(--exploded-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading)}
 .exploded-view-summary{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
-.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;cursor:pointer}
+.exploded-view-ghost{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-4);padding:var(--space-6);transition:opacity var(--duration-prototype-reveal) var(--ease-settle),visibility var(--duration-prototype-reveal)}
+.exploded-view-ghost[data-exploded-shape="tall"]{width:var(--exploded-ghost-width-tall);aspect-ratio:var(--exploded-ghost-aspect-tall);border-radius:var(--exploded-ghost-radius-tall)}
+.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite;pointer-events:none}
+.exploded-view-ghost-bar{display:block;width:32%;height:var(--space-4);border-radius:var(--radius-pill);background:var(--exploded-ghost-slot)}
+.exploded-view-ghost-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--space-4);min-height:0}
+.exploded-view-ghost-grid>i{display:block;border-radius:var(--exploded-ghost-slot-radius);background:var(--exploded-ghost-slot)}
+.exploded-view-ghost-grid>i:first-child{grid-row:span 2}
+.exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;cursor:pointer;opacity:0;pointer-events:none;transition:opacity var(--duration-media-reveal) var(--ease-gentle)}
+.exploded-view[data-exploded-ready="true"] .exploded-view-scene{opacity:1;pointer-events:auto}
+.exploded-view[data-exploded-ready="true"] .exploded-view-ghost{opacity:0;visibility:hidden}
+/* Flat 2D stage on phones: no 3D plane, edge extrusions or blurred panel shadows. */
+.exploded-view[data-exploded-flat="true"] .exploded-view-stage{perspective:none;overflow:hidden}
+.exploded-view[data-exploded-flat="true"] :is(.exploded-view-scene,.exploded-view-set,.exploded-layer){transform-style:flat}
+.exploded-view[data-exploded-flat="true"] .exploded-view-ground{box-shadow:0 var(--exploded-ground-drop-flat) var(--exploded-ground-blur-flat) var(--exploded-ground-shadow)}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
 .exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
@@ -3355,7 +3387,8 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-project-headline{font-size:var(--hero-brief-headline-size);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:balance}
 .hero-project-intro{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .hero-project-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
-.hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+/* One half-step beyond the copy gap: the button is a solid edge, so a full extra step reads as detached from the tags. */
+.hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
 .hero-project-glance{display:grid;padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
 .hero-project-glance dl{display:grid;margin:0}
 .hero-project-metric{display:grid;gap:var(--space-2);margin:0;padding-bottom:var(--space-4);border-bottom:1px solid var(--hero-brief-rule)}
@@ -3369,7 +3402,10 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
 @media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}
 /* A phone-width scene is width-bound and far shorter than the viewport, so a full-height stage leaves empty bands around it. */
-@media (max-width: 750px){.exploded-view-stage{height:var(--exploded-stage-height-narrow)}}
+@media (max-width: 750px){.exploded-view-stage{height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty{min-height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty::before,.exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-width-narrow)}}
+@media (prefers-reduced-motion: reduce){.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{animation:none;opacity:0}.exploded-view-ghost,.exploded-view-scene{transition:none}}
+:root[data-animation="off"] :is(.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after){animation:none;opacity:0}
+:root[data-animation="off"] :is(.exploded-view-ghost,.exploded-view-scene){transition:none}
 
 /* bastion-card.css */
 /* Bastion's 3D payment card (bastion-card.js), only on Bastion's hero stage. The script writes the pose

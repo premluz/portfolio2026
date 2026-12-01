@@ -1,5 +1,5 @@
 import {extrusionFaces} from './gallery-extrusion.js';
-import {layerSource,clipSource,sceneTheme,visibleFaces,faceShade,explodedProgress,smooth,sceneTransform,scenePose,sceneScale,layerTransform,shadowTransform} from './exploded-view.js';
+import {EXPLODED_FLAT_MEDIA,sceneLayers,layerSource,clipSource,sceneTheme,visibleFaces,faceShade,explodedProgress,smooth,sceneTransform,flatSceneTransform,scenePose,sceneScale,layerTransform,flatLayerTransform,shadowTransform} from './exploded-view.js';
 
 // The DOM half of the exploded view (the pure geometry is exploded-view.js). One stage can hold several layer sets, one per
 // scene, so a carousel (exploded-carousel.js) can swap them on one plane; a project with one scene has one set.
@@ -15,30 +15,40 @@ function edgeNode(layer,scene,document){
 }
 function clipNode(layer,theme,document){
  const video=document.createElement('video');video.className='exploded-layer-clip';
- Object.assign(video,{src:clipSource(layer,theme),muted:true,loop:true,playsInline:true,preload:'auto',disablePictureInPicture:true,width:layer.width,height:layer.height});
- // The attribute, not just the property: some browsers only autoplay what is muted in the markup.
+ Object.assign(video,{muted:true,loop:true,playsInline:true,preload:'none',disablePictureInPicture:true,width:layer.width,height:layer.height});
+ video.dataset.clipSrc=clipSource(layer,theme);
  video.setAttribute('muted','');video.setAttribute('aria-hidden','true');
  video.addEventListener('playing',()=>{video.dataset.playing='true';});
  return video;
 }
-function layerNode(layer,scene,document,theme,clips){
+function layerNode(layer,scene,document,theme,{clips,flat,priority,isBase}){
  const node=document.createElement('div'),image=document.createElement('img');
  node.className='exploded-layer';node.dataset.explodedLayer=layer.id;node.dataset.edge=layer.edge;place(node,layer);
- Object.assign(image,{src:layerSource(layer,theme),alt:'',decoding:'async',width:layer.width,height:layer.height});
- node.append(edgeNode(layer,scene,document),image);
- if(clips&&layer.clip)node.append(clipNode(layer,theme,document));
- return node;
+ Object.assign(image,{alt:'',decoding:'async',loading:'eager',fetchPriority:priority?(isBase?'high':'auto'):'low',width:layer.width,height:layer.height});
+ image.src=layerSource(layer,theme);
+ if(!flat)node.append(edgeNode(layer,scene,document));
+ node.append(image,...(clips&&layer.clip?[clipNode(layer,theme,document)]:[]));
+ return {node,image};
 }
-// A set is one scene's ground, layers and shadows in its own 3D container. It starts hidden; `ExplodedView.setMix` shows it.
-function layerSet(scene,document,theme,clips){
+function layerSet(scene,document,theme,{clips,flat,priority}){
  const base=scene.layers[0],node=document.createElement('div');node.className='exploded-view-set';node.hidden=true;
- const ground=document.createElement('div');ground.className='exploded-view-ground';place(ground,base);ground.style.transform=`translateZ(${-base.thickness-1}px)`;
- const shadowBox=document.createElement('div');shadowBox.className='exploded-view-shadows';place(shadowBox,base);
- const layers=scene.layers.map(layer=>({layer,node:layerNode(layer,scene,document,theme,clips)}));
- // The first layer is the ground plane the others lift from; only lifted layers cast a shadow onto it.
- const shadows=scene.layers.slice(1).map(layer=>{const shadow=document.createElement('i');place(shadow,{...layer,x:layer.x-base.x,y:layer.y-base.y});shadowBox.append(shadow);return {layer,node:shadow};});
- node.append(ground,layers[0].node,shadowBox,...layers.slice(1).map(item=>item.node));
- return {scene,theme,node,ground,shadowBox,layers,shadows};
+ const ground=document.createElement('div');ground.className='exploded-view-ground';place(ground,base);
+ if(!flat)ground.style.transform=`translateZ(${-base.thickness-1}px)`;
+ const shadowBox=flat?null:document.createElement('div');if(shadowBox){shadowBox.className='exploded-view-shadows';place(shadowBox,base);}
+ const kept=new Set(sceneLayers(scene,flat)),layers=[];
+ scene.layers.forEach((layer,sceneIndex)=>{if(kept.has(layer))layers.push({layer,sceneIndex,...layerNode(layer,scene,document,theme,{clips,flat,priority,isBase:sceneIndex===0})});});
+ const shadows=flat?[]:layers.slice(1).map(({layer,sceneIndex})=>{const shadow=document.createElement('i');place(shadow,{...layer,x:layer.x-base.x,y:layer.y-base.y});shadowBox.append(shadow);return {layer,sceneIndex,node:shadow};});
+ node.append(ground,layers[0].node,...(shadowBox?[shadowBox]:[]),...layers.slice(1).map(item=>item.node));
+ return {scene,theme,node,ground,shadowBox,layers,shadows,ready:false};
+}
+function watchSetReady(set,onReady){
+ let remaining=0;
+ const done=()=>{if(--remaining<=0&&!set.ready){set.ready=true;onReady(set);}};
+ for(const {image} of set.layers){
+  if(image.complete||typeof image.addEventListener!=='function')continue;
+  remaining++;image.addEventListener('load',done,{once:true});image.addEventListener('error',done,{once:true});
+ }
+ if(!remaining){set.ready=true;onReady(set);}
 }
 
 // A layer at home: on its captured place along the plane, fully opaque.
@@ -47,28 +57,48 @@ const fadeValue=fade=>fade<1?fade.toFixed(3):'';
 
 export class ExplodedView{
  // `onPaint(e)` hears the explode progress every frame, so a project's own extras can move with its layers.
- constructor(root,scene,{reduced=()=>false,environment=globalThis,onPaint=()=>{}}={}){
-  this.root=root;this.scene=scene;this.reduced=reduced;this.environment=environment;this.document=root.ownerDocument;this.onPaint=onPaint;
+ constructor(root,scene,{reduced=()=>false,flat,priority=false,environment=globalThis,onPaint=()=>{}}={}){
+  this.root=root;this.scene=scene;this.reduced=reduced;this.priority=Boolean(priority);this.environment=environment;this.document=root.ownerDocument;this.onPaint=onPaint;
   this.stage=root.querySelector('.exploded-view-stage');this.plane=root.querySelector('[data-exploded-scene]');
+  this.flatMedia=typeof flat==='function'?null:environment.matchMedia?.(EXPLODED_FLAT_MEDIA)||null;
+  this.isFlat=typeof flat==='function'?flat:()=>Boolean(this.flatMedia?.matches);
+  this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
   this.onScroll=()=>this.schedule();
-  // Nothing is built or listened to until the section is near the screen; a hidden section never is.
+  this.onFlatChange=()=>{if(!this.dead&&Boolean(this.isFlat())!==this.flat)this.syncMode();};
+  this.flatMedia?.addEventListener?.('change',this.onFlatChange);
+  // The first hero project peeks into the initial viewport, so build its stills immediately at high priority.
+  if(this.priority)this.build();
   this.observer=new environment.IntersectionObserver(([entry])=>this.setActive(entry.isIntersecting),{rootMargin:'50% 0px'});
   this.observer.observe(root);
  }
+ allowClips(){return !this.reduced()&&!this.environment.navigator?.connection?.saveData;}
  build(){
+  if(this.built)return;
   const {scene,document}=this;
   Object.assign(this.plane.style,{width:scene.width+'px',height:scene.height+'px'});
-  this.sets=[];const set=this.addScene(scene);this.setMix([{set,layers:set.layers.map(()=>HOME)}]);
+  this.sets=[];const set=this.addScene(scene,{priority:this.priority});this.setMix([{set,layers:scene.layers.map(()=>HOME)}]);
   this.resize=new this.environment.ResizeObserver(()=>this.schedule());this.resize.observe(this.stage);
   // The site theme can change while the page is open (Settings, or the system scheme under `system`): swap each image.
   this.themes=new this.environment.MutationObserver(()=>this.applyTheme());this.themes.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   this.built=true;
  }
  // Builds a scene's set once (its images start loading then) and returns it. Every scene shares the plane, its pose and size.
- addScene(scene){
+ addScene(scene,{priority=false}={}){
   const found=this.sets.find(set=>set.scene.id===scene.id);if(found)return found;
-  const set=layerSet(scene,this.document,sceneTheme(scene,this.document),!this.reduced());
-  this.plane.append(set.node);this.sets.push(set);return set;
+  const set=layerSet(scene,this.document,sceneTheme(scene,this.document),{clips:this.allowClips(),flat:this.flat,priority});
+  this.plane.append(set.node);this.sets.push(set);
+  watchSetReady(set,settled=>{if(this.dead)return;if(settled===this.sets[0])this.root.dataset.explodedReady='true';this.syncClips();});
+  return set;
+ }
+ syncMode(){
+  this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
+  if(!this.built)return;
+  const scenes=this.sets.map(set=>set.scene),mixScenes=this.mix.map(item=>({id:item.set.scene.id,layers:item.layers}));
+  this.plane.replaceChildren();this.sets=[];delete this.root.dataset.explodedReady;
+  scenes.forEach((scene,index)=>this.addScene(scene,{priority:this.priority&&index===0}));
+  this.setMix(mixScenes.map(({id,layers})=>({set:this.sets.find(set=>set.scene.id===id),layers})));
+  if(this.active&&!this.flat)this.environment.addEventListener('scroll',this.onScroll,{passive:true});
+  else this.environment.removeEventListener('scroll',this.onScroll);
  }
  // What is on screen: each entry is a set and, per layer in scene order, `x` (capture pixels along the plane's own x axis)
  // and `fade`. Sets not listed are hidden. The prototype dialog grows from the ground image of the most visible set.
@@ -76,7 +106,7 @@ export class ExplodedView{
   this.mix=mix;const top=mix.reduce((best,item)=>item.layers[0].fade>best.layers[0].fade?item:best,mix[0]);
   for(const set of this.sets){
    set.node.hidden=!mix.some(item=>item.set===set);
-   const image=set.layers[0].node.querySelector(':scope>img');
+   const image=set.layers[0].image;
    if(set===top.set)image.dataset.explodedFocus='';else delete image.dataset.explodedFocus;
   }
   this.syncClips();this.schedule();
@@ -85,18 +115,19 @@ export class ExplodedView{
   if(this.dead)return;
   for(const set of this.sets){
    const theme=sceneTheme(set.scene,this.document);if(theme===set.theme)continue;set.theme=theme;
-   for(const {layer,node} of set.layers){
-    const image=node.querySelector(':scope>img'),source=layerSource(layer,theme),video=node.querySelector(':scope>video'),clip=clipSource(layer,theme);
+   for(const {layer,node,image} of set.layers){
+    const source=layerSource(layer,theme),video=node.querySelector(':scope>video'),clip=clipSource(layer,theme);
     if(!image.src.endsWith(source))image.src=source;
-    if(video&&!video.src.endsWith(clip)){delete video.dataset.playing;video.src=clip;}
+    if(video){video.dataset.clipSrc=clip;if(video.getAttribute('src')&&!video.src.endsWith(clip)){delete video.dataset.playing;video.src=clip;}}
    }
   }
   this.syncClips();
  }
- // Clips play only while their set is shown and the section is near the screen. Reduced motion builds none.
+ // Clips hydrate and play only once stills are ready, while their set is shown and the section is near the screen.
  syncClips(){
   for(const set of this.sets||[])for(const video of set.node.querySelectorAll(':scope .exploded-layer-clip')){
-   if(!this.active||set.node.hidden){video.pause();continue;}
+   if(!this.active||set.node.hidden||!set.ready){video.pause();continue;}
+   if(!video.getAttribute('src')&&video.dataset.clipSrc){video.preload='auto';video.src=video.dataset.clipSrc;}
    // A browser may refuse autoplay (the still then simply stays); pause() interrupting a pending play() is expected.
    video.play().catch(error=>{if(error.name!=='NotAllowedError'&&error.name!=='AbortError')throw error;});
   }
@@ -105,16 +136,35 @@ export class ExplodedView{
   if(this.dead||active===this.active)return;this.active=active;
   if(!active){this.environment.removeEventListener('scroll',this.onScroll);if(this.built)this.syncClips();return;}
   if(!this.built)this.build();
-  this.environment.addEventListener('scroll',this.onScroll,{passive:true});this.schedule();this.syncClips();
+  if(!this.flat)this.environment.addEventListener('scroll',this.onScroll,{passive:true});
+  this.schedule();this.syncClips();
  }
  schedule(){if(this.dead||this.frame)return;this.frame=this.environment.requestAnimationFrame(()=>{this.frame=0;this.update();});}
  update(){
   // A repaint can be asked for before the section has come near the screen (a decor arriving); nothing is built yet.
   if(!this.built)return;
-  const still=this.reduced(),rect=this.root.getBoundingClientRect(),stage={width:this.stage.clientWidth,height:this.stage.clientHeight};
+  const still=this.reduced(),stage={width:this.stage.clientWidth,height:this.stage.clientHeight};
   this.root.dataset.explodedReduced=String(still);
+  if(this.flat){this.paintFlat(stage);return;}
+  const rect=this.root.getBoundingClientRect();
   // Reduced motion shows the finished composition and never animates.
   this.paint(still?1:explodedProgress({top:rect.top,viewport:this.environment.innerHeight}),stage);
+ }
+ paintFlat(stage){
+  const {scene}=this;
+  this.plane.style.transform=flatSceneTransform(scene,sceneScale(scene,stage,{flat:true}),stage.height);
+  for(const {set,layers:slide} of this.mix){
+   const base=slide[0],sliding=slide.some(item=>item.fade<1);
+   set.ground.style.transform=flatLayerTransform(base.x);set.ground.style.opacity=fadeValue(base.fade);
+   set.node.toggleAttribute('data-sliding',sliding);
+   for(const {sceneIndex,node} of set.layers){
+    const {x,fade}=slide[sceneIndex]??HOME;
+    node.style.transform=flatLayerTransform(x);
+    if(fade<1)node.style.setProperty('--exploded-fade',fade.toFixed(3));else node.style.removeProperty('--exploded-fade');
+   }
+  }
+  this.onPaint(0);
+  if(!this.exploded){this.exploded=true;this.root.dispatchEvent(new this.environment.Event('exploded-view-settled'));}
  }
  paint(p,stage){
   const {scene}=this,e=smooth(p,scene.timing.explode);
@@ -123,20 +173,20 @@ export class ExplodedView{
    const base=slide[0],sliding=slide.some(item=>item.fade<1);
    // The ground and the shadow sheet travel with the base; each shadow follows its own card relative to it.
    set.ground.style.transform=`translate3d(${base.x.toFixed(1)}px,0,${-set.layers[0].layer.thickness-1}px)`;set.ground.style.opacity=fadeValue(base.fade);
-   set.shadowBox.style.transform=`translate3d(${base.x.toFixed(1)}px,0,1px)`;
+   if(set.shadowBox)set.shadowBox.style.transform=`translate3d(${base.x.toFixed(1)}px,0,1px)`;
    // Fade goes on the leaves (image, clip, edge walls) through --exploded-fade: opacity on a 3D layer would flatten its edges.
    set.node.toggleAttribute('data-sliding',sliding);
-   set.layers.forEach(({layer,node},index)=>{
-    const {x,fade}=slide[index];
+   for(const {layer,sceneIndex,node} of set.layers){
+    const {x,fade}=slide[sceneIndex]??HOME;
     if(layer.depth||layer.shift[0]||layer.shift[1]||x||node.style.transform)node.style.transform=layerTransform(layer,e,x);
     if(layer.appears)node.style.opacity=e.toFixed(3);
     if(fade<1)node.style.setProperty('--exploded-fade',fade.toFixed(3));else node.style.removeProperty('--exploded-fade');
-   });
-   set.shadows.forEach(({layer,node},index)=>{const {x,fade}=slide[index+1];node.style.transform=shadowTransform(layer,e,set.scene,x-base.x);node.style.opacity=(e*fade).toFixed(3);});
+   }
+   for(const {layer,sceneIndex,node} of set.shadows){const {x,fade}=slide[sceneIndex]??HOME;node.style.transform=shadowTransform(layer,e,set.scene,x-base.x);node.style.opacity=(e*fade).toFixed(3);}
   }
   this.onPaint(e);
   // Announced once, so a carousel can fetch its other scenes after the first has finished exploding.
   if(e===1&&!this.exploded){this.exploded=true;this.root.dispatchEvent(new this.environment.Event('exploded-view-settled'));}
  }
- destroy(){this.dead=true;this.observer.disconnect();this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
+ destroy(){this.dead=true;this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
 }
