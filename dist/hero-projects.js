@@ -36,6 +36,16 @@ function mountDecor(view,name,options,decors){
  const load=DECOR[name];if(!load)throw new Error(`Exploded scene "${view.scene.id}" names unknown decor "${name}"`);
  load().then(module=>{if(view.dead)return;const decor=module.mountDecor(view.stage,options);decors.push(decor);view.onPaint=e=>decor.paint(e);view.schedule();});
 }
+function preloadHeroViews(views,{environment=globalThis}={}){
+ let cancelled=false;
+ if(!environment.navigator?.connection?.saveData){
+  (async()=>{
+   for(const view of views){if(cancelled)return;await view.preload();}
+   if(!cancelled)environment.dispatchEvent?.(new environment.Event('hero-projects-preloaded'));
+  })();
+ }
+ return ()=>{cancelled=true;};
+}
 export function mountHeroProjects(root,documentIds,options){
  const shown=heroViews(documentIds),byScene=new Map(shown.map(entry=>[entry.scene.id,entry]));
  root.innerHTML=heroProjectsMarkup(shown,content,options);const decors=[],pickers=[];
@@ -45,5 +55,6 @@ export function mountHeroProjects(root,documentIds,options){
   if(carousel)pickers.push(new ExplodedCarousel(view,carousel,options));
   return view;
  });
- return {destroy(){for(const picker of pickers)picker.destroy();for(const view of views)view.destroy();for(const decor of decors)decor.destroy();root.replaceChildren();}};
+ const cancelPreload=preloadHeroViews(views,options);
+ return {destroy(){cancelPreload();for(const picker of pickers)picker.destroy();for(const view of views)view.destroy();for(const decor of decors)decor.destroy();root.replaceChildren();}};
 }

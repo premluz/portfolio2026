@@ -343,5 +343,195 @@ export const explodedCaptures={
     "darkSrc": "assets/exploded/vodafone-iot-analytics/base.dark.webp"
    }
   }
+ },
+ "merlin-risk": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "exposure": {
+    "src": "assets/exploded/merlin-risk/exposure.webp",
+    "x": 88,
+    "y": 157,
+    "width": 1648,
+    "height": 134,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-risk/exposure.dark.webp"
+   },
+   "limits": {
+    "src": "assets/exploded/merlin-risk/limits.webp",
+    "x": 88,
+    "y": 307,
+    "width": 1648,
+    "height": 355,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-risk/limits.dark.webp"
+   },
+   "drivers": {
+    "src": "assets/exploded/merlin-risk/drivers.webp",
+    "x": 88,
+    "y": 678,
+    "width": 982,
+    "height": 335,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-risk/drivers.dark.webp"
+   },
+   "sectors": {
+    "src": "assets/exploded/merlin-risk/sectors.webp",
+    "x": 1086,
+    "y": 678,
+    "width": 650,
+    "height": 335,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-risk/sectors.dark.webp"
+   },
+   "base": {
+    "src": "assets/exploded/merlin-risk/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/merlin-risk/base.dark.webp"
+   }
+  }
+ },
+ "vodafone-iot-change-state": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "base": {
+    "src": "assets/exploded/vodafone-iot-change-state/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/vodafone-iot-change-state/base.dark.webp",
+    "clip": {
+     "src": "assets/exploded/vodafone-iot-change-state/base.mp4",
+     "darkSrc": "assets/exploded/vodafone-iot-change-state/base.dark.mp4"
+    }
+   }
+  }
+ },
+ "merlin-discover": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "movers": {
+    "src": "assets/exploded/merlin-discover/movers.webp",
+    "x": 88,
+    "y": 77,
+    "width": 539,
+    "height": 242,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-discover/movers.dark.webp"
+   },
+   "trending": {
+    "src": "assets/exploded/merlin-discover/trending.webp",
+    "x": 643,
+    "y": 77,
+    "width": 539,
+    "height": 242,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-discover/trending.dark.webp"
+   },
+   "added": {
+    "src": "assets/exploded/merlin-discover/added.webp",
+    "x": 1197,
+    "y": 77,
+    "width": 539,
+    "height": 242,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-discover/added.dark.webp"
+   },
+   "ostrand": {
+    "src": "assets/exploded/merlin-discover/ostrand.webp",
+    "x": 504,
+    "y": 383,
+    "width": 400,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-discover/ostrand.dark.webp"
+   },
+   "kesteren": {
+    "src": "assets/exploded/merlin-discover/kesteren.webp",
+    "x": 1336,
+    "y": 383,
+    "width": 400,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-discover/kesteren.dark.webp"
+   },
+   "base": {
+    "src": "assets/exploded/merlin-discover/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/merlin-discover/base.dark.webp"
+   }
+  }
+ },
+ "bastion-explore": {
+  "width": 393,
+  "height": 852,
+  "layers": {
+   "lisk": {
+    "src": "assets/exploded/bastion-explore/lisk.webp",
+    "x": 21,
+    "y": 239,
+    "width": 352,
+    "height": 69,
+    "radius": 24
+   },
+   "btc": {
+    "src": "assets/exploded/bastion-explore/btc.webp",
+    "x": 17,
+    "y": 529,
+    "width": 160,
+    "height": 242,
+    "radius": 28
+   },
+   "eth": {
+    "src": "assets/exploded/bastion-explore/eth.webp",
+    "x": 189,
+    "y": 529,
+    "width": 160,
+    "height": 242,
+    "radius": 28
+   },
+   "base": {
+    "src": "assets/exploded/bastion-explore/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 393,
+    "height": 852,
+    "radius": 0
+   }
+  }
+ },
+ "bastion-btc": {
+  "width": 393,
+  "height": 852,
+  "layers": {
+   "market": {
+    "src": "assets/exploded/bastion-btc/market.webp",
+    "x": 8,
+    "y": 598,
+    "width": 377,
+    "height": 164,
+    "radius": 28
+   },
+   "base": {
+    "src": "assets/exploded/bastion-btc/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 393,
+    "height": 852,
+    "radius": 0
+   }
+  }
  }
 };

@@ -17,23 +17,28 @@ export function imageMarkup(url,alt,{eager=false}={}){
 // frame for the observer: on Home the first two cards, on About the centred photos. Chosen once per view:
 // later refreshes (gallery moves, settings) leave priority to the observer while the leads are still on the page.
 export const LEAD_IMAGES=2;
+const PRELOAD_IDLE_MS=120;
 
 // Sources are assigned only to the active layout, not its hidden alternatives.
 // Observe the actual transformed cards so carousel neighbours load as they approach.
 export class MediaLoader{
  constructor({environment=globalThis}={}){
-  this.env=environment;this.pending=new Set();this.decoded=new Map();this.leads=[];
+  this.env=environment;this.pending=new Set();this.inFlight=new Set();this.decoded=new Map();this.leads=[];this.preloadTimer=0;this.preloadIdle=0;
   // Pages that rebuild their markup (simple transitions) create fresh <img> elements. Holding one live
   // image per loaded URL lets the browser reuse it from memory instead of revalidating it over the network
   // (Vercel serves max-age=0, must-revalidate), so returning images are ready before the page fades in.
   this.ready=event=>{
    const node=event.target;if(node?.tagName!=='IMG')return;
+   this.inFlight.delete(node);
    if(event.type==='load'&&node.hasAttribute?.('data-media-pending')&&!node.hasAttribute('data-media-waiting')&&this.fades(node))node.setAttribute('data-media-fade','');
    node.removeAttribute('data-media-pending');
    const url=event.type==='load'&&node.currentSrc;
    if(url&&!this.decoded.has(url)&&environment.Image){const keep=new environment.Image();keep.src=url;this.decoded.set(url,keep);}
+   if(!this.inFlight.size)this.schedulePreload();
   };
   for(const event of ['load','error'])environment.document?.addEventListener?.(event,this.ready,true);
+  this.onHeroPreloaded=()=>this.schedulePreload();
+  environment.addEventListener?.('hero-projects-preloaded',this.onHeroPreloaded);
   this.settled=event=>{if(event.animationName==='media-reveal')event.target.removeAttribute('data-media-fade');};
   environment.document?.addEventListener?.('animationend',this.settled,true);
   // Images below the fold wait until they scroll into view, so they fade in as they arrive instead of
@@ -83,15 +88,41 @@ export class MediaLoader{
   // Pixel sizes select a copy for this actual frame, including narrow grids.
   if(node.dataset.mediaSrcset){const frame=node.closest('.visual'),rect=frame?.getBoundingClientRect();const width=parseFloat(node.style.width)||rect?.width;node.sizes=width>0?`${Math.ceil(width)}px`:node.dataset.mediaSizes;node.srcset=node.dataset.mediaSrcset;}
   if(node.dataset.mediaPoster)node.poster=node.dataset.mediaPoster;
+  if(node.tagName==='IMG')this.inFlight.add(node);
   node.src=node.dataset.mediaSrc;
   for(const key of ['mediaSrc','mediaSrcset','mediaSizes','mediaPoster'])delete node.dataset[key];
   this.pending.delete(node);this.observer?.unobserve(node);
  }
+ heroProjectsBusy(){
+  const section=this.env.document?.querySelector?.('[data-home-section="hero-projects"]:not([hidden])');
+  return Boolean(section&&(section.matches?.(':empty')||section.querySelector?.('[data-exploded-view]:not([data-exploded-ready="true"])')));
+ }
+ preloadable(node){return node.tagName==='IMG'&&!node.closest('.card-backdrop')&&this.visible(node);}
+ cancelPreload(){
+  if(this.preloadIdle){this.env.cancelIdleCallback?.(this.preloadIdle);this.preloadIdle=0;}
+  if(this.preloadTimer){this.env.clearTimeout?.(this.preloadTimer);this.preloadTimer=0;}
+ }
+ // Warm below-the-fold visible images sequentially in DOM order while idle, never competing with active loads.
+ schedulePreload(){
+  if(this.preloadIdle||this.preloadTimer||this.inFlight.size||!this.pending.size||this.env.navigator?.connection?.saveData||this.heroProjectsBusy())return;
+  const run=()=>{this.preloadIdle=0;this.preloadTimer=0;this.preloadNext();};
+  if(typeof this.env.requestIdleCallback==='function')this.preloadIdle=this.env.requestIdleCallback(run);
+  else if(typeof this.env.setTimeout==='function')this.preloadTimer=this.env.setTimeout(run,PRELOAD_IDLE_MS);
+ }
+ preloadNext(){
+  if(this.inFlight.size||this.env.navigator?.connection?.saveData||this.heroProjectsBusy())return;
+  for(const node of this.pending){
+   if(node.isConnected===false){this.pending.delete(node);continue;}
+   if(!this.preloadable(node))continue;
+   this.load(node,false);return;
+  }
+ }
  refresh(root){
   for(const node of this.pending)if(node.isConnected===false){this.observer?.unobserve(node);this.pending.delete(node);}
+  for(const node of this.inFlight)if(node.isConnected===false)this.inFlight.delete(node);
   for(const node of root?.querySelectorAll('img[data-media-src],video[data-media-src]')||[]){if(this.pending.has(node))continue;this.pending.add(node);this.observer?.observe(node);this.wait(node);}
   for(const node of root?.querySelectorAll('img[data-media-pending]')||[])if(node.complete&&node.naturalWidth)node.removeAttribute('data-media-pending');
-  this.lead(root);this.queue();
+  this.lead(root);this.queue();if(!this.inFlight.size)this.schedulePreload();
  }
- destroy(){this.observer?.disconnect();this.seen?.disconnect();this.env.document?.removeEventListener?.('animationend',this.settled,true);this.env.cancelAnimationFrame(this.frame);for(const event of ['load','error'])this.env.document?.removeEventListener?.(event,this.ready,true);if(!this.observer)for(const event of ['scroll','resize'])this.env.removeEventListener(event,this.queue);this.pending.clear();this.decoded.clear();this.leads=[];}
+ destroy(){this.cancelPreload();this.observer?.disconnect();this.seen?.disconnect();this.env.document?.removeEventListener?.('animationend',this.settled,true);this.env.removeEventListener?.('hero-projects-preloaded',this.onHeroPreloaded);this.env.cancelAnimationFrame(this.frame);for(const event of ['load','error'])this.env.document?.removeEventListener?.(event,this.ready,true);if(!this.observer)for(const event of ['scroll','resize'])this.env.removeEventListener(event,this.queue);this.pending.clear();this.inFlight.clear();this.decoded.clear();this.leads=[];}
 }

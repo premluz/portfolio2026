@@ -2,7 +2,7 @@
   "id": "merlin",
   "slug": "merlin",
   "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-  "pageTitle": "From R&D to a live AI financial workspace",
+  "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
   "name": "AI financial intelligence workspace",
   "client": "Merlin",
   "summary": "R&D • AI assistant • Generative UI • Prototype in code",
@@ -37,7 +37,7 @@
       "mediaId": "merlin-cover"
     }
   ],
-  "intro": "I designed and built a workspace where analysts follow the AI’s reasoning and keep working in the interfaces it assembles.",
+  "intro": "I designed and built a workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
   "context": "Financial intelligence platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
   "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted something analysts could trust, inspect and continue working in rather than a disposable response.",
   "role": "Sole designer and builder. Defined the product concept, interaction model, design system, motion and implementation.",

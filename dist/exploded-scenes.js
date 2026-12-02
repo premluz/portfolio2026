@@ -25,10 +25,41 @@ export const explodedScenes=Object.freeze({
    {id:'price',depth:320,thickness:14,x:-260,y:560,appears:true,edge:'dark'}
   ]
  },
- // Merlin's second carousel scene (heroProjectCarousels): Zenith's asset page, same plane, pose and fit as the portfolio so the
+ // Merlin's Risk tab (heroProjectCarousels), same plane, pose and fit as the portfolio. The two tables lift highest, like the
+ // portfolio's lower cards.
+ 'merlin-risk':{
+  id:'merlin-risk',documentId:'merlin',capture:'merlin-risk',label:'Risk',
+  scheme:'dark',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'dark'},
+   {id:'exposure',depth:46,edge:'dark'},
+   {id:'limits',depth:96,edge:'dark'},
+   {id:'drivers',depth:150,shift:[18,-10],edge:'dark'},
+   {id:'sectors',depth:190,shift:[34,6],edge:'dark'}
+  ]
+ },
+ // Merlin's Discover page (heroProjectCarousels), same plane, pose and fit. The top row lifts near the surface; the two bond
+ // cards from the grid rise highest, like the portfolio's lower cards.
+ 'merlin-discover':{
+  id:'merlin-discover',documentId:'merlin',capture:'merlin-discover',label:'Discover',
+  scheme:'dark',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'dark'},
+   {id:'movers',depth:46,edge:'dark'},
+   {id:'trending',depth:70,edge:'dark'},
+   {id:'added',depth:96,edge:'dark'},
+   {id:'ostrand',depth:150,shift:[18,-10],edge:'dark'},
+   {id:'kesteren',depth:190,shift:[34,6],edge:'dark'}
+  ]
+ },
+ // Merlin's fourth carousel scene (heroProjectCarousels): Zenith's asset page, same plane, pose and fit as the portfolio so the
  // swap keeps one footprint. Stories & Analysis comes from lower down the page (no hole on the base), so it floats in.
  'merlin-asset':{
-  id:'merlin-asset',documentId:'merlin',capture:'merlin-asset',label:'Asset detail',
+  id:'merlin-asset',documentId:'merlin',capture:'merlin-asset',label:'Asset',
   scheme:'dark',
   fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
   pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
@@ -45,7 +76,7 @@ export const explodedScenes=Object.freeze({
  // same fit; the lower panels run past the base's edge and stick out below it. Operations and the map play hover loops (clips) and lift
  // highest; the other cards stay near the surface, as in Merlin.
  'vodafone-iot':{
-  id:'vodafone-iot',documentId:'vodafone-iot',capture:'vodafone-iot',label:'Home',
+  id:'vodafone-iot',documentId:'vodafone-iot',capture:'vodafone-iot',label:'Dashboard',
   fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
   pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
   layers:[
@@ -71,10 +102,20 @@ export const explodedScenes=Object.freeze({
    {id:'anomalies',depth:68,shift:[10,-6]}
   ]
  },
- // A phone whose whole screen plays the assistant journey, from opening it to Transfer complete; Explore's three big perps
- // cards float side by side to its right. Tall, so its fit keeps the phone clear of the stage foot.
+ // Vodafone's third carousel scene is not exploded: one plane whose whole screen plays a bulk Change State on the slow network
+ // (the base layer's clip), as Bastion's phone does.
+ 'vodafone-iot-change-state':{
+  id:'vodafone-iot-change-state',documentId:'vodafone-iot',capture:'vodafone-iot-change-state',label:'Action',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
+  layers:[
+   {id:'base',thickness:40,radius:22}
+  ]
+ },
+ // A phone whose whole screen plays the mortgage journey, from Home's Top up banner to Transfer complete; Explore's three big
+ // perps cards float side by side to its right. Tall, so its fit keeps the phone clear of the stage foot.
  bastion:{
-  id:'bastion',documentId:'bastion',capture:'bastion',
+  id:'bastion',documentId:'bastion',capture:'bastion',label:'Home',
   fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.4},
   pose:{to:{rx:16,ry:-24,rz:6,y:-.03}},
   layers:[
@@ -82,6 +123,29 @@ export const explodedScenes=Object.freeze({
    {id:'btc',depth:160,thickness:12,x:320,y:120,appears:true,edge:'dark'},
    {id:'eth',depth:200,thickness:12,x:490,y:120,appears:true,edge:'dark'},
    {id:'hype',depth:240,thickness:12,x:660,y:120,appears:true,edge:'dark'}
+  ]
+ },
+ // Bastion's Explore tab (heroProjectCarousels), same phone, pose and fit: the top Trending row and the BTC and ETH perps cards
+ // lift from their slots, the cards highest.
+ 'bastion-explore':{
+  id:'bastion-explore',documentId:'bastion',capture:'bastion-explore',label:'Explore',
+  fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.4},
+  pose:{to:{rx:16,ry:-24,rz:6,y:-.03}},
+  layers:[
+   {id:'base',thickness:34,radius:56,edge:'dark'},
+   {id:'lisk',depth:60,thickness:10,edge:'dark'},
+   {id:'btc',depth:120,thickness:12,shift:[-14,-8],edge:'dark'},
+   {id:'eth',depth:160,thickness:12,shift:[14,6],edge:'dark'}
+  ]
+ },
+ // Bastion's Bitcoin page (heroProjectCarousels, "Asset"): only the Market card lifts (owner's choice, 2026-12-02).
+ 'bastion-btc':{
+  id:'bastion-btc',documentId:'bastion',capture:'bastion-btc',label:'Asset',
+  fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.4},
+  pose:{to:{rx:16,ry:-24,rz:6,y:-.03}},
+  layers:[
+   {id:'base',thickness:34,radius:56,edge:'dark'},
+   {id:'market',depth:150,thickness:12,shift:[18,6],edge:'dark'}
   ]
  },
  // Tracr's inventory table taken apart: the frame (sidebar, header, tabs, toolbar, column header, footer) lifts a little,
@@ -104,4 +168,4 @@ export const explodedScenes=Object.freeze({
 export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
-export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics'])});
+export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-discover','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-explore','bastion-btc'])});

@@ -115,4 +115,19 @@ console.log('Media loading passed: visible hero priority, hidden/below-fold defe
  workLoader.refresh({querySelector:()=>null,querySelectorAll:sel=>sel.includes('data-media-src]')?[card1Backdrop,card2,card1]:[]});
  assert.deepEqual(workLoads,[['card1','high'],['card2','high']],'Card #1 visual leads ahead of a larger Card #2 even when Card #1 has a backdrop node before it');
  workLoader.destroy();
+
+ // Sequential idle preload: once lead images settle, below-fold visible images warm one by one in DOM order at low priority (videos and hidden stay skipped).
+ const idleQueue=[],seqLoads=[],seqDocListeners=new Map();
+ const seqEnv={...env,document:{addEventListener:(k,fn)=>seqDocListeners.set(k,fn),removeEventListener:k=>seqDocListeners.delete(k)},requestIdleCallback:fn=>{idleQueue.push(fn);return idleQueue.length;},cancelIdleCallback:()=>{}};
+ const makeSeqNode=(name,{top=2000,hidden=false,video=false}={})=>{const node={name,tagName:video?'VIDEO':'IMG',isConnected:true,hidden,style:{},dataset:{mediaSrc:name+(video?'.mp4':'.webp')},attributes:{'data-media-pending':''},hasAttribute:k=>k in node.attributes,setAttribute:(k,v)=>{node.attributes[k]=v;},removeAttribute:k=>{delete node.attributes[k];},closest:sel=>sel.startsWith('[hidden]')&&hidden?{}:null,getBoundingClientRect:()=>({top,bottom:top+200,left:0,right:300,width:300,height:200})};Object.defineProperty(node,'src',{set(){seqLoads.push([name,this.fetchPriority]);}});return node;};
+ const lead1=makeSeqNode('lead1',{top:100}),below1=makeSeqNode('below1'),hidden1=makeSeqNode('hidden1',{hidden:true}),vid1=makeSeqNode('vid1',{video:true}),below2=makeSeqNode('below2');
+ const seqLoader=new MediaLoader({environment:seqEnv});
+ seqLoader.refresh({querySelector:()=>null,querySelectorAll:sel=>sel.includes('data-media-src]')?[lead1,below1,hidden1,vid1,below2]:[]});
+ assert.deepEqual(seqLoads,[['lead1','high']]);assert.equal(idleQueue.length,0,'Does not schedule background preload while lead is in flight');
+ seqDocListeners.get('load')({type:'load',target:lead1});assert.equal(idleQueue.length,1,'Schedules next preload once lead settles');
+ idleQueue.shift()();assert.deepEqual(seqLoads,[['lead1','high'],['below1','low']],'Preloads first below-fold image at low priority');
+ assert.equal(idleQueue.length,0,'Waits for below1 before queuing below2');
+ seqDocListeners.get('load')({type:'load',target:below1});idleQueue.shift()();
+ assert.deepEqual(seqLoads,[['lead1','high'],['below1','low'],['below2','low']],'Skips hidden and video nodes and continues in DOM order');
+ seqLoader.destroy();
 }

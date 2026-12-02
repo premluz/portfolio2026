@@ -24,19 +24,25 @@ const VODAFONE={
 // Clips record a taller screen so Operations and the map, which run below the 990 fold, are whole in the recording.
 const VODAFONE_CLIP_VIEWPORT={width:1760,height:1240};
 const OPERATION_ROWS='[data-slot="card"]:has(h2:text-is("Operations")) tbody tr';
+const VODAFONE_SLOW_SIMS='/sims?scenario=slow-network',VODAFONE_SELECT_PAGE='[aria-label="Select all SIMs on this page"]';
+// The role selector `press` itself uses; `:text-is()` misses Vodafone's buttons.
+const vodafoneButtonHover=(name,dwell=350)=>({hover:`internal:role=button[name="${name}"s]`,glide:550,dwell});
 const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_echarts_instance_]';
 // Bastion is a phone app with no routes: every screen is in-app state at '/'. Its live app keeps hidden copies of pages, which
 // the visible-only matching skips.
 const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
 const BASTION_PERPS=['btc','eth','hype'];
-const BASTION_MORTGAGE='Top up the mortgage account, it’s short for today’s repayment.';
+// A press leaves the pointer on the button, and Ask's button then shows a white "Close chat" tooltip over the pane, so the
+// pointer rests on the breadcrumb (no hover state) before anything is photographed or recorded. The tooltip fades out after the
+// pointer leaves, so the pointer dwells long enough that a clip starting at the next step no longer shows it.
+const MERLIN_POINTER_AWAY={hover:'.astryx-breadcrumbs',dwell:1000};
 const CAPTURES={
  merlin:{
   // 1760×990 is wide enough for the portfolio's full card layout beside the open Ask pane.
   origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#portfolio',ready:'.astryx-card',base:'base',steps:[
-    {press:'Collapse sidebar'},{press:'Ask'},{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
+    {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
    ],lift:[
     {id:'overview',selector:'.astryx-card',heading:'Overview'},
     {id:'risk',selector:'.astryx-card',heading:'Risk'},
@@ -49,10 +55,37 @@ const CAPTURES={
    ]}
   ],
   // The Ask pane as a loop: the question sent, the reasoning, then the answer and its charts. `from` is the index of the step
-  // where the clip starts (2 = typing the question); the layout is the same as the still's because the same steps ran first.
+  // where the clip starts (3 = typing the question); the layout is the same as the still's because the same steps ran first.
   clips:[{route:'#portfolio',ready:'.astryx-card',steps:[
-   {press:'Collapse sidebar'},{press:'Ask'},{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
-  ],from:2,seconds:8,speed:2,hold:1.2,layers:['ask']}]
+   {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
+  ],from:3,seconds:8,speed:2,hold:1.2,layers:['ask']}]
+ },
+ // Merlin's Risk tab, same size and sidebar state as the portfolio so the carousel keeps one footprint. The two tables run past
+ // the fold, so their photos are whole and stick out below the base, as Vodafone's do.
+ 'merlin-risk':{
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  screens:[
+   {route:'#portfolio',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},{press:'Risk'},MERLIN_POINTER_AWAY],lift:[
+    {id:'exposure',selector:'.astryx-card',heading:'Exposure'},
+    {id:'limits',selector:'.astryx-card',heading:'Against limits'},
+    {id:'drivers',selector:'.astryx-card',heading:'What drives it'},
+    {id:'sectors',selector:'.astryx-card',heading:'Sector exposure'}
+   ]}
+  ]
+ },
+ // Merlin's Discover page (`#entities`), same size and sidebar state as the portfolio. The top row's three cards lift, and two
+ // tokenized bond cards rise from the grid below them.
+ 'merlin-discover':{
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  screens:[
+   {route:'#entities',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},MERLIN_POINTER_AWAY],lift:[
+    {id:'movers',selector:'.astryx-card',heading:'Notable movers'},
+    {id:'trending',selector:'.astryx-card',heading:'Trending'},
+    {id:'added',selector:'.astryx-card',heading:'Newly Added'},
+    {id:'ostrand',selector:'.astryx-card',heading:'Ostrand Kreditbank 2030'},
+    {id:'kesteren',selector:'.astryx-card',heading:'Kesteren Hypotheek Note'}
+   ]}
+  ]
  },
  // Merlin's second carousel scene: Zenith's asset page at the same size and sidebar state as the portfolio, so the two
  // share one footprint. Stories & Analysis sits below the fold, so it has no hole on the base and floats in (`appears` in the scene).
@@ -108,9 +141,29 @@ const CAPTURES={
     .map(([country,x,y])=>({hover:FOOTPRINT_MAP,at:[x,y],glide:650,expect:country,dwell:900}))
   ],from:0,seconds:8,hold:.6,layers:['footprint']}]
  },
- // Bastion, dark only: a phone whose whole screen plays the assistant journey (open it, tap the mortgage suggestion, read the
+ // Vodafone's third carousel scene is not exploded: the whole screen plays a bulk Change State on the app's Slow network mock
+ // scenario (`?scenario=slow-network`, every endpoint about 4 s), so the validation spinner and the submit wait are real. Tick the
+ // page, Select all 14,400, Actions, Change state, Active.Live, validation, Continue, Yes, proceed, ending on the submitted toast.
+ 'vodafone-iot-change-state':{
+  ...VODAFONE,
+  screens:[{route:VODAFONE_SLOW_SIMS,ready:VODAFONE_SELECT_PAGE,base:'base',lift:[]}],
+  clips:[{route:VODAFONE_SLOW_SIMS,ready:VODAFONE_SELECT_PAGE,cursor:true,steps:[
+   {hover:VODAFONE_SELECT_PAGE,glide:700,dwell:500},{check:'Select all SIMs on this page'},
+   ...['Select all','Actions'].flatMap(name=>[vodafoneButtonHover(name),{press:name}]),{wait:'Change state'},
+   vodafoneButtonHover('Change state'),{press:'Change state'},
+   vodafoneButtonHover('New state'),{press:'New state'},{wait:'Select state'},
+   // The pick leaves the pointer over the New state row, so it rests on the dimmed page heading while validation runs. Not the
+   // drawer's own title: the drawer is still sliding back from the picker, so its box is measured mid-move. A CSS match, because
+   // the modal drawer hides the page from role queries.
+   vodafoneButtonHover('Active.Live'),{press:'Active.Live'},{hover:':is(h1,h2):has-text("Search results")',glide:650},
+   {wait:'SIMs valid for action (14,364)'},
+   vodafoneButtonHover('Continue',500),{press:'Continue'},{wait:'Are you sure you wish to proceed with action?'},
+   vodafoneButtonHover('Yes, proceed',500),{press:'Yes, proceed'}
+  ],from:0,seconds:25,speed:1.5,hold:1.5,layers:['base']}]
+ },
+ // Bastion, dark only: a phone whose whole screen plays the mortgage journey (tap Top up on Home's mortgage banner, read the
  // answer, pick Money balance, Confirm, Transfer complete), so no home panel lifts out of it; Explore's three big perps cards
- // float beside it instead.
+ // float beside it instead. The banner's labelled button sits under its icon, so the visible "Top up" text is tapped.
  bastion:{
   ...BASTION,
   screens:[
@@ -118,11 +171,31 @@ const CAPTURES={
    {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))}
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:'[aria-label="Open assistant"]',glide:500,dwell:1000},{press:'Open assistant'},
-   {hover:`text="${BASTION_MORTGAGE}"`,glide:600,dwell:300},{choose:BASTION_MORTGAGE},{wait:'Where should the $190 come from?'},
+   {hover:'text="Top up"',glide:500,dwell:1000},{choose:'Top up'},{wait:'Where should the $190 come from?'},
    {hover:'[data-approval-card="top-up-source"] :text-is("Money balance")',glide:600,dwell:500},{choose:'Money balance'},{wait:'Confirm'},
    {hover:'[data-payment-card="review"] [data-payment-action="accept"]',glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'}
-  ],from:0,seconds:13.7,hold:1.5,layers:['base']}]
+  ],from:0,seconds:12.5,hold:1.5,layers:['base']}]
+ },
+ // Bastion's Explore tab (its Discover), same phone and scale as Home so the carousel keeps one footprint. The top Trending row
+ // and the BTC and ETH perps cards lift from their slots; Home floats those same cards beside the phone.
+ 'bastion-explore':{
+  ...BASTION,
+  screens:[
+   {route:'/',ready:'.astryx-card',base:'base',steps:[{press:'Explore'},{wait:'Perps'}],lift:[
+    // The row, not its link: the link covers only the name block, without the logo and price.
+    {id:'lisk',selector:'.astryx-item:has(> a[href="#explore/asset/lisk"])'},
+    ...['btc','eth'].map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))
+   ]}
+  ]
+ },
+ // Bastion's Bitcoin page; only the Market card lifts (owner's choice, 2026-12-02). Loading `#explore/asset/btc` directly falls back to Home, so the steps tap the BTC card on Explore.
+ 'bastion-btc':{
+  ...BASTION,
+  screens:[
+   {route:'/',ready:'.astryx-card',base:'base',steps:[{press:'Explore'},{wait:'Perps'},{choose:'BTC'},{wait:'Market cap'}],lift:[
+    {id:'market',selector:'section[aria-label="Market"] dl'}
+   ]}
+  ]
  },
  // Tracr is one dense table with no cards, so its layers are the page's own structure plus four rows that tell its story
  // (all clear, Locked, Missing check, Transferring), matched by their carat value. Dark only. Vite moves it off 5173 when

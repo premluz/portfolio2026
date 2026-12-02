@@ -470,7 +470,7 @@ export const catalog={
       "id": "merlin",
       "slug": "merlin",
       "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
-      "pageTitle": "From R&D to a live AI financial workspace",
+      "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
       "name": "AI financial intelligence workspace",
       "client": "Merlin",
       "summary": "R&D • AI assistant • Generative UI • Prototype in code",
@@ -515,7 +515,7 @@ export const catalog={
           "mediaId": "merlin-cover"
         }
       ],
-      "intro": "I designed and built a workspace where analysts follow the AI’s reasoning and keep working in the interfaces it assembles.",
+      "intro": "I designed and built a workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
       "context": "Financial intelligence platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
       "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted something analysts could trust, inspect and continue working in rather than a disposable response.",
       "role": "Sole designer and builder. Defined the product concept, interaction model, design system, motion and implementation.",
@@ -1583,7 +1583,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer for data‑heavy platforms.",
+      "title": "Technically Fluent Product Designer",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -1604,7 +1604,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "10+ years designing for technical users. Close to the code, deep in craft. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping AI products."
+            "10+ years leading design on complex systems and workflows. Close to the code, deep in craft. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping AI products."
           ]
         },
         {

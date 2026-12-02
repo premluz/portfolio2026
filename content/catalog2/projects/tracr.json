@@ -73,8 +73,8 @@
   ],
   "featured": true,
   "client": "Tracr",
-  "pageTitle": "Hired for a design system. Redesigned the platform around it.",
-  "intro": "The real problem was fragmented architecture, so the remit grew into product strategy and an incremental redesign.",
+  "pageTitle": "Hired for a design system. Found the real problem underneath and redesigned the platform around a unified interaction model.",
+  "intro": "The real problem was fragmented architecture, so the remit grew into vision, strategy and an incremental redesign.",
   "challenge": "The live platform had inconsistent workflows, repeated solutions and low design maturity. Every improvement needed to ship incrementally while rebuilding stakeholder trust.",
   "prototype": {
     "label": "View prototype"

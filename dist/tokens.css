@@ -419,6 +419,7 @@
   --brand-avatar-size: 40px;
   /* Hero avatar setting: the avatar's size when it leads the home hero. */
   --brand-avatar-hero-size: 96px;
+  --brand-hero-gap: 24px;
   /* The header (logo, name, top navigation and the agent beside it) sits this far lower, so it breathes at the top. */
   --header-top-offset: clamp(16px, 3.5vh, 44px);
   --header-total: calc(var(--header-height) + var(--header-top-offset));

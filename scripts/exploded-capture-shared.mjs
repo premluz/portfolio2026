@@ -27,6 +27,7 @@ export async function runSteps(page,steps=[],{before=()=>{}}={}){
  for(const [index,step] of steps.entries()){
   before(index);
   if(step.press)await page.getByRole('button',{name:step.press,exact:true}).filter({visible:true}).last().click();
+  else if(step.check)await page.getByRole('checkbox',{name:step.check,exact:true}).filter({visible:true}).last().click();
   else if(step.type){
    const box=step.into?page.getByRole('textbox',{name:step.into,exact:true}):page.getByRole('textbox').first();
    // `delay` types key by key so a clip shows the text arriving; otherwise the box is filled at once.

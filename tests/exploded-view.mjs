@@ -135,14 +135,14 @@ for(const id of [...heroProjectScenes,...Object.values(heroProjectCarousels).fla
  assert.deepEqual(carouselTarget({from:0,to:1,s:0,aim:0},1),{from:0,to:1,s:0,aim:1},'Played all the way back, it rests on the first scene and a click starts afresh');}
 {const carousel=Object.values(heroProjectCarousels).map(ids=>ids.map(id=>resolveScene(explodedScenes[id],explodedCaptures)));
  for(const scenes of carousel)assertCarousel(scenes);
- assert.deepEqual(Object.keys(heroProjectCarousels),['merlin','vodafone-iot'],'Merlin and Vodafone have carousels');
+ assert.deepEqual(Object.keys(heroProjectCarousels),['merlin','vodafone-iot','bastion'],'Merlin, Vodafone and Bastion have carousels');
  const [first,second]=carousel[0];
  assert.throws(()=>assertCarousel([first,{...second,pose:{...second.pose,to:{rx:1}}}]),/differs .* in pose/,'Scenes in one carousel share the pose');
  assert.throws(()=>assertCarousel([first,{...second,width:10}]),/differs .* in width/);
  assert.throws(()=>assertCarousel([first,{...second,label:''}]),/no label/);
  const picker=carouselMarkup([first,second],'M&M');
  assert.match(picker,/role="group" aria-label="M&amp;M views"/);
- assert.match(picker,/aria-pressed="true">Portfolio<\/button>.*aria-pressed="false">Asset detail<\/button>/,'The first scene starts pressed');
+ assert.match(picker,/aria-pressed="true">Portfolio<\/button>.*aria-pressed="false">Risk<\/button>/,'The first scene starts pressed');
  assert.match(explodedViewMarkup(first,{href:'#m',title:'M',controls:picker}),/data-exploded-scene aria-hidden="true"><\/a><div class="exploded-carousel/,'The picker sits on the stage, after the scene');}
 
 // Wiring: off by default (ADR-005), controlled from index.html, styled through the shared stylesheet list.
@@ -167,4 +167,6 @@ assert.match(explodedGhostMarkup({tall:true}),/data-exploded-shape="tall"/,'Tall
  assert.equal(flatLayerTransform(0),'','Settled flat layers carry no per-layer transform');
  assert.equal(flatLayerTransform(-120),'translateX(-120.0px)','Carousel slides still move along X in flat mode');
  assert(EXPLODED_FLAT_MEDIA.includes('max-width: 750px'));}
+{const [stageCode,heroCode]=await Promise.all(['exploded-stage.js','hero-projects.js'].map(file=>readFile(new URL(file,dist),'utf8')));
+ assert(stageCode.includes('preload(){')&&heroCode.includes('await view.preload()')&&heroCode.includes('hero-projects-preloaded'),'Hero projects preload sequentially in page order and signal MediaLoader when done');}
 console.log('exploded-view: ok');

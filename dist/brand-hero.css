@@ -1,9 +1,9 @@
 /* Hero avatar (dev setting): on the home page the avatar grows and centres, with the name and description stacked
    under it, starting level with the menu dock. Other pages keep the usual header row. */
 :root.brand-hero:has(#main.home-canvas .home-hero){--brand-avatar-size:var(--brand-avatar-hero-size);--brand-hero-text:calc(2 * var(--font-size-body) * var(--line-height-heading))}
-:root.brand-hero:has(#main.home-canvas .home-hero) body>header{flex-direction:column;justify-content:flex-start;align-items:center;gap:var(--space-4);height:auto;padding-top:var(--dock-top)}
+:root.brand-hero:has(#main.home-canvas .home-hero) body>header{flex-direction:column;justify-content:flex-start;align-items:center;gap:var(--brand-hero-gap);height:auto;padding-top:var(--dock-top)}
 :root.brand-hero:has(#main.home-canvas .home-hero) header .discipline{display:block;text-align:center}
-:root.brand-hero:has(#main.home-canvas .home-hero) header :is(.brand-name,.brand-role){display:block}
+:root.brand-hero.brand-role-hidden:has(#main.home-canvas .home-hero){--brand-hero-text:calc(var(--font-size-body) * var(--line-height-heading))}
 /* The hero keeps whichever heading space is chosen, measured from the old one-row header; it moves down by
    the height the stacked avatar and name add below that row. */
-:root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) + var(--space-4) + var(--brand-hero-text) - var(--nav-height))}
+:root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height))}

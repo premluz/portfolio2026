@@ -66,12 +66,15 @@ export class ExplodedView{
   this.onScroll=()=>this.schedule();
   this.onFlatChange=()=>{if(!this.dead&&Boolean(this.isFlat())!==this.flat)this.syncMode();};
   this.flatMedia?.addEventListener?.('change',this.onFlatChange);
+  this.readyPromise=new Promise(resolve=>{this.resolveReady=resolve;});
   // The first hero project peeks into the initial viewport, so build its stills immediately at high priority.
   if(this.priority)this.build();
   this.observer=new environment.IntersectionObserver(([entry])=>this.setActive(entry.isIntersecting),{rootMargin:'50% 0px'});
   this.observer.observe(root);
  }
  allowClips(){return !this.reduced()&&!this.environment.navigator?.connection?.saveData;}
+ whenReady(){return this.readyPromise;}
+ preload(){if(!this.dead&&!this.built)this.build();return this.readyPromise;}
  build(){
   if(this.built)return;
   const {scene,document}=this;
@@ -87,7 +90,7 @@ export class ExplodedView{
   const found=this.sets.find(set=>set.scene.id===scene.id);if(found)return found;
   const set=layerSet(scene,this.document,sceneTheme(scene,this.document),{clips:this.allowClips(),flat:this.flat,priority});
   this.plane.append(set.node);this.sets.push(set);
-  watchSetReady(set,settled=>{if(this.dead)return;if(settled===this.sets[0])this.root.dataset.explodedReady='true';this.syncClips();});
+  watchSetReady(set,settled=>{if(this.dead)return;if(settled===this.sets[0]){this.root.dataset.explodedReady='true';this.resolveReady();}this.syncClips();});
   return set;
  }
  syncMode(){
@@ -188,5 +191,5 @@ export class ExplodedView{
   // Announced once, so a carousel can fetch its other scenes after the first has finished exploding.
   if(e===1&&!this.exploded){this.exploded=true;this.root.dispatchEvent(new this.environment.Event('exploded-view-settled'));}
  }
- destroy(){this.dead=true;this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
+ destroy(){this.dead=true;this.resolveReady();this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
 }
