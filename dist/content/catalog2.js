@@ -865,7 +865,7 @@ export const catalog={
       "featured": true,
       "client": "Vodafone",
       "pageTitle": "NPS −33 → +62 via research-informed revamp of IoT connectivity platform",
-      "intro": "I redesigned an operational platform serving users with very different levels of expertise, frequency of use and operational needs.",
+      "intro": "I redesigned dashboard and key operational workflows serving users with very different levels of expertise, frequency of use and needs.",
       "challenge": "One operator told me in research they dread opening the tool for their daily work. The platform had grown on feature requests, with no shared model. Teams built their own patterns, there was no design system, experts and occasional users shared the same screens, and anomalies in high volume data were hard to spot.",
       "lesson": "Delivery plans were too optimistic and we had to descope. Next time I’d push for simplicity earlier.",
       "aliases": [
@@ -1236,6 +1236,10 @@ export const catalog={
       "impact": "0→1 product • 7 sources → 1 list • 3 panel states",
       "featured": false,
       "blocks": [],
+      "prototype": {
+        "label": "View prototype",
+        "url": "https://porter-website-ten.vercel.app/"
+      },
       "aliases": [
         "Porter",
         "Agent switchboard",
@@ -1583,7 +1587,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Technically Fluent Product Designer",
+      "title": "I help teams turn ambiguity & complexity into products people understand, trust, and adopt. ",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -1604,7 +1608,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "10+ years leading design on complex systems and workflows. Close to the code, deep in craft. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping AI products."
+            "10+ years designing complex systems and workflows, including regulated sectors. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping conversational AI and generative interfaces. I'm also building Rios, Merlin and Porter.  "
           ]
         },
         {
@@ -3259,8 +3263,8 @@ export const catalog={
       "status": "published",
       "url": "assets/tracr.mp4",
       "alt": "",
-      "width": 1440,
-      "height": 900
+      "width": 1920,
+      "height": 1440
     },
     {
       "id": "gala-cover",

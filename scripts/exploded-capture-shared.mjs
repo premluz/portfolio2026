@@ -7,7 +7,9 @@ const FRAME_MS=16,GLIDE_MS=400;
 // Moves the pointer to `at` (shares of the target's box, default its centre) over `glide` ms, waits for `expect` text when given
 // (a tooltip proves the right target was hit), then rests `dwell` ms so a clip can read the hover. The first hover jumps there.
 async function hover(page,step,pointer){
- const target=page.locator(step.hover).filter({visible:true}),count=await target.count();
+ const target=page.locator(step.hover).filter({visible:true});
+ await target.first().waitFor();
+ const count=await target.count();
  if(count!==1)throw new Error(`hover: ${count} visible elements match ${step.hover}; expected exactly one`);
  const box=await target.boundingBox(),[fx,fy]=step.at??[.5,.5],to={x:box.x+box.width*fx,y:box.y+box.height*fy};
  const frames=pointer.x===undefined?1:Math.max(1,Math.round((step.glide??GLIDE_MS)/FRAME_MS)),from={...pointer};

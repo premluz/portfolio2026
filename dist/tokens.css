@@ -68,8 +68,9 @@
   --card-glow-scale: 1;
   --ink: oklch(0.25543328 0.01903326 298.77205);
   --muted: oklch(0.48511463 0.03270015 301.15180);
-  --body-ink: oklch(.55 .00786971 304.15263);
-  --eyebrow-ink: oklch(.58 .007 304);
+  /* Light-mode secondary text clears WCAG AA on --page: body 6.2:1, eyebrow 5.2:1 (it stays lighter than body). */
+  --body-ink: oklch(.48 .00786971 304.15263);
+  --eyebrow-ink: oklch(.52 .007 304);
   --eyebrow-weight: var(--font-weight-body);
   --eyebrow-tracking: calc(var(--letter-spacing-label) * .625);
   --panel: oklch(0.99999999 0.00000004 0.00000 / 0.95);
@@ -236,6 +237,8 @@
   --font-weight-body: 400;
   --font-weight-heading: 400;
   --font-weight-label: 500;
+  /* Labelled buttons sit one weight step above body text and follow the body weight setting. */
+  --font-weight-button: calc(var(--font-weight-body) + 100);
   --font-weight-strong: 600;
   --letter-spacing-heading: -.025em;
   --letter-spacing-card: -.02em;
@@ -520,6 +523,14 @@
   --hero-brief-metric-size: var(--heading-article-size);
   --hero-brief-metric-weight: var(--font-weight-heading);
   --hero-brief-metric-leading: 1;
+  /* Project facts panel on a detail page: the brief's glance surface, padded wider so four columns breathe. */
+  --detail-facts-pad-block: var(--space-12);
+  --detail-facts-pad-inline: var(--space-12);
+  --detail-facts-pad-narrow: var(--space-8);
+  --detail-facts-row-gap: var(--space-8);
+  /* Gap between the media and its actions row (View prototype), and between that row and the facts panel. */
+  --detail-media-row-gap: 24px;
+  --detail-actions-gap: calc(var(--card-gap) + var(--space-2));
   /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
   --bastion-card-width: clamp(220px, 21vw, 330px);
   --bastion-card-width-narrow: 160px;

@@ -49,6 +49,9 @@ export function resolveScene(scene,captures){
 }
 // 0 as the section's top reaches the bottom of the viewport, 1 as it reaches the top.
 export const EXPLODED_FLAT_MEDIA='(max-width: 750px), (hover: none) and (pointer: coarse) and (max-width: 900px)';
+// The Flat hero projects setting (`data-exploded-flat-all="on"` on <html>) gives every width the phone's flat 2D stage.
+export const EXPLODED_FLAT_ALL_ATTRIBUTE='data-exploded-flat-all';
+export const explodedFlat=(document,media)=>document?.documentElement?.dataset?.explodedFlatAll==='on'||Boolean(media?.matches);
 export const sceneLayers=(scene,flat=false)=>flat?scene.layers.filter((layer,index)=>index===0||!layer.appears):scene.layers;
 export function explodedProgress({top,viewport}){return viewport>0?clamp((viewport-top)/viewport,0,1):0;}
 export function scenePose(scene,p){const t=smooth(p,scene.timing.pose);return Object.fromEntries(POSE_KEYS.map(key=>[key,mix(scene.pose.from[key]??0,scene.pose.to[key]??0,t)]));}

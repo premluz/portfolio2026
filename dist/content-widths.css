@@ -61,7 +61,13 @@ body>header,body.wide-project-hero-page>header{width:100%;max-width:var(--nav-sh
 :is(.home-product-text a,.home-about-row[href],.home-writing-row,.spatial-gallery-copy[href]),:is(.home-product-text a,.home-about-row[href],.home-writing-row,.spatial-gallery-copy[href]) *,:is(.home-product-text a,.home-about-row[href],.home-writing-row,.spatial-gallery-copy[href])::before{cursor:pointer;user-select:none;-webkit-user-select:none}
 /* Project facts: Context, My role, Key work and Impact sit in one row above the narrative section (Challenge onward). */
 html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.description:has(>.detail-facts){max-width:none;margin-inline:0}
-.surface.detail .description>.detail-facts{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-detail-columns)}
+.surface.detail .description>.detail-facts{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-detail-columns);row-gap:var(--detail-facts-row-gap);margin:0;padding:var(--detail-facts-pad-block) var(--detail-facts-pad-inline);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
+/* The panel already closes the facts, so the narrative follows one small rhythm step below it, and its first heading adds none on top. */
+.surface.detail:has(.detail-facts)>.page-blocks{margin-top:var(--space-page-rhythm-sm)}
+.surface.detail>.page-blocks>.article-section:first-child>h2:first-child{margin-top:0}
 .surface.detail .description>.detail-story{max-width:var(--content-width-reading);margin-top:var(--space-detail-sections)}
-@media(max-width:750px){.surface.detail .description>.detail-facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){.surface.detail .description>.detail-facts{grid-template-columns:minmax(0,1fr);padding:var(--detail-facts-pad-narrow)}}
 .surface.detail .description>.detail-facts>.detail-fact{grid-column:auto}
+/* The actions row (View prototype) sits centred between the media and the facts panel: equal space above and below. */
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{margin-top:calc(var(--detail-actions-gap) - var(--detail-media-row-gap))}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-media-actions)>.detail-layout>.description:has(>.detail-facts){margin-top:var(--detail-actions-gap)}

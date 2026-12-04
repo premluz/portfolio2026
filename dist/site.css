@@ -69,8 +69,9 @@
   --card-glow-scale: 1;
   --ink: oklch(0.25543328 0.01903326 298.77205);
   --muted: oklch(0.48511463 0.03270015 301.15180);
-  --body-ink: oklch(.55 .00786971 304.15263);
-  --eyebrow-ink: oklch(.58 .007 304);
+  /* Light-mode secondary text clears WCAG AA on --page: body 6.2:1, eyebrow 5.2:1 (it stays lighter than body). */
+  --body-ink: oklch(.48 .00786971 304.15263);
+  --eyebrow-ink: oklch(.52 .007 304);
   --eyebrow-weight: var(--font-weight-body);
   --eyebrow-tracking: calc(var(--letter-spacing-label) * .625);
   --panel: oklch(0.99999999 0.00000004 0.00000 / 0.95);
@@ -237,6 +238,8 @@
   --font-weight-body: 400;
   --font-weight-heading: 400;
   --font-weight-label: 500;
+  /* Labelled buttons sit one weight step above body text and follow the body weight setting. */
+  --font-weight-button: calc(var(--font-weight-body) + 100);
   --font-weight-strong: 600;
   --letter-spacing-heading: -.025em;
   --letter-spacing-card: -.02em;
@@ -521,6 +524,14 @@
   --hero-brief-metric-size: var(--heading-article-size);
   --hero-brief-metric-weight: var(--font-weight-heading);
   --hero-brief-metric-leading: 1;
+  /* Project facts panel on a detail page: the brief's glance surface, padded wider so four columns breathe. */
+  --detail-facts-pad-block: var(--space-12);
+  --detail-facts-pad-inline: var(--space-12);
+  --detail-facts-pad-narrow: var(--space-8);
+  --detail-facts-row-gap: var(--space-8);
+  /* Gap between the media and its actions row (View prototype), and between that row and the facts panel. */
+  --detail-media-row-gap: 24px;
+  --detail-actions-gap: calc(var(--card-gap) + var(--space-2));
   /* Bastion's 3D payment card (bastion-card.css). Copper is Bastion's own accent (its app's --accent-signal). */
   --bastion-card-width: clamp(220px, 21vw, 330px);
   --bastion-card-width-narrow: 160px;
@@ -1556,7 +1567,7 @@ header .discipline{--swap-in:1;--swap-out:3}
 @media(prefers-reduced-motion:reduce){:is(header .brand,header .discipline):active{scale:1}}
 :root[data-animation="off"] :is(header .brand,header .discipline,.header-detail-nav button){transition-duration:0s;transition-delay:0s}
 :root[data-animation="off"] :is(header .brand,header .discipline):active{scale:1}
-.header-detail-nav button{display:inline-flex;align-items:center;justify-content:center;height:var(--nav-icon-size);min-width:var(--nav-icon-size);padding:0 var(--space-3);border-radius:var(--radius-icon-control);color:var(--body-ink);font:inherit;font-size:var(--font-size-body);font-weight:var(--font-weight-body);letter-spacing:var(--letter-spacing-body);cursor:pointer;transition:opacity var(--header-swap-duration) var(--ease-settle) calc(var(--swap-out) * var(--header-swap-step)),transform var(--header-swap-duration) var(--ease-settle) calc(var(--swap-out) * var(--header-swap-step)),scale var(--glass-button-press-duration) var(--glass-button-press-ease),background-color var(--nav-hover-out-duration) ease-out,border-color var(--nav-hover-out-duration) ease-out,box-shadow var(--nav-hover-out-duration) ease-out,color 160ms ease}
+.header-detail-nav button{display:inline-flex;align-items:center;justify-content:center;height:var(--nav-icon-size);min-width:var(--nav-icon-size);padding:0 var(--space-3);border-radius:var(--radius-icon-control);color:var(--body-ink);font:inherit;font-size:var(--font-size-body);font-weight:var(--font-weight-button);letter-spacing:var(--letter-spacing-body);cursor:pointer;transition:opacity var(--header-swap-duration) var(--ease-settle) calc(var(--swap-out) * var(--header-swap-step)),transform var(--header-swap-duration) var(--ease-settle) calc(var(--swap-out) * var(--header-swap-step)),scale var(--glass-button-press-duration) var(--glass-button-press-ease),background-color var(--nav-hover-out-duration) ease-out,border-color var(--nav-hover-out-duration) ease-out,box-shadow var(--nav-hover-out-duration) ease-out,color 160ms ease}
 :root.header-detail-active .header-detail-nav button{transition-delay:calc(var(--swap-in) * var(--header-swap-step)),calc(var(--swap-in) * var(--header-swap-step)),0s,0s,0s,0s,0s}
 .header-detail-nav button[hidden]{display:none}
 .header-detail-nav button:has(svg){padding:0}
@@ -1571,7 +1582,8 @@ header .discipline{--swap-in:1;--swap-out:3}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 /* The role sits one step quieter than the name, on the same tone as eyebrows. */
-.brand-role{color:var(--eyebrow-ink)}
+/* Name and role read at body-text contrast (AA on the page); hover still lifts the name to full ink. */
+.brand-name,.brand-role{color:var(--body-ink)}
 .brand-avatar{display:block;width:var(--brand-avatar-size);height:var(--brand-avatar-size);border:1px solid color-mix(in oklch,var(--ink) 8%,transparent);border-radius:50%;object-fit:cover;object-position:50% 30%}
 .discipline:is(:hover,:focus-visible) .brand-name{color:var(--ink)}
 .discipline{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-body)}
@@ -1780,10 +1792,13 @@ body.page-card-background-hidden .info-detail>.liquid-skin{display:none!importan
 /* brand-hero.css */
 /* Hero avatar (dev setting): on the home page the avatar grows and centres, with the name and description stacked
    under it, starting level with the menu dock. Other pages keep the usual header row. */
-:root.brand-hero:has(#main.home-canvas .home-hero){--brand-avatar-size:var(--brand-avatar-hero-size);--brand-hero-text:calc(2 * var(--font-size-body) * var(--line-height-heading))}
+:root.brand-hero:has(#main.home-canvas .home-hero){--brand-avatar-size:var(--brand-avatar-hero-size);--brand-hero-text:calc(2 * var(--font-size-body) * var(--line-height-body))}
 :root.brand-hero:has(#main.home-canvas .home-hero) body>header{flex-direction:column;justify-content:flex-start;align-items:center;gap:var(--brand-hero-gap);height:auto;padding-top:var(--dock-top)}
-:root.brand-hero:has(#main.home-canvas .home-hero) header .discipline{display:block;text-align:center}
-:root.brand-hero.brand-role-hidden:has(#main.home-canvas .home-hero){--brand-hero-text:calc(var(--font-size-body) * var(--line-height-heading))}
+/* Stacked, the name and role read as a short paragraph, so they take the hero paragraph's leading, not the header row's. */
+:root.brand-hero:has(#main.home-canvas .home-hero) header .discipline{display:block;text-align:center;line-height:var(--line-height-body)}
+/* Stacked under the avatar, name and description stay on two lines even with "Brand on one line" on; inline they ran together with no gap. */
+:root.brand-hero:has(#main.home-canvas .home-hero) header :is(.brand-name,.brand-role){display:block}
+:root.brand-hero.brand-role-hidden:has(#main.home-canvas .home-hero){--brand-hero-text:calc(var(--font-size-body) * var(--line-height-body))}
 /* The hero keeps whichever heading space is chosen, measured from the old one-row header; it moves down by
    the height the stacked avatar and name add below that row. */
 :root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height))}
@@ -2323,8 +2338,8 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 /* project-media-focus.css */
 .detail-layout{row-gap:0}
 .detail-media-actions button[hidden]{display:none}
-.detail-layout>.detail-media-column{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:24px;min-width:0;align-self:start;position:relative;z-index:1}
-.detail[data-card-orientation="landscape"] .detail-media-column{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;align-self:start;height:max-content;row-gap:24px}
+.detail-layout>.detail-media-column{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:var(--detail-media-row-gap);min-width:0;align-self:start;position:relative;z-index:1}
+.detail[data-card-orientation="landscape"] .detail-media-column{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;align-self:start;height:max-content;row-gap:var(--detail-media-row-gap)}
 .detail-media-column>.visual{width:100%;margin:0}
 .detail-project-qr{--detail-qr-size:clamp(72px,5.5vw,96px);order:1;display:flex;flex-direction:column;align-items:center;gap:8px;width:var(--detail-qr-size);margin:0 0 0 auto;text-align:center}
 .detail-project-qr img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:var(--radius-qr);background:#fff}
@@ -2332,7 +2347,7 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 .detail[data-card-orientation="portrait"] .detail-media-column>.visual{margin-inline:auto}
 .detail-layout>.description{grid-column:1;grid-row:1 / span 2}
 .detail-media-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;align-self:center}
-:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--button-height);padding:0 var(--button-padding-x);border-radius:999px;color:var(--body-ink);font:inherit;font-size:var(--button-font-size);line-height:1;cursor:pointer}
+:is(button,a).detail-media-action{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--button-height);padding:0 var(--button-padding-x);border-radius:999px;color:var(--body-ink);font:inherit;font-weight:var(--font-weight-button);font-size:var(--button-font-size);line-height:1;cursor:pointer}
 /* Button size: the step is resolved on the button itself so the type size follows its own subtree (reader text scale). */
 .detail-media-action{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
 :root[data-button-size="sm"] .detail-media-action{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}
@@ -2943,10 +2958,16 @@ body>header,body.wide-project-hero-page>header{width:100%;max-width:var(--nav-sh
 :is(.home-product-text a,.home-about-row[href],.home-writing-row,.spatial-gallery-copy[href]),:is(.home-product-text a,.home-about-row[href],.home-writing-row,.spatial-gallery-copy[href]) *,:is(.home-product-text a,.home-about-row[href],.home-writing-row,.spatial-gallery-copy[href])::before{cursor:pointer;user-select:none;-webkit-user-select:none}
 /* Project facts: Context, My role, Key work and Impact sit in one row above the narrative section (Challenge onward). */
 html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.description:has(>.detail-facts){max-width:none;margin-inline:0}
-.surface.detail .description>.detail-facts{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-detail-columns)}
+.surface.detail .description>.detail-facts{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-detail-columns);row-gap:var(--detail-facts-row-gap);margin:0;padding:var(--detail-facts-pad-block) var(--detail-facts-pad-inline);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
+/* The panel already closes the facts, so the narrative follows one small rhythm step below it, and its first heading adds none on top. */
+.surface.detail:has(.detail-facts)>.page-blocks{margin-top:var(--space-page-rhythm-sm)}
+.surface.detail>.page-blocks>.article-section:first-child>h2:first-child{margin-top:0}
 .surface.detail .description>.detail-story{max-width:var(--content-width-reading);margin-top:var(--space-detail-sections)}
-@media(max-width:750px){.surface.detail .description>.detail-facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){.surface.detail .description>.detail-facts{grid-template-columns:minmax(0,1fr);padding:var(--detail-facts-pad-narrow)}}
 .surface.detail .description>.detail-facts>.detail-fact{grid-column:auto}
+/* The actions row (View prototype) sits centred between the media and the facts panel: equal space above and below. */
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{margin-top:calc(var(--detail-actions-gap) - var(--detail-media-row-gap))}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-media-actions)>.detail-layout>.description:has(>.detail-facts){margin-top:var(--detail-actions-gap)}
 
 /* media-reveal.css */
 /* Media reveal (Settings → Images → Fade images in). An image fades in when its bytes arrive; one below the fold
@@ -3371,7 +3392,7 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 /* Scene picker (exploded-carousel.js), shown only while the setting is on. */
 .exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
 :root[data-exploded-carousel="on"] .exploded-carousel{display:flex}
-.exploded-carousel-option{display:inline-flex;align-items:center;min-height:var(--button-height);padding:0 var(--button-padding-x);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-size:var(--button-font-size);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+.exploded-carousel-option{display:inline-flex;align-items:center;min-height:var(--button-height);padding:0 var(--button-padding-x);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-weight:var(--font-weight-button);font-size:var(--button-font-size);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
 /* Button size: the scene options follow the same steps as the action pills (project-media-focus.css). */
 .exploded-carousel-option{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
 :root[data-button-size="sm"] .exploded-carousel-option{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}

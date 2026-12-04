@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {EXPLODED_FLAT_MEDIA,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
+import {EXPLODED_FLAT_MEDIA,explodedFlat,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
 import {extrusionFaces} from '../dist/gallery-extrusion.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from '../dist/exploded-scenes.js';
 import {CAROUSEL_START,carouselTarget,swapMix,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
@@ -151,6 +151,13 @@ assert(clientStyles.includes('exploded-view.css'));
 {const [index,defaults,transfer,app]=await Promise.all(['index.html','default-settings.js','settings-transfer.js','app.js'].map(file=>readFile(new URL(file,dist),'utf8')));
  assert(index.includes('id="explodedCarousel"')&&defaults.includes("'prem-exploded-carousel':'false'")&&transfer.includes("explodedCarousel:'prem-exploded-carousel'"),'The carousel setting is off by default, persisted and exported');
  assert(app.includes("dataset.explodedCarousel=explodedCarousel?'on':'off'"));
+ assert(index.includes('id="explodedFlat"')&&defaults.includes("'prem-exploded-flat':'false'")&&transfer.includes("explodedFlat:'prem-exploded-flat'"),'The flat hero setting is off by default, persisted and exported');
+ assert(app.includes("dataset.explodedFlatAll=explodedFlatAll?'on':'off'"));}
+{const page=value=>({documentElement:{dataset:value?{explodedFlatAll:value}:{}}});
+ assert.equal(explodedFlat(page('on'),{matches:false}),true,'The setting flattens desktop stages');
+ assert.equal(explodedFlat(page('off'),{matches:false}),false,'Desktop stays slanted while the setting is off');
+ assert.equal(explodedFlat(page(),{matches:true}),true,'Phones stay flat whatever the setting');
+ assert.equal(explodedFlat(page(),null),false,'No media query, no setting: slanted');
  assert.match(await readFile(new URL('exploded-view.css',dist),'utf8'),/\.exploded-carousel\{[^}]*display:none/,'The picker is hidden unless the setting is on');}
 const layout=await readFile(new URL('home-layout.js',dist),'utf8');
 assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects" hidden></div>'),'Hero projects follow the hero, hidden until a project is set to Exploded hero');
@@ -168,5 +175,6 @@ assert.match(explodedGhostMarkup({tall:true}),/data-exploded-shape="tall"/,'Tall
  assert.equal(flatLayerTransform(-120),'translateX(-120.0px)','Carousel slides still move along X in flat mode');
  assert(EXPLODED_FLAT_MEDIA.includes('max-width: 750px'));}
 {const [stageCode,heroCode]=await Promise.all(['exploded-stage.js','hero-projects.js'].map(file=>readFile(new URL(file,dist),'utf8')));
+ assert(stageCode.includes('new ImageDecodeGate(image')&&!stageCode.includes("addEventListener('load'"),'A scene is ready once its stills are decoded, not merely downloaded (FACT-014)');
  assert(stageCode.includes('preload(){')&&heroCode.includes('await view.preload()')&&heroCode.includes('hero-projects-preloaded'),'Hero projects preload sequentially in page order and signal MediaLoader when done');}
 console.log('exploded-view: ok');

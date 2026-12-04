@@ -113,3 +113,12 @@ To put a page in a given state, boot it once, then either change the settings co
 - Tags: area/tooling, area/deploy
 
 When a file mixes your change with unfinished work, build the staged version from HEAD plus only your lines (or regenerate a generated file from the committed sources), then run the tests in a clean worktree of the new HEAD before calling the commit done.
+
+## FACT-014 A downloaded image is not yet paintable: Chromium decodes it when it first rasters
+- Status: verified
+- Source: hero projects showed empty panes after a fast scroll although every scene was marked ready. Headless Chromium (Metal GPU, 1440×900 at 2×, reduced motion so no clip moves): two frames after an instant jump to a section, 20% of the Merlin frame and 13% of the Vodafone frame differed from the frame 1.5 s later (lifted panes missing). After `img.decode()` on the scene's stills the difference was 0, and still 0 when the jump came 49 s after the decode. Decoding one scene took 40–315 ms.
+- Verified: 2026-12-04
+- Tags: area/images, area/home
+
+`load` and `complete` mean downloaded. Gate anything that must appear whole on `decode()` (`ImageDecodeGate` in `dist/image-handoff.js`).
+

@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "6d094e101410b8b453c34c1c19438b3f82ce490d",
+      "hash": "6ff4109773f6a3bed80bc6451b4d47958ff975e8",
       "items": []
     },
     {
@@ -1103,7 +1103,7 @@
         "PROGRESS.md",
         "MOTION.md"
       ],
-      "hash": "309c67ac4a0dd0e2fb36b9b8ea3426711dd209f4",
+      "hash": "53ec4b3a75ff5896d7e20173f6accc93849e91bb",
       "items": []
     },
     {
@@ -1122,7 +1122,7 @@
       "related": [
         "MEDIA_ASSETS.md"
       ],
-      "hash": "b284d4e0e9d16f03c22a56cb692923381552b13f",
+      "hash": "ac6904434b8aa74f8b2bc35687d83d11f5307725",
       "items": [
         {
           "id": "FACT-001",
@@ -1238,6 +1238,15 @@
           "tags": [
             "area/tooling",
             "area/deploy"
+          ]
+        },
+        {
+          "id": "FACT-014",
+          "title": "A downloaded image is not yet paintable: Chromium decodes it when it first rasters",
+          "status": "verified",
+          "tags": [
+            "area/images",
+            "area/home"
           ]
         }
       ]

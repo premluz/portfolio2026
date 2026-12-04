@@ -1,5 +1,6 @@
 import {extrusionFaces} from './gallery-extrusion.js';
-import {EXPLODED_FLAT_MEDIA,sceneLayers,layerSource,clipSource,sceneTheme,visibleFaces,faceShade,explodedProgress,smooth,sceneTransform,flatSceneTransform,scenePose,sceneScale,layerTransform,flatLayerTransform,shadowTransform} from './exploded-view.js';
+import {ImageDecodeGate} from './image-handoff.js';
+import {EXPLODED_FLAT_MEDIA,EXPLODED_FLAT_ALL_ATTRIBUTE,explodedFlat,sceneLayers,layerSource,clipSource,sceneTheme,visibleFaces,faceShade,explodedProgress,smooth,sceneTransform,flatSceneTransform,scenePose,sceneScale,layerTransform,flatLayerTransform,shadowTransform} from './exploded-view.js';
 
 // The DOM half of the exploded view (the pure geometry is exploded-view.js). One stage can hold several layer sets, one per
 // scene, so a carousel (exploded-carousel.js) can swap them on one plane; a project with one scene has one set.
@@ -41,14 +42,12 @@ function layerSet(scene,document,theme,{clips,flat,priority}){
  node.append(ground,layers[0].node,...(shadowBox?[shadowBox]:[]),...layers.slice(1).map(item=>item.node));
  return {scene,theme,node,ground,shadowBox,layers,shadows,ready:false};
 }
+// Ready means decoded, not just downloaded: Chromium decodes a still only when its pane first rasters, so a section reached
+// by a fast scroll showed empty panes for 50-300 ms (FACT-014). A still that fails to load still counts, as before.
 function watchSetReady(set,onReady){
- let remaining=0;
- const done=()=>{if(--remaining<=0&&!set.ready){set.ready=true;onReady(set);}};
- for(const {image} of set.layers){
-  if(image.complete||typeof image.addEventListener!=='function')continue;
-  remaining++;image.addEventListener('load',done,{once:true});image.addEventListener('error',done,{once:true});
- }
- if(!remaining){set.ready=true;onReady(set);}
+ const waiting=new Set(set.layers.map(item=>item.image));
+ const settle=image=>{if(waiting.delete(image)&&!waiting.size){set.ready=true;onReady(set);}};
+ set.gates=set.layers.map(({image})=>{image.addEventListener('error',()=>settle(image),{once:true});return new ImageDecodeGate(image,()=>settle(image));});
 }
 
 // A layer at home: on its captured place along the plane, fully opaque.
@@ -61,11 +60,13 @@ export class ExplodedView{
   this.root=root;this.scene=scene;this.reduced=reduced;this.priority=Boolean(priority);this.environment=environment;this.document=root.ownerDocument;this.onPaint=onPaint;
   this.stage=root.querySelector('.exploded-view-stage');this.plane=root.querySelector('[data-exploded-scene]');
   this.flatMedia=typeof flat==='function'?null:environment.matchMedia?.(EXPLODED_FLAT_MEDIA)||null;
-  this.isFlat=typeof flat==='function'?flat:()=>Boolean(this.flatMedia?.matches);
+  this.isFlat=typeof flat==='function'?flat:()=>explodedFlat(this.document,this.flatMedia);
   this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
   this.onScroll=()=>this.schedule();
   this.onFlatChange=()=>{if(!this.dead&&Boolean(this.isFlat())!==this.flat)this.syncMode();};
   this.flatMedia?.addEventListener?.('change',this.onFlatChange);
+  this.flatSetting=typeof flat==='function'?null:new environment.MutationObserver(this.onFlatChange);
+  this.flatSetting?.observe(this.document.documentElement,{attributes:true,attributeFilter:[EXPLODED_FLAT_ALL_ATTRIBUTE]});
   this.readyPromise=new Promise(resolve=>{this.resolveReady=resolve;});
   // The first hero project peeks into the initial viewport, so build its stills immediately at high priority.
   if(this.priority)this.build();
@@ -139,6 +140,8 @@ export class ExplodedView{
   if(this.dead||active===this.active)return;this.active=active;
   if(!active){this.environment.removeEventListener('scroll',this.onScroll);if(this.built)this.syncClips();return;}
   if(!this.built)this.build();
+  // The browser may drop a decode it made long ago; asking again as the section nears is free while it is still held.
+  else for(const set of this.sets)for(const gate of set.gates)void gate.check();
   if(!this.flat)this.environment.addEventListener('scroll',this.onScroll,{passive:true});
   this.schedule();this.syncClips();
  }
@@ -191,5 +194,5 @@ export class ExplodedView{
   // Announced once, so a carousel can fetch its other scenes after the first has finished exploding.
   if(e===1&&!this.exploded){this.exploded=true;this.root.dispatchEvent(new this.environment.Event('exploded-view-settled'));}
  }
- destroy(){this.dead=true;this.resolveReady();this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
+ destroy(){this.dead=true;this.resolveReady();this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.flatSetting?.disconnect();this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
 }

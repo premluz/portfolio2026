@@ -42,5 +42,9 @@
   "keyWork": "• Designed a panel that lives at the screen edge in three states: a black docked tab, a capsule of status dots on hover, and an expanded pane. The shape morphs between them as one liquid form.\n• Built the status model around honesty. Waiting questions outrank working agents, and when Porter can't see a state it shows nothing, never a guess.\n• Replaced a dashboard of badges with one small face that carries the state of every agent at once. It follows your pointer, blinks, and turns amber when something needs you.\n• Treated privacy as a design constraint: only titles and status signals are read, and nothing leaves the Mac.",
   "impact": "0→1 product • 7 sources → 1 list • 3 panel states",
   "featured": false,
-  "blocks": []
+  "blocks": [],
+  "prototype": {
+    "label": "View prototype",
+    "url": "https://porter-website-ten.vercel.app/"
+  }
 }

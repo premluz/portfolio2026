@@ -10,6 +10,10 @@ related: [TASKS.md, PROJECT_STATE.md]
 ---
 # Progress log
 
+## 2026-12-04 Hero projects: no empty panes after a fast scroll
+The owner saw white panes when scrolling quickly to a hero project. The ghost frame, the fade-in and the in-order preload were already there; the cause was that a scene counted as ready once its stills had downloaded, while Chromium decodes each still only when its pane first paints (FACT-014). `watchSetReady` in `dist/exploded-stage.js` now waits on `ImageDecodeGate` per still, so the ghost stays until the panes can paint and the preload decodes each scene ahead; a section coming near asks for the decode again.
+Evidence: share of the frame still changing two frames after an instant jump, before → after: Merlin 0.199 → 0.000, Vodafone 0.132 → 0.000, Tracr 0.000 → 0.000 (headless Chromium, Metal GPU, local server). `node tests/exploded-view.mjs` ok. Risk: not measured on a phone or in Safari; the four hero scenes hold roughly 200 MB of decoded stills, which the browser may drop under memory pressure (a pane would then paint late again, as before). A carousel swap still does not wait for the next scene to be ready. `tests/module-graph.mjs` fails at 1,027,675 bytes against 902,282 with or without this change.
+
 ## 2026-11-30 Edge cursor: top Back band off
 On owner request the project page's top band no longer turns the cursor into Back. `DETAIL_EDGE.backHeight` is now 0 in `dist/detail-edge-cursor.js`, so it is a one-value change to restore. Only the side bands remain (Previous and Next, from the top of the screen down). Back stays in the header. I updated the setting label, the app.js comment and tests/detail-edge-cursor.mjs to match.
 Evidence: tests/detail-edge-cursor.mjs passes. Headless Chrome on #vodafone-iot at 1280px with the edge cursor on: top centre (y 60 and 150) shows no zone; the left edge is previous and the right edge is next; no page errors.
@@ -1149,3 +1153,6 @@ Bastion gains a carousel (Home, Explore, BTC). `bastion-explore`: the Explore ta
 
 ## 2026-12-02 Bastion hero: Asset scene lifts only the Market card
 The BTC option is now labelled "Asset", and only the Market card lifts (owner's choice); the chart and the assistant's take stay in the phone screen. Recaptured (2 layers); `chart.webp` and `insight.webp` from earlier today removed. Evidence: `node tests/exploded-view.mjs` ok; render on an isolated server: options Home, Explore, Asset, no broken images, console errors or overflow.
+
+## 2026-12-03 Bastion hero: recaptured after the app's UI change
+All three Bastion scenes recaptured from the running app (port 5288). The mortgage clip failed: Confirm moved from the inline chat card to a full-page "Review payment" dialog, rendered about 2 s after its title. The clip now waits on "Review payment" and hovers `[role="dialog"][aria-label="Review payment"] >> internal:role=button[name="Confirm"s]`; the shared `hover` step now waits for its target to appear before requiring exactly one match. Evidence: clip 14.0 s, 144 KB, contact sheet runs banner → source pick → Review payment → Sending… → Transfer complete; `node tests/exploded-view.mjs` ok. Risk: the recipe origin still says 5174 (Bastion runs on 5288), so captures need `--origin`.

@@ -314,6 +314,9 @@ $('#mediaReveal').onchange=e=>{mediaReveal=e.target.checked;saveFlag('prem-media
 // Hero projects with more than one scene show a picker to swap them (exploded-carousel.js); the stylesheet hides it while off.
 let explodedCarousel=readFlag('prem-exploded-carousel');const applyExplodedCarousel=()=>{document.documentElement.dataset.explodedCarousel=explodedCarousel?'on':'off';$('#explodedCarousel').checked=explodedCarousel;};applyExplodedCarousel();
 $('#explodedCarousel').onchange=e=>{explodedCarousel=e.target.checked;saveFlag('prem-exploded-carousel',explodedCarousel);applyExplodedCarousel();};
+// Hero projects use the phone's flat 2D stage at every width; each stage watches the attribute and rebuilds (exploded-stage.js).
+let explodedFlatAll=readFlag('prem-exploded-flat');const applyExplodedFlat=()=>{document.documentElement.dataset.explodedFlatAll=explodedFlatAll?'on':'off';$('#explodedFlat').checked=explodedFlatAll;};applyExplodedFlat();
+$('#explodedFlat').onchange=e=>{explodedFlatAll=e.target.checked;saveFlag('prem-exploded-flat',explodedFlatAll);applyExplodedFlat();};
 // Content › Portfolio: per-project switches, grid order and grid or exploded hero per project (portfolio-grid.js).
 let gridProjects=readGridProjects(),gridOrder=readGridOrder(),projectDisplay=readProjectDisplay(),projectClickThrough=readProjectClickThrough();
 const projectClickable=id=>projectClickThrough[id]!==false;

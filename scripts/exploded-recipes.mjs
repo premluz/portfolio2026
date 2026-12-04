@@ -172,8 +172,8 @@ const CAPTURES={
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
    {hover:'text="Top up"',glide:500,dwell:1000},{choose:'Top up'},{wait:'Where should the $190 come from?'},
-   {hover:'[data-approval-card="top-up-source"] :text-is("Money balance")',glide:600,dwell:500},{choose:'Money balance'},{wait:'Confirm'},
-   {hover:'[data-payment-card="review"] [data-payment-action="accept"]',glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'}
+   {hover:'[data-approval-card="top-up-source"] :text-is("Money balance")',glide:600,dwell:500},{choose:'Money balance'},{wait:'Review payment'},
+   {hover:'[role="dialog"][aria-label="Review payment"] >> internal:role=button[name="Confirm"s]',glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'}
   ],from:0,seconds:12.5,hold:1.5,layers:['base']}]
  },
  // Bastion's Explore tab (its Discover), same phone and scale as Home so the carousel keeps one footprint. The top Trending row
