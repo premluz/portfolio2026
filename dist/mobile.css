@@ -31,6 +31,8 @@
 }
 
 @media(max-width:750px){.corner-controls{right:max(16px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom))}}
+/* The name and role link is one line of text, about 18px tall: pad the touch target and take the same space back so the header does not move. */
+@media(max-width:750px){header .discipline{padding-block:var(--space-3);margin-block:calc(-1 * var(--space-3))}}
 @media(max-width:650px){
  :root{--nav-icon-size:var(--touch-icon-size)}
  #dock{--nav-height:calc(var(--touch-icon-size) + 2 * var(--control-glass-inset))}

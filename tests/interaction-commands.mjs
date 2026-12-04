@@ -5,7 +5,7 @@ import {homeProjects,projects as allProjects} from '../dist/documents.js';
 // A layout may place a project twice; the second placement has its own id. The live layout has none, so add one here.
 const duplicate={...homeProjects.find(project=>project.id==='playstation'),id:'playstation-02',sourceProjectId:'playstation'};
 const catalog=createCommandCatalog([...homeProjects,duplicate]);
-assert.equal(catalog.version,1);assert.equal(catalog.projects.length,8);
+assert.equal(catalog.version,1);assert.equal(catalog.projects.length,10);
 for(const [phrase,id,target] of [
   ['Open PlayStation','project.open','playstation'],['open play station','project.open','playstation'],
   ['Please open the Sony project.','project.open','playstation'],['Open Tracer','project.open','tracr'],

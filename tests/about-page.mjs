@@ -7,12 +7,13 @@ import {cardDetail} from '../dist/card-renderer.js';
 
 const card=content.getCard('about'),traits=content.get('about-traits'),unusual=content.get('about-unusual');
 const html=aboutBodyMarkup(card);
-assert.equal(card.body.length,3,'The intro keeps its three authored paragraphs');
+assert.equal(card.body.length,1,'The intro is the one authored paragraph');
 assert(html.indexOf('about-hero')<html.indexOf('about-traits')&&html.indexOf('about-traits')<html.indexOf('about-unusual'),'Hero, traits and unusual things render in the authored order');
 const hero=aboutHeroMarkup(card);
 assert(hero.indexOf('about-hero-copy')<hero.indexOf('data-card-gallery="about-gallery"')&&(hero.match(/data-gallery-item/g)||[]).length===6&&hero.includes('assets/about/about01.jpg'),'The intro text sits above the photo gallery, with all six photos');
 assert(!hero.includes('about-portrait'),'The old portrait hero is gone');
-assert.equal((html.match(/class="about-highlight"/g)||[]).length,ABOUT_HIGHLIGHTS.length,'Both authored phrases are tinted');
+// The intro was rewritten and no longer contains the highlight phrases; each phrase is tinted exactly where it appears.
+assert.equal((html.match(/class="about-highlight"/g)||[]).length,ABOUT_HIGHLIGHTS.filter(phrase=>card.body.join(' ').includes(phrase)).length,'Every authored phrase present in the intro is tinted');
 assert.equal(highlightedText('<b>x</b> & Web3, DeFi, blockchain, IoT & Telco, y'),'&lt;b&gt;x&lt;/b&gt; &amp; <span class="about-highlight">Web3, DeFi, blockchain, IoT &amp; Telco,</span> y','Text is escaped around highlights');
 
 const traitIds=traits.blocks.map(block=>block.id);

@@ -1,9 +1,12 @@
 // One circular labelled cursor ("Drag", "Next", ...) shared by every surface that uses it, shown only on devices with real hover.
 // It trails the pointer through a lerp so it reads as a soft object rather than a second arrow.
 export const dragCursorMotion=Object.freeze({follow:.12,settle:.1});
-let shared=null;
+// What the shared node currently reads. Kept with the node, not per user: several surfaces write to the one element, so a
+// per-user cache left another surface's label ("NDA", "Next") on a carousel's "Drag" cursor.
+let shared=null,sharedLabel=null,sharedIcon=null;
 function cursorNode(doc){
  if(shared?.isConnected)return shared;
+ sharedLabel=sharedIcon=null;
  shared=doc.createElement('div');shared.id='dragCursor';shared.className='drag-cursor';shared.setAttribute('aria-hidden','true');
  doc.body.append(shared);return shared;
 }
@@ -17,7 +20,7 @@ export class FollowCursor{
  // `icon` is trusted module markup (an inline SVG constant) drawn above the label; callers never pass content text.
  show(x,y,label,{icon=''}={}){
   if(!this.cursor)return;
-  if(this.label!==label||this.icon!==icon){this.label=label;this.icon=icon;if(icon)this.cursor.innerHTML=`<span class="drag-cursor-icon">${icon}</span><span>${label}</span>`;else this.cursor.textContent=label;}
+  if(sharedLabel!==label||sharedIcon!==icon){sharedLabel=label;sharedIcon=icon;if(icon)this.cursor.innerHTML=`<span class="drag-cursor-icon">${icon}</span><span>${label}</span>`;else this.cursor.textContent=label;}
   if(!this.current){this.target=this.current={x,y};this.paint();this.cursor.classList.remove('is-leaving');this.cursor.classList.add('is-visible');}
  }
  move(x,y){if(!this.current)return;this.target={x,y};this.wake();}

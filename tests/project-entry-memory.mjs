@@ -23,7 +23,9 @@ console.log('Project entry passed: source-specific Back, next/previous continuit
 
 let clickHandler;const clickedImage={},captionLink={dataset:{contentCard:'one'},morphImageRoot:clickedImage,closest:()=>({})},dispatches=[];
 const clickEnv={main:{addEventListener(name,handler){assert.equal(name,'click');clickHandler=handler;}},projectIds:projects,busy:false,navigationPreparing:false,commandBus:{pending:false},galleryProjectTarget:null,dispatchCommand:command=>dispatches.push(command)};
-const clickCode=app.slice(app.indexOf("main.addEventListener('click',event=>{const link="),app.indexOf('async function openAssistantProject'));
+// Start at the text-list handler: an earlier click handler (the exploded hero's plain transition) shares the same opening.
+const clickStart=app.indexOf("main.addEventListener('click',event=>{const link=event.target.closest('[data-text-project]')");assert(clickStart>0,'The text-list click handler is where it is expected');
+const clickCode=app.slice(clickStart,app.indexOf('async function openAssistantProject',clickStart));
 new Function('env',`with(env){${clickCode}}`)(clickEnv);
 clickHandler({target:{closest:()=>captionLink},preventDefault(){}});
 assert.equal(clickEnv.galleryProjectTarget,clickedImage,'Clicking the caption detaches the selected image card, not the text link');

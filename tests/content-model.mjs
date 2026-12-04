@@ -11,7 +11,7 @@ const invalid=(mutate,pattern)=>{const c=copy();mutate(c);assert.throws(()=>cont
 assert.deepEqual(contentModel.validate(catalog),[]);
 assert.deepEqual(JSON.parse(await fs.readFile(new URL('../dist/content/schema.json',import.meta.url))),contentModel.schema);
 assert.equal(content.list({type:'portfolio-item'}).length,11);
-assert.equal(cards.length,catalog.layouts.find(layout=>layout.id==='home').items.length+catalog.documents.filter(doc=>doc.listOnly===true&&doc.status==='published').length+catalog.documents.filter(doc=>doc.type==='article'&&doc.status==='published').length,'Every layout placement, list-only project and article is a route card');assert.equal(projects.length,9,'Project navigation includes authored projects and text-only list entries');
+assert.equal(cards.length,catalog.layouts.find(layout=>layout.id==='home').items.length+catalog.documents.filter(doc=>doc.listOnly===true&&doc.status==='published').length+catalog.documents.filter(doc=>doc.type==='article'&&doc.status==='published').length,'Every layout placement, list-only project and article is a route card');assert.equal(projects.length,10,'Project navigation includes authored projects and text-only list entries');
 for(const id of ['merlin','rios','playstation','vodafone-iot','tracr','galachain','bastion','porter'])assert(content.get(id),`The published portfolio includes ${id}`);
 assert.equal(content.get('planner'),null,'Rios has one canonical document, not an old-ID duplicate');
 assert.equal(content.get('rios').slug,'rios');
@@ -19,8 +19,8 @@ assert.equal(content.get('rios').slug,'rios');
 assert(!cards.some(card=>['planner','planner-02'].includes(card.id)));
 assert.equal(content.get('home').blocks.find(block=>block.id==='home-projects').items.find(item=>item.documentId==='thebodyshop').id,'home-project-thebodyshop');
 for(const answer of assistantKnowledge.answers)for(const id of answer.sourceIds)assert(content.get(id),`Assistant source ${id} resolves to a published document`);
-assert(!content.get('porter').listOnly&&!catalog.layouts.find(layout=>layout.id==='home').items.some(item=>item.documentId==='porter'),'Porter is published but has no home card (owner decision D-1)');assert.equal(content.getCard('porter').image,'assets/porter.png');assert.equal(content.getCard('porter').videoUrl,'assets/porter.mp4');assert.equal(content.getCard('porter').client,content.get('porter').client,'The card carries the authored client label');
-assert(!content.get('home').blocks.find(block=>block.id==='home-projects').items.some(item=>item.documentId==='porter'),'The homepage carousel does not include Porter (owner decision D-1)');
+assert(!content.get('porter').listOnly&&catalog.layouts.find(layout=>layout.id==='home').items.some(item=>item.documentId==='porter'),'Porter is published with a home card (the owner placed it on Home after decision D-1)');assert.equal(content.getCard('porter').image,'assets/ui/porter-hero.png');assert.equal(content.getCard('porter').videoUrl,'assets/porter.mp4');assert.equal(content.getCard('porter').client,content.get('porter').client,'The card carries the authored client label');
+assert(content.get('home').blocks.find(block=>block.id==='home-projects').items.some(item=>item.documentId==='porter'),'The homepage carousel includes Porter (placed by the owner after decision D-1)');
 assert.equal(content.get('digital-trading'),null,'The replaced digital-trading placeholder is no longer published');
 assert.equal(content.get('playstation-02'),null,'A placement never creates a second content document');
 const placedTwice=copy();placedTwice.layouts.find(layout=>layout.id==='home').items.push({id:'playstation-02',documentId:'playstation',featured:false});
@@ -68,7 +68,8 @@ assert.equal(content.getCard('playstation').client,content.get('playstation').cl
 assert.equal(content.search({query:'Vodafone',type:'portfolio-item'}).items[0].documentId,'vodafone-iot');
 assert.equal(content.search({query:'Sony',type:'portfolio-item'}).items[0].documentId,'playstation');
 assert.equal(content.search({query:'traceability',type:'portfolio-item'}).items[0].documentId,'tracr');
-assert.equal(content.search({query:'workflow',type:'portfolio-item'}).items[0].documentId,'playstation');
+// Several projects now mention a workflow and tie on score, so PlayStation is among the top matches, not alone.
+{const found=content.search({query:'workflow',type:'portfolio-item'}).items,top=found.filter(item=>item.score===found[0].score).map(item=>item.documentId);assert(top.includes('playstation'),'PlayStation is a top match for workflow');}
 assert.equal(content.search({kind:'lab',type:'portfolio-item'}).total,3);
 assert.equal(content.search({query:'Mac switchboard AI agents',type:'portfolio-item'}).items[0].documentId,'porter');
 assert.equal(content.search({domain:'Enterprise',type:'portfolio-item'}).total,3);

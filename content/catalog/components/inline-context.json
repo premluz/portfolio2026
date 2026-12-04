@@ -72,7 +72,7 @@
         "A life-first planner turning your day into a canvas, so changing plans takes seconds."
       ],
       "link": {
-        "id": "porter-page",
+        "id": "rios-page",
         "label": "Rios",
         "url": "https://getrios.app"
       }
@@ -91,6 +91,19 @@
       }
     },
     {
+      "id": "merlin",
+      "type": "info-card",
+      "title": "Merlin",
+      "paragraphs": [
+        "A financial intelligence workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. Now in beta."
+      ],
+      "link": {
+        "id": "merlin-page",
+        "label": "Merlin",
+        "url": "#merlin"
+      }
+    },
+    {
       "id": "bastion",
       "type": "info-card",
       "title": "Bastion",
@@ -98,7 +111,7 @@
         "Agent-first mobile wallet with an AI assistant and generative UI. Working R&D prototype with voice mode."
       ],
       "link": {
-        "id": "porter-page",
+        "id": "bastion-page",
         "label": "Bastion",
         "url": "#bastion"
       }

@@ -6,7 +6,8 @@ import {readFile} from 'node:fs/promises';
 const block=content.get('home').blocks.find(block=>block.type==='card-gallery');
 const html=contentBlocks([block],2);
 assert.equal((html.match(/data-gallery-item /g)||[]).length,block.items.length);
-assert(!html.includes('data-content-card="porter"'),'Porter is published but has no home gallery card (owner decision D-1)');
+// Porter was placed on Home by the owner after decision D-1 (2026-11), so it has a gallery card like the others.
+assert(html.includes('data-content-card="porter"')===block.items.some(item=>item.documentId==='porter'),'Porter has a home gallery card exactly when the home gallery lists it');
 assert(html.includes('data-gallery-axis="horizontal"')&&html.includes('data-content-card="tracr"'));
 assert(html.includes('data-gallery-details')&&html.includes('>View details</a>'));
 assert.match(html,/class="spatial-gallery-primary-action"><div class="spatial-gallery-controls">[\s\S]*?<\/button><\/div><a class="spatial-gallery-details[^"]*"[^>]*>View details<\/a><\/div><\/div><div class="spatial-gallery-caption"/,'Arrow buttons precede View details within the same centered overlay row');
@@ -24,7 +25,8 @@ const cardsSettings=settingsHTML.slice(settingsHTML.indexOf('<summary>Cards</sum
 assert.match(cardsSettings,/id="cardShowClient"[^>]*checked/);assert.match(cardsSettings,/id="cardShowTitle"[^>]*checked/);assert.match(cardsSettings,/id="cardShowDescription"[^>]*checked/);
 assert(!settingsHTML.includes('id="hideCardTitles"'),'The old combined title toggle is replaced by independent card content controls');
 const aboutTimeline=content.get('about').blocks.find(block=>block.type==='timeline');
-assert(aboutTimeline&&!content.get('about').blocks.some(block=>block.type==='card-gallery'),'About replaces its work gallery with the structured timeline');
+// About gained a photo gallery (about-gallery) next to the timeline; the timeline is still the structured work history.
+assert(aboutTimeline,'About keeps its structured timeline');
 const timelineHTML=contentBlocks([aboutTimeline],2);
 assert(timelineHTML.includes('timeline-block')&&timelineHTML.includes('data-hero-timeline'));
 assert(!timelineHTML.includes('data-surface'),'The timeline is a full-width rail without a card pane');

@@ -53,15 +53,18 @@
 .exploded-view-set{position:absolute;inset:0;transform-style:preserve-3d}
 .exploded-view-set[hidden]{display:none}
 /* Scene picker (exploded-carousel.js), shown only while the setting is on. */
-.exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
+/* Never wider than the stage: on a phone four options overflowed it and were cut off at both ends, so it scrolls sideways instead. */
+.exploded-carousel{position:absolute;left:50%;bottom:var(--exploded-carousel-bottom);z-index:1;display:none;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:var(--exploded-carousel-pad);border-radius:var(--radius-pill);transform:translateX(-50%)}
 :root[data-exploded-carousel="on"] .exploded-carousel{display:flex}
-.exploded-carousel-option{display:inline-flex;align-items:center;min-height:var(--button-height);padding:0 var(--button-padding-x);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-weight:var(--font-weight-button);font-size:var(--button-font-size);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
+.exploded-carousel-option{display:inline-flex;flex:none;align-items:center;min-height:var(--button-height);padding:0 var(--button-padding-x);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--body-ink);font:inherit;font-weight:var(--font-weight-button);font-size:var(--button-font-size);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--duration-hover-out) var(--ease-standard),color var(--duration-hover-out) var(--ease-standard)}
 /* Button size: the scene options follow the same steps as the action pills (project-media-focus.css). */
 .exploded-carousel-option{--button-height:var(--button-height-md);--button-padding-x:var(--button-padding-x-md);--button-font-size:var(--font-size-body)}
 :root[data-button-size="sm"] .exploded-carousel-option{--button-height:var(--button-height-sm);--button-padding-x:var(--button-padding-x-sm);--button-font-size:var(--font-size-small)}
 :root[data-button-size="lg"] .exploded-carousel-option{--button-height:var(--button-height-lg);--button-padding-x:var(--button-padding-x-lg)}
 :root[data-button-size="xl"] .exploded-carousel-option{--button-height:var(--button-height-xl);--button-padding-x:var(--button-padding-x-xl)}
 .exploded-carousel-option[aria-pressed="true"]{background:var(--exploded-carousel-pressed);color:var(--ink)}
+/* Reverse primary buttons: the chosen scene reads as the section's other primary actions (control-style.css). */
+:root.section-cta-reverse .exploded-carousel-option[aria-pressed="true"]{background:var(--button-reverse-fill);color:var(--button-reverse-ink)}
 .exploded-view-ground{position:absolute;box-shadow:0 var(--exploded-ground-drop) var(--exploded-ground-blur) var(--exploded-ground-shadow)}
 /* Brief under the stage (hero-project-brief.js): copy always on the left, the glance panel always on the right, whatever
    way the stage leans. One column below the breakpoint. */
@@ -87,6 +90,8 @@
 .hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
 @media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}
 /* A phone-width scene is width-bound and far shorter than the viewport, so a full-height stage leaves empty bands around it. */
+/* Phone width: the options keep their height but take the medium inset, so a four-scene picker fits without scrolling. */
+@media (max-width: 750px){:root[data-button-size] .exploded-carousel-option{--button-padding-x:var(--button-padding-x-md)}}
 @media (max-width: 750px){.exploded-view-stage{height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty{min-height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty::before,.exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-width-narrow)}}
 @media (prefers-reduced-motion: reduce){.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{animation:none;opacity:0}.exploded-view-ghost,.exploded-view-scene{transition:none}}
 :root[data-animation="off"] :is(.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after){animation:none;opacity:0}

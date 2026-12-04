@@ -33,14 +33,15 @@ assert(!detailHtml.includes('<dt class="text-eyebrow">Challenge</dt>')&&detailHt
 const authoredDetail=cardDetail(createContentStore(catalog).getCard('playstation'));
 assert(authoredDetail.includes('<h1 tabindex="-1">I joined as the first designer on a programme that had already failed twice and was later described as the largest IT transformation in PlayStation history.</h1>'),'The detail intro is the page heading, separate from the outcome-led card headline');
 const authoredStore=createContentStore(catalog);
-const porter=authoredStore.getCard('porter'),porterCard=card(porter,0,'regular',{link:true});assert(porterCard.includes('href="#porter"')&&porterCard.includes('assets/porter.png')&&porterCard.includes('assets/porter.mp4'));
+const porter=authoredStore.getCard('porter'),porterCard=card(porter,0,'regular',{link:true});assert(porterCard.includes('href="#porter"')&&/assets\/optimised\/porter-hero-\d+\.webp/.test(porterCard)&&/assets\/optimised\/porter-[0-9a-f]+\.mp4/.test(porterCard));
 const {image,videoUrl,...textOnlyPorter}=porter;
 const textOnlyCard=card(textOnlyPorter,0,'regular',{link:true});assert(textOnlyCard.includes('text-only-card')&&textOnlyCard.includes(textOnlyPorter.client));assert(!textOnlyCard.includes('<div class="visual">'),'A text-only project card never emits an empty media frame');
 for(const project of catalog.documents.filter(document=>document.type==='portfolio-item')){
  const markup=cardDetail(authoredStore.getCard(project.id));
  if(project.heroMediaId)assert(markup.includes('class="detail-media-column"'),'Projects with hero media keep their media column');
  else assert(markup.includes('text-only-detail')&&!markup.includes('detail-media-column'),'Text-only projects render without an empty media pane');
- assert(!markup.includes('content-block')&&!markup.includes('detail-footer')&&!markup.includes('All projects'),'Every project detail stops after its hero');
+ // The legacy block wrapper is the class token content-block; an article eyebrow (content-block-eyebrow) is not it.
+ assert(!/class="[^"]*\bcontent-block(?![-\w])/.test(markup)&&!markup.includes('detail-footer')&&!markup.includes('All projects'),'Every project detail stops after its hero');
 }
 const aboutDetail=cardDetail(store.getCard('about'));assert(aboutDetail.includes('<h1 tabindex="-1" data-about-section="title">Hello, I&#39;m Prem</h1>'));assert(!aboutDetail.includes('id="back"'),'Information pages have no bottom project back button');assert(!aboutDetail.includes('detail-footer'));
 {const body=cardDetail(p);assert(body.includes('<div class="page-blocks">')&&body.includes('Clearer workflows.')&&body.includes('2×')&&body.includes('<figure class="block-media">'),'Project details render authored blocks beneath the facts');assert(!body.includes('class="story'),'Project blocks use the page block renderer, not the grid page one');}

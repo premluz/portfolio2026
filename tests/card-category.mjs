@@ -18,7 +18,7 @@ assert.match(markup,/data-category="Blockchain traceability"/,'The short categor
 assert.match(card({...project,shortCategory:''},0,'masonry',{}),/data-category="Tracr"/,'Without a short category the name is shown');
 
 const catalog=await readContentSource(projectContentDir,'catalog');
-const expected={galachain:'Web3 film platform',playstation:'Publishing pipeline',merlin:'AI financial analysis',rios:'Life-first planner',tracr:'Blockchain traceability',bastion:'AI wallet','vodafone-iot':'IoT connectivity'};
+const expected={galachain:'Web3 film platform',playstation:'Publishing pipeline',merlin:'AI financial analysis',rios:'Life-first planner',tracr:'Blockchain traceability',bastion:'AI wallet','vodafone-iot':'IoT connectivity','vodafone-travel':'Travel eSIM',thebodyshop:'Responsive eCommerce'};
 const items=catalog.documents;
 const shorts=Object.fromEntries(items.filter(item=>item.shortCategory).map(item=>[item.id,item.shortCategory]));
 assert.deepEqual(shorts,expected,'Short categories match the owner\'s list');

@@ -15,7 +15,8 @@ assert(!index.includes('Building something<br>'),'The footer title is one line')
 assert.equal(DEFAULT_STORAGE_VALUES['prem-footer-invitation'],'true');assert.equal(DEFAULT_STORAGE_VALUES['prem-footer-links-text'],'false');
 assert(transfer.includes("footerLinksAsText:'prem-footer-links-text'")&&transfer.includes("showFooterInvitation:'prem-footer-invitation'"),'New switches are exported');
 // Every route change re-syncs the footer; it must follow the switch instead of always showing it.
-assert(app.includes("footer.hidden=!showFooter;"),'Route changes respect the switch');
+// Contact carries its own links, so the footer is also hidden there.
+assert(app.includes("footer.hidden=!showFooter||current==='contact';"),'Route changes respect the switch');
 assert(!app.includes("if(footer)footer.hidden=false;"),'Nothing forces the footer visible');
 // The footer is a flex container, which would override the hidden attribute without a rule.
 assert(design.includes('.site-footer[hidden]{display:none}'),'A hidden footer is removed from layout');

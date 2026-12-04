@@ -99,6 +99,7 @@ viewed.frame.destroy();partial.frame.destroy();plain.frame.destroy();
 for(const p of projects){
  const html=card(p,0);
  assert.equal(html.includes('<video'),Boolean(p.videoUrl),'Projects without videoUrl keep the image-only renderer');
- if(p.videoUrl){assert(html.includes(`data-video-url="${p.videoUrl}"`));assert(html.includes('preload="none"'));assert(!html.includes('<video src='));assert(cardDetail(p).includes('<video'));}
+ // Cards play the optimised copy (assets/optimised/<name>-<hash>.mp4) when one exists, the original otherwise.
+ if(p.videoUrl){const name=p.videoUrl.split('/').pop().replace(/\.mp4$/,'');assert(html.includes(`data-video-url="${p.videoUrl}"`)||new RegExp(`data-video-url="assets/optimised/${name}-[0-9a-f]+\\.mp4"`).test(html),`${p.id} card points at its video`);assert(html.includes('preload="none"'));assert(!html.includes('<video src='));assert(cardDetail(p).includes('<video'));}
 }
 console.log('Hover video passed: lazy muted playback, shared fit/rounding, rapid hover races, rejection, reduced motion, complete hover clips, concurrent cards, spotlight and detail loops, navigation pause and decoder/listener cleanup.');

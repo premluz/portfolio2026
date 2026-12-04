@@ -123,7 +123,8 @@ $('#showFullScreenOption').onchange=e=>{showFullScreenOption=e.target.checked;tr
 function openMediaAction(kind,button){if(busy||mediaFocus.active)return;const hero=button.closest('[data-exploded-view]');if(hero){mediaFocus.open(button,{source:hero.querySelector('[data-exploded-focus]'),visual:hero.querySelector('[data-exploded-scene]'),prototypeUrl:button.dataset.prototypeUrl,prototypeTitle:button.dataset.prototypeTitle});return;}if(summaryStream){summaryStream.position=1;summaryStream.paint();summaryStream.destroy();summaryStream=null;}detailContentReveal?.cancel();const p=cards.find(p=>p.id===current),media=kind==='prototype'?p?.prototype:kind==='watch-prototype'?p?.watchPrototype:undefined;mediaFocus.open(button,{detail:main.querySelector('.detail'),prototypeUrl:media?.url,prototypeTitle:media?.label});}
 main.addEventListener('click',e=>{const button=e.target.closest('[data-media-focus]');if(button)openMediaAction(button.dataset.mediaFocus,button);});
 // Hero project stages have no card to morph from, so they enter their project like any page change.
-main.addEventListener('click',event=>{const link=event.target.closest('.exploded-view-copy,.exploded-view-scene,.hero-project-read');plainTransitionRoute=link?link.hash.slice(1):null;});
+// A modified click opens the link elsewhere and navigates nothing here, so it must not leave a route waiting.
+main.addEventListener('click',event=>{const link=event.ctrlKey||event.metaKey||event.shiftKey||event.altKey?null:event.target.closest('.exploded-view-copy,.exploded-view-scene,.hero-project-read');plainTransitionRoute=link?link.hash.slice(1):null;});
 let animationsEnabled=true;try{animationsEnabled=localStorage.getItem('prem-animations')!=='false';}catch{}
 const reduce={get matches(){return systemReduce.matches||!animationsEnabled;}};
 document.documentElement.dataset.animation=animationsEnabled?'on':'off';

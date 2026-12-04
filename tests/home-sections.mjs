@@ -50,7 +50,7 @@ assert.equal((serviceHTML.match(/<article /g)||[]).length,6);for(const title of 
 const serviceArt=Object.fromEntries([...serviceHTML.matchAll(/<article class="home-service-card">(<svg[\s\S]*?<\/svg>)<h3>([^<]+)<\/h3>/g)].map(m=>[m[2],m[1]]));
 assert.equal(Object.keys(serviceArt).length,6,'Every visible service card has its illustration');
 for(const [title,svg] of Object.entries(serviceArt))assert(/<g class="service-move" data-step="\d+" transform="translate\(-?\d+ -?\d+\)">/.test(svg),title+' has parts that move on card hover');
-for(const title of ['Product design','Webdesign','Design systems'])assert(!serviceArt[title].includes('service-dashed'),title+' has no dotted lines');
+for(const title of ['Product design','Web design','Design systems'])assert(!serviceArt[title].includes('service-dashed'),title+' has no dotted lines');
 assert.equal((serviceArt['Product design'].match(/service-accent/g)||[]).length,1,'Product design has one dark module');
 assert.equal((serviceHTML.match(/<svg /g)||[]).length,8);
 assert.equal((quoteHTML.match(/<blockquote>/g)||[]).length,4);assert.equal((quoteHTML.match(/<figcaption>/g)||[]).length,4);
@@ -63,7 +63,7 @@ assert(sectionStyles.includes('.home-testimonial figcaption{display:flex;flex-di
 assert(sectionStyles.includes('.home-testimonials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))')&&sectionStyles.includes('.home-testimonials>h2{grid-column:1/-1}')&&sectionStyles.includes('.home-testimonials-grid{grid-column:1 / -1}'),'Testimonial heading and the irregular card grid both span the selected content width');
 assert(sectionStyles.includes('.home-testimonials-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));--testimonial-gap:var(--space-6);column-gap:0;row-gap:var(--testimonial-gap);min-width:0;width:auto;max-width:100%}')&&sectionStyles.includes('column-gap:var(--space-6);min-width:0}'),'Testimonial grid stays within the selected page content width');
 assert(sectionStyles.includes('.home-testimonial:nth-child(4n+1),.home-testimonial:nth-child(4n){grid-column:span 7}')&&sectionStyles.includes('.home-testimonial{grid-column:span 5'),'Testimonial cards keep their nested irregular two-column rhythm');
-for(const name of ['Paul Wilsher','Matt Bindoff','Santiago Jaramillo','Jonathan Burk'])assert(quoteHTML.includes(name));
+for(const name of ['Paul Wilsher','Matt Bindoff','Santiago Jaramillo','Beatriz Lopez Mencia'])assert(quoteHTML.includes(name));
 for(const block of quotes.blocks)assert(quotes.evidence.some(e=>block.evidenceIds.includes(e.id)&&e.text===block.text),'Every displayed quote retains its supplied evidence');
 assert(!/Derek|Christine Fernandez|Mick Gow/.test(quoteHTML),'Reference layout does not introduce testimonials about someone else');
 for(const layout of ['regular','masonry']){

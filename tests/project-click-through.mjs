@@ -39,3 +39,16 @@ assert(PROJECT_LINK_SELECTOR.startsWith('.homepage-layout'),'Only Home surfaces 
  assert(!markup.includes('hero-project-read'),'Locked hero project has no Read more');
 }
 console.log('Project click-through passed: locked links caught, click stopped in capture, NDA lock cursor, Read more dropped.');
+
+// The cursor node is shared: a surface showing its own label after another surface used the node must rewrite it.
+{
+ const {FollowCursor}=await import('../dist/drag-cursor.js');
+ const node={classList:{add(){},remove(){},toggle(){}},style:{},setAttribute(){},isConnected:true,textContent:'',innerHTML:''};
+ const doc={createElement:()=>node,body:{append(){}}},win={matchMedia:()=>({matches:true}),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
+ const drag=new FollowCursor({doc,win}),nda=new FollowCursor({doc,win});
+ assert.equal(drag.cursor,nda.cursor,'Both surfaces draw on one node');
+ drag.show(0,0,'Drag');assert.equal(drag.cursor.textContent,'Drag');drag.hide();
+ nda.show(0,0,NDA_CURSOR_LABEL,{icon:LOCK_ICON});assert(nda.cursor.innerHTML.includes(NDA_CURSOR_LABEL));nda.hide();
+ drag.cursor.textContent='';drag.show(0,0,'Drag');
+ assert.equal(drag.cursor.textContent,'Drag','Drag is written again after another surface used the shared cursor');
+}

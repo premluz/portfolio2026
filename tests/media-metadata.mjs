@@ -17,7 +17,7 @@ for(const video of videos){
  assert.deepEqual(size,{width:video.width,height:video.height},`${video.url} measures the same as the exported catalog`);
 }
 const shape=name=>measureMp4File(path.join(dist,`assets/${name}.mp4`)).then(({width,height})=>width/height);
-assert(await shape('merlin')>1,'merlin.mp4 is landscape');assert(await shape('rios')<1,'rios.mp4 is portrait');
+assert(await shape('merlin')>1,'merlin.mp4 is landscape');assert(await shape('rios')>1,'rios.mp4 is landscape since it was re-recorded at 1920×1440');
 
 const box=(type,...parts)=>{const body=Buffer.concat(parts),head=Buffer.alloc(8);head.writeUInt32BE(8+body.length,0);head.write(type,4,'latin1');return Buffer.concat([head,body]);};
 const tkhd=(width,height,matrix=IDENTITY,version=0)=>{
@@ -44,7 +44,7 @@ await assert.rejects(measureAsset({id:'gone',type:'image',status:'published',url
 await assert.rejects(measureAsset({id:'clip',type:'video',status:'published',url:'assets/clip.webm'},dist),/clip.*\.webm/,'Other containers are refused');
 
 const measured=await withMeasuredMedia({assets:[image,{id:'draft',type:'video',status:'draft',url:'assets/missing.mp4'},{id:'mer',type:'video',status:'published',url:'assets/merlin.mp4'}]},dist);
-assert.deepEqual(measured.assets.map(asset=>[asset.id,asset.width,asset.height]),[['sample',1440,900],['draft',undefined,undefined],['mer',1440,900]],'Drafts are skipped; published media gains its size');
+assert.deepEqual(measured.assets.map(asset=>[asset.id,asset.width,asset.height]),[['sample',1440,900],['draft',undefined,undefined],['mer',1920,1440]],'Drafts are skipped; published media gains its size');
 await assert.rejects(withMeasuredMedia({assets:[{...image,width:10,height:900}]},dist),/authored width 10 differs from measured 1440/,'A wrong authored size is an error, with both values');
 assert.equal((await withMeasuredMedia({assets:[{...image,width:1440,height:900}]},dist)).assets[0].width,1440,'A matching authored size is accepted');
 

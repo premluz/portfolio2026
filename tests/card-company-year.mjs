@@ -10,7 +10,7 @@ const read=name=>readFile(new URL('../dist/'+name,import.meta.url),'utf8');
 const [html,app,transfer]=await Promise.all(['index.html','app.js','settings-transfer.js'].map(read));
 const catalog=await readContentSource(projectContentDir,'catalog');
 const years=Object.fromEntries(catalog.documents.filter(doc=>doc.year).map(doc=>[doc.id,doc.year]));
-assert.deepEqual(years,{bastion:'2025',merlin:'2026',playstation:'2018','vodafone-iot':'2020',galachain:'2025','gala-defi':'2025',tracr:'2024',rios:'2026',porter:'2026'},'Every project has its year');
+assert.deepEqual(years,{bastion:'2025',merlin:'2026',playstation:'2018','vodafone-iot':'2020',galachain:'2025','gala-defi':'2025',tracr:'2024',rios:'2026',porter:'2026','vodafone-travel':'2019',thebodyshop:'2016'},'Every project has its year');
 const markup=card({id:'x',name:'Tracr',client:'Tracr',year:'2024',title:'Redesign',summary:'A • B',assets:[]},0,'masonry',{});
 assert(markup.includes('data-company-year="Tracr · 2024"')&&markup.includes('data-summary="A • B"'),'The card carries both description texts');
 assert(!card({id:'y',name:'Y',client:'Y',title:'T',summary:'S',assets:[]},0,'masonry',{}).includes('data-company-year="Y ·'),'Without a year only the company is offered');

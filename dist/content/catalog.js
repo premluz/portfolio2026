@@ -140,7 +140,7 @@ export const catalog={
       ],
       "featured": false,
       "client": "Gala",
-      "pageTitle": "Designed Web3 film platform rewarding creators and fans.",
+      "pageTitle": "Designed Web3 film platform rewarding creators and fans",
       "intro": "I designed a decentralised entertainment platform where fans could watch, collect and earn while creators could publish and monetise directly.",
       "challenge": "",
       "hoverVideoId": "gala-walkthrough",
@@ -192,7 +192,7 @@ export const catalog={
       "id": "bastion",
       "slug": "bastion",
       "title": "Mobile wallet with AI assistant and generative UI",
-      "pageTitle": "Designed and built digital wallet with AI assistant and generative UI.",
+      "pageTitle": "Designed and built digital wallet with AI assistant and generative UI",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
       "summary": "R&D • Design • Build",
@@ -1197,7 +1197,7 @@ export const catalog={
       "status": "published",
       "slug": "porter",
       "title": "Created a switchboard for AI agents",
-      "pageTitle": "I designed and built a Mac app that keeps track of your AI agents, so you never lose one or keep one waiting.",
+      "pageTitle": "I designed and built a Mac app that keeps track of your AI agents, so you never lose one or keep one waiting",
       "name": "AI agent switchboard",
       "client": "Porter",
       "summary": "Everything solo",
@@ -2169,7 +2169,7 @@ export const catalog={
             "A life-first planner turning your day into a canvas, so changing plans takes seconds."
           ],
           "link": {
-            "id": "porter-page",
+            "id": "rios-page",
             "label": "Rios",
             "url": "https://getrios.app"
           }
@@ -2188,6 +2188,19 @@ export const catalog={
           }
         },
         {
+          "id": "merlin",
+          "type": "info-card",
+          "title": "Merlin",
+          "paragraphs": [
+            "A financial intelligence workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. Now in beta."
+          ],
+          "link": {
+            "id": "merlin-page",
+            "label": "Merlin",
+            "url": "#merlin"
+          }
+        },
+        {
           "id": "bastion",
           "type": "info-card",
           "title": "Bastion",
@@ -2195,7 +2208,7 @@ export const catalog={
             "Agent-first mobile wallet with an AI assistant and generative UI. Working R&D prototype with voice mode."
           ],
           "link": {
-            "id": "porter-page",
+            "id": "bastion-page",
             "label": "Bastion",
             "url": "#bastion"
           }
@@ -3758,7 +3771,7 @@ export const catalog={
     {
       "documentId": "gala-defi",
       "card": {
-        "orientation": "landscape",
+        "orientation": "portrait",
         "surface": [
           "#f1e5f5",
           "#e1e5f8"

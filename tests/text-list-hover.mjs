@@ -20,6 +20,7 @@ const section={querySelectorAll:()=>[],hidden:false,contains:()=>false,addEventL
 const controller=mountTextListHover({querySelectorAll:selector=>{assert(selector.includes('.home-about-list'),'Experience sections keep the shared text-list hover controller');return [section];}},[]);
 events.get('focusin')({target:{closest:()=>row}});await Promise.resolve();await Promise.resolve();
 assert(loaded.some(url=>/assets\/(optimised\/)?merlin[-.]/.test(url)),'Hero text previews resolve Merlin from the published registry alone, with no list passed in');
-assert.equal(portals[0].style.width,'360px');assert.equal(portals[0].style.left,'216px','The thumbnail is on the left with a 24px gap');
+assert.equal(portals[0].style.width,'360px');// The preview is positioned with translate (x then y) so moving between rows does not re-run layout.
+assert.equal(portals[0].style.translate.split(' ')[0],'216px','The thumbnail is on the left with a 24px gap');
 controller.destroy();assert.equal(events.size,0);assert.equal(globalListeners.size,0);
 console.log('Text list hover passed: Experience uses the shared controller, the published registry resolves, thumbnail geometry and cleanup remain intact.');
