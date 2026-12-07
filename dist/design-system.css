@@ -30,9 +30,11 @@
 :root[data-heading-weight="thin"]{--font-weight-heading:300}
 :root[data-heading-weight="regular"]{--font-weight-heading:400}
 :root[data-heading-weight="bold"]{--font-weight-heading:500}
+:root[data-heading-weight="display"]{--font-weight-heading:var(--exploded-title-weight)}
 :root[data-body-weight="thin"]{--font-weight-body:300}
 :root[data-body-weight="regular"]{--font-weight-body:400}
 :root[data-body-weight="bold"]{--font-weight-body:500}
+:root[data-eyebrow-style="normal"]{--eyebrow-case:none;--eyebrow-size:var(--font-size-body);--eyebrow-weight:calc(var(--font-weight-body) + 100);--eyebrow-tracking:var(--letter-spacing-body)}
 :root[data-type-tracking="small"]{--letter-spacing-heading:-.035em;--letter-spacing-card:-.03em;--letter-spacing-body:-.01em;--letter-spacing-label:.055em}
 :root[data-type-tracking="large"]{--letter-spacing-heading:-.01em;--letter-spacing-card:-.005em;--letter-spacing-body:.005em;--letter-spacing-label:.11em}
 :root[data-type-leading="small"]{--line-height-heading:1.08;--line-height-card:1.14;--line-height-body:1.45;--line-height-label:1.25}
@@ -93,7 +95,7 @@ body.card-client-hidden.card-title-hidden.card-description-hidden:not(.card-deta
 /* Gradient text role: a reusable tint. .about-highlight is the About page's use; card results use it when Card details is on. */
 .text-gradient,.about-highlight,body.card-details .project-card.image-card>.card-copy>.project-summary{background:linear-gradient(90deg,var(--text-gradient-from),var(--text-gradient-to));-webkit-background-clip:text;background-clip:text;color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 /* Eyebrow text role: the small uppercase label above a value. Detail facts ([data-detail-fact] dt) and card tags use it. */
-.text-eyebrow{font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking);line-height:var(--line-height-label);color:var(--eyebrow-ink);text-transform:uppercase}
+.text-eyebrow{font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking);line-height:var(--line-height-label);color:var(--eyebrow-ink);text-transform:var(--eyebrow-case)}
 /* Mono text role: labels, lists and metadata set in uppercase monospace. */
 .text-mono{font-family:var(--font-family-mono);font-size:var(--font-size-mono);font-weight:var(--font-weight-body);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;line-height:var(--line-height-label)}
 /* The header is taller by --header-top-offset, which is padding, so its content (logo, name, top navigation) sits lower. */

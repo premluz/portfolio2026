@@ -12,6 +12,9 @@ import {detailShape} from './detail-shape.js';
 import {aboutBodyMarkup} from './about-page.js';
 import {contactLinksMarkup} from './contact-actions.js';
 import {aboutLabMarkup,cardWorldPageMarkup} from './about-lab.js';
+// Card setting "Client leads the title": a middle dot joins company and title ("Bastion · Title"). Cards only; a project
+// page puts the company on its own line above the title (detail-caption.js).
+export const CLIENT_TITLE_SEPARATOR='·';
 // The same card projection renders in the grid, content references and AI results.
 function cardColorTokens(p){
  const colors=String(p.bg||'').match(/#[0-9a-f]{6}/gi)||[];
@@ -41,7 +44,7 @@ export function card(p,i,layout='masonry',options={}){
  if(p.body)return informationCard(p,options);
  const lead=summaryParts(p).lead;
  // The client also leads the title when the dev setting puts it inline; CSS shows one or the other.
- const inlineClient=p.client?`${p.client}. `:'',clientWords=(inlineClient.match(/\S+\s*/g)||[]).length,titleWords=clientWords+(String(p.title||'').match(/\S+\s*/g)||[]).length;
+ const inlineClient=p.client?`${p.client} ${CLIENT_TITLE_SEPARATOR} `:'',clientWords=(inlineClient.match(/\S+\s*/g)||[]).length,titleWords=clientWords+(String(p.title||'').match(/\S+\s*/g)||[]).length;
  return start(p,options,`image-card ${!p.image&&!p.videoUrl?'text-only-card ':''}${p.cardAspect==='portrait'?'portrait':''}`,`data-card-layout="${escapeText(layout)}" data-card-orientation="${escapeText(p.cardAspect||'landscape')}" data-featured="${p.featured===true}"`)+`${cardBackdrop(p)}${labMark(p)}<div class="card-copy">${statusMarkup(p)}${p.client?`<p class="card-client">${escapeText(p.client)}</p>`:''}<h3>${inlineClient?`<span class="card-title-client">${streamWords(inlineClient)}</span>`:''}<span class="card-title-text" data-source="title" data-title="${escapeText(p.title||'')}" data-category="${escapeText(p.shortCategory||p.name||'')}" data-offset="${clientWords}">${streamWords(p.title,clientWords)}</span></h3>${lead?`<p class="project-summary" data-source="summary" data-summary="${escapeText(lead)}" data-company-year="${escapeText([p.client,p.year].filter(Boolean).join(' · '))}" data-offset="${titleWords+2}">${streamWords(lead,titleWords+2)}</p>`:''}${tagsMarkup(p)}</div>${visual(p)}${notesMarkup(p)}</${options.link?'a':'button'}>`;
 }
 function mediaActions(p){return `<div class="detail-media-actions">${p.prototype?.url?'<button class="detail-media-action glass-surface" type="button" data-media-focus="prototype" data-section-cta>View prototype</button>':''}${p.watchPrototype?.url?`<button class="detail-media-action glass-surface" type="button" data-media-focus="watch-prototype"${p.prototype?.url?'':' data-section-cta'}>${escapeText(p.watchPrototype.label||'Watch prototype')}</button>`:''}<button class="detail-media-action glass-surface" type="button" data-media-focus="fullscreen" aria-label="View full screen" data-tooltip="View full screen" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>`;}

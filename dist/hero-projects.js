@@ -4,12 +4,13 @@ import {explodedScenes,heroProjectScenes,heroProjectCarousels} from './exploded-
 import {resolveScene,mirrorScene,explodedViewMarkup} from './exploded-view.js';
 import {ExplodedView} from './exploded-stage.js';
 import {ExplodedCarousel,carouselMarkup} from './exploded-carousel.js';
-import {heroProjectBriefMarkup} from './hero-project-brief.js';
+import {heroProjectBriefMarkup,heroProjectLeadMarkup} from './hero-project-brief.js';
 
 // Hero projects: the projects set to Exploded hero in Content › Portfolio, in the list's order, under the home hero,
 // each a full-viewport exploded view of its interface.
 // Wording and the link come from the project document, so renaming a project updates it here. The stage carries
-// only the client name; the brief under it (hero-project-brief.js) carries the copy, actions and glance facts.
+// only the client name (plus, with the Hero project lead setting, a short title, one sentence and the tags); the brief
+// under it (hero-project-brief.js) carries the copy, actions and glance facts.
 // home-layout.js imports this module on demand, the first time the section is shown.
 // A scene may name a `decor`: a bespoke extra for that project only, loaded with it. A decor module exports
 // mountDecor(stage,{reduced}) returning {paint(e), destroy()}; paint hears the explode progress every frame.
@@ -29,7 +30,7 @@ export function heroProjectsMarkup(views,store=content,{clickThrough=()=>true}={
  return views.map(({scene,carousel})=>{
   const doc=store.get(scene.documentId);if(!doc)throw new Error(`Hero project scene "${scene.id}" references missing document ${scene.documentId}`);
   const title=doc.client||doc.name;
-  return explodedViewMarkup(scene,{href:'#'+doc.id,title,controls:carousel?carouselMarkup(carousel,title):'',after:heroProjectBriefMarkup(doc,{readMore:clickThrough(doc.id)})});
+  return explodedViewMarkup(scene,{href:'#'+doc.id,title,lead:heroProjectLeadMarkup(doc),controls:carousel?carouselMarkup(carousel,title):'',after:heroProjectBriefMarkup(doc,{readMore:clickThrough(doc.id)})});
  }).join('');
 }
 function mountDecor(view,name,options,decors){

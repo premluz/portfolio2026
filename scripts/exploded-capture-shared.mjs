@@ -39,6 +39,8 @@ export async function runSteps(page,steps=[],{before=()=>{}}={}){
   else if(step.choose)await page.getByText(step.choose,{exact:true}).filter({visible:true}).last().click();
   else if(step.hover)await hover(page,step,pointer);
   else if(step.wait)await page.getByText(step.wait,{exact:true}).filter({visible:true}).first().waitFor();
+  // `gone` waits until nothing visible matches a selector: a dialog closing, a banner dissolving.
+  else if(step.gone)await page.locator(step.gone).filter({visible:true}).first().waitFor({state:'hidden'});
   else throw new Error(`Unknown step ${JSON.stringify(step)}`);
  }
 }

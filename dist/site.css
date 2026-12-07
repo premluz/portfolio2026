@@ -74,6 +74,8 @@
   --eyebrow-ink: oklch(.52 .007 304);
   --eyebrow-weight: var(--font-weight-body);
   --eyebrow-tracking: calc(var(--letter-spacing-label) * .625);
+  --eyebrow-case: uppercase;
+  --eyebrow-size: var(--font-size-caption);
   --panel: oklch(0.99999999 0.00000004 0.00000 / 0.95);
   --chrome: oklch(0.99999999 0.00000004 0.00000 / 0.78);
   --image-edge: oklch(0.25543328 0.01903326 298.77205 / 0.06);
@@ -424,6 +426,10 @@
   /* Hero avatar setting: the avatar's size when it leads the home hero. */
   --brand-avatar-hero-size: 96px;
   --brand-hero-gap: 24px;
+  /* Hero avatar setting: how far the heading sits under the name (the default hero spacing is built for the one-row header),
+     and the gap from the description to the logo strip. Both are tighter so the first project peeks into the first screen. */
+  --brand-hero-heading-pull: var(--space-6);
+  --brand-hero-logos-gap: var(--space-8);
   /* The header (logo, name, top navigation and the agent beside it) sits this far lower, so it breathes at the top. */
   --header-top-offset: clamp(16px, 3.5vh, 44px);
   --header-total: calc(var(--header-height) + var(--header-top-offset));
@@ -477,6 +483,13 @@
   --exploded-title-weight: 700;
   --exploded-title-tracking: -.045em;
   --exploded-title-leading: .9;
+  /* Hero project lead (setting, off by default): the client name drops to a small label and a short title takes the
+     oversized slot, sized for two words rather than one. */
+  --exploded-lead-name-size: var(--font-size-section-heading);
+  --exploded-lead-title-size: clamp(44px, 8vw, 150px);
+  --exploded-lead-sentence-max: 46ch;
+  /* Space between the lead copy and the top of the interface, and again under the interface. */
+  --exploded-lead-scene-gap: var(--space-12);
   --exploded-edge-dark: oklch(.2 .012 299);
   --exploded-edge-dark-lit: oklch(.4 .014 299);
   --exploded-edge-light: oklch(.78 .004 106);
@@ -690,11 +703,11 @@
   --heading-title-line: var(--line-height-heading);
   --heading-title-tracking: var(--letter-spacing-heading);
   --heading-article-size: var(--font-size-section-heading);
-  --heading-label-size: var(--font-size-caption);
+  --heading-label-size: var(--eyebrow-size);
   --heading-label-weight: var(--eyebrow-weight);
   --heading-label-line: var(--line-height-label);
   --heading-label-tracking: var(--eyebrow-tracking);
-  --heading-label-transform: uppercase;
+  --heading-label-transform: var(--eyebrow-case);
   --heading-label-color: var(--eyebrow-ink);
 }
 
@@ -1468,9 +1481,11 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 :root[data-heading-weight="thin"]{--font-weight-heading:300}
 :root[data-heading-weight="regular"]{--font-weight-heading:400}
 :root[data-heading-weight="bold"]{--font-weight-heading:500}
+:root[data-heading-weight="display"]{--font-weight-heading:var(--exploded-title-weight)}
 :root[data-body-weight="thin"]{--font-weight-body:300}
 :root[data-body-weight="regular"]{--font-weight-body:400}
 :root[data-body-weight="bold"]{--font-weight-body:500}
+:root[data-eyebrow-style="normal"]{--eyebrow-case:none;--eyebrow-size:var(--font-size-body);--eyebrow-weight:calc(var(--font-weight-body) + 100);--eyebrow-tracking:var(--letter-spacing-body)}
 :root[data-type-tracking="small"]{--letter-spacing-heading:-.035em;--letter-spacing-card:-.03em;--letter-spacing-body:-.01em;--letter-spacing-label:.055em}
 :root[data-type-tracking="large"]{--letter-spacing-heading:-.01em;--letter-spacing-card:-.005em;--letter-spacing-body:.005em;--letter-spacing-label:.11em}
 :root[data-type-leading="small"]{--line-height-heading:1.08;--line-height-card:1.14;--line-height-body:1.45;--line-height-label:1.25}
@@ -1531,7 +1546,7 @@ body.card-client-hidden.card-title-hidden.card-description-hidden:not(.card-deta
 /* Gradient text role: a reusable tint. .about-highlight is the About page's use; card results use it when Card details is on. */
 .text-gradient,.about-highlight,body.card-details .project-card.image-card>.card-copy>.project-summary{background:linear-gradient(90deg,var(--text-gradient-from),var(--text-gradient-to));-webkit-background-clip:text;background-clip:text;color:transparent;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 /* Eyebrow text role: the small uppercase label above a value. Detail facts ([data-detail-fact] dt) and card tags use it. */
-.text-eyebrow{font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking);line-height:var(--line-height-label);color:var(--eyebrow-ink);text-transform:uppercase}
+.text-eyebrow{font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking);line-height:var(--line-height-label);color:var(--eyebrow-ink);text-transform:var(--eyebrow-case)}
 /* Mono text role: labels, lists and metadata set in uppercase monospace. */
 .text-mono{font-family:var(--font-family-mono);font-size:var(--font-size-mono);font-weight:var(--font-weight-body);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;line-height:var(--line-height-label)}
 /* The header is taller by --header-top-offset, which is padding, so its content (logo, name, top navigation) sits lower. */
@@ -1802,7 +1817,9 @@ body.page-card-background-hidden .info-detail>.liquid-skin{display:none!importan
 /* The hero keeps whichever heading space is chosen, measured from the old one-row header; it moves down by
    the height the stacked avatar and name add below that row. --page-content-top already centres on the avatar, which in
    this mode is the large one, so only half of it is added here; the full size put the heading a further half avatar down. */
-:root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) / 2 + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height) / 2)}
+:root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) / 2 + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height) / 2 - var(--brand-hero-heading-pull))}
+/* The strip sits closer under the description here, which also lifts the cards below it into the first screen. */
+:root.brand-hero #main.home-canvas:not(.home-view-split) .hero-about>.hero-logos{margin-top:var(--brand-hero-logos-gap)}
 
 /* type-floor.css */
 /* "Type floors" setting (prem-type-floor, off by default): captions and notes never go below 12px, reading text is 16px at
@@ -1862,12 +1879,12 @@ html[data-type-floor="on"] :is(.detail-caption-lead,.home-about-years,.content-m
 .interaction-guide[open]{display:grid;place-items:center}
 .interaction-guide::backdrop{background:color-mix(in oklab,var(--page) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .interaction-guide-content{width:min(100%,800px);margin:auto;min-width:0}
-.interaction-guide .interaction-eyebrow{font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
+.interaction-guide .interaction-eyebrow{font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case);color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
 .interaction-guide h2{margin:0 0 var(--space-hero-heading-content);font-size:var(--font-size-home-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);text-wrap:balance}
 .interaction-privacy{margin:0;max-width:60ch;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .interaction-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,70px);margin-top:var(--space-10)}
 .interaction-guide-grid section{min-width:0}
-.interaction-guide h3{font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
+.interaction-guide h3{font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case);color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
 .voice-command-example{font-size:var(--font-size-section-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-card);letter-spacing:var(--letter-spacing-heading);margin:0 0 var(--space-3)}
 .interaction-guide p.guide-body{margin:0 0 var(--space-4);font-size:var(--font-size-small);line-height:var(--line-height-body);color:var(--body-ink);max-width:45ch}
 .voice-command-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--space-4)}
@@ -2448,7 +2465,8 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 /* The caption carries the company and the headline sentence, so the column below does not repeat them. The heading stays for screen readers. */
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.project-client{display:none}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--font-size-body);letter-spacing:var(--client-eyebrow-tracking);text-transform:uppercase;color:var(--eyebrow-ink)}
+/* The company above a project page title takes the hero project lead's name style (exploded-view.css), not an uppercase eyebrow. */
+.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading);color:var(--ink)}
 .surface.detail[data-card-orientation]:not(.text-only-detail){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;column-gap:0;row-gap:0}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout{display:contents}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.detail-media-column{grid-column:1;grid-row:2;margin-top:0}
@@ -2594,7 +2612,7 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
 .home-writing-row:is(:hover,:focus-visible){color:var(--ink)}
 @media(max-width:900px){.home-writing{grid-template-columns:1fr}.home-writing>h2,.home-writing-list{grid-column:1}}
 @media(max-width:600px){.content-table,.content-table tbody,.content-table tr,.content-table td{display:block}.content-table thead{display:none}.content-table td{padding:var(--space-2) 0;border-top:0}.content-table tr{padding:var(--space-3) 0;border-top:1px solid var(--dock-outline)}.content-table td:first-child{font-weight:var(--font-weight-heading)}}
-.article-section>.content-block-eyebrow{margin:0 0 var(--space-2);font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink);text-transform:uppercase}
+.article-section>.content-block-eyebrow{margin:0 0 var(--space-2);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink);text-transform:var(--eyebrow-case)}
 .article-section>.content-block-eyebrow+h2{margin-top:0}
 .article-section[data-block-type="quote"]>.home-testimonials{margin-top:0}
 .article-section[data-block-type="quote"] .home-testimonial blockquote p{quotes:"\201C" "\201D"}
@@ -2933,7 +2951,7 @@ body>header,body.wide-project-hero-page>header{width:100%;max-width:var(--nav-sh
 .home-product-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space-6);row-gap:var(--space-page-rhythm-sm);margin-top:var(--space-6);width:100%;min-width:0;position:relative;isolation:isolate}
 .home-product-text[hidden]{display:none}
 .home-product-text-group{grid-column:var(--content-column-start) / span 2;min-width:0}
-.home-product-text h2{margin:0 0 var(--space-4);font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);color:var(--eyebrow-ink);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase}
+.home-product-text h2{margin:0 0 var(--space-4);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);color:var(--eyebrow-ink);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case)}
 .home-product-text ul{position:relative;isolation:isolate;list-style:none;margin:0;padding:0;display:grid;gap:var(--space-6)}
 .home-product-text a{position:relative;display:block;color:var(--body-ink);transition:color 180ms ease}
 .home-product-text a:hover{color:var(--ink)}
@@ -3208,7 +3226,7 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 #askPage.assistant-floating .ask-cards{grid-template-columns:1fr}
 .assistant-floating-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-1);margin:0 calc(-1 * var(--space-5)) var(--space-3);padding:var(--space-3) var(--space-4) var(--space-2) var(--space-5);background:rgba(var(--nav-glass-rgb),calc(var(--dock-glass-alpha) + .5));box-shadow:0 1px 0 var(--dock-outline)}
 .assistant-floating-bar[hidden]{display:none}
-.assistant-floating-title{flex:1;color:var(--eyebrow-ink);font-size:var(--font-size-caption);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase}
+.assistant-floating-title{flex:1;color:var(--eyebrow-ink);font-size:var(--eyebrow-size);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case)}
 .assistant-floating-bar button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color 160ms ease}
 .assistant-floating-bar button:is(:hover,:focus-visible){background:var(--nav-item-hover);color:var(--ink);transition-duration:var(--nav-hover-in-duration)}
 .assistant-floating-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -3233,7 +3251,7 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 /* Role brief answers: one row per requirement, its fit and its evidence. "Not shown" is neutral, not an error:
    the portfolio not showing something is not proof it is missing. */
 .ask-fit{--fit-covered:var(--status-success-accent);--fit-partial:color-mix(in oklch,var(--status-success-accent) 55%,var(--muted));--fit-missing:var(--eyebrow-ink);width:100%;max-width:750px;margin:var(--space-4) 0 0}
-.ask-fit-summary{margin:0 0 var(--space-3);color:var(--eyebrow-ink);font-size:var(--font-size-caption);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase}
+.ask-fit-summary{margin:0 0 var(--space-3);color:var(--eyebrow-ink);font-size:var(--eyebrow-size);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case)}
 .ask-fit-table{width:100%;border-collapse:collapse;font-size:var(--font-size-body);line-height:var(--line-height-body)}
 .ask-fit-table th{padding:0 var(--space-3) var(--space-2) 0;text-align:left;font-weight:var(--font-weight-body);color:var(--eyebrow-ink);font-size:var(--font-size-caption)}
 .ask-fit-table td{padding:var(--space-3) var(--space-3) var(--space-3) 0;vertical-align:top;border-top:1px solid var(--dock-outline)}
@@ -3346,13 +3364,30 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-projects:not([hidden]):empty::before,.exploded-view-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--exploded-ghost-width);aspect-ratio:var(--exploded-ghost-aspect);max-height:68%;border-radius:var(--exploded-ghost-radius);background:var(--exploded-ghost-surface);box-shadow:inset 0 0 0 1px var(--exploded-rim);overflow:hidden;pointer-events:none}
 .hero-projects:not([hidden]):empty::before{content:""}
 .exploded-view{position:relative}
-.exploded-view-stage{position:relative;height:var(--exploded-stage-height);perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+.exploded-view-stage{--exploded-scene-area:var(--exploded-stage-height);position:relative;height:var(--exploded-stage-height);perspective:var(--exploded-perspective);perspective-origin:50% 40%}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
 .exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
 .exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
 .exploded-view-copy{display:grid;justify-items:start;gap:var(--space-2);color:var(--ink);text-decoration:none}
 .exploded-view-title{margin:0;font-size:var(--exploded-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading)}
 .exploded-view-summary{font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
+/* Hero project lead (data-hero-project-lead="on"): small client name, short title at the oversized size, one sentence,
+   tags; the brief below then drops its own tags so they show once. */
+.exploded-view-lead{display:none}
+:root[data-hero-project-lead="on"] .exploded-view-lead{display:grid;justify-items:inherit;gap:var(--space-4)}
+:root[data-hero-project-lead="on"] .exploded-view-title{font-size:var(--exploded-lead-name-size);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading)}
+.exploded-view-lead-title{font-size:var(--exploded-lead-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading);text-wrap:balance}
+.exploded-view-lead-sentence{max-width:var(--exploded-lead-sentence-max);font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink);text-wrap:pretty}
+.exploded-view[data-exploded-mirrored="true"] .exploded-view-lead .hero-project-tags{justify-content:flex-end}
+:root[data-hero-project-lead="on"] .hero-project-brief .hero-project-tags{display:none}
+/* With the lead on, the head stops overlaying the scene: it sits in the flow and the scene (and its ghost) take a
+   stage-height area below it. exploded-stage.js measures the head and sets --exploded-scene-center (the scene's centre from
+   the area top) and --exploded-scene-fit (the height it uses); the padding stays the full area so the stage's size never
+   depends on them, and a negative margin trims the unused rest. Until measured, the scene centres in the full area. */
+:root[data-hero-project-lead="on"] .exploded-view-stage{height:auto;padding-bottom:var(--exploded-scene-area);margin-bottom:calc(var(--exploded-scene-fit,var(--exploded-scene-area)) - var(--exploded-scene-area))}
+:root[data-hero-project-lead="on"] .exploded-view-head{position:relative;inset:auto;padding-block:var(--exploded-copy-top) var(--exploded-lead-scene-gap)}
+:root[data-hero-project-lead="on"] :is(.exploded-view-scene,.exploded-view-ghost){top:calc(100% - var(--exploded-scene-area) + var(--exploded-scene-center,var(--exploded-scene-area) / 2))}
+:root[data-hero-project-lead="on"] .exploded-carousel{bottom:calc(var(--exploded-carousel-bottom) + var(--exploded-scene-area) - var(--exploded-scene-fit,var(--exploded-scene-area)))}
 .exploded-view-ghost{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-4);padding:var(--space-6);transition:opacity var(--duration-prototype-reveal) var(--ease-settle),visibility var(--duration-prototype-reveal)}
 .exploded-view-ghost[data-exploded-shape="tall"]{width:var(--exploded-ghost-width-tall);aspect-ratio:var(--exploded-ghost-aspect-tall);border-radius:var(--exploded-ghost-radius-tall)}
 .exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite;pointer-events:none}
@@ -3430,7 +3465,7 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 /* A phone-width scene is width-bound and far shorter than the viewport, so a full-height stage leaves empty bands around it. */
 /* Phone width: the options keep their height but take the medium inset, so a four-scene picker fits without scrolling. */
 @media (max-width: 750px){:root[data-button-size] .exploded-carousel-option{--button-padding-x:var(--button-padding-x-md)}}
-@media (max-width: 750px){.exploded-view-stage{height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty{min-height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty::before,.exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-width-narrow)}}
+@media (max-width: 750px){.exploded-view-stage{--exploded-scene-area:var(--exploded-stage-height-narrow);height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty{min-height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty::before,.exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-width-narrow)}}
 @media (prefers-reduced-motion: reduce){.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{animation:none;opacity:0}.exploded-view-ghost,.exploded-view-scene{transition:none}}
 :root[data-animation="off"] :is(.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after){animation:none;opacity:0}
 :root[data-animation="off"] :is(.exploded-view-ghost,.exploded-view-scene){transition:none}

@@ -23,6 +23,19 @@ export function homeHero({heroContent='timeline'}={}){const hero=content.get('ho
   <div class="hero-copy" data-hero-copy>${heroCopyMarkup(heroContent)}</div>${heroLogosMarkup()}
  </div>
  </section>`;}
+// The header's name and role, and the tab title built from them, come from the site-header component. The same text sits
+// in index.html so the header reads right before scripts run; tests/site-header.mjs keeps the two in step.
+export function siteHeader(store=content){
+ const header=store.get('site-header');
+ if(!header?.name||!header.role)throw new Error('Content component "site-header" needs a name and a role');
+ return {name:header.name,role:header.role,title:`${header.name} - ${header.role}`};
+}
+export function hydrateHeader(root=document,store=content){
+ const {name,role}=siteHeader(store);
+ for(const node of root.querySelectorAll('header .brand-name'))node.textContent=name;
+ for(const node of root.querySelectorAll('header .brand-role'))node.textContent=role;
+ for(const node of root.querySelectorAll('header .brand'))node.setAttribute('aria-label',`${name}, home`);
+}
 export function hydrateFooter(root=document){
  const footer=content.get('site-footer'),invitation=footer?.blocks.find(block=>block.id==='footer-invitation');if(!footer||!invitation)return;
  const title=root.querySelector('#footer-title'),body=root.querySelector('.footer-invitation');

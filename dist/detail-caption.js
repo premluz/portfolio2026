@@ -7,8 +7,9 @@ export const DEFAULT_CAPTION_FLAGS=Object.freeze({showClient:true,clientInline:f
 export function detailCaptionLines(data,flags=DEFAULT_CAPTION_FLAGS){
  const client=String(data.client||'').trim(),category=String(data.category||'').trim(),title=String(data.title||'').trim(),summary=String(data.summary||'').trim(),year=String(data.year||'').trim(),intro=String(data.intro||'').trim();
  const heading=flags.showTitle?(flags.showCategory&&category?category:title):'';
- const eyebrow=flags.showClient&&flags.clientAbove?client:'';
- const titleLine=flags.showClient&&flags.clientInline&&!flags.clientAbove&&client?(heading?`${client}. ${heading}`:client):heading;
+ // "Client leads the title" is for cards only: on the page the company always sits on its own line above the title.
+ const eyebrow=flags.showClient&&(flags.clientAbove||flags.clientInline)?client:'';
+ const titleLine=heading;
  const lead=flags.showDescription&&flags.companyYear&&(client||year)?[client,year].filter(Boolean).join(' · '):'';
  const results=flags.showDescription?summary:'';
  // The intro and summary belong in the caption, so the column below can begin with Context.

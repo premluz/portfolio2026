@@ -8,7 +8,9 @@ const data={client:'Gala',title:'Made Web3 invisible',category:'Web3 film platfo
 const flags=extra=>({...DEFAULT_CAPTION_FLAGS,...extra});
 assert.deepEqual(detailCaptionLines(data,flags({})),{eyebrow:'',title:'Made Web3 invisible',lead:'',results:'End-to-end 0 → 1',intro:'I designed a decentralised platform'},'Default: title, intro and summary, without company-year');
 assert.deepEqual(detailCaptionLines(data,flags({clientAbove:true,showCategory:true})),{eyebrow:'Gala',title:'Web3 film platform',lead:'',results:'End-to-end 0 → 1',intro:'I designed a decentralised platform'},'Company above the category');
-assert.equal(detailCaptionLines(data,flags({clientInline:true,showCategory:true})).title,'Gala. Web3 film platform','Company leads the title');
+{const inline=detailCaptionLines(data,flags({clientInline:true,showCategory:true}));
+ assert.equal(inline.title,'Web3 film platform','Inline client is for cards only: the page title stays clean');
+ assert.equal(inline.eyebrow,'Gala','On the page an inline client sits above the title');}
 assert.equal(detailCaptionLines(data,flags({clientAbove:true,clientInline:true})).title,'Made Web3 invisible','Above wins over inline, as on the cards');
 assert.equal(detailCaptionLines(data,flags({companyYear:true})).lead,'Gala · 2025','Company and year replace the results line');
 assert.equal(detailCaptionLines(data,flags({companyYear:true})).results,'End-to-end 0 → 1','The summary stays on the caption, under the intro');
@@ -25,7 +27,9 @@ assert(detailStyles.includes('.surface.detail[data-card-orientation]:not(.text-o
 const cardFlags=flags({showClient:false,showTitle:true,showDescription:true,companyYear:true});
 assert.deepEqual(detailCaptionFlags(cardFlags,{client:'cards',title:'cards',description:'cards'}),cardFlags,'Same as cards keeps the card flags');
 assert.deepEqual(detailCaptionLines(data,detailCaptionFlags(cardFlags,{client:'above',title:'category',description:'hidden'})),{eyebrow:'Gala',title:'Web3 film platform',lead:'',results:'',intro:'I designed a decentralised platform'},'Each page part overrides its card part');
-assert.equal(detailCaptionLines(data,detailCaptionFlags(flags({clientAbove:true}),{client:'inline'})).title,'Gala. Made Web3 invisible','Page inline client is not overruled by a card "above"');
+assert.deepEqual(Object.values(detailCaptionLines(data,detailCaptionFlags(flags({clientAbove:true}),{client:'inline'}))).slice(0,2),['Gala','Made Web3 invisible'],'A page set to inline also puts the company above the title');
+{const css=await readFile(new URL('../dist/project-media-focus.css',import.meta.url),'utf8');
+ assert(css.includes('.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight)'),'The page company uses the hero project lead name style');}
 assert.throws(()=>detailCaptionFlags(cardFlags,{title:'nope'}),/no choice "nope"/,'An unknown choice fails loud');
 const store=values=>({getItem:key=>values[key]??null});
 assert.deepEqual(readDetailCaptionChoices(store({'prem-detail-caption-title':'hidden','prem-detail-caption-client':'bogus'})),{client:'cards',title:'hidden',description:'cards'},'Saved choices load; unknown or missing ones follow the cards');

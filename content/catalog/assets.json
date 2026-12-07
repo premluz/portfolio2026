@@ -237,35 +237,56 @@
     "type": "image",
     "status": "published",
     "url": "assets/ui/merlin/merlin-asset-01.png",
-    "alt": "Merlin financial workbench interface, screen 1"
+    "alt": "Merlin landing page with a question box and three suggested investigations"
   },
   {
     "id": "merlin-asset-02",
     "type": "image",
     "status": "published",
     "url": "assets/ui/merlin/merlin-asset-02.png",
-    "alt": "Merlin financial workbench interface, screen 2"
+    "alt": "Merlin reasoning trail with sources and timings beside the generated Aldergate Estates dossier"
   },
   {
     "id": "merlin-asset-03",
     "type": "image",
     "status": "published",
     "url": "assets/ui/merlin/merlin-asset-03.png",
-    "alt": "Merlin financial workbench interface, screen 3"
+    "alt": "Discover asset cards above the same cards returned inline in a chat answer about this week’s hottest assets"
   },
   {
     "id": "merlin-asset-04",
     "type": "image",
     "status": "published",
     "url": "assets/ui/merlin/merlin-asset-04.png",
-    "alt": "Merlin financial workbench interface, screen 4"
+    "alt": "South Bow Corp asset page with price chart, analyst consensus, an AI note on why the price is moving, and key issues"
   },
   {
     "id": "merlin-asset-05",
     "type": "image",
     "status": "published",
     "url": "assets/ui/merlin/merlin-asset-05.png",
-    "alt": "Merlin financial workbench interface, screen 5"
+    "alt": "Portfolio risk card with limit gauges, portfolio overview, allocation chart and a waterfall of where today’s value came from"
+  },
+  {
+    "id": "merlin-asset-06",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/merlin/merlin-asset-06.png",
+    "alt": "Screener with popular screens, category tabs and the Yield filter open in a popover"
+  },
+  {
+    "id": "merlin-asset-07",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/merlin/merlin-asset-07.png",
+    "alt": "Diagram of how Merlin answers a question: question, plan, retrieve, analyse, scene, screen"
+  },
+  {
+    "id": "merlin-asset-08",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/merlin/merlin-asset-08.png",
+    "alt": "The same portfolio risk card in Merlin’s five themes: Default, Glass, Glass light, Ops dark and Safe one"
   },
   {
     "id": "vodafone-cover",

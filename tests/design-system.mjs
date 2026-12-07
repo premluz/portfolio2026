@@ -3,9 +3,9 @@ import {readFile} from 'node:fs/promises';
 import {applyDesignSettings,normalizeDesignSettings,initDesignSystem} from '../dist/design-system.js';
 
 const defaults=normalizeDesignSettings();
-assert.equal(Object.keys(defaults).length,9);assert.equal(defaults.headingWeight,'regular');assert.equal(defaults.bodyWeight,'regular');assert.equal(defaults.headingSize,'auto','Heading size follows Text size by default');assert(Object.entries(defaults).filter(([key])=>!['headingWeight','bodyWeight','headingSize'].includes(key)).every(([,value])=>value==='medium'));
+assert.equal(Object.keys(defaults).length,10);assert.equal(defaults.eyebrowStyle,'uppercase','Eyebrows keep capitals until Label style is changed');assert.equal(defaults.headingWeight,'regular');assert.equal(defaults.bodyWeight,'regular');assert.equal(defaults.headingSize,'auto','Heading size follows Text size by default');assert(Object.entries(defaults).filter(([key])=>!['headingWeight','bodyWeight','headingSize','eyebrowStyle'].includes(key)).every(([,value])=>value==='medium'));
 for(const size of ['small','medium','large']){
- const input=Object.fromEntries(Object.keys(defaults).filter(key=>!['headingWeight','bodyWeight'].includes(key)).map(key=>[key,size]));input.headingWeight='bold';input.bodyWeight='thin';input.headingSize=size;const root={dataset:{}};
+ const input=Object.fromEntries(Object.keys(defaults).filter(key=>!['headingWeight','bodyWeight','eyebrowStyle'].includes(key)).map(key=>[key,size]));input.headingWeight='bold';input.eyebrowStyle='normal';input.bodyWeight='thin';input.headingSize=size;const root={dataset:{}};
  assert.deepEqual(applyDesignSettings(root,input),input);assert.deepEqual(root.dataset,input,'All seven choices map to their CSS preset attributes');
 }
 assert.deepEqual(normalizeDesignSettings(null),defaults);assert.deepEqual(normalizeDesignSettings({typeSize:'giant',headingSize:'huge',headingWeight:'heavy',bodyWeight:900}),defaults);assert.deepEqual(normalizeDesignSettings({typeWeight:'large'}),{...defaults,headingWeight:'bold',bodyWeight:'bold'},'Prior shared weight settings migrate into both new controls');
@@ -15,7 +15,7 @@ globalThis.document={documentElement:root,createElement:()=>({className:'',inner
 globalThis.localStorage={getItem:()=>stored,setItem:(key,value)=>{assert.equal(key,'prem-design-system');stored=value;}};
 const panel={querySelector:selector=>selector==='[data-settings-slot="design-system"]'?null:{after:element=>inserted=element}};
 initDesignSystem(panel,{canChange:()=>allowed,onChange:()=>changes++});
-assert(inserted.innerHTML.includes('Type and spacing'));assert(inserted.innerHTML.includes('Header weight'));assert(inserted.innerHTML.includes('Body weight'));assert(inserted.innerHTML.includes('Bold (500)'));assert.equal((inserted.innerHTML.match(/<option /g)||[]).length,36,'Six three-step knobs, six heading sizes and two six-step spacings');assert(inserted.innerHTML.includes('Heading size')&&inserted.innerHTML.includes('Auto (follows Text size)')&&inserted.innerHTML.includes('>Display<'));
+assert(inserted.innerHTML.includes('Type and spacing'));assert(inserted.innerHTML.includes('Header weight'));assert(inserted.innerHTML.includes('Body weight'));assert(inserted.innerHTML.includes('Bold (500)'));assert.equal((inserted.innerHTML.match(/<option /g)||[]).length,39,'Six three-step knobs (Header weight adds Display), six heading sizes, two six-step spacings and the two label styles');assert(inserted.innerHTML.includes('Label style')&&inserted.innerHTML.includes('Normal (sentence case, bolder)'));assert(inserted.innerHTML.includes('Heading size')&&inserted.innerHTML.includes('Auto (follows Text size)')&&inserted.innerHTML.includes('>Display<'));
 assert.equal(root.dataset.typeSize,'small');assert.equal(root.dataset.spaceSize,'large');assert.equal(root.dataset.typeLeading,'medium');assert.equal(root.dataset.headingWeight,'regular');assert.equal(root.dataset.bodyWeight,'regular');
 selects[5].value='bold';selects[5].onchange();assert.equal(root.dataset.headingWeight,'bold');assert.equal(root.dataset.bodyWeight,'regular');assert.equal(JSON.parse(stored).headingWeight,'bold');assert.equal(changes,1,'Header weight can change independently of body weight');
 selects[6].value='thin';selects[6].onchange();assert.equal(root.dataset.bodyWeight,'thin');assert.equal(root.dataset.headingWeight,'bold');assert.equal(JSON.parse(stored).bodyWeight,'thin');
@@ -26,3 +26,9 @@ assert(slotted?.innerHTML.includes('Type and spacing'),'Design system controls m
 const css=await readFile(new URL('../dist/design-system.css',import.meta.url),'utf8');assert(css.includes(':root[data-heading-weight="thin"]{--font-weight-heading:300}')&&css.includes(':root[data-heading-weight="bold"]{--font-weight-heading:500}')&&css.includes(':root[data-body-weight="thin"]{--font-weight-body:300}')&&css.includes(':root[data-body-weight="bold"]{--font-weight-body:500}'),'Header and body weight choices map independently to 300, 400 and 500');
 const after=(a,b)=>css.indexOf(a)>-1&&css.indexOf(a)>css.indexOf(b);assert(after(':root[data-heading-size="display"]{--heading-scale:1.5}',':root[data-type-size="large"]')&&after(':root[data-heading-size="small"]{--heading-scale:.6}',':root[data-type-size="large"]')&&!css.includes('data-heading-size="auto"'),'Heading size rules follow the Text size rules so they win; Auto has no rule');
 console.log('Design system passed: independent typography weights, persistence, migration, defaults, invalid values and motion-safe updates.');
+
+// Display is a heading-only weight that follows the hero project title weight; body weight refuses it.
+{const display=normalizeDesignSettings({headingWeight:'display',bodyWeight:'display'});
+ assert.equal(display.headingWeight,'display');assert.equal(display.bodyWeight,'regular','Body weight has no Display option');
+ const dsCss=await readFile(new URL('../dist/design-system.css',import.meta.url),'utf8');
+ assert(dsCss.includes(':root[data-heading-weight="display"]{--font-weight-heading:var(--exploded-title-weight)}'),'Display headings use the exploded title weight token');}

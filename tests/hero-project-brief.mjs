@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {heroProjectBriefMarkup,READ_CASE_STUDY,GLANCE_TITLE} from '../dist/hero-project-brief.js';
-import {contentModel} from '../dist/content/model.js';
+import {heroProjectBriefMarkup,heroProjectLeadMarkup,READ_CASE_STUDY,GLANCE_TITLE} from '../dist/hero-project-brief.js';
+import {contentModel,GLANCE_MAX} from '../dist/content/model.js';
 import {catalog} from '../dist/content/catalog.js';
 import {heroProjectScenes} from '../dist/exploded-scenes.js';
 
@@ -31,9 +31,15 @@ assert(!/style=/.test(markup),'No inline styles in markup');
  assert(!bare.includes('hero-project-glance'),'Without glance facts there is no panel');
  assert(!bare.includes('hero-project-tags'));}
 
-// Schema: glance holds at most three label/value pairs, nothing else.
+// Hero project lead: short title, one sentence, then the tags, escaped; phrasing content only, as it sits inside the stage link.
+{const lead=heroProjectLeadMarkup({...doc,heroTitle:'Short <t>',heroSentence:'One & only.'});
+ assert.match(lead,/<span class="exploded-view-lead-title">Short &lt;t&gt;<\/span><span class="exploded-view-lead-sentence">One &amp; only\.<\/span><span class="hero-project-tags text-eyebrow"><span>A<\/span><span>B<\/span><\/span>/);
+ assert(!/<(p|div|h\d)[ >]/.test(lead),'No block elements inside the link');}
+
+// Schema: glance holds at most GLANCE_MAX label/value pairs, nothing else.
 const withGlance=glance=>{const c=structuredClone(catalog);c.documents.find(d=>d.id==='merlin').glance=glance;return contentModel.validate(c);};
-assert.notDeepEqual(withGlance(Array.from({length:4},()=>({label:'L',value:'V'}))),[],'Four facts are rejected');
+assert.deepEqual(withGlance(Array.from({length:GLANCE_MAX},()=>({label:'L',value:'V'}))),[],'Up to the cap is accepted');
+assert.notDeepEqual(withGlance(Array.from({length:GLANCE_MAX+1},()=>({label:'L',value:'V'}))),[],'One past the cap is rejected');
 assert.notDeepEqual(withGlance([{label:'L'}]),[],'A fact needs a value');
 assert.notDeepEqual(withGlance([{label:'L',value:'V',extra:'x'}]),[],'A fact has only label and value');
 
@@ -44,11 +50,17 @@ for(const file of ['catalog','catalog2']){
   const project=set.documents.find(d=>d.id===id)??catalog.documents.find(d=>d.id===id);
   assert(project.glance?.length>=2,`${file}/${id} has glance facts`);
   assert(project.outcomes?.some(o=>o.metric),`${file}/${id} has a lead metric`);
-  for(const key of ['category','pageTitle','intro'])assert(project[key],`${file}/${id} has ${key}`);
+  for(const key of ['category','pageTitle','intro','heroTitle','heroSentence'])assert(project[key],`${file}/${id} has ${key}`);
  }
 }
 
 const css=await readFile(new URL('../dist/exploded-view.css',import.meta.url),'utf8');
 assert.match(css,/\.exploded-view-stage\{[^}]*height:var\(--exploded-stage-height\)/,'The stage, not the section, is one viewport tall, so the brief sits below it');
+assert.match(css,/\.exploded-view-lead\{display:none\}/,'The lead is hidden while the setting is off');
+assert.match(css,/:root\[data-hero-project-lead="on"\] \.hero-project-brief \.hero-project-tags\{display:none\}/,'With the lead on, the brief drops its tags');
+assert.match(css,/:root\[data-hero-project-lead="on"\] \.exploded-view-head\{position:relative;/,'With the lead on, the head sits in the flow above the scene instead of over it');
+assert.match(css,/:root\[data-hero-project-lead="on"\] :is\(\.exploded-view-scene,\.exploded-view-ghost\)\{top:calc\(100% - var\(--exploded-scene-area\) \+ var\(--exploded-scene-center,/,'The scene sits at the measured centre below the head');
+const stageSource=await readFile(new URL('../dist/exploded-stage.js',import.meta.url),'utf8');
+assert.match(stageSource,/height:this\.stage\.clientHeight-this\.offset/,'The scene is sized from the area below an in-flow head');
 const tokens=await readFile(new URL('../dist/tokens.css',import.meta.url),'utf8');
 assert.match(tokens,/--exploded-stage-height: 100vh;/,'Above phone width the stage is one viewport tall');

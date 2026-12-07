@@ -17,12 +17,16 @@
   ],
   "glance": [
     {"label": "Role", "value": "IC lead product designer"},
-    {"label": "Architecture", "value": "10 sections to 3"}
+    {"label": "Architecture", "value": "10 sections → 3 in North Star architecture"},
+    {"label": "Design system", "value": "0→1, used to unify workflows and ship redesign incrementally"},
+    {"label": "Velocity", "value": "~2× faster development and QA"}
   ],
   "outcomes": [
     {"id": "velocity", "metric": "~2×", "claim": "Faster development and QA"}
   ],
   "shortCategory": "Blockchain traceability",
+  "heroTitle": "Blockchain traceability",
+  "heroSentence": "Provenance and traceability across the regulated global diamond supply chain.",
   "homeCards": [
     {
       "id": "tracr-home-1",

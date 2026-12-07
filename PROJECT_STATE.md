@@ -3,7 +3,7 @@ title: Project state
 type: state
 status: active
 owner: Prem
-updated: 2026-11-11
+updated: 2026-12-04
 summary: Where the project is right now: what runs, what is switched on, what is failing, open questions and the next action. How I work content is consolidated in its independent component.
 tags: [area/docs, kind/process]
 related: [TASKS.md, PROGRESS.md, HANDOFF.md]
@@ -46,6 +46,8 @@ A buildless native-module portfolio for Prem Luczak: authored HTML, CSS and ES m
 | Lab (dock, site menu) | visible | In-app route `#lab`: four-column grid of the home cards, ripple transition (ADR-011) |
 
 ## Tests
+
+On 2026-12-04, `npm run check` passes 187 of 188 test files. The one failure is `tests/module-graph.mjs`: first load is 1,027,952 bytes in 195 modules against a budget of 902,282 and 183, which the owner has to raise or reduce (see PROGRESS.md, 2026-12-04). The other 23 files failing that morning were brought up to date with the content and code; Porter now has a Home card (the content reversed decision D-1). The browser suite (`npm run test:visual`) has 115 tests: 57 pass and 57 fail in the same way on the working tree and on a clean worktree of HEAD (399dc19), so none comes from uncommitted work; `mobile-content-width` also fails intermittently on a boot timeout and passes alone (TASK-037 lists the files). The paragraphs below are older.
 
 TASK-035: Mascott Speed controls travel pace from 25–300% (100% default), updates an active path without jumping, and persists/round-trips with presets. Build, focused motion/engine tests and all six browser checks pass (three startup/material timeouts passed on isolated rerun).
 

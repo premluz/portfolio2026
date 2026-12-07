@@ -190,11 +190,11 @@
     {
       "id": "bastion",
       "slug": "bastion",
-      "title": "Mobile wallet with AI assistant and generative UI",
-      "pageTitle": "Designed and built digital wallet with AI assistant and generative UI",
+      "title": "A wallet you can talk to, that checks with you before it moves money",
+      "pageTitle": "A wallet you can talk to, that checks with you before it moves money",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
-      "summary": "R&D • Design • Build",
+      "summary": "Conversational UI • Generative UI • Mobile • Prototype in code",
       "category": "AI wallet · R&D prototype",
       "kind": "lab",
       "year": "2025",
@@ -202,7 +202,8 @@
       "disciplines": [
         "Conversational UI",
         "Generative UI",
-        "Mobile"
+        "Mobile",
+        "Prototype in code"
       ],
       "glance": [
         {
@@ -210,18 +211,24 @@
           "value": "Sole designer and builder"
         },
         {
-          "label": "Features",
-          "value": "Voice assistant, screens that build themselves, confirm transfers and trades inside the chat"
+          "label": "Agentic AI assistant",
+          "value": "Shows its reasoning, then builds the screen around the answer. Handles questions (\"how's my portfolio doing\") and tasks (\"send 50 USDC to Anna\") as steps in the conversation."
+        },
+        {
+          "label": "Trust-aware confirmation",
+          "value": "The more you send, the more effort it takes to approve: small transfers confirm inline, large ones go to a full-screen review. Voice can start an action, but you finish it by hand."
         }
       ],
       "outcomes": [
         {
           "id": "platforms",
-          "metric": "AI-first wallet",
-          "claim": "Working prototype"
+          "metric": "0 → working prototype",
+          "claim": "Runs on iPhone through TestFlight. All funds simulated."
         }
       ],
       "shortCategory": "AI wallet",
+      "heroTitle": "AI wallet",
+      "heroSentence": "A mobile wallet with an AI assistant: ask, see screens built around the answer, and approve money moves without leaving the conversation.",
       "homeCards": [
         {
           "id": "bastion-home-1",
@@ -236,7 +243,7 @@
           "mediaId": "bastion-cover"
         }
       ],
-      "intro": "I designed and built a mobile wallet where text and voice share one thread and sensitive actions get trust-aware confirmation.",
+      "intro": "I designed and built a mobile crypto wallet you can talk to. The assistant looks up assets, sends money and places trades, in text or voice, and builds a screen around each answer. Anything that touches your funds stops for confirmation. All funds are simulated, but it runs end to end on a real iPhone.",
       "context": "Mobile prototype of a simulated crypto wallet combining holdings, markets and an AI assistant that can guide and perform financial tasks.",
       "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product peWle expect from a financial app.",
       "role": "Sole designer and builder. Defined the interaction model, visual language, motion and implementation across web, PWA and iOS from one codebase.",
@@ -328,7 +335,15 @@
         },
         {
           "label": "Architecture",
-          "value": "10 sections to 3"
+          "value": "10 sections → 3 in North Star architecture"
+        },
+        {
+          "label": "Design system",
+          "value": "0→1, used to unify workflows and ship redesign incrementally"
+        },
+        {
+          "label": "Velocity",
+          "value": "~2× faster development and QA"
         }
       ],
       "outcomes": [
@@ -339,6 +354,8 @@
         }
       ],
       "shortCategory": "Blockchain traceability",
+      "heroTitle": "Blockchain traceability",
+      "heroSentence": "Provenance and traceability across the regulated global diamond supply chain.",
       "homeCards": [
         {
           "id": "tracr-home-1",
@@ -468,19 +485,20 @@
     {
       "id": "merlin",
       "slug": "merlin",
-      "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
+      "title": "R&D that got out of hand and became a live AI financial investigation workspace",
       "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
       "name": "AI financial intelligence workspace",
       "client": "Merlin",
-      "summary": "R&D • AI assistant • Generative UI • Prototype in code",
-      "category": "AI financial intelligence · Live beta",
+      "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
+      "category": "AI financial intelligence · MVP",
       "kind": "lab",
       "year": "2026",
       "projectStatus": "R&D",
       "disciplines": [
-        "Generative UI",
         "Agentic AI",
-        "Design system"
+        "Generative UI",
+        "Design system",
+        "Prototype in code"
       ],
       "glance": [
         {
@@ -488,18 +506,24 @@
           "value": "Sole designer and builder"
         },
         {
-          "label": "Features",
-          "value": "Reasoning trail, generated screens, portfolio import, live data"
+          "label": "Agentic AI assistant",
+          "value": "The model plans the answer, retrieves live data, analyses it and composes the interface, checking its plan against what's available and retrying when it fails. Every step shows in a reasoning trail with sources and confidence."
+        },
+        {
+          "label": "Live data feeds & portfolio",
+          "value": "Real-time stock and crypto prices, visualised in charts, tables and risk gauges. Upload a broker statement PDF to analyse your holdings."
         }
       ],
       "outcomes": [
         {
           "id": "themes",
           "metric": "0 → MVP",
-          "claim": "Live market data, AI that builds the screen"
+          "claim": "Live market and portfolio data. Now in beta."
         }
       ],
       "shortCategory": "AI financial analysis",
+      "heroTitle": "Financial intelligence",
+      "heroSentence": "A platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
       "homeCards": [
         {
           "id": "merlin-home-1",
@@ -514,12 +538,12 @@
           "mediaId": "merlin-cover"
         }
       ],
-      "intro": "I designed and built a workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
-      "context": "Financial intelligence platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
-      "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted something analysts could trust, inspect and continue working in rather than a disposable response.",
-      "role": "Sole designer and builder. Defined the product concept, interaction model, design system, motion and implementation.",
-      "keyWork": "Designed a multi-pane workbench connecting reasoning, artifacts and linked entities. Built it on a component registry and token system so generated screens and five themes reuse the same foundation.",
-      "impact": "0→1 prototype • Agent-assembled interfaces • Multi-pane workbench • 5 themes from one component system",
+      "intro": "I designed and built a workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. The model plans each answer, pulls live data, checks its own plan and builds the screen. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
+      "context": "A financial intelligence platform. Analysts ask a question, follow the reasoning behind the answer and keep working in the interface built around it.",
+      "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted answers analysts could check, trust and keep working in.",
+      "role": "Sole designer and builder. I defined the product concept, interaction model, design system and motion, and built all of it in code.",
+      "keyWork": "A workspace that keeps the conversation, generated screens and assets side by side. A component registry and token system, so every generated screen and all five themes use the same parts. Live market data and portfolio import from broker statement PDFs.",
+      "impact": "0→1, now in beta • Agent-assembled interfaces • 5 themes from one component system",
       "heroMediaId": "merlin-cover",
       "hoverVideoId": "merlin-walkthrough",
       "hoverVideo": "on",
@@ -541,7 +565,19 @@
           }
         },
         {
-          "id": "merlin-assets-row-1",
+          "id": "merlin-ask",
+          "type": "text",
+          "label": "Ask",
+          "title": "Start with a question",
+          "paragraphs": [
+            "Analysts start from one question box, or from one of three suggested investigations."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-ask",
           "type": "section",
           "title": "",
           "layout": {
@@ -558,21 +594,96 @@
                 "span": 2,
                 "width": "page"
               }
-            },
+            }
+          ]
+        },
+        {
+          "id": "merlin-reasoning",
+          "type": "text",
+          "label": "Reasoning",
+          "title": "Every step of the answer is visible",
+          "paragraphs": [
+            "The model plans which data and components answer the question, pulls the data, checks its plan against what it found and builds the screen. Each step shows in the reasoning trail with its timing and sources.",
+            "The answer opens beside the conversation, so the analyst can read the reasoning and the result together."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-reasoning",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
             {
               "id": "merlin-asset-2",
               "type": "image",
               "mediaId": "merlin-asset-02",
               "title": "",
-              "caption": ""
-            },
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-cards",
+          "type": "text",
+          "label": "Generative UI",
+          "title": "The same cards for browsing and for answers",
+          "paragraphs": [
+            "When a question is about finding assets, the answer appears in the conversation as the cards Discover uses. A card looks and behaves the same whether a person browsed to it or the model chose it."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-cards",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
             {
               "id": "merlin-asset-3",
               "type": "image",
               "mediaId": "merlin-asset-03",
               "title": "",
-              "caption": ""
-            },
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-asset",
+          "type": "text",
+          "label": "Asset detail",
+          "title": "Price, context and a short explanation",
+          "paragraphs": [
+            "Each asset page has an interactive price chart, analyst consensus and key issues. A short AI note explains why the price is moving and shows how many sources it used."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-asset",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
             {
               "id": "merlin-asset-4",
               "type": "image",
@@ -583,11 +694,133 @@
                 "span": 2,
                 "width": "page"
               }
-            },
+            }
+          ]
+        },
+        {
+          "id": "merlin-portfolio",
+          "type": "text",
+          "label": "Portfolio",
+          "title": "Import a statement and see your exposure",
+          "paragraphs": [
+            "Upload a broker statement PDF. Merlin reads the holdings in the browser, prices them and shows allocation, where the day’s value came from and how close each risk limit is."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-portfolio",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
             {
               "id": "merlin-asset-5",
               "type": "image",
               "mediaId": "merlin-asset-05",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-screener",
+          "type": "text",
+          "label": "Screener",
+          "title": "Filters that explain themselves",
+          "paragraphs": [
+            "Popular screens set the filters in one click. Category tabs show how many rows each one holds. Each filter is a single pill that opens its own control, with its limits written inside."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-screener",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-asset-6",
+              "type": "image",
+              "mediaId": "merlin-asset-06",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-system",
+          "type": "text",
+          "label": "System",
+          "title": "A contract the model has to follow",
+          "paragraphs": [
+            "The model writes a scene, a JSON description checked against a schema. A registry turns each part of it into a tested component. A broken part becomes an error card, and the rest of the screen still renders.",
+            "Other agents can push scenes over MCP, and they appear without a reload."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-system",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-asset-7",
+              "type": "image",
+              "mediaId": "merlin-asset-07",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-themes",
+          "type": "text",
+          "label": "Design system",
+          "title": "Five themes from one set of components",
+          "paragraphs": [
+            "Merlin is built on Meta’s Astryx design system. Components only read theme tokens, so switching theme changes the token mapping and every screen restyles live, generated ones included."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-themes",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-asset-8",
+              "type": "image",
+              "mediaId": "merlin-asset-08",
               "title": "",
               "caption": "",
               "layout": {
@@ -631,7 +864,7 @@
         {
           "id": "impact",
           "kind": "statement",
-          "text": "0→1 prototype • Agent-assembled interfaces • Multi-pane workbench • 5 themes from one component system",
+          "text": "0→1, now in beta • Agent-assembled interfaces • 5 themes from one component system",
           "provenance": {
             "kind": "author-provided"
           }
@@ -651,6 +884,7 @@
       "year": "2020",
       "projectStatus": "Launched",
       "disciplines": [
+        "End-to-end",
         "Research",
         "IA and IxD",
         "Prototype"
@@ -673,6 +907,8 @@
         }
       ],
       "shortCategory": "IoT connectivity",
+      "heroTitle": "IoT connectivity",
+      "heroSentence": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale.",
       "homeCards": [
         {
           "id": "vodafone-iot-home-1",
@@ -1344,7 +1580,7 @@
       "type": "portfolio-item",
       "status": "published",
       "slug": "rios",
-      "title": "Designed and built a life-first planner that makes your day a canvas",
+      "title": "Designed, built and shipped a life-first planner that makes your day a canvas",
       "name": "Life-first planner",
       "summary": "0→1 • Everything solo",
       "category": "Life-first planner · Independent product",
@@ -1586,7 +1822,7 @@
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "I help teams turn ambiguity & complexity into products people understand, trust, and adopt. ",
+      "title": "10+ years designing complex systems and workflows, including regulated sectors.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -1607,7 +1843,7 @@
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "10+ years designing complex systems and workflows, including regulated sectors. Vodafone IoT NPS -33 → +62 across 240M+ devices. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now designing and shipping conversational AI and generative interfaces. I'm also building Rios, Merlin and Porter.  "
+            "Vodafone IoT NPS -33 → +62 across 240M+ devices. First designer on one of PlayStation's largest transformation programmes, 3 systems into 1 workflow. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
           ]
         },
         {
@@ -1763,6 +1999,16 @@
           ]
         }
       ]
+    },
+    {
+      "id": "site-header",
+      "type": "component",
+      "status": "published",
+      "title": "Site header",
+      "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
+      "name": "Prem Luczak",
+      "role": "Product designer. Close to users, close to code.",
+      "blocks": []
     },
     {
       "id": "home-about",
@@ -2183,7 +2429,7 @@
           "link": {
             "id": "porter-page",
             "label": "Porter",
-            "url": "#porter"
+            "url": "https://porter-website-ten.vercel.app/"
           }
         },
         {
@@ -3139,7 +3385,7 @@
       "type": "image",
       "status": "published",
       "url": "assets/ui/merlin/merlin-asset-01.png",
-      "alt": "Merlin financial workbench interface, screen 1",
+      "alt": "Merlin landing page with a question box and three suggested investigations",
       "width": 3200,
       "height": 2400
     },
@@ -3148,7 +3394,7 @@
       "type": "image",
       "status": "published",
       "url": "assets/ui/merlin/merlin-asset-02.png",
-      "alt": "Merlin financial workbench interface, screen 2",
+      "alt": "Merlin reasoning trail with sources and timings beside the generated Aldergate Estates dossier",
       "width": 3200,
       "height": 2400
     },
@@ -3157,7 +3403,7 @@
       "type": "image",
       "status": "published",
       "url": "assets/ui/merlin/merlin-asset-03.png",
-      "alt": "Merlin financial workbench interface, screen 3",
+      "alt": "Discover asset cards above the same cards returned inline in a chat answer about this week’s hottest assets",
       "width": 3200,
       "height": 2400
     },
@@ -3166,7 +3412,7 @@
       "type": "image",
       "status": "published",
       "url": "assets/ui/merlin/merlin-asset-04.png",
-      "alt": "Merlin financial workbench interface, screen 4",
+      "alt": "South Bow Corp asset page with price chart, analyst consensus, an AI note on why the price is moving, and key issues",
       "width": 3200,
       "height": 2400
     },
@@ -3175,7 +3421,34 @@
       "type": "image",
       "status": "published",
       "url": "assets/ui/merlin/merlin-asset-05.png",
-      "alt": "Merlin financial workbench interface, screen 5",
+      "alt": "Portfolio risk card with limit gauges, portfolio overview, allocation chart and a waterfall of where today’s value came from",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "merlin-asset-06",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/merlin/merlin-asset-06.png",
+      "alt": "Screener with popular screens, category tabs and the Yield filter open in a popover",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "merlin-asset-07",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/merlin/merlin-asset-07.png",
+      "alt": "Diagram of how Merlin answers a question: question, plan, retrieve, analyse, scene, screen",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "merlin-asset-08",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/merlin/merlin-asset-08.png",
+      "alt": "The same portfolio risk card in Merlin’s five themes: Default, Glass, Glass light, Ops dark and Safe one",
       "width": 3200,
       "height": 2400
     },
@@ -3212,8 +3485,8 @@
       "status": "published",
       "url": "assets/ui/vodafoneiot/vodiot-asset-02.png",
       "alt": "Research map of user roles grouped into two behavioural types: novice user and power user",
-      "width": 6400,
-      "height": 4800
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "vodiot-asset-03",

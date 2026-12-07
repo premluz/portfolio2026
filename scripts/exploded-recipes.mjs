@@ -8,7 +8,8 @@
 // developer widgets that must not appear in any layer, and each must match, so a stale entry is noticed.
 // `device` adds browser-context options for phone captures (isMobile, hasTouch); `gpu` launches the browser on the GPU (see the runner). A screen's `steps` drive a flow before
 // it is captured: `press` a button by its accessible name, `type` into the first text box (or the one named `into`) and send, `choose` a visible
-// option by its exact text, `wait` until a text is visible. Each waits for its target, so a scripted flow needs no delays.
+// option by its exact text, `wait` until a text is visible, `gone` until nothing visible matches a selector. Each waits for its
+// target, so a scripted flow needs no delays.
 // `hover` glides the pointer to the one visible element a selector matches (at `at`, shares of its box) over `glide` ms,
 // waits for `expect` text (a tooltip proving the target) and rests `dwell` ms: timed, because it is for clips. A clip with
 // `cursor` draws a pointer, since recorded video has none. `themeStorage` names the storage key an app reads its theme from
@@ -32,6 +33,16 @@ const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_ec
 // the visible-only matching skips.
 const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
 const BASTION_PERPS=['btc','eth','hype'];
+// Typing is quick so the clip dwells on the flow, not the sentence.
+const BASTION_TYPE_MS=25;
+const BASTION_CONTINUE=[{hover:'internal:role=button[name="Continue"s]',glide:500,dwell:400},{press:'Continue'}];
+const BASTION_SEND_FUNDS='Where should the $50 come from?',BASTION_SEND_STABLE='Consolidate your stable USD balances';
+// The full-screen review renders its buttons about 2 s after its title, so each hover waits on its button by role.
+const BASTION_REVIEW='[role="dialog"][aria-label="Review payment"]';
+const bastionConfirmAndDone=[
+ {hover:`${BASTION_REVIEW} >> internal:role=button[name="Confirm"s]`,glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'},
+ {hover:`${BASTION_REVIEW} >> internal:role=button[name="Done"s]`,glide:500,dwell:600},{press:'Done'}
+];
 // A press leaves the pointer on the button, and Ask's button then shows a white "Close chat" tooltip over the pane, so the
 // pointer rests on the breadcrumb (no hover state) before anything is photographed or recorded. The tooltip fades out after the
 // pointer leaves, so the pointer dwells long enough that a clip starting at the next step no longer shows it.
@@ -161,9 +172,10 @@ const CAPTURES={
    vodafoneButtonHover('Yes, proceed',500),{press:'Yes, proceed'}
   ],from:0,seconds:25,speed:1.5,hold:1.5,layers:['base']}]
  },
- // Bastion, dark only: a phone whose whole screen plays the mortgage journey (tap Top up on Home's mortgage banner, read the
- // answer, pick Money balance, Confirm, Transfer complete), so no home panel lifts out of it; Explore's three big perps cards
- // float beside it instead. The banner's labelled button sits under its icon, so the visible "Top up" text is tapped.
+ // Bastion, dark only: a phone whose whole screen plays the assistant journey (open the assistant, "Send $50 to Daniel for
+ // coffee" typed fast, which Daniel, which funds, the full-screen review, Confirm, Transfer complete, Done, the review folding
+ // back into the chat, held 1 s), so no home panel lifts out of it; Explore's three big perps cards float beside it instead.
+ // The send flow offers no USDC source; its stablecoin choice is "Consolidate your stable USD balances".
  bastion:{
   ...BASTION,
   screens:[
@@ -171,12 +183,27 @@ const CAPTURES={
    {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))}
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:'text="Top up"',glide:500,dwell:1000},{choose:'Top up'},{wait:'Where should the $190 come from?'},
-   {hover:'[data-approval-card="top-up-source"] :text-is("Money balance")',glide:600,dwell:500},{choose:'Money balance'},{wait:'Review payment'},
-   {hover:'[role="dialog"][aria-label="Review payment"] >> internal:role=button[name="Confirm"s]',glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'}
-  // Transfer complete arrives about 12.5 s in and its check settles about 0.6 s later (measured 2026-12-04), so 14 s ends on the
-  // settled result, then holds it for a second.
-  ],from:0,seconds:14,hold:1,layers:['base']}]
+   {hover:'internal:role=button[name="Open assistant"s]',glide:500,dwell:600},{press:'Open assistant'},
+   {type:'Send $50 to Daniel for coffee',into:'Message input',delay:BASTION_TYPE_MS},{wait:'Which Daniel did you mean?'},
+   // In the chat a pick only selects; Continue moves on.
+   {hover:':text-is("Daniel Jones")',glide:600,dwell:500},{choose:'Daniel Jones'},...BASTION_CONTINUE,{wait:BASTION_SEND_FUNDS},
+   {hover:`:text-is("${BASTION_SEND_STABLE}")`,glide:600,dwell:400},{choose:BASTION_SEND_STABLE},...BASTION_CONTINUE,{wait:'Review payment'},
+   ...bastionConfirmAndDone,{gone:BASTION_REVIEW}
+  ],from:0,after:1,layers:['base']}]
+ },
+ // Bastion's mortgage banner resolving in place, same phone and scale: tap Top up on Home's banner, it grows into its question,
+ // pick Transfer from USDC, Confirm, the full-screen review, Confirm, Transfer complete, Done, then the banner turns to dust,
+ // held .5 s. The banner's labelled button sits under its icon, so the visible "Top up" text is tapped. The still is Home.
+ 'bastion-mortgage':{
+  ...BASTION,
+  screens:[{route:'/',ready:'.astryx-card',base:'base',lift:[]}],
+  clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
+   {hover:'text="Top up"',glide:500,dwell:800},{choose:'Top up'},{wait:'How would you like to cover this?'},
+   {hover:':text-is("Transfer from USDC")',glide:600,dwell:500},{choose:'Transfer from USDC'},
+   {hover:'[role="dialog"][aria-label="Mortgage due today: $190 short"] >> internal:role=button[name="Confirm"s]',glide:500,dwell:400},
+   {press:'Confirm'},{wait:'Review payment'},
+   ...bastionConfirmAndDone,{wait:'Mortgage topped up'},{gone:':text-is("Mortgage topped up")'}
+  ],from:0,after:.5,layers:['base']}]
  },
  // Bastion's Explore tab (its Discover), same phone and scale as Home so the carousel keeps one footprint. The top Trending row
  // and the BTC and ETH perps cards lift from their slots; Home floats those same cards beside the phone.

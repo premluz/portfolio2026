@@ -23,6 +23,8 @@
     {"id": "velocity", "metric": "~2×", "claim": "Faster development and QA"}
   ],
   "shortCategory": "Blockchain traceability",
+  "heroTitle": "Blockchain traceability",
+  "heroSentence": "Provenance and traceability across the regulated global diamond supply chain.",
   "homeCards": [
     {
       "id": "tracr-home-1",

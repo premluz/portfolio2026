@@ -31,9 +31,9 @@
     {
       "id": "bastion",
       "type": "portfolio-item",
-      "title": "Mobile wallet with AI assistant and generative UI",
-      "pageTitle": "Designed and built digital wallet with AI assistant and generative UI",
-      "summary": "R&D • Design • Build",
+      "title": "A wallet you can talk to, that checks with you before it moves money",
+      "pageTitle": "A wallet you can talk to, that checks with you before it moves money",
+      "summary": "Conversational UI • Generative UI • Mobile • Prototype in code",
       "domains": [
         "AI",
         "Wallet",
@@ -82,9 +82,9 @@
     {
       "id": "merlin",
       "type": "portfolio-item",
-      "title": "Designed a financial intelligence platform with a generative assistant and generative UI",
+      "title": "R&D that got out of hand and became a live AI financial investigation workspace",
       "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
-      "summary": "R&D • AI assistant • Generative UI • Prototype in code",
+      "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
       "domains": [
         "AI",
         "Financial intelligence",
@@ -216,7 +216,7 @@
     {
       "id": "rios",
       "type": "portfolio-item",
-      "title": "Designed and built a life-first planner that makes your day a canvas",
+      "title": "Designed, built and shipped a life-first planner that makes your day a canvas",
       "pageTitle": "A spatial planner designed around life changing the plan",
       "summary": "0→1 • Everything solo",
       "domains": [
@@ -267,8 +267,8 @@
     {
       "id": "home",
       "type": "page",
-      "title": "I help teams turn ambiguity & complexity into products people understand, trust, and adopt. ",
-      "pageTitle": "I help teams turn ambiguity & complexity into products people understand, trust, and adopt. ",
+      "title": "10+ years designing complex systems and workflows, including regulated sectors.",
+      "pageTitle": "10+ years designing complex systems and workflows, including regulated sectors.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "domains": [],
       "capabilities": [],
@@ -283,6 +283,19 @@
       "title": "Footer call to action",
       "pageTitle": "Footer call to action",
       "summary": "",
+      "domains": [],
+      "capabilities": [],
+      "tags": [],
+      "kind": null,
+      "client": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "site-header",
+      "type": "component",
+      "title": "Site header",
+      "pageTitle": "Site header",
+      "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "domains": [],
       "capabilities": [],
       "tags": [],

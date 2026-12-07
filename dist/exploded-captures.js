@@ -158,7 +158,7 @@ export const explodedCaptures={
     "y": 529,
     "width": 160,
     "height": 242,
-    "radius": 28
+    "radius": 38
    },
    "eth": {
     "src": "assets/exploded/bastion/eth.webp",
@@ -166,7 +166,7 @@ export const explodedCaptures={
     "y": 529,
     "width": 160,
     "height": 242,
-    "radius": 28
+    "radius": 38
    },
    "hype": {
     "src": "assets/exploded/bastion/hype.webp",
@@ -174,7 +174,7 @@ export const explodedCaptures={
     "y": 529,
     "width": 160,
     "height": 242,
-    "radius": 28
+    "radius": 38
    }
   }
  },
@@ -484,7 +484,7 @@ export const explodedCaptures={
     "y": 239,
     "width": 352,
     "height": 69,
-    "radius": 24
+    "radius": 30
    },
    "btc": {
     "src": "assets/exploded/bastion-explore/btc.webp",
@@ -492,7 +492,7 @@ export const explodedCaptures={
     "y": 529,
     "width": 160,
     "height": 242,
-    "radius": 28
+    "radius": 38
    },
    "eth": {
     "src": "assets/exploded/bastion-explore/eth.webp",
@@ -500,7 +500,7 @@ export const explodedCaptures={
     "y": 529,
     "width": 160,
     "height": 242,
-    "radius": 28
+    "radius": 38
    },
    "base": {
     "src": "assets/exploded/bastion-explore/base.webp",
@@ -519,10 +519,10 @@ export const explodedCaptures={
    "market": {
     "src": "assets/exploded/bastion-btc/market.webp",
     "x": 8,
-    "y": 598,
+    "y": 602,
     "width": 377,
     "height": 164,
-    "radius": 28
+    "radius": 38
    },
    "base": {
     "src": "assets/exploded/bastion-btc/base.webp",
@@ -531,6 +531,23 @@ export const explodedCaptures={
     "width": 393,
     "height": 852,
     "radius": 0
+   }
+  }
+ },
+ "bastion-mortgage": {
+  "width": 393,
+  "height": 852,
+  "layers": {
+   "base": {
+    "src": "assets/exploded/bastion-mortgage/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 393,
+    "height": 852,
+    "radius": 0,
+    "clip": {
+     "src": "assets/exploded/bastion-mortgage/base.mp4"
+    }
    }
   }
  }

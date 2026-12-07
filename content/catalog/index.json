@@ -18,6 +18,7 @@
     "news/prototyping-in-code.json",
     "pages/home.json",
     "components/site-footer.json",
+    "components/site-header.json",
     "components/home-about.json",
     "components/home-approach.json",
     "components/home-services.json",

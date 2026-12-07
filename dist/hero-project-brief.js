@@ -7,7 +7,7 @@ import {escapeText} from './content/html.js';
 export const READ_CASE_STUDY='Read more';
 export const GLANCE_TITLE='Project at a glance';
 
-const tags=list=>list?.length?`<p class="hero-project-tags text-eyebrow">${list.map(tag=>`<span>${escapeText(tag)}</span>`).join('')}</p>`:'';
+const tags=(list,element='p')=>list?.length?`<${element} class="hero-project-tags text-eyebrow">${list.map(tag=>`<span>${escapeText(tag)}</span>`).join('')}</${element}>`:'';
 // `readMore:false` (the project's Click-through is off) drops the case-study link; the prototype button stays.
 function actions(doc,{readMore=true}={}){
  const prototype=doc.prototype?.url?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-section-cta data-media-focus="prototype" data-prototype-url="${escapeText(doc.prototype.url)}" data-prototype-title="${escapeText(doc.prototype.label||'View prototype')}">${escapeText(doc.prototype.label||'View prototype')}</button>`:'';
@@ -25,6 +25,11 @@ function glance(doc){
  const rows=(doc.glance||[]).map(fact=>`<div class="hero-project-fact"><dt class="text-eyebrow">${escapeText(fact.label)}</dt><dd>${escapeText(fact.value)}</dd></div>`).join('');
  // The title is for screen readers only: the panel reads as a quiet fact sheet without a visible label.
  return `<aside class="hero-project-glance" aria-label="${GLANCE_TITLE}">${metric}${rows?`<dl>${rows}</dl>`:''}</aside>`;
+}
+// The lead under the client name on the stage, shown only while the Hero project lead setting is on (exploded-view.css):
+// short title, one sentence, then the tags, which the brief then drops.
+export function heroProjectLeadMarkup(doc){
+ return `<span class="exploded-view-lead">${doc.heroTitle?`<span class="exploded-view-lead-title">${escapeText(doc.heroTitle)}</span>`:''}${doc.heroSentence?`<span class="exploded-view-lead-sentence">${escapeText(doc.heroSentence)}</span>`:''}${tags(doc.disciplines,'span')}</span>`;
 }
 export function heroProjectBriefMarkup(doc,options={}){
  const headline=doc.pageTitle||doc.title;

@@ -88,7 +88,7 @@
         "FRAMEWORK.md",
         "MEDIA_ASSETS.md"
       ],
-      "hash": "fd2297105b0cbdf6c3c4859ecc809997bfd6d454",
+      "hash": "266bee60c8ec0af8d964acc1f7872260083f0853",
       "items": []
     },
     {
@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "033c6a557c0c43b481d6ac11b5644e78f6186412",
+      "hash": "f570e65d7e26c523e503586bfa8fbffe8890a632",
       "items": []
     },
     {
@@ -262,7 +262,7 @@
       "title": "Project state",
       "type": "state",
       "status": "active",
-      "updated": "2026-11-11",
+      "updated": "2026-12-04",
       "summary": "Where the project is right now: what runs, what is switched on, what is failing, open questions and the next action. How I work content is consolidated in its independent component.",
       "tags": [
         "area/docs",
@@ -273,7 +273,7 @@
         "PROGRESS.md",
         "HANDOFF.md"
       ],
-      "hash": "f3c7fdff6611ca7f52a4af3bc17893f9af8be8a0",
+      "hash": "b395055c00f32bd717d73700eb925e6e8d9c7297",
       "items": [
         {
           "id": "Q-001",
@@ -333,7 +333,7 @@
         "PROJECT_STATE.md",
         "PROGRESS.md"
       ],
-      "hash": "b2a691a5781bd07146810ee2bcf1b58fb3f4bb5a",
+      "hash": "64336d2e8b4db0cbeba2ef5e15f651755e90efea",
       "items": [
         {
           "id": "TASK-073",
@@ -1037,6 +1037,26 @@
       ]
     },
     {
+      "path": "docs/CASE_STUDY_IMAGES.md",
+      "id": null,
+      "title": "Case study detail images from a live product",
+      "type": "guide",
+      "status": "active",
+      "updated": "2026-12-06",
+      "summary": "How to capture product UI and compose 3200x2400 detail-page images on #191919, and where they go in the catalog. Worked example is Vodafone IoT.",
+      "tags": [
+        "area/images",
+        "area/project-detail",
+        "kind/process"
+      ],
+      "related": [
+        "MEDIA_ASSETS.md",
+        "CONTENT_MODEL.md"
+      ],
+      "hash": "15097c6ed773893c52b53a935f915cc30117ac3e",
+      "items": []
+    },
+    {
       "path": "docs/CONSTITUTION.md",
       "id": null,
       "title": "Project constitution",
@@ -1090,7 +1110,7 @@
       "title": "Exploded view and hero projects",
       "type": "guide",
       "status": "active",
-      "updated": "2026-11-29",
+      "updated": "2026-12-07",
       "summary": "How the exploded interface view is built (capture, scene, engine, decor), how it behaves on the home page, and how to add or retune a hero project.",
       "tags": [
         "area/home",
@@ -1103,7 +1123,7 @@
         "PROGRESS.md",
         "MOTION.md"
       ],
-      "hash": "53ec4b3a75ff5896d7e20173f6accc93849e91bb",
+      "hash": "909a7f994cb0fda0d8b1f9d2f5019303cc1220e1",
       "items": []
     },
     {

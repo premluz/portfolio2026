@@ -109,7 +109,8 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 /* The caption carries the company and the headline sentence, so the column below does not repeat them. The heading stays for screen readers. */
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.project-client{display:none}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--font-size-body);letter-spacing:var(--client-eyebrow-tracking);text-transform:uppercase;color:var(--eyebrow-ink)}
+/* The company above a project page title takes the hero project lead's name style (exploded-view.css), not an uppercase eyebrow. */
+.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading);color:var(--ink)}
 .surface.detail[data-card-orientation]:not(.text-only-detail){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;column-gap:0;row-gap:0}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout{display:contents}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.detail-media-column{grid-column:1;grid-row:2;margin-top:0}

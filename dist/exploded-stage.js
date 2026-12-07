@@ -58,7 +58,7 @@ export class ExplodedView{
  // `onPaint(e)` hears the explode progress every frame, so a project's own extras can move with its layers.
  constructor(root,scene,{reduced=()=>false,flat,priority=false,environment=globalThis,onPaint=()=>{}}={}){
   this.root=root;this.scene=scene;this.reduced=reduced;this.priority=Boolean(priority);this.environment=environment;this.document=root.ownerDocument;this.onPaint=onPaint;
-  this.stage=root.querySelector('.exploded-view-stage');this.plane=root.querySelector('[data-exploded-scene]');
+  this.stage=root.querySelector('.exploded-view-stage');this.head=root.querySelector('.exploded-view-head');this.offset=0;this.plane=root.querySelector('[data-exploded-scene]');
   this.flatMedia=typeof flat==='function'?null:environment.matchMedia?.(EXPLODED_FLAT_MEDIA)||null;
   this.isFlat=typeof flat==='function'?flat:()=>explodedFlat(this.document,this.flatMedia);
   this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
@@ -73,6 +73,23 @@ export class ExplodedView{
   this.observer=new environment.IntersectionObserver(([entry])=>this.setActive(entry.isIntersecting),{rootMargin:'50% 0px'});
   this.observer.observe(root);
  }
+ // The head overlays the stage unless the Hero project lead setting puts it in the flow; then the scene gets the area below it.
+ // There the scene's top sits right under the head's bottom padding (the gap), and the area below the scene is trimmed to
+ // the same gap, so a width-bound scene leaves no empty band. Size and pose still come from the full area, so nothing loops.
+ measure(){
+  const style=this.head&&this.environment.getComputedStyle(this.head),inFlow=Boolean(style)&&style.position!=='absolute';
+  this.offset=inFlow?this.head.offsetTop+this.head.offsetHeight:0;
+  if(!inFlow){for(const name of ['--exploded-scene-center','--exploded-scene-fit'])this.stage.style.removeProperty(name);return;}
+  const {scene}=this,area=this.stage.clientHeight-this.offset,gap=Number.parseFloat(style.paddingBottom)||0;
+  const scale=sceneScale(scene,{width:this.stage.clientWidth,height:area},{flat:this.flat}),height=scene.height*scale;
+  // Panels may run past the base (Vodafone's lower cards): every scene this stage has shown counts, at full lift.
+  const layers=[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
+  const above=Math.max(0,...layers.map(layer=>-(layer.y+Math.min(0,layer.shift?.[1]??0))))*scale;
+  const below=Math.max(0,...layers.map(layer=>layer.y+layer.height+Math.max(0,layer.shift?.[1]??0)-scene.height))*scale;
+  const ys=this.flat?[scene.pose.to.y??0]:[scene.pose.from.y??0,scene.pose.to.y??0],center=above+height/2-Math.min(...ys)*area;
+  this.stage.style.setProperty('--exploded-scene-center',center.toFixed(1)+'px');
+  this.stage.style.setProperty('--exploded-scene-fit',(center+Math.max(...ys)*area+height/2+below+gap).toFixed(1)+'px');
+ }
  allowClips(){return !this.reduced()&&!this.environment.navigator?.connection?.saveData;}
  whenReady(){return this.readyPromise;}
  preload(){if(!this.dead&&!this.built)this.build();return this.readyPromise;}
@@ -81,7 +98,7 @@ export class ExplodedView{
   const {scene,document}=this;
   Object.assign(this.plane.style,{width:scene.width+'px',height:scene.height+'px'});
   this.sets=[];const set=this.addScene(scene,{priority:this.priority});this.setMix([{set,layers:scene.layers.map(()=>HOME)}]);
-  this.resize=new this.environment.ResizeObserver(()=>this.schedule());this.resize.observe(this.stage);
+  this.measure();this.resize=new this.environment.ResizeObserver(()=>{this.measure();this.schedule();});this.resize.observe(this.stage);if(this.head)this.resize.observe(this.head);
   // The site theme can change while the page is open (Settings, or the system scheme under `system`): swap each image.
   this.themes=new this.environment.MutationObserver(()=>this.applyTheme());this.themes.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   this.built=true;
@@ -90,12 +107,12 @@ export class ExplodedView{
  addScene(scene,{priority=false}={}){
   const found=this.sets.find(set=>set.scene.id===scene.id);if(found)return found;
   const set=layerSet(scene,this.document,sceneTheme(scene,this.document),{clips:this.allowClips(),flat:this.flat,priority});
-  this.plane.append(set.node);this.sets.push(set);
+  this.plane.append(set.node);this.sets.push(set);if(this.built)this.measure();
   watchSetReady(set,settled=>{if(this.dead)return;if(settled===this.sets[0]){this.root.dataset.explodedReady='true';this.resolveReady();}this.syncClips();});
   return set;
  }
  syncMode(){
-  this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
+  this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);this.measure();
   if(!this.built)return;
   const scenes=this.sets.map(set=>set.scene),mixScenes=this.mix.map(item=>({id:item.set.scene.id,layers:item.layers}));
   this.plane.replaceChildren();this.sets=[];delete this.root.dataset.explodedReady;
@@ -149,12 +166,12 @@ export class ExplodedView{
  update(){
   // A repaint can be asked for before the section has come near the screen (a decor arriving); nothing is built yet.
   if(!this.built)return;
-  const still=this.reduced(),stage={width:this.stage.clientWidth,height:this.stage.clientHeight};
+  const still=this.reduced(),stage={width:this.stage.clientWidth,height:this.stage.clientHeight-this.offset};
   this.root.dataset.explodedReduced=String(still);
   if(this.flat){this.paintFlat(stage);return;}
   const rect=this.root.getBoundingClientRect();
   // Reduced motion shows the finished composition and never animates.
-  this.paint(still?1:explodedProgress({top:rect.top,viewport:this.environment.innerHeight}),stage);
+  this.paint(still?1:explodedProgress({top:rect.top+this.offset,viewport:this.environment.innerHeight}),stage);
  }
  paintFlat(stage){
   const {scene}=this;

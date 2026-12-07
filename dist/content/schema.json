@@ -568,6 +568,14 @@
           "type": "string",
           "maxLength": 500
         },
+        "heroTitle": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "heroSentence": {
+          "type": "string",
+          "maxLength": 100000
+        },
         "year": {
           "type": "string",
           "maxLength": 500
@@ -718,7 +726,7 @@
             ],
             "additionalProperties": false
           },
-          "maxItems": 3
+          "maxItems": 6
         },
         "timeline": {
           "type": "object",
@@ -1516,6 +1524,10 @@
             "$ref": "#/$defs/block"
           },
           "maxItems": 1000
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 500
         },
         "type": {
           "const": "component"

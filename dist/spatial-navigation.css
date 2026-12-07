@@ -31,12 +31,12 @@
 .interaction-guide[open]{display:grid;place-items:center}
 .interaction-guide::backdrop{background:color-mix(in oklab,var(--page) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .interaction-guide-content{width:min(100%,800px);margin:auto;min-width:0}
-.interaction-guide .interaction-eyebrow{font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
+.interaction-guide .interaction-eyebrow{font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case);color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
 .interaction-guide h2{margin:0 0 var(--space-hero-heading-content);font-size:var(--font-size-home-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);text-wrap:balance}
 .interaction-privacy{margin:0;max-width:60ch;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .interaction-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,70px);margin-top:var(--space-10)}
 .interaction-guide-grid section{min-width:0}
-.interaction-guide h3{font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
+.interaction-guide h3{font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case);color:var(--eyebrow-ink);margin:0 0 var(--space-4)}
 .voice-command-example{font-size:var(--font-size-section-heading);font-weight:var(--font-weight-heading);line-height:var(--line-height-card);letter-spacing:var(--letter-spacing-heading);margin:0 0 var(--space-3)}
 .interaction-guide p.guide-body{margin:0 0 var(--space-4);font-size:var(--font-size-small);line-height:var(--line-height-body);color:var(--body-ink);max-width:45ch}
 .voice-command-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--space-4)}

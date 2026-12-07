@@ -112,8 +112,9 @@ export const explodedScenes=Object.freeze({
    {id:'base',thickness:40,radius:22}
   ]
  },
- // A phone whose whole screen plays the mortgage journey, from Home's Top up banner to Transfer complete; Explore's three big
- // perps cards float side by side to its right. Tall, so its fit keeps the phone clear of the stage foot.
+ // A phone whose whole screen plays the assistant journey, from "Send $50 to Daniel for coffee" to Transfer complete folding back
+ // into the chat; Explore's three big perps cards float side by side to its right. Tall, so its fit keeps the phone clear of the
+ // stage foot.
  bastion:{
   id:'bastion',documentId:'bastion',capture:'bastion',label:'Home',
   fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.4},
@@ -123,6 +124,16 @@ export const explodedScenes=Object.freeze({
    {id:'btc',depth:160,thickness:12,x:320,y:120,appears:true,edge:'dark'},
    {id:'eth',depth:200,thickness:12,x:490,y:120,appears:true,edge:'dark'},
    {id:'hype',depth:240,thickness:12,x:660,y:120,appears:true,edge:'dark'}
+  ]
+ },
+ // Bastion's mortgage banner resolving in place (heroProjectCarousels, "Mortgage"), same phone, pose and fit: the whole screen
+ // plays Top up, the question, the full-screen review, Transfer complete, Done and the banner turning to dust.
+ 'bastion-mortgage':{
+  id:'bastion-mortgage',documentId:'bastion',capture:'bastion-mortgage',label:'Mortgage',
+  fit:{width:.5,height:.7,narrowBelow:700,narrowWidth:.4},
+  pose:{to:{rx:16,ry:-24,rz:6,y:-.03}},
+  layers:[
+   {id:'base',thickness:34,radius:56,edge:'dark'}
   ]
  },
  // Bastion's Explore tab (heroProjectCarousels), same phone, pose and fit: the top Trending row and the BTC and ETH perps cards
@@ -168,4 +179,4 @@ export const explodedScenes=Object.freeze({
 export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
-export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-discover','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-explore','bastion-btc'])});
+export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-discover','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-mortgage','bastion-explore','bastion-btc'])});

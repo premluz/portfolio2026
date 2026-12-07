@@ -1,0 +1,10 @@
+{
+  "id": "site-header",
+  "type": "component",
+  "status": "published",
+  "title": "Site header",
+  "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
+  "name": "Prem Luczak",
+  "role": "Product designer. Close to users, close to code.",
+  "blocks": []
+}

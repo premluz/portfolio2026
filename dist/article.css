@@ -64,7 +64,7 @@
 .home-writing-row:is(:hover,:focus-visible){color:var(--ink)}
 @media(max-width:900px){.home-writing{grid-template-columns:1fr}.home-writing>h2,.home-writing-list{grid-column:1}}
 @media(max-width:600px){.content-table,.content-table tbody,.content-table tr,.content-table td{display:block}.content-table thead{display:none}.content-table td{padding:var(--space-2) 0;border-top:0}.content-table tr{padding:var(--space-3) 0;border-top:1px solid var(--dock-outline)}.content-table td:first-child{font-weight:var(--font-weight-heading)}}
-.article-section>.content-block-eyebrow{margin:0 0 var(--space-2);font-size:var(--font-size-caption);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink);text-transform:uppercase}
+.article-section>.content-block-eyebrow{margin:0 0 var(--space-2);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink);text-transform:var(--eyebrow-case)}
 .article-section>.content-block-eyebrow+h2{margin-top:0}
 .article-section[data-block-type="quote"]>.home-testimonials{margin-top:0}
 .article-section[data-block-type="quote"] .home-testimonial blockquote p{quotes:"\201C" "\201D"}

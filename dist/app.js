@@ -94,7 +94,7 @@ import {mountSettingsTransfer} from './settings-transfer.js';
 import {mountSettingsPublish} from './settings-publish-control.js';
 import {mountSettingsTabs} from './settings-tabs.js';
 import {APP_MAX_WIDTH,CONTENT_WIDTHS,pageTemplateForRoute,readContentWidth,normaliseContentWidth,contentRail,responsiveContentGutter} from './content-widths.js';
-import {hydrateFooter} from './home-content.js';
+import {hydrateFooter,hydrateHeader,siteHeader} from './home-content.js';
 import {handleEscapeKey} from './escape-key.js';
 import {capturePlacement,neighborPush} from './placement.js';
 import {AssistantNavigationMemory} from './assistant-navigation-memory.js';
@@ -114,7 +114,7 @@ mountSettingsTabs($('#settings'));
 mountMascotSettings(document);
 const mediaLoader=new MediaLoader();
 addEventListener('gallery-selection-change',()=>mediaLoader.refresh(main));
-hydrateFooter();
+hydrateFooter();hydrateHeader();
 let showFullScreenOption=true;try{showFullScreenOption=localStorage.getItem('prem-show-full-screen-option')!=='false';}catch{}
 main.addEventListener('load',e=>{if(e.target.matches?.('.visual img'))applyMediaCardColor(e.target.closest('.project-card,.surface.detail'),mediaCardColors());},true);
 const mediaFocus=new ProjectMediaFocus(main,{dock:()=>dockMorph,duration:()=>duration*(slow?2.5:1),reduced:()=>reduce.matches});
@@ -147,7 +147,7 @@ let navSlideTarget=null,homeOpenTarget=null,assistantProjectTarget=null,assistan
 const assistantNavigation=new AssistantNavigationMemory();
 const projectEntry=new ProjectEntryMemory();
 let galleryProjectTarget=null,galleryProjectOrigin=null,plainTransitionRoute=null;
-const SITE_TITLE='Prem Luczak - Product Designer & builder';
+const SITE_TITLE=siteHeader().title;
 let current='',layout='masonry',intensity=.7,duration=400,slow=false,busy=false,instances=[],hoverEffects=[],assistantSurfaceEffects=new Map(),filterCounter=0,homeScroll=0,travelDirection=0,activeTransition=null,homeLayout=null,summaryStream=null,detailContentReveal=null,detachDragSummary=null,dragReveals=new Map(),dragAmbientEffects=[];
 const homeSections=initHomeSectionSettings($('#settings'),{getRoot:()=>main,canChange:()=>!busy,onChange:()=>{syncPortfolioGrid();homeLayout?.flush(true);}});
 const aboutSections=initAboutSectionSettings($('#settings'),{getRoot:()=>main,canChange:()=>!busy});
@@ -318,6 +318,9 @@ $('#explodedCarousel').onchange=e=>{explodedCarousel=e.target.checked;saveFlag('
 // Hero projects use the phone's flat 2D stage at every width; each stage watches the attribute and rebuilds (exploded-stage.js).
 let explodedFlatAll=readFlag('prem-exploded-flat');const applyExplodedFlat=()=>{document.documentElement.dataset.explodedFlatAll=explodedFlatAll?'on':'off';$('#explodedFlat').checked=explodedFlatAll;};applyExplodedFlat();
 $('#explodedFlat').onchange=e=>{explodedFlatAll=e.target.checked;saveFlag('prem-exploded-flat',explodedFlatAll);applyExplodedFlat();};
+// Hero project lead: the stage carries the client name small, then a short title, a sentence and the tags (exploded-view.css).
+let heroProjectLead=readFlag('prem-hero-project-lead');const applyHeroProjectLead=()=>{document.documentElement.dataset.heroProjectLead=heroProjectLead?'on':'off';$('#heroProjectLead').checked=heroProjectLead;};applyHeroProjectLead();
+$('#heroProjectLead').onchange=e=>{heroProjectLead=e.target.checked;saveFlag('prem-hero-project-lead',heroProjectLead);applyHeroProjectLead();};
 // Content › Portfolio: per-project switches, grid order and grid or exploded hero per project (portfolio-grid.js).
 let gridProjects=readGridProjects(),gridOrder=readGridOrder(),projectDisplay=readProjectDisplay(),projectClickThrough=readProjectClickThrough();
 const projectClickable=id=>projectClickThrough[id]!==false;

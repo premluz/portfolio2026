@@ -68,9 +68,12 @@ export async function recordClips({browser,spec,origin,project,out,scheme,layers
    await page.locator(clip.ready).first().waitFor();await page.waitForTimeout(spec.settleMs);
    // A clip may name its own overlays, as a screen may (Tracr's backdrop appears only after its steps open the drawer).
    await hideOverlays(page,{hide:clip.hide??spec.hide},clip.route);
+   if((clip.seconds===undefined)===(clip.after===undefined))throw new Error(`Clip on ${clip.route}: give exactly one of \`seconds\` and \`after\``);
    await runSteps(page,clip.steps,{before:index=>{if(clip.from===index)mark();}});
    if(marked===null)throw new Error(`Clip on ${clip.route}: \`from\` ${clip.from} is not a step index of ${clip.steps?.length??0} steps`);
-   const wait=marked*1000+clip.seconds*1000+TAIL_MS-(Date.now()-began);
+   // `after` ends the clip that many seconds after the last step finishes, so a flow whose pace varies still ends on its result.
+   const seconds=clip.seconds??Number(((Date.now()-began)/1000-marked+clip.after).toFixed(2));
+   const wait=marked*1000+seconds*1000+TAIL_MS-(Date.now()-began);
    if(wait>0)await page.waitForTimeout(wait);
    await context.close();
    const source=await page.video().path();
@@ -79,7 +82,7 @@ export async function recordClips({browser,spec,origin,project,out,scheme,layers
     const w=even(layer.width),h=even(layer.height),file=`${id}${suffix}.mp4`,speed=clip.speed??1;
     // `speed` plays a long flow in a short loop (8 source seconds at speed 2 last 4); `hold` then freezes the last frame for that
     // many seconds, so the finished state can be read before the loop restarts.
-    await ffmpeg(['-ss',marked.toFixed(2),'-t',String(clip.seconds),'-i',source,'-vf',`crop=${w}:${h}:${Math.round(layer.x)}:${Math.round(layer.y)},setpts=PTS/${speed}${clip.hold?`,tpad=stop_mode=clone:stop_duration=${clip.hold}`:''}`,'-an','-c:v','libx264','-preset','slow','-crf',String(CRF),'-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,file)],`cutting "${id}"`);
+    await ffmpeg(['-ss',marked.toFixed(2),'-t',String(seconds),'-i',source,'-vf',`crop=${w}:${h}:${Math.round(layer.x)}:${Math.round(layer.y)},setpts=PTS/${speed}${clip.hold?`,tpad=stop_mode=clone:stop_duration=${clip.hold}`:''}`,'-an','-c:v','libx264','-preset','slow','-crf',String(CRF),'-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,file)],`cutting "${id}"`);
     await assertMoves(path.join(out,file),id);
     layer.clipSrc=`assets/exploded/${project}/${file}`;
    }

@@ -10,4 +10,6 @@
 /* The hero keeps whichever heading space is chosen, measured from the old one-row header; it moves down by
    the height the stacked avatar and name add below that row. --page-content-top already centres on the avatar, which in
    this mode is the large one, so only half of it is added here; the full size put the heading a further half avatar down. */
-:root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) / 2 + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height) / 2)}
+:root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) / 2 + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height) / 2 - var(--brand-hero-heading-pull))}
+/* The strip sits closer under the description here, which also lifts the cards below it into the first screen. */
+:root.brand-hero #main.home-canvas:not(.home-view-split) .hero-about>.hero-logos{margin-top:var(--brand-hero-logos-gap)}

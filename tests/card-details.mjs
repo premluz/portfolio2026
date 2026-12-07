@@ -21,7 +21,7 @@ for(const item of cards.filter(entry=>!entry.body&&entry.id!=='about'))assert(it
 // One gradient class: the About tint and the card results share it, and its colours are tokens in both themes.
 const [design,about,tokens,card_css]=await Promise.all(['design-system.css','about-page.css','tokens.css','card-details.css'].map(file=>readFile(new URL('../dist/'+file,import.meta.url),'utf8')));
 const eyebrow=(await readFile(new URL('../dist/design-system.css',import.meta.url),'utf8')).match(/\.text-eyebrow\{[^}]*\}/)?.[0]||'';
-for(const part of ['--font-size-caption','--eyebrow-weight','--eyebrow-tracking','--line-height-label','--eyebrow-ink','uppercase'])assert(eyebrow.includes(part),`.text-eyebrow sets ${part}`);
+for(const part of ['--eyebrow-size','--eyebrow-weight','--eyebrow-tracking','--line-height-label','--eyebrow-ink','text-transform:var(--eyebrow-case)'])assert(eyebrow.includes(part),`.text-eyebrow sets ${part}`);
 assert(/\.text-gradient,\.about-highlight,body\.card-details[^{]*\.project-summary\{[^}]*linear-gradient\(90deg,var\(--text-gradient-from\),var\(--text-gradient-to\)\)/.test(design),'The gradient is defined once, as .text-gradient');
 assert(!/about-highlight\{/.test(about)&&!/--about-highlight/.test(about),'About no longer carries its own copy');
 assert((tokens.match(/--text-gradient-from:/g)||[]).length===2&&(tokens.match(/--text-gradient-to:/g)||[]).length===2,'Light and dark values exist');
@@ -33,3 +33,10 @@ assert.equal(DEFAULT_STORAGE_VALUES['prem-card-status'],'false','Card status sta
 assert(!html.includes('<h2>')&&html.includes('<h3>'),'Project card titles use h3 semantics');
 assert(design.includes('var(--heading-article-size)'),'Project card title size follows the editorial heading token');
 console.log('Card details passed: status and tags markup and order, escaping, missing data, every project has disciplines, one shared gradient class.');
+
+// Client leads the title (cards only): a middle dot joins company and title.
+{const {card,CLIENT_TITLE_SEPARATOR}=await import('../dist/card-renderer.js');
+ assert.equal(CLIENT_TITLE_SEPARATOR,'·');
+ const markup=card({id:'x',client:'Tracr',name:'Tracr',title:'Strategic redesign',summary:'s',assets:[]},0,'masonry',{});
+ const prefix=markup.match(/<span class="card-title-client">(.*?)<\/span><span class="card-title-text"/)?.[1]?.replace(/<[^>]+>/g,'');
+ assert.equal(prefix,'Tracr · ','The inline client ends in a middle dot, not a full stop');}

@@ -16,7 +16,7 @@
 #askPage.assistant-floating .ask-cards{grid-template-columns:1fr}
 .assistant-floating-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:var(--space-1);margin:0 calc(-1 * var(--space-5)) var(--space-3);padding:var(--space-3) var(--space-4) var(--space-2) var(--space-5);background:rgba(var(--nav-glass-rgb),calc(var(--dock-glass-alpha) + .5));box-shadow:0 1px 0 var(--dock-outline)}
 .assistant-floating-bar[hidden]{display:none}
-.assistant-floating-title{flex:1;color:var(--eyebrow-ink);font-size:var(--font-size-caption);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase}
+.assistant-floating-title{flex:1;color:var(--eyebrow-ink);font-size:var(--eyebrow-size);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case)}
 .assistant-floating-bar button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:background-color var(--nav-hover-out-duration) ease-out,color 160ms ease}
 .assistant-floating-bar button:is(:hover,:focus-visible){background:var(--nav-item-hover);color:var(--ink);transition-duration:var(--nav-hover-in-duration)}
 .assistant-floating-bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}

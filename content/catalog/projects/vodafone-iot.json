@@ -11,6 +11,7 @@
   "year": "2020",
   "projectStatus": "Launched",
   "disciplines": [
+    "End-to-end",
     "Research",
     "IA and IxD",
     "Prototype"
@@ -33,6 +34,8 @@
     }
   ],
   "shortCategory": "IoT connectivity",
+  "heroTitle": "IoT connectivity",
+  "heroSentence": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale.",
   "homeCards": [
     {
       "id": "vodafone-iot-home-1",
