@@ -315,6 +315,8 @@ $('#mediaReveal').onchange=e=>{mediaReveal=e.target.checked;saveFlag('prem-media
 // Hero projects with more than one scene show a picker to swap them (exploded-carousel.js); the stylesheet hides it while off.
 let explodedCarousel=readFlag('prem-exploded-carousel');const applyExplodedCarousel=()=>{document.documentElement.dataset.explodedCarousel=explodedCarousel?'on':'off';$('#explodedCarousel').checked=explodedCarousel;};applyExplodedCarousel();
 $('#explodedCarousel').onchange=e=>{explodedCarousel=e.target.checked;saveFlag('prem-exploded-carousel',explodedCarousel);applyExplodedCarousel();};
+let prototypeFollowsTheme=readFlag('prem-prototype-follows-theme');const applyPrototypeFollowsTheme=()=>{document.documentElement.dataset.prototypeFollowsTheme=prototypeFollowsTheme?'on':'off';$('#prototypeFollowsTheme').checked=prototypeFollowsTheme;};applyPrototypeFollowsTheme();
+$('#prototypeFollowsTheme').onchange=e=>{prototypeFollowsTheme=e.target.checked;saveFlag('prem-prototype-follows-theme',prototypeFollowsTheme);applyPrototypeFollowsTheme();};
 // Hero projects use the phone's flat 2D stage at every width; each stage watches the attribute and rebuilds (exploded-stage.js).
 let explodedFlatAll=readFlag('prem-exploded-flat');const applyExplodedFlat=()=>{document.documentElement.dataset.explodedFlatAll=explodedFlatAll?'on':'off';$('#explodedFlat').checked=explodedFlatAll;};applyExplodedFlat();
 $('#explodedFlat').onchange=e=>{explodedFlatAll=e.target.checked;saveFlag('prem-exploded-flat',explodedFlatAll);applyExplodedFlat();};

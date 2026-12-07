@@ -29,6 +29,9 @@ assert(!detailHtml.includes('detail-footer')&&!detailHtml.includes('id="back"')&
 assert.equal((detailHtml.match(/data-detail-fact/g)||[]).length,4,'Context, Role, Key work and Impact have independently staggerable groups');
 const labels=['Context','My role','Key work','Impact'].map(label=>detailHtml.indexOf(`<dt class="text-eyebrow">${label}</dt>`));
 assert(labels.every((position,index)=>position>=0&&(!index||position>labels[index-1])),'Project pages show Context, My role, Key work and Impact as one metadata row');
+const relabelled=cardDetail({...p,factLabels:{keyWork:'Stack <b>'}});
+assert(relabelled.includes('<dt class="text-eyebrow">Stack &lt;b&gt;</dt>')&&!relabelled.includes('>Key work</dt>'),'factLabels retitles a detail fact, escaped');
+assert(relabelled.includes('<dt class="text-eyebrow">Context</dt>'),'Facts without a factLabels entry keep their default title');
 assert(!detailHtml.includes('<dt class="text-eyebrow">Challenge</dt>')&&detailHtml.indexOf('<div class="page-blocks"><section class="article-section" data-block-type="text"><h2>Challenge</h2><p>')>labels[3],'Challenge is the first page section: a titled paragraph after the metadata row');
 const authoredDetail=cardDetail(createContentStore(catalog).getCard('playstation'));
 assert(authoredDetail.includes('<h1 tabindex="-1">I joined as the first designer on a programme that had already failed twice and was later described as the largest IT transformation in PlayStation history.</h1>'),'The detail intro is the page heading, separate from the outcome-led card headline');

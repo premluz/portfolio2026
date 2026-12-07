@@ -31,9 +31,9 @@
     {
       "id": "bastion",
       "type": "portfolio-item",
-      "title": "A wallet you can talk to, that checks with you before it moves money",
-      "pageTitle": "A wallet you can talk to, that checks with you before it moves money",
-      "summary": "Conversational UI • Generative UI • Mobile • Prototype in code",
+      "title": "A wallet that builds itself around your question, on a design system that can't drift",
+      "pageTitle": "A wallet that builds itself around your question, on a design system that can't drift",
+      "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
       "domains": [
         "AI",
         "Wallet",
@@ -108,7 +108,7 @@
       "id": "vodafone-iot",
       "type": "portfolio-item",
       "title": "Research-informed revamp of IoT connectivity platform for technical users",
-      "pageTitle": "NPS −33 → +62 via research-informed revamp of IoT connectivity platform",
+      "pageTitle": "An IoT platform operators dreaded, rebuilt around how they actually work",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "domains": [
         "Enterprise",

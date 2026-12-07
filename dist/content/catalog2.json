@@ -190,18 +190,19 @@
     {
       "id": "bastion",
       "slug": "bastion",
-      "title": "A wallet you can talk to, that checks with you before it moves money",
-      "pageTitle": "A wallet you can talk to, that checks with you before it moves money",
+      "title": "A wallet that builds itself around your question, on a design system that can't drift",
+      "pageTitle": "A wallet that builds itself around your question, on a design system that can't drift",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
-      "summary": "Conversational UI • Generative UI • Mobile • Prototype in code",
+      "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
       "category": "AI wallet · R&D prototype",
       "kind": "lab",
       "year": "2025",
       "projectStatus": "R&D",
       "disciplines": [
-        "Conversational UI",
+        "Agentic AI",
         "Generative UI",
+        "Design system",
         "Mobile",
         "Prototype in code"
       ],
@@ -212,23 +213,16 @@
         },
         {
           "label": "Agentic AI assistant",
-          "value": "Shows its reasoning, then builds the screen around the answer. Handles questions (\"how's my portfolio doing\") and tasks (\"send 50 USDC to Anna\") as steps in the conversation."
+          "value": "Text and voice in one thread. Each answer is a screen assembled for that question, and actions like transfers and purchases run inside the conversation."
         },
         {
-          "label": "Trust-aware confirmation",
-          "value": "The more you send, the more effort it takes to approve: small transfers confirm inline, large ones go to a full-screen review. Voice can start an action, but you finish it by hand."
-        }
-      ],
-      "outcomes": [
-        {
-          "id": "platforms",
-          "metric": "0 → working prototype",
-          "claim": "Runs on iPhone through TestFlight. All funds simulated."
+          "label": "Design system as law",
+          "value": "A written constitution and a decision ledger, enforced by the build, so coding agents can't drift from the system."
         }
       ],
       "shortCategory": "AI wallet",
       "heroTitle": "AI wallet",
-      "heroSentence": "A mobile wallet with an AI assistant: ask, see screens built around the answer, and approve money moves without leaving the conversation.",
+      "heroSentence": "A mobile wallet where the AI assistant builds a screen around each question and moves money only once you confirm.",
       "homeCards": [
         {
           "id": "bastion-home-1",
@@ -243,12 +237,12 @@
           "mediaId": "bastion-cover"
         }
       ],
-      "intro": "I designed and built a mobile crypto wallet you can talk to. The assistant looks up assets, sends money and places trades, in text or voice, and builds a screen around each answer. Anything that touches your funds stops for confirmation. All funds are simulated, but it runs end to end on a real iPhone.",
-      "context": "Mobile prototype of a simulated crypto wallet combining holdings, markets and an AI assistant that can guide and perform financial tasks.",
-      "challenge": "Wallets are dense, while AI is often bolted on as a separate chat tab. I wanted the assistant to feel native without losing the calm, glanceable product peWle expect from a financial app.",
-      "role": "Sole designer and builder. Defined the interaction model, visual language, motion and implementation across web, PWA and iOS from one codebase.",
-      "keyWork": "Unified text and voice in one persistent interaction model, designed confirmation and ambiguity-handling flows for sensitive actions, and built the UI from reusable recipes and tokens across dark and light themes.",
-      "impact": "Assistant one gesture from every screen • Text + voice in one thread • Trust-aware financial flows • Dark + light themes from one component system",
+      "intro": "I designed and built a mobile wallet where you ask in text or voice and the answer comes back as an interface assembled for that question. When the assistant acts, the confirmation grows out of what you tapped and folds back into it. A design system written as law keeps every generated screen looking like one product.",
+      "context": "A mobile crypto wallet with an AI assistant at its centre, designed for one column and one thumb. Balances are simulated; the interaction model and the design system are real.",
+      "challenge": "Finance apps are either dense and anxious or calm and hollow, and AI usually arrives as a chat tab bolted on the side. I wanted a wallet that feels calm and premium, where the assistant is the interface rather than a feature in it.",
+      "role": "Sole designer and builder: interaction model, design system, motion, the 3D assistant, and the rules the coding agents work under.",
+      "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Three.js, React Three Fiber, Capacitor, MCP, Storybook, Playwright, Vitest.",
+      "impact": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
       "heroMediaId": "bastion-cover",
       "hoverVideoId": "bastion-walkthrough",
       "hoverVideo": "on",
@@ -268,11 +262,92 @@
             "columns": 2,
             "mediaFit": "contain"
           }
+        },
+        {
+          "id": "bastion-why",
+          "type": "text",
+          "label": "Why I built it",
+          "title": "Calm money, with an assistant inside",
+          "paragraphs": [
+            "I follow markets closely, and the money apps I used were either dense and anxious or calm and empty. I wanted one that feels calm and premium, and still does real work.",
+            "Bastion started as an experiment with AI-native design systems and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. On a phone that matters more: there's no room for every screen, so the right one should appear when you ask."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "bastion-fluid",
+          "type": "text",
+          "label": "Decision",
+          "title": "Nothing pops up",
+          "paragraphs": [
+            "A step of one task never opens over the thing that started it. The element you touched becomes the question or the confirmation, and folds back when it's done. Old content leaves before new content arrives.",
+            "I made it a law of the project. It ruled out sheets and dialogs for new work, which cost me the fastest patterns to build. Older screens are converted only when they're next touched."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "bastion-confirm",
+          "type": "text",
+          "label": "Where the AI stops",
+          "title": "The assistant prepares, you confirm",
+          "paragraphs": [
+            "The assistant can look things up, explain and prepare a transfer or a purchase, but it never completes one. A small move confirms inline. Money leaving from chat opens to a full-screen review, then folds back into the conversation. Voice can start an action; a hand finishes it.",
+            "The buttons say Not now and Confirm. There's no Edit, so a confirmation never turns into a form."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "bastion-cards",
+          "type": "text",
+          "label": "Design system",
+          "title": "Familiar pieces, generated layouts",
+          "paragraphs": [
+            "An asset has one anatomy everywhere: a table row, a small card in a carousel, the header of its own page. Mark, name, price and change sit in the same order and type, and only gain detail as they grow.",
+            "Each surface could have been tuned to look better on its own. I chose familiarity. When the AI composes a screen you've never seen, it should still be made of objects you know. The layout can change because the pieces don't."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "bastion-constitution",
+          "type": "text",
+          "label": "Design system",
+          "title": "A constitution against drift",
+          "paragraphs": [
+            "Coding agents drift by default: an inlined colour here, a copied component there. On a generative interface, where every screen is new, that drift compounds. So the system is written as law: fixed architecture, closed dependencies, tokens only, files under 200 lines, read at the start of every session.",
+            "Taste becomes precedent. Every design call that survives iteration is one dated line in a decision ledger, 79 so far, with what it replaced. The build does the rest: a lint fails on any raw colour, a parity check fails if a token is missing from any of the 15 themes, and 277 screenshot baselines guard the pixels. Even the corners are derived, not picked: a card's radius is its icon's radius plus its padding."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "bastion-built",
+          "type": "text",
+          "label": "How it's built",
+          "title": "One engine, phone-shaped",
+          "paragraphs": [
+            "The assistant writes scenes, JSON checked against a schema, and a registry of about 40 component types renders them; an unknown part becomes an error card instead of a crash. Other agents can push scenes in over MCP without a reload. The app runs natively on iPhone through Capacitor, and the assistant's 3D monolith loads only when it's needed."
+          ],
+          "layout": {
+            "columns": 2
+          }
         }
       ],
       "watchPrototype": {
         "label": "",
         "url": ""
+      },
+      "lesson": "A generative interface multiplies drift: every screen is new, so every screen is a chance to go off-system. The fix wasn't more taste, it was turning taste into rules a build can check. I still can't build everything I imagine, so I went deep on a few flows and pushed them as far as they would go.",
+      "factLabels": {
+        "keyWork": "Stack"
       },
       "aliases": [
         "Bastion",
@@ -304,7 +379,7 @@
         {
           "id": "impact",
           "kind": "statement",
-          "text": "Assistant one gesture from every screen • Text + voice in one thread • Trust-aware financial flows • Dark + light themes from one component system",
+          "text": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
           "provenance": {
             "kind": "author-provided"
           }
@@ -530,12 +605,16 @@
           "mediaId": "merlin-cover"
         }
       ],
-      "intro": "I designed and built a workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. The model plans each answer, pulls live data, checks its own plan and builds the screen. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
-      "context": "A financial intelligence platform. Analysts ask a question, follow the reasoning behind the answer and keep working in the interface built around it.",
-      "challenge": "Generative interfaces often feel like chat with a chart attached. I wanted answers analysts could check, trust and keep working in.",
-      "role": "Sole designer and builder. I defined the product concept, interaction model, design system and motion, and built all of it in code.",
-      "keyWork": "A workspace that keeps the conversation, generated screens and assets side by side. A component registry and token system, so every generated screen and all five themes use the same parts. Live market data and portfolio import from broker statement PDFs.",
-      "impact": "0→1, now in beta • Agent-assembled interfaces • 5 themes from one component system",
+      "intro": "I designed and built a tool where analysts follow the AI's reasoning and keep working in the interfaces it assembles. The model plans each answer, pulls live data, checks its plan and builds the screen. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
+      "context": "Financial intelligence for analysts: ask a question, check the reasoning, keep working in the interface built around the answer. Built solo from July to December 2026, now in beta.",
+      "challenge": "Most AI finance tools answer in a chat bubble with a chart attached. The answer scrolls away, and its numbers are hard to trace. I wanted answers an analyst could check, keep and build on, in a tool calm and premium enough to spend a working day in.",
+      "role": "Sole designer and builder: product direction, interaction model, design system, motion, and the constitution the coding agents work under.",
+      "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Recharts, D3, Lightweight Charts, pdf.js, MCP, a Node data gateway, OpenAI, Anthropic or Ollama, Storybook, Playwright, Vitest.",
+      "factLabels": {
+        "keyWork": "Stack"
+      },
+      "impact": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
+      "lesson": "Agents follow what the build checks and drift from everything else. Writing the rules took a day; making the build enforce them is what kept 37 phases looking like one product. I still can't build everything I can imagine, so each phase had to leave Merlin useful on its own.",
       "heroMediaId": "merlin-cover",
       "hoverVideoId": "merlin-walkthrough",
       "hoverVideo": "on",
@@ -557,12 +636,26 @@
           }
         },
         {
+          "id": "merlin-why",
+          "type": "text",
+          "label": "Why I built it",
+          "title": "Interfaces that assemble themselves",
+          "paragraphs": [
+            "I follow financial markets closely, and the tools I used were either dense terminals or chat apps. I wanted something calm and premium that still gets to an answer fast.",
+            "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artifact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
+            "The limit was always time. I'm one person and could imagine far more than I could build, so I treated Merlin as a test of how far one designer, a strict system and coding agents can push a real product, and kept it useful at every step."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
           "id": "merlin-ask",
           "type": "text",
-          "label": "Ask",
-          "title": "Start with a question",
+          "label": "Decision",
+          "title": "One calm starting point",
           "paragraphs": [
-            "Analysts start from one question box, or from one of three suggested investigations."
+            "The first screen asks one question and offers three starting investigations. I kept it nearly empty on purpose. Markets are noisy, and the first thing an analyst sees should be an invitation to ask. The cost is discoverability, so everything else sits one click away in the side rail."
           ],
           "layout": {
             "columns": 2
@@ -592,11 +685,11 @@
         {
           "id": "merlin-reasoning",
           "type": "text",
-          "label": "Reasoning",
-          "title": "Every step of the answer is visible",
+          "label": "Decision",
+          "title": "Show the work, then get out of the way",
           "paragraphs": [
-            "The model plans which data and components answer the question, pulls the data, checks its plan against what it found and builds the screen. Each step shows in the reasoning trail with its timing and sources.",
-            "The answer opens beside the conversation, so the analyst can read the reasoning and the result together."
+            "An answer is only useful if you can check it. The model plans, pulls data, checks its plan against what it found and builds the screen, and every step lands in a trail with its timing and sources. Once the screen is ready, the trail folds into one line so the result gets the space.",
+            "I had to tune the pace. Live answers replay each recorded step for at most 300 ms, because the analyst already waited while the model worked, and replaying it in full doubled the time to an answer."
           ],
           "layout": {
             "columns": 2
@@ -626,10 +719,11 @@
         {
           "id": "merlin-cards",
           "type": "text",
-          "label": "Generative UI",
-          "title": "The same cards for browsing and for answers",
+          "label": "Design system",
+          "title": "One card, everywhere an asset appears",
           "paragraphs": [
-            "When a question is about finding assets, the answer appears in the conversation as the cards Discover uses. A card looks and behaves the same whether a person browsed to it or the model chose it."
+            "An asset looks the same wherever it shows up: a table row, a strip of movers, a card in Discover, a card in a chat answer and the header of its own page. The logo, name and type line come from one component and the trend line from another, so a reader learns the pattern once.",
+            "When the model answers a browsing question, it reuses Discover's own card. I could have given generated answers a look of their own. I chose familiarity, because analysts trust what they already recognise."
           ],
           "layout": {
             "columns": 2
@@ -659,10 +753,11 @@
         {
           "id": "merlin-asset",
           "type": "text",
-          "label": "Asset detail",
-          "title": "Price, context and a short explanation",
+          "label": "Where the AI stops",
+          "title": "Explain the number, leave the decision",
           "paragraphs": [
-            "Each asset page has an interactive price chart, analyst consensus and key issues. A short AI note explains why the price is moving and shows how many sources it used."
+            "Each asset page pairs an interactive price chart with analyst consensus, key issues and a short AI note on why the price is moving. The note follows written rules: one or two sentences, only where a number needs interpreting, describing what happened and never recommending.",
+            "The agent's prose is set in its own typeface, used for nothing else, so you can always tell the AI's voice from the data."
           ],
           "layout": {
             "columns": 2
@@ -692,10 +787,10 @@
         {
           "id": "merlin-portfolio",
           "type": "text",
-          "label": "Portfolio",
-          "title": "Import a statement and see your exposure",
+          "label": "Decision",
+          "title": "Your portfolio stays in your browser",
           "paragraphs": [
-            "Upload a broker statement PDF. Merlin reads the holdings in the browser, prices them and shows allocation, where the day’s value came from and how close each risk limit is."
+            "Upload a broker statement PDF and Merlin reads the holdings in the browser; the file is never sent anywhere. It prices them and shows allocation, where the day's value came from and how close each risk limit is. Each limit sits on a dial that runs to twice its value, so a breach reads at a glance."
           ],
           "layout": {
             "columns": 2
@@ -725,10 +820,10 @@
         {
           "id": "merlin-screener",
           "type": "text",
-          "label": "Screener",
-          "title": "Filters that explain themselves",
+          "label": "Decision",
+          "title": "Filters that say what they do",
           "paragraphs": [
-            "Popular screens set the filters in one click. Category tabs show how many rows each one holds. Each filter is a single pill that opens its own control, with its limits written inside."
+            "Popular screens set every filter in one click. Each filter is one pill that shows its current value and opens its control in a popover, and the popover says what the filter can't catch, such as assets with no yield on record."
           ],
           "layout": {
             "columns": 2
@@ -758,11 +853,11 @@
         {
           "id": "merlin-system",
           "type": "text",
-          "label": "System",
+          "label": "How it’s built",
           "title": "A contract the model has to follow",
           "paragraphs": [
-            "The model writes a scene, a JSON description checked against a schema. A registry turns each part of it into a tested component. A broken part becomes an error card, and the rest of the screen still renders.",
-            "Other agents can push scenes over MCP, and they appear without a reload."
+            "The model never writes interface code. It writes a scene, a JSON description checked against a schema, and a registry of about 40 component types renders it. A part the registry doesn't know becomes an error card, and the rest of the screen still renders.",
+            "Other agents can push scenes in over MCP, and they appear without a reload."
           ],
           "layout": {
             "columns": 2
@@ -793,9 +888,11 @@
           "id": "merlin-themes",
           "type": "text",
           "label": "Design system",
-          "title": "Five themes from one set of components",
+          "title": "A constitution against drift",
           "paragraphs": [
-            "Merlin is built on Meta’s Astryx design system. Components only read theme tokens, so switching theme changes the token mapping and every screen restyles live, generated ones included."
+            "Merlin was built with coding agents, and agents drift. Left alone they inline a colour, copy a component or quietly refactor a neighbouring layer. So the project runs on a written constitution: fifteen rules, a closed dependency list and a fixed architecture, read at the start of every session.",
+            "The build enforces it. Components only read semantic tokens, and a lint fails on any raw colour; there are none in 730 source files. Every generated component ships with a schema, a story and visual baselines, 576 across five themes. Files stay under 200 lines, and the list of exceptions can only shrink. Lessons from each session become rules only after I review them at a phase gate.",
+            "The payoff shows in themes. A theme is one mapping file, and switching it restyles every screen live, generated ones included, with no component changes."
           ],
           "layout": {
             "columns": 2
@@ -856,7 +953,7 @@
         {
           "id": "impact",
           "kind": "statement",
-          "text": "0→1, now in beta • Agent-assembled interfaces • 5 themes from one component system",
+          "text": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
           "provenance": {
             "kind": "author-provided"
           }
@@ -876,9 +973,10 @@
       "year": "2020",
       "projectStatus": "Launched",
       "disciplines": [
-        "End-to-end",
         "Research",
-        "IA and IxD",
+        "Information architecture",
+        "Interaction model",
+        "Anomaly alerts",
         "Prototype"
       ],
       "glance": [
@@ -887,15 +985,23 @@
           "value": "Senior product designer, 1 of 3"
         },
         {
-          "label": "Result",
-          "value": "Operations from ~1 min to under 10s"
+          "label": "Research-informed IA",
+          "value": "Structure follows what operators check first and what they check together, not how the backend stores data."
+        },
+        {
+          "label": "Interaction model",
+          "value": "Two behavioural types, one pattern: contextual actions from any list or detail view, plain-language help in place."
+        },
+        {
+          "label": "Alerts and anomalies",
+          "value": "Failed operations surface on their own, with a direct path to investigate and drill into the details."
         }
       ],
       "outcomes": [
         {
-          "id": "scale",
-          "metric": "240M+",
-          "claim": "Devices across 180 markets"
+          "id": "nps",
+          "metric": "NPS −33 → +62",
+          "claim": "Measured across the user base. Operations down from about a minute to under 10 seconds."
         }
       ],
       "shortCategory": "IoT connectivity",
@@ -918,7 +1024,7 @@
       "context": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale. Used by different sectors, with very different goals, skills and how often they log in.",
       "role": "Senior product designer, one of three alongside a design manager. Owned research, IA, interaction design, UI, prototyping, testing and delivery support.",
       "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
-      "keyWork": "Reframed users around power and occasional behaviour, designed a configurable dashboard and unified key workflows through contextual actions and progressive disclosure.",
+      "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, and alerts for failed operations.",
       "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
       "heroMediaId": "vodafone-cover",
       "hoverVideoId": "vodafone-walkthrough",
@@ -940,9 +1046,10 @@
           "id": "vodafone-iot-decision-types",
           "type": "text",
           "label": "Decision",
-          "title": "Two behavioural types instead of many roles",
+          "title": "Two behavioural types instead of dozens of roles",
           "paragraphs": [
-            "My first idea was to design around roles. I dropped it. Roles are for permissions, so I used two behavioural types: power and occasional users. We lose some role detail, but the experience gets simpler and scales better. Architecture, onboarding, dashboard and workflows all grew from this."
+            "The obvious move was to design around the platform's roles. I dropped it. Roles are for permissions. For experience design, research pointed to two behavioural types: power users who live in the tool and occasional operators who visit when something needs doing.",
+            "I traded some role-specific nuance for an experience that is simpler and scales. The model became the foundation for the architecture, onboarding, the dashboard and every workflow."
           ],
           "layout": {
             "columns": 2
@@ -973,9 +1080,9 @@
           "id": "vodafone-iot-decision-ia",
           "type": "text",
           "label": "Decision",
-          "title": "IA from how operators work",
+          "title": "IA from how operators describe their work",
           "paragraphs": [
-            "The dashboard structure came from how operators described their own workflows in research. Grouping follows what they check first and what they check together, not how the backend stores data."
+            "The structure came from research, not from the backend. Grouping and hierarchy follow what an operator checks first and what they check together. The dashboard is configurable, because one fixed view serving every role fails all of them a little."
           ],
           "layout": {
             "columns": 2
@@ -1020,9 +1127,10 @@
           "id": "vodafone-iot-decision-help",
           "type": "text",
           "label": "Decision",
-          "title": "Help in context",
+          "title": "One interaction model for both types",
           "paragraphs": [
-            "Occasional users get plain explanations on hover, and onboarding happens in the interface at the moment someone needs it. Power users act on a SIM straight from lists and detail views through contextual menus, with no extra screens. Failed operations are surfaced with drill-down, and the dashboard is configurable."
+            "Power users act on a SIM straight from a list or detail view through a contextual menu, without routing every action through another screen. Occasional users get a plain-language explanation of any unfamiliar term on hover, and learn in the interface at the moment they need it, not in a tutorial.",
+            "Same screens, same pattern, two depths. Nobody had to choose a mode."
           ],
           "layout": {
             "columns": 2
@@ -1064,12 +1172,24 @@
           ]
         },
         {
+          "id": "vodafone-iot-alerts",
+          "type": "text",
+          "label": "Decision",
+          "title": "Failures find the operator",
+          "paragraphs": [
+            "In high-volume connectivity data, a failed operation is easy to miss and expensive to miss late. Instead of asking operators to hunt for anomalies, failures come to them: a notification, a view of what failed, and a drill-down into the details from there."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
           "id": "vodafone-iot-testing",
           "type": "text",
           "label": "Testing",
-          "title": "Most early ideas failed, cheaply",
+          "title": "Testing killed more than it kept",
           "paragraphs": [
-            "Most of my early information architecture and dashboard ideas failed in testing and were dropped before dev time went in. That meant staying low fidelity longer than was comfortable."
+            "Several navigation and dashboard ideas that felt reasonable failed in testing and were dropped before any development time went in. The cost was pace: to test and kill ideas early, I worked at lower fidelity for longer than felt comfortable, and resisted polishing anything before it was proven."
           ],
           "layout": {
             "columns": 2
@@ -1091,10 +1211,10 @@
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "NPS −33 → +62 via research-informed revamp of IoT connectivity platform",
-      "intro": "I redesigned dashboard and key operational workflows serving users with very different levels of expertise, frequency of use and needs.",
-      "challenge": "One operator told me in research they dread opening the tool for their daily work. The platform had grown on feature requests, with no shared model. Teams built their own patterns, there was no design system, experts and occasional users shared the same screens, and anomalies in high volume data were hard to spot.",
-      "lesson": "Delivery plans were too optimistic and we had to descope. Next time I’d push for simplicity earlier.",
+      "pageTitle": "An IoT platform operators dreaded, rebuilt around how they actually work",
+      "intro": "I redesigned the platform enterprises use to run IoT connectivity across 240M+ devices. Research reframed its users into two behavioural types, the information architecture followed how operators described their work, and one interaction model let people act, and catch failures, where they already were.",
+      "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
+      "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier.",
       "aliases": [
         "Vodafone",
         "Voda phone",
@@ -3586,7 +3706,7 @@
       "url": "assets/bastion.mp4",
       "alt": "",
       "width": 1920,
-      "height": 1440
+      "height": 1200
     },
     {
       "id": "porter-cover",

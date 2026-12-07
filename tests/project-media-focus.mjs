@@ -51,3 +51,7 @@ console.log('Project media focus passed: proportional viewport limits, bottom-up
 const layoutCss=await (await import('node:fs/promises')).readFile(new URL('../dist/style.css',import.meta.url),'utf8');
 assert(layoutCss.includes('.detail.heading-beside-image[data-card-orientation="portrait"]>.detail-layout>.detail-media-column>.visual{height:max('),'Viewport-height image holders are restricted to portraits');
 assert(!layoutCss.includes('.detail.heading-beside-image>.detail-layout>.detail-media-column>.visual{height:max('),'Landscape images cannot inherit the portrait letterbox that pushes media buttons away');
+
+// The prototype keeps the device's colour scheme unless the setting hands it the site theme.
+assert(projectMediaCss.includes('.project-media-focus-prototype{color-scheme:light dark}'));
+assert(projectMediaCss.includes(':root[data-prototype-follows-theme="on"] .project-media-focus-prototype{color-scheme:inherit}'));

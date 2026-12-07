@@ -10,10 +10,20 @@ related: [TASKS.md, PROJECT_STATE.md]
 ---
 # Progress log
 
+## 2026-12-07 Case studies: per-project titles for the detail facts
+Optional `factLabels` (`context`, `role`, `keyWork`, `impact`) retitles any of the four detail facts for one project; omitted keys keep Context, My role, Key work, Impact. Schema in `dist/content/model.js`, passed through `dist/content/provider.js`, rendered (escaped) in `dist/card-renderer.js`, documented in CONTENT_MODEL.md. Merlin uses it to show Stack in the Key work slot; Status and Stack removed from its hero `glance`; intro, context and role shortened.
+Evidence: tests/content-renderers.mjs covers a retitled fact, its escaping and the default titles; build passes.
+
+## 2026-12-07 Prototype colour scheme no longer follows the site theme
+Cause: a framed page reads `prefers-color-scheme` from the iframe's `color-scheme`, so Merlin took the portfolio's theme. The prototype frame now uses `color-scheme:light dark` (device preference). New setting Prototype follows the site theme (`prem-prototype-follows-theme`, default off, exported) restores the old behaviour.
+Evidence: tests/project-media-focus.mjs passes; headless Chromium with the live Merlin deploy on a dark-mode Mac: off stays dark on a light site, on goes light. `npm run check` 186 of 189; module-graph (first-load budget), portfolio-assistant and site-header fail.
+
 ## 2026-12-07 Merlin case study: new images and written sections
 Eight new detail images from the current Merlin UI (`dist/assets/ui/merlin/merlin-asset-01..08.png`, 3200x2400 on #191919, made per docs/CASE_STUDY_IMAGES.md), each placed after a text block in `content/catalog/projects/merlin.json`: ask, reasoning trail, inline cards, asset detail, portfolio, screener, system diagram, five themes. Real alt text in `assets.json`; 06–08 are new entries. Removed two unreferenced stray files (`Frame 1321316164.png`, `vodtra-asset-06.png`) on owner approval. Capture and compose scripts are in `scripts/merlin-shots/` and need Merlin's gateway on :8787.
 Evidence: all eight files 3200x2400 (`sips`); contact sheet checked once; `npm run images` (system python3), `npm run build` and `npm run check` run.
 Risk: the prototype link still points at the Vercel deploy; Merlin's Phase 29 moves hosting to Fly.io.
+Same day, second pass: the case study rewritten with a point of view (why I built it, decisions and trade-offs, where the AI stops, the constitution against drift, and a closing lesson). Key work is emptied (the field is required, and an empty fact is hidden); Status and Stack are added to `glance`. Impact uses counts measured in the Merlin repo on 2026-12-07 (0 raw colours in 730 source files, 576 visual baselines). Evidence: build passes; check 186 of 189, the same three failures as before (module-graph known; site-header and portfolio-assistant from other uncommitted edits); headless load of #merlin shows the new sections, Impact, and no Key work.
+Then, on owner request, Key work restored with a line that also names the constitution; Stack stays in `glance`.
 
 ## 2026-12-04 Hero projects: no empty panes after a fast scroll
 The owner saw white panes when scrolling quickly to a hero project. The ghost frame, the fade-in and the in-order preload were already there; the cause was that a scene counted as ready once its stills had downloaded, while Chromium decodes each still only when its pane first paints (FACT-014). `watchSetReady` in `dist/exploded-stage.js` now waits on `ImageDecodeGate` per still, so the ghost stays until the panes can paint and the preload decodes each scene ahead; a section coming near asks for the decode again.

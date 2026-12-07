@@ -36,6 +36,10 @@
 .project-media-focus-wash::after{background:linear-gradient(100deg,transparent 20%,var(--prototype-loading-beam-cool) 42%,var(--prototype-loading-beam-warm) 58%,transparent 80%);filter:blur(24px);animation:prototype-wash calc(var(--duration-prototype-wash) * 1.6) var(--ease-standard) infinite}
 @keyframes prototype-wash{to{transform:translateX(100%)}}
 .project-media-focus-window>.project-media-focus-prototype{inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+/* An embedded page reads prefers-color-scheme from its frame's color-scheme, so without this it takes the portfolio's theme.
+   light dark = the visitor's device preference, as when the prototype is opened on its own. */
+.project-media-focus-prototype{color-scheme:light dark}
+:root[data-prototype-follows-theme="on"] .project-media-focus-prototype{color-scheme:inherit}
 .project-media-focus.is-prototype-ready .project-media-focus-prototype{opacity:1;pointer-events:auto}
 .project-media-focus.is-prototype-ready .project-media-focus-wash{opacity:0}
 @media(prefers-reduced-motion:reduce){.project-media-focus-wash::before,.project-media-focus-wash::after{animation:none;opacity:0}}

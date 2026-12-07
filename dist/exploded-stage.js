@@ -58,7 +58,7 @@ export class ExplodedView{
  // `onPaint(e)` hears the explode progress every frame, so a project's own extras can move with its layers.
  constructor(root,scene,{reduced=()=>false,flat,priority=false,environment=globalThis,onPaint=()=>{}}={}){
   this.root=root;this.scene=scene;this.reduced=reduced;this.priority=Boolean(priority);this.environment=environment;this.document=root.ownerDocument;this.onPaint=onPaint;
-  this.stage=root.querySelector('.exploded-view-stage');this.head=root.querySelector('.exploded-view-head');this.offset=0;this.plane=root.querySelector('[data-exploded-scene]');
+  this.stage=root.querySelector('.exploded-view-stage');this.head=root.querySelector('.exploded-view-head');this.carousel=root.querySelector('.exploded-carousel');this.offset=0;this.plane=root.querySelector('[data-exploded-scene]');
   this.flatMedia=typeof flat==='function'?null:environment.matchMedia?.(EXPLODED_FLAT_MEDIA)||null;
   this.isFlat=typeof flat==='function'?flat:()=>explodedFlat(this.document,this.flatMedia);
   this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
@@ -89,6 +89,8 @@ export class ExplodedView{
   const ys=this.flat?[scene.pose.to.y??0]:[scene.pose.from.y??0,scene.pose.to.y??0],center=above+height/2-Math.min(...ys)*area;
   this.stage.style.setProperty('--exploded-scene-center',center.toFixed(1)+'px');
   this.stage.style.setProperty('--exploded-scene-fit',(center+Math.max(...ys)*area+height/2+below+gap).toFixed(1)+'px');
+  // The scene picker sits below the scene, never over it, so the stage keeps room for it (zero while the setting hides it).
+  this.stage.style.setProperty('--exploded-carousel-room',(this.carousel?.offsetHeight??0)+'px');
  }
  allowClips(){return !this.reduced()&&!this.environment.navigator?.connection?.saveData;}
  whenReady(){return this.readyPromise;}
@@ -98,7 +100,7 @@ export class ExplodedView{
   const {scene,document}=this;
   Object.assign(this.plane.style,{width:scene.width+'px',height:scene.height+'px'});
   this.sets=[];const set=this.addScene(scene,{priority:this.priority});this.setMix([{set,layers:scene.layers.map(()=>HOME)}]);
-  this.measure();this.resize=new this.environment.ResizeObserver(()=>{this.measure();this.schedule();});this.resize.observe(this.stage);if(this.head)this.resize.observe(this.head);
+  this.measure();this.resize=new this.environment.ResizeObserver(()=>{this.measure();this.schedule();});this.resize.observe(this.stage);if(this.head)this.resize.observe(this.head);if(this.carousel)this.resize.observe(this.carousel);
   // The site theme can change while the page is open (Settings, or the system scheme under `system`): swap each image.
   this.themes=new this.environment.MutationObserver(()=>this.applyTheme());this.themes.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   this.built=true;

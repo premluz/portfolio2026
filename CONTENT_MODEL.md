@@ -371,6 +371,9 @@ Each portfolio document separates `title` (the card headline) from `pageTitle`
 outcome-led title and proof-line `summary`; the detail renderer presents the
 case-study fields in that order. Optional `challenge`, `intro` and `pageTitle`
 keep older records compatible while new records use the full rhythm.
+Optional `factLabels` (`context`, `role`, `keyWork`, `impact`) retitles any of
+those four facts for one project, for example `{"keyWork": "Stack"}`; an
+omitted key keeps its default title (Context, My role, Key work, Impact).
 
 Each portfolio document has a `prototype` object in `content/catalog/`.
 `label` controls its button text; optional `url` is the HTTP(S) address of the

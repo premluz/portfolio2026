@@ -682,6 +682,29 @@
           "type": "string",
           "maxLength": 100000
         },
+        "factLabels": {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "role": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "keyWork": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "impact": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
         "aftermath": {
           "type": "string",
           "maxLength": 100000

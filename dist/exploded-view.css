@@ -31,7 +31,9 @@
 :root[data-hero-project-lead="on"] .exploded-view-stage{height:auto;padding-bottom:var(--exploded-scene-area);margin-bottom:calc(var(--exploded-scene-fit,var(--exploded-scene-area)) - var(--exploded-scene-area))}
 :root[data-hero-project-lead="on"] .exploded-view-head{position:relative;inset:auto;padding-block:var(--exploded-copy-top) var(--exploded-lead-scene-gap)}
 :root[data-hero-project-lead="on"] :is(.exploded-view-scene,.exploded-view-ghost){top:calc(100% - var(--exploded-scene-area) + var(--exploded-scene-center,var(--exploded-scene-area) / 2))}
-:root[data-hero-project-lead="on"] .exploded-carousel{bottom:calc(var(--exploded-carousel-bottom) + var(--exploded-scene-area) - var(--exploded-scene-fit,var(--exploded-scene-area)))}
+/* The scene picker then sits one lead gap below the scene, and the stage keeps its height plus the same gap beneath it. */
+:root[data-hero-project-lead="on"] .exploded-carousel{top:calc(100% - var(--exploded-scene-area) + var(--exploded-scene-fit,var(--exploded-scene-area)));bottom:auto}
+:root[data-hero-project-lead="on"][data-exploded-carousel="on"] .exploded-view-stage{margin-bottom:calc(var(--exploded-scene-fit,var(--exploded-scene-area)) - var(--exploded-scene-area) + var(--exploded-carousel-room,0px) + var(--exploded-lead-scene-gap))}
 .exploded-view-ghost{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-4);padding:var(--space-6);transition:opacity var(--duration-prototype-reveal) var(--ease-settle),visibility var(--duration-prototype-reveal)}
 .exploded-view-ghost[data-exploded-shape="tall"]{width:var(--exploded-ghost-width-tall);aspect-ratio:var(--exploded-ghost-aspect-tall);border-radius:var(--exploded-ghost-radius-tall)}
 .exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite;pointer-events:none}

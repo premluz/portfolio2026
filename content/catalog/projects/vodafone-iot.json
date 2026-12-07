@@ -11,9 +11,10 @@
   "year": "2020",
   "projectStatus": "Launched",
   "disciplines": [
-    "End-to-end",
     "Research",
-    "IA and IxD",
+    "Information architecture",
+    "Interaction model",
+    "Anomaly alerts",
     "Prototype"
   ],
   "glance": [
@@ -22,15 +23,23 @@
       "value": "Senior product designer, 1 of 3"
     },
     {
-      "label": "Result",
-      "value": "Operations from ~1 min to under 10s"
+      "label": "Research-informed IA",
+      "value": "Structure follows what operators check first and what they check together, not how the backend stores data."
+    },
+    {
+      "label": "Interaction model",
+      "value": "Two behavioural types, one pattern: contextual actions from any list or detail view, plain-language help in place."
+    },
+    {
+      "label": "Alerts and anomalies",
+      "value": "Failed operations surface on their own, with a direct path to investigate and drill into the details."
     }
   ],
   "outcomes": [
     {
-      "id": "scale",
-      "metric": "240M+",
-      "claim": "Devices across 180 markets"
+      "id": "nps",
+      "metric": "NPS −33 → +62",
+      "claim": "Measured across the user base. Operations down from about a minute to under 10 seconds."
     }
   ],
   "shortCategory": "IoT connectivity",
@@ -53,7 +62,7 @@
   "context": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale. Used by different sectors, with very different goals, skills and how often they log in.",
   "role": "Senior product designer, one of three alongside a design manager. Owned research, IA, interaction design, UI, prototyping, testing and delivery support.",
   "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
-  "keyWork": "Reframed users around power and occasional behaviour, designed a configurable dashboard and unified key workflows through contextual actions and progressive disclosure.",
+  "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, and alerts for failed operations.",
   "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
   "heroMediaId": "vodafone-cover",
   "hoverVideoId": "vodafone-walkthrough",
@@ -75,9 +84,10 @@
       "id": "vodafone-iot-decision-types",
       "type": "text",
       "label": "Decision",
-      "title": "Two behavioural types instead of many roles",
+      "title": "Two behavioural types instead of dozens of roles",
       "paragraphs": [
-        "My first idea was to design around roles. I dropped it. Roles are for permissions, so I used two behavioural types: power and occasional users. We lose some role detail, but the experience gets simpler and scales better. Architecture, onboarding, dashboard and workflows all grew from this."
+        "The obvious move was to design around the platform's roles. I dropped it. Roles are for permissions. For experience design, research pointed to two behavioural types: power users who live in the tool and occasional operators who visit when something needs doing.",
+        "I traded some role-specific nuance for an experience that is simpler and scales. The model became the foundation for the architecture, onboarding, the dashboard and every workflow."
       ],
       "layout": {
         "columns": 2
@@ -108,9 +118,9 @@
       "id": "vodafone-iot-decision-ia",
       "type": "text",
       "label": "Decision",
-      "title": "IA from how operators work",
+      "title": "IA from how operators describe their work",
       "paragraphs": [
-        "The dashboard structure came from how operators described their own workflows in research. Grouping follows what they check first and what they check together, not how the backend stores data."
+        "The structure came from research, not from the backend. Grouping and hierarchy follow what an operator checks first and what they check together. The dashboard is configurable, because one fixed view serving every role fails all of them a little."
       ],
       "layout": {
         "columns": 2
@@ -155,9 +165,10 @@
       "id": "vodafone-iot-decision-help",
       "type": "text",
       "label": "Decision",
-      "title": "Help in context",
+      "title": "One interaction model for both types",
       "paragraphs": [
-        "Occasional users get plain explanations on hover, and onboarding happens in the interface at the moment someone needs it. Power users act on a SIM straight from lists and detail views through contextual menus, with no extra screens. Failed operations are surfaced with drill-down, and the dashboard is configurable."
+        "Power users act on a SIM straight from a list or detail view through a contextual menu, without routing every action through another screen. Occasional users get a plain-language explanation of any unfamiliar term on hover, and learn in the interface at the moment they need it, not in a tutorial.",
+        "Same screens, same pattern, two depths. Nobody had to choose a mode."
       ],
       "layout": {
         "columns": 2
@@ -199,12 +210,24 @@
       ]
     },
     {
+      "id": "vodafone-iot-alerts",
+      "type": "text",
+      "label": "Decision",
+      "title": "Failures find the operator",
+      "paragraphs": [
+        "In high-volume connectivity data, a failed operation is easy to miss and expensive to miss late. Instead of asking operators to hunt for anomalies, failures come to them: a notification, a view of what failed, and a drill-down into the details from there."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
       "id": "vodafone-iot-testing",
       "type": "text",
       "label": "Testing",
-      "title": "Most early ideas failed, cheaply",
+      "title": "Testing killed more than it kept",
       "paragraphs": [
-        "Most of my early information architecture and dashboard ideas failed in testing and were dropped before dev time went in. That meant staying low fidelity longer than was comfortable."
+        "Several navigation and dashboard ideas that felt reasonable failed in testing and were dropped before any development time went in. The cost was pace: to test and kill ideas early, I worked at lower fidelity for longer than felt comfortable, and resisted polishing anything before it was proven."
       ],
       "layout": {
         "columns": 2
@@ -223,8 +246,8 @@
   ],
   "featured": true,
   "client": "Vodafone",
-  "pageTitle": "NPS −33 → +62 via research-informed revamp of IoT connectivity platform",
-  "intro": "I redesigned dashboard and key operational workflows serving users with very different levels of expertise, frequency of use and needs.",
-  "challenge": "One operator told me in research they dread opening the tool for their daily work. The platform had grown on feature requests, with no shared model. Teams built their own patterns, there was no design system, experts and occasional users shared the same screens, and anomalies in high volume data were hard to spot.",
-  "lesson": "Delivery plans were too optimistic and we had to descope. Next time I’d push for simplicity earlier."
+  "pageTitle": "An IoT platform operators dreaded, rebuilt around how they actually work",
+  "intro": "I redesigned the platform enterprises use to run IoT connectivity across 240M+ devices. Research reframed its users into two behavioural types, the information architecture followed how operators described their work, and one interaction model let people act, and catch failures, where they already were.",
+  "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
+  "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier."
 }
