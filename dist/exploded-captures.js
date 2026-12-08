@@ -182,24 +182,16 @@ export const explodedCaptures={
   "width": 1440,
   "height": 900,
   "layers": {
-   "drawer": {
-    "src": "assets/exploded/tracr/drawer.webp",
-    "x": 720,
-    "y": 0,
-    "width": 720,
-    "height": 900,
-    "radius": 0,
-    "clip": {
-     "src": "assets/exploded/tracr/drawer.mp4"
-    }
-   },
    "base": {
     "src": "assets/exploded/tracr/base.webp",
     "x": 0,
     "y": 0,
     "width": 1440,
     "height": 900,
-    "radius": 0
+    "radius": 0,
+    "clip": {
+     "src": "assets/exploded/tracr/base.mp4"
+    }
    },
    "lab": {
     "src": "assets/exploded/tracr/lab.webp",

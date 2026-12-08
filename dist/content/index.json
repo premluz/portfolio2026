@@ -5,7 +5,7 @@
       "id": "galachain",
       "type": "portfolio-item",
       "title": "Made Web3 wiring invisible for fans and creators on a greenfield platform",
-      "pageTitle": "Designed Web3 film platform rewarding creators and fans",
+      "pageTitle": "Fans collected NFTs without knowing they were NFTs: designing a Web3 film platform from zero to one",
       "summary": "End-to-end 0 → 1 → Growth and continuous improvements",
       "domains": [
         "Web3",
@@ -25,7 +25,9 @@
       "client": "Gala",
       "evidenceIds": [
         "highlights",
-        "impact"
+        "impact",
+        "galachain-testimonial-paul",
+        "galachain-testimonial-jonathan"
       ]
     },
     {
@@ -109,7 +111,7 @@
       "id": "vodafone-iot",
       "type": "portfolio-item",
       "title": "Research-informed revamp of IoT connectivity platform for technical users",
-      "pageTitle": "An IoT platform operators dreaded, rebuilt around how they actually work",
+      "pageTitle": "I led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "domains": [
         "Enterprise",

@@ -8,7 +8,7 @@
 // developer widgets that must not appear in any layer, and each must match, so a stale entry is noticed.
 // `device` adds browser-context options for phone captures (isMobile, hasTouch); `gpu` launches the browser on the GPU (see the runner). A screen's `steps` drive a flow before
 // it is captured: `press` a button by its accessible name, `type` into the first text box (or the one named `into`) and send, `choose` a visible
-// option by its exact text, `wait` until a text is visible, `gone` until nothing visible matches a selector. Each waits for its
+// option by its exact text, `click` the visible element a selector matches, `wait` until a text is visible, `gone` until nothing visible matches a selector. Each waits for its
 // target, so a scripted flow needs no delays.
 // `hover` glides the pointer to the one visible element a selector matches (at `at`, shares of its box) over `glide` ms,
 // waits for `expect` text (a tooltip proving the target) and rests `dwell` ms: timed, because it is for clips. A clip with
@@ -33,6 +33,9 @@ const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_ec
 // the visible-only matching skips.
 const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,clipScale:2,clipCrf:21,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
 const BASTION_PERPS=['btc','eth','hype'];
+// Tracr's Transfer drawer groups, by the chip text each preview row carries.
+const TRACR_GROUPS=['eligible for transfer','locked','transferring','missing data'];
+const tracrButtonHover=(name,dwell=350)=>({hover:`internal:role=button[name="${name}"s]`,glide:550,dwell});
 // Typing is quick so the clip dwells on the flow, not the sentence.
 const BASTION_TYPE_MS=25;
 const BASTION_CONTINUE=[{hover:'internal:role=button[name="Continue"s]',glide:500,dwell:400},{press:'Continue'}];
@@ -230,29 +233,29 @@ const CAPTURES={
  // (all clear, Locked, Missing check, Transferring), matched by their carat value. Dark only. Vite moves it off 5173 when
  // that port is taken; the title identity then refuses the other app, and `--origin` points at the port Vite printed.
  tracr:{
-  origin:'http://localhost:5173/',identity:{title:'Tracr'},hide:[':has(+ [role="dialog"])'],viewport:{width:1440,height:900},scale:2,settleMs:2000,
+  origin:'http://localhost:5173/',identity:{title:'Tracr'},hide:[],viewport:{width:1440,height:900},scale:2,clipScale:2,settleMs:2000,
   screens:[
-   // The inventory stays whole; the Transfer drawer (rows preselected by scenario 1, then Transfer) lifts out of it as one
-   // object, like Merlin's Ask pane. Its blurred backdrop is hidden so the page behind reads sharp.
-   {route:'/inventory/polished?scenario=1',ready:'tbody tr',steps:[{press:'Transfer'},{wait:'Eligible for transfer now'}],base:'base',lift:[
-    {id:'drawer',selector:'[role="dialog"]'}
-   ]},
-   // The lab-eligibility hover popover for a failed row, on the same table without the drawer (so no backdrop to hide).
-   // It opens under the drawer's area, so the scene floats it in front rather than over a hole.
-   {route:'/inventory/polished?scenario=1',ready:'tbody tr',hide:[],steps:[
+   {route:'/inventory/polished',ready:'tbody tr',base:'base',lift:[]},
+   // The lab-eligibility hover popover for a failed row. It opens where the drawer sits, so the scene floats it in front
+   // rather than over a hole.
+   {route:'/inventory/polished',ready:'tbody tr',steps:[
     {hover:':nth-match(button[aria-label="Lab eligibility failed: scan report not processable"], 1)',expect:'Scan report not processable'}
    ],lift:[
     {id:'lab',selector:'[data-slot="hover-popover-content"]'}
    ]}
   ],
-  // The drawer as a loop: Continue to Details, a shipment name and recipient typed, Confirm, processing, then the result held.
-  // `seconds` runs past the success animation (2.2 s, the check draws last), so the held frame shows the check.
-  // The backdrop only exists once the steps open the drawer, and the cut is the drawer alone, so nothing needs hiding.
-  clips:[{route:'/inventory/polished?scenario=1',ready:'tbody tr',hide:[],steps:[
-   {press:'Transfer'},{wait:'Eligible for transfer now'},{press:'Continue'},
+  // The whole screen plays the full transfer (owner's choice, 2026-12-08, replacing the drawer-only clip): Select all, Transfer,
+  // each group previewed and closed, Unlock all, Continue, Details typed, Confirm, processing, the result held. Retina via clipScale.
+  clips:[{route:'/inventory/polished',ready:'tbody tr',cursor:true,steps:[
+   {hover:'internal:role=checkbox[name="Select all"s]',glide:700,dwell:400},{check:'Select all'},
+   tracrButtonHover('Transfer'),{press:'Transfer'},{wait:'Eligible for transfer now'},
+   ...TRACR_GROUPS.flatMap(group=>[{hover:`[role="dialog"] button:has(:text-matches("^[0-9]+ ${group}$"))`,glide:500,dwell:300},{click:`[role="dialog"] button:has(:text-matches("^[0-9]+ ${group}$"))`},{wait:'Done'},
+    tracrButtonHover('Done',600),{press:'Done'},{gone:`[role="dialog"]:has-text("Not eligible – ")`}]),
+   tracrButtonHover('Unlock all',300),{press:'Unlock all'},
+   tracrButtonHover('Continue',400),{press:'Continue'},{wait:'Shipment name'},
    {type:'Test',into:'Shipment name',delay:110},{type:'Test',into:'Recipient URL',delay:110},
-   {press:'Confirm transfer'},{wait:'Transfer successful'}
-  ],from:2,seconds:8,hold:1,layers:['drawer']}]
+   tracrButtonHover('Confirm transfer',300),{press:'Confirm transfer'},{wait:'Transfer successful'}
+  ],from:0,after:2.5,speed:1.5,hold:1,layers:['base']}]
  }
 };
 export {CAPTURES};

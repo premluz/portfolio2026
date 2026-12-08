@@ -159,16 +159,12 @@ export const explodedScenes=Object.freeze({
    {id:'market',depth:150,thickness:12,shift:[18,6],edge:'dark'}
   ]
  },
- // Tracr's inventory table taken apart: the frame (sidebar, header, tabs, toolbar, column header, footer) lifts a little,
- // and four rows that carry its story rise highest, each over its own slot (overSlot .6, tuned for the stage perspective) and slid out to the side
- // like a drawer: all clear, Locked, Missing check, Transferring.
+ // Tracr: the whole screen plays the full transfer flow; the failed lab-eligibility popover floats beside it.
  tracr:{
   id:'tracr',documentId:'tracr',capture:'tracr',
   pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
   layers:[
    {id:'base',thickness:40,radius:22,edge:'dark'},
-   // The Transfer drawer lifts as one rounded object, like Merlin's Ask pane (its own edge is square).
-   {id:'drawer',depth:150,thickness:16,radius:12,shift:[60,0],edge:'dark'},
    // The failed lab-eligibility hover popover sits off the screen's right edge, slightly overlapping the drawer and lifted
    // in front of it (owner's choice, 2026-11-30). It had no hole in the base, so it fades in as it lifts.
    {id:'lab',depth:240,thickness:10,x:1360,y:560,appears:true,edge:'dark'}

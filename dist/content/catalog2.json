@@ -1293,7 +1293,7 @@
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "An IoT platform operators dreaded, rebuilt around how they actually work",
+      "pageTitle": "I led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
       "intro": "I redesigned the platform enterprises use to run IoT connectivity across 240M+ devices. Research reframed its users into two behavioural types, the information architecture followed how operators described their work, and one interaction model let people act, and catch failures, where they already were.",
       "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
       "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier.",
@@ -3365,7 +3365,7 @@
       "url": "assets/ui/tracr/trac-asset-04.png",
       "alt": "Tracr platform interface, screen 4",
       "width": 3200,
-      "height": 2400
+      "height": 2564
     },
     {
       "id": "vodtra-asset-01",
