@@ -3043,13 +3043,13 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
  :root[data-control-size="lg"]{--nav-icon-size:var(--control-size-lg)}
  :root:is([data-control-size="sm"],[data-control-size="md"],[data-control-size="lg"]) :is(.glass-utility-button){min-height:var(--nav-icon-size);padding-block:0}
 }
-/* Button size: header, navigation, footer and carousel arrow controls follow the same sm–xl scale as the action pills, so they always match.
+/* Button size: header, navigation, footer, contact page and carousel arrow controls follow the same sm–xl scale as the action pills, so they always match.
    Scoped to those regions so the value outranks Control size by inheritance; phones keep the touch size. */
 @media(min-width:651px){
- :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-md)}
- :root[data-button-size="sm"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-sm)}
- :root[data-button-size="lg"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-lg)}
- :root[data-button-size="xl"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls){--nav-icon-size:var(--button-height-xl)}
+ :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls,.contact-links){--nav-icon-size:var(--button-height-md)}
+ :root[data-button-size="sm"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls,.contact-links){--nav-icon-size:var(--button-height-sm)}
+ :root[data-button-size="lg"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls,.contact-links){--nav-icon-size:var(--button-height-lg)}
+ :root[data-button-size="xl"] :is(header,#dock,.corner-controls,.site-footer,.card-rail-controls,.spatial-gallery-controls,.contact-links){--nav-icon-size:var(--button-height-xl)}
  /* Nav items widen with their height (the pill padding scale), so a taller item stays a pill, not a circle. */
  #dock{--nav-item-padding-x:var(--button-padding-x-md)}
  :root[data-button-size="sm"] #dock{--nav-item-padding-x:var(--button-padding-x-sm)}
