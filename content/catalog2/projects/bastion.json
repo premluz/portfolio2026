@@ -1,0 +1,163 @@
+{
+  "id": "bastion",
+  "slug": "bastion",
+  "title": "A wallet that builds itself around your question, on a design system that can't drift",
+  "pageTitle": "A wallet that builds itself around your question, on a design system that can't drift",
+  "name": "Digital wallet with AI assistant",
+  "client": "Bastion",
+  "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
+  "category": "AI wallet · R&D prototype",
+  "kind": "lab",
+  "year": "2025",
+  "projectStatus": "R&D",
+  "disciplines": [
+    "Agentic AI",
+    "Generative UI",
+    "Design system",
+    "Mobile",
+    "Prototype in code"
+  ],
+  "glance": [
+    {
+      "label": "Role",
+      "value": "Sole designer and builder"
+    },
+    {
+      "label": "Agentic AI assistant",
+      "value": "Text and voice in one thread. Each answer is a screen assembled for that question, and actions like transfers and purchases run inside the conversation."
+    },
+    {
+      "label": "Design system as law",
+      "value": "A written constitution and a decision ledger, enforced by the build, so coding agents can't drift from the system."
+    }
+  ],
+  "shortCategory": "AI wallet",
+  "heroTitle": "AI wallet",
+  "heroSentence": "A mobile wallet where the AI assistant builds a screen around each question and moves money only once you confirm.",
+  "homeCards": [
+    {
+      "id": "bastion-home-1",
+      "mediaId": "bastion-cover"
+    },
+    {
+      "id": "bastion-home-2",
+      "mediaId": "bastion-cover"
+    },
+    {
+      "id": "bastion-home-3",
+      "mediaId": "bastion-cover"
+    }
+  ],
+  "intro": "I designed and built a mobile wallet where you ask in text or voice and the answer comes back as an interface assembled for that question. When the assistant acts, the confirmation grows out of what you tapped and folds back into it. A design system written as law keeps every generated screen looking like one product.",
+  "context": "A mobile crypto wallet with an AI assistant at its centre, designed for one column and one thumb. Balances are simulated; the interaction model and the design system are real.",
+  "challenge": "Finance apps are either dense and anxious or calm and hollow, and AI usually arrives as a chat tab bolted on the side. I wanted a wallet that feels calm and premium, where the assistant is the interface rather than a feature in it.",
+  "role": "Sole designer and builder: interaction model, design system, motion, the 3D assistant, and the rules the coding agents work under.",
+  "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Three.js, React Three Fiber, Capacitor, MCP, Storybook, Playwright, Vitest.",
+  "impact": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
+  "heroMediaId": "bastion-cover",
+  "hoverVideoId": "bastion-walkthrough",
+  "hoverVideo": "on",
+  "type": "portfolio-item",
+  "status": "published",
+  "featured": false,
+  "blocks": [
+    {
+      "id": "bastion-walkthrough",
+      "type": "video",
+      "label": "Project walkthrough",
+      "title": "Product in motion",
+      "mediaId": "bastion-walkthrough",
+      "posterMediaId": "bastion-cover",
+      "caption": "Walkthrough video",
+      "layout": {
+        "columns": 2,
+        "mediaFit": "contain"
+      }
+    },
+    {
+      "id": "bastion-why",
+      "type": "text",
+      "label": "Why I built it",
+      "title": "Calm money, with an assistant inside",
+      "paragraphs": [
+        "I follow markets closely, and the money apps I used were either dense and anxious or calm and empty. I wanted one that feels calm and premium, and still does real work.",
+        "Bastion started as an experiment with AI-native design systems and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. On a phone that matters more: there's no room for every screen, so the right one should appear when you ask."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "bastion-fluid",
+      "type": "text",
+      "label": "Decision",
+      "title": "Nothing pops up",
+      "paragraphs": [
+        "A step of one task never opens over the thing that started it. The element you touched becomes the question or the confirmation, and folds back when it's done. Old content leaves before new content arrives.",
+        "I made it a law of the project. It ruled out sheets and dialogs for new work, which cost me the fastest patterns to build. Older screens are converted only when they're next touched."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "bastion-confirm",
+      "type": "text",
+      "label": "Where the AI stops",
+      "title": "The assistant prepares, you confirm",
+      "paragraphs": [
+        "The assistant can look things up, explain and prepare a transfer or a purchase, but it never completes one. A small move confirms inline. Money leaving from chat opens to a full-screen review, then folds back into the conversation. Voice can start an action; a hand finishes it.",
+        "The buttons say Not now and Confirm. There's no Edit, so a confirmation never turns into a form."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "bastion-cards",
+      "type": "text",
+      "label": "Design system",
+      "title": "Familiar pieces, generated layouts",
+      "paragraphs": [
+        "An asset has one anatomy everywhere: a table row, a small card in a carousel, the header of its own page. Mark, name, price and change sit in the same order and type, and only gain detail as they grow.",
+        "Each surface could have been tuned to look better on its own. I chose familiarity. When the AI composes a screen you've never seen, it should still be made of objects you know. The layout can change because the pieces don't."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "bastion-constitution",
+      "type": "text",
+      "label": "Design system",
+      "title": "A constitution against drift",
+      "paragraphs": [
+        "Coding agents drift by default: an inlined colour here, a copied component there. On a generative interface, where every screen is new, that drift compounds. So the system is written as law: fixed architecture, closed dependencies, tokens only, files under 200 lines, read at the start of every session.",
+        "Taste becomes precedent. Every design call that survives iteration is one dated line in a decision ledger, 79 so far, with what it replaced. The build does the rest: a lint fails on any raw colour, a parity check fails if a token is missing from any of the 15 themes, and 277 screenshot baselines guard the pixels. Even the corners are derived, not picked: a card's radius is its icon's radius plus its padding."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "bastion-built",
+      "type": "text",
+      "label": "How it's built",
+      "title": "One engine, phone-shaped",
+      "paragraphs": [
+        "The assistant writes scenes, JSON checked against a schema, and a registry of about 40 component types renders them; an unknown part becomes an error card instead of a crash. Other agents can push scenes in over MCP without a reload. The app runs natively on iPhone through Capacitor, and the assistant's 3D monolith loads only when it's needed."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    }
+  ],
+  "watchPrototype": {
+    "label": "",
+    "url": ""
+  },
+  "lesson": "A generative interface multiplies drift: every screen is new, so every screen is a chance to go off-system. The fix wasn't more taste, it was turning taste into rules a build can check. I still can't build everything I imagine, so I went deep on a few flows and pushed them as far as they would go.",
+  "factLabels": {
+    "keyWork": "Stack"
+  }
+}

@@ -25,7 +25,10 @@ const SAME_PX=1;
 // Headless Chromium renders WebGL in software; an app with a live 3D element (Bastion's orb) then stalls for seconds per frame,
 // so its recipe sets `gpu` and the browser draws on the machine's GPU instead.
 const GPU_ARGS=['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist'];
-const browser=await chromium.launch(spec.gpu?{args:GPU_ARGS}:{});
+const gpuArgs=spec.gpu?GPU_ARGS:[];
+const browser=await chromium.launch({args:gpuArgs});
+// A sharp clip needs its scale forced on the whole browser, so it records in its own.
+const clipBrowser=spec.clipScale?await chromium.launch({args:[...gpuArgs,`--force-device-scale-factor=${spec.clipScale}`]}):browser;
 let page,encoder;
 
 // Chromium encodes the WebP itself, so the capture needs no image tooling beyond Playwright.
@@ -84,9 +87,9 @@ try{
   const suffix=scheme==='light'?'':'.'+scheme;
   for(const screen of spec.screens)await captureScreen(screen,out,byScheme[scheme],suffix);
   await context.close();
-  await recordClips({browser,spec,origin,project,out,scheme,layers:byScheme[scheme],suffix});
+  await recordClips({browser:clipBrowser,spec,origin,project,out,scheme,layers:byScheme[scheme],suffix});
  }
-}finally{await browser.close();}
+}finally{await browser.close();if(clipBrowser!==browser)await clipBrowser.close();}
 
 // The light capture is the reference. Another scheme must match its geometry layer for layer.
 const layers=byScheme.light;

@@ -31,7 +31,7 @@ const vodafoneButtonHover=(name,dwell=350)=>({hover:`internal:role=button[name="
 const FOOTPRINT_MAP='[data-slot="card"]:has(h2:text-is("Global footprint")) [_echarts_instance_]';
 // Bastion is a phone app with no routes: every screen is in-app state at '/'. Its live app keeps hidden copies of pages, which
 // the visible-only matching skips.
-const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
+const BASTION={origin:'http://localhost:5174/',identity:{title:'Bastion'},hide:[],viewport:{width:393,height:852},scale:3,clipScale:2,clipCrf:21,settleMs:2500,gpu:true,device:{isMobile:true,hasTouch:true}};
 const BASTION_PERPS=['btc','eth','hype'];
 // Typing is quick so the clip dwells on the flow, not the sentence.
 const BASTION_TYPE_MS=25;

@@ -3,16 +3,17 @@
 // cuts the panel's own rectangle out of the recording with ffmpeg (muted H.264, faststart). The still of the same layer stays
 // as its poster and as what reduced motion shows. Each clip must visibly move, or the recording stops and says so.
 // Chromium records the page at CSS pixels whatever size or device scale is asked for (a larger size only fills the top-left
-// corner), so a clip is 1× and a little softer than its 2× still.
+// corner), so a clip is 1× and softer than its still, unless the recipe sets `clipScale` (see exploded-screencast.mjs).
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {runSteps,confirmIdentity,applyTheme,hideOverlays} from './exploded-capture-shared.mjs';
+import {startScreencast} from './exploded-screencast.mjs';
 
 const run=promisify(execFile);
-const CRF=27;
+const CRF=27,FPS=25;
 // Recording stops a little after the clip ends so the cut never runs past the last frame.
 const TAIL_MS=400;
 // Mean SSIM between the clip and itself shifted by MOTION_SHIFT seconds. A clip that never changes scores 1.
@@ -54,14 +55,16 @@ export async function recordClips({browser,spec,origin,project,out,scheme,layers
  for(const clip of spec.clips||[]){
   // A clip may record a taller screen than the still (`viewport`, same width) so a panel running below the still's fold is
   // whole in the recording; the panel boxes stay valid only because the app lays out by width alone.
-  const size=clip.viewport??spec.viewport;
+  const size=clip.viewport??spec.viewport,scale=spec.clipScale??1,sharp=scale>1;
   if(size.width!==spec.viewport.width)throw new Error(`Clip on ${clip.route}: viewport width ${size.width} differs from the still's ${spec.viewport.width}`);
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'exploded-clip-'));
+  let context;
   try{
-   const context=await browser.newContext({viewport:size,colorScheme:scheme,...spec.device,recordVideo:{dir,size}});
+   context=await browser.newContext({viewport:size,colorScheme:scheme,...spec.device,...(sharp?{deviceScaleFactor:scale}:{recordVideo:{dir,size}})});
    await applyTheme(context,spec,scheme);if(clip.cursor)await drawCursor(context);
    const page=await context.newPage(),began=Date.now();let marked=null;
    const mark=()=>{marked=(Date.now()-began)/1000;};
+   const stop=sharp?await startScreencast(context,page,{dir,size,scale}):null;
    await page.goto(new URL(clip.route,origin).href,{waitUntil:'load'});
    await confirmIdentity(page,spec,origin,project);
    // Settled like the still, so a flow starts on the finished layout (Vodafone's rows matched twice before it settled).
@@ -75,17 +78,20 @@ export async function recordClips({browser,spec,origin,project,out,scheme,layers
    const seconds=clip.seconds??Number(((Date.now()-began)/1000-marked+clip.after).toFixed(2));
    const wait=marked*1000+seconds*1000+TAIL_MS-(Date.now()-began);
    if(wait>0)await page.waitForTimeout(wait);
+   const list=stop&&await stop(began/1000);
    await context.close();
-   const source=await page.video().path();
+   const source=list?path.join(dir,'source.mp4'):await page.video().path();
+   // Frames arrive unevenly, so they become a steady, lossless video before any layer is cut from it.
+   if(list)await ffmpeg(['-f','concat','-safe','0','-i',list,'-vf',`fps=${FPS}`,'-c:v','libx264','-preset','ultrafast','-qp','0','-pix_fmt','yuv420p',source],`joining the frames of ${clip.route}`);
    for(const id of clip.layers){
     const layer=layers[id];if(!layer)throw new Error(`Clip names layer "${id}", which was not captured`);
     const w=even(layer.width),h=even(layer.height),file=`${id}${suffix}.mp4`,speed=clip.speed??1;
     // `speed` plays a long flow in a short loop (8 source seconds at speed 2 last 4); `hold` then freezes the last frame for that
     // many seconds, so the finished state can be read before the loop restarts.
-    await ffmpeg(['-ss',marked.toFixed(2),'-t',String(seconds),'-i',source,'-vf',`crop=${w}:${h}:${Math.round(layer.x)}:${Math.round(layer.y)},setpts=PTS/${speed}${clip.hold?`,tpad=stop_mode=clone:stop_duration=${clip.hold}`:''}`,'-an','-c:v','libx264','-preset','slow','-crf',String(CRF),'-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,file)],`cutting "${id}"`);
+    await ffmpeg(['-ss',marked.toFixed(2),'-t',String(seconds),'-i',source,'-vf',`crop=${w*scale}:${h*scale}:${Math.round(layer.x)*scale}:${Math.round(layer.y)*scale},setpts=PTS/${speed}${clip.hold?`,tpad=stop_mode=clone:stop_duration=${clip.hold}`:''}`,'-an','-c:v','libx264','-preset','slow','-crf',String(spec.clipCrf??CRF),'-pix_fmt','yuv420p','-movflags','+faststart',path.join(out,file)],`cutting "${id}"`);
     await assertMoves(path.join(out,file),id);
     layer.clipSrc=`assets/exploded/${project}/${file}`;
    }
-  }finally{await fs.rm(dir,{recursive:true,force:true});}
+  }finally{await context?.close();await fs.rm(dir,{recursive:true,force:true});}
  }
 }

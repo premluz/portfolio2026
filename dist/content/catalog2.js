@@ -397,28 +397,36 @@ export const catalog={
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
       "category": "Blockchain traceability",
       "kind": "shipped",
-      "year": "2023",
+      "year": "2024",
       "projectStatus": "Launched",
       "disciplines": [
         "Design system",
         "Product",
-        "Brand"
+        "Strategy"
       ],
       "glance": [
         {
           "label": "Role",
-          "value": "Product designer"
+          "value": "IC lead product designer, one of 3 senior designers"
         },
         {
-          "label": "Architecture",
-          "value": "10 sections to 3"
+          "label": "Design system as delivery",
+          "value": "Tokens and components became the way to roll out platform-wide change without a risky rewrite."
+        },
+        {
+          "label": "Architecture around the diamond",
+          "value": "Ten feature-led sections became three, with more capability than before."
+        },
+        {
+          "label": "One action model",
+          "value": "Five independently designed workflows unified around a reusable drawer: 3× workflow efficiency."
         }
       ],
       "outcomes": [
         {
           "id": "velocity",
           "metric": "~2×",
-          "claim": "Faster development and QA"
+          "claim": "Faster design, development and QA after the design system arrived."
         }
       ],
       "shortCategory": "Blockchain traceability",
@@ -438,11 +446,11 @@ export const catalog={
           "mediaId": "tracr-hero"
         }
       ],
-      "context": "Blockchain-based provenance and traceability across the regulated global diamond supply chain, including complex statuses, exceptions and conflict management.",
-      "role": "Poduct designer. Owned the design system, product redesign and web design. Governance and adoption, product architecture, North Star and strategic design direction",
+      "context": "Secure provenance and traceability across the regulated global diamond supply chain, built on blockchain and IoT. Complex statuses, exceptions, conflict management and issue surfacing.",
+      "role": "IC lead product designer, one of three senior product designers. Owned the design system, its governance and adoption, product architecture and the North Star, with design ops, leadership and mentoring.",
       "highlights": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
-      "keyWork": "Used the design system as a vehicle for incremental redesign of the web identity, reframed the architecture around the diamond and unified five independent workflows through one reusable action model.",
-      "impact": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
+      "keyWork": "Used the design system as a vehicle for incremental redesign, reframed the architecture around the diamond, unified five workflows through one reusable drawer and action model, and set up governance and contribution so teams kept using it.",
+      "impact": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
       "heroMediaId": "tracr-hero",
       "hoverVideoId": "tracr-walkthrough",
       "blocks": [
@@ -457,6 +465,32 @@ export const catalog={
           "layout": {
             "columns": 2,
             "mediaFit": "contain"
+          }
+        },
+        {
+          "id": "tracr-reframe",
+          "type": "text",
+          "label": "Decision",
+          "title": "The brief wasn't the problem",
+          "paragraphs": [
+            "I was brought in for a design system. An audit and user research showed it wouldn't be enough: a visual restyle wouldn't deliver business value, and a component library alone wouldn't fix usability or engineering pain.",
+            "So I proposed using the design system as a delivery vehicle. Redesign the platform incrementally instead of risking a rewrite, and start with changes that unlock both user and engineering value, so each release earned trust for the next."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "tracr-diamond",
+          "type": "text",
+          "label": "Decision",
+          "title": "The diamond is the only object that matters",
+          "paragraphs": [
+            "The platform had grown by adding a section per feature: Shipments here, Integration there, Monitoring somewhere else. The navigation reflected the order things were requested in, not how anyone thought.",
+            "But every action on the platform relates to a diamond. Making the diamond the centre collapsed the architecture from ten sections to three, and the new platform does more than the old one."
+          ],
+          "layout": {
+            "columns": 2
           }
         },
         {
@@ -504,16 +538,55 @@ export const catalog={
               }
             }
           ]
+        },
+        {
+          "id": "tracr-drawer",
+          "type": "text",
+          "label": "Decision",
+          "title": "One drawer, many problems",
+          "paragraphs": [
+            "Five workflows had been designed independently, each with its own patterns. I replaced them with one action model built on a reusable drawer: a single container for details, actions and contextual content anywhere on the platform.",
+            "It brought consistency where there was fragmentation, left room for new features to land, and made workflows three times more efficient to design, build and test."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "tracr-system",
+          "type": "text",
+          "label": "Design system",
+          "title": "Adoption is the product",
+          "paragraphs": [
+            "A design system nobody uses is a library. I set up governance and a contribution model, and worked with design, engineering and QA to build it into their everyday work. Integrating design tokens made handoff three times faster and design, development and QA about twice as fast."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "tracr-testimonial",
+          "type": "quote",
+          "label": "Testimonial",
+          "text": "He’s someone you can rely on to solve complex problems thoughtfully and systematically. I would strongly recommend Przemek to any team looking for a technically strong, systems-minded product designer.",
+          "attribution": "Matt Bindoff, Lead Engineer at Tracr",
+          "layout": {
+            "columns": 2
+          },
+          "evidenceIds": [
+            "tracr-testimonial"
+          ]
         }
       ],
       "featured": true,
       "client": "Tracr",
-      "pageTitle": "Hired for a design system. Found the real problem underneath and redesigned the platform around a unified interaction model.",
-      "intro": "The real problem was fragmented architecture, so the remit grew into vision, strategy and an incremental redesign.",
-      "challenge": "The live platform had inconsistent workflows, repeated solutions and low design maturity. Every improvement needed to ship incrementally while rebuilding stakeholder trust.",
+      "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the platform around the diamond",
+      "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
+      "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
       "prototype": {
         "label": "View prototype"
       },
+      "lesson": "I was hired for a design system and the biggest impact came from asking why the platform was organised the way it was. Every visible improvement made the next one easier to sell, so I started small and bought permission for the structural work.",
       "aliases": [
         "Tracr",
         "Tracker",
@@ -543,9 +616,18 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
+          "text": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
           "provenance": {
             "kind": "author-provided"
+          }
+        },
+        {
+          "id": "tracr-testimonial",
+          "kind": "quote",
+          "text": "He’s someone you can rely on to solve complex problems thoughtfully and systematically. I would strongly recommend Przemek to any team looking for a technically strong, systems-minded product designer.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
           }
         }
       ]
@@ -1935,7 +2017,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "10+ years designing complex systems and workflows, including regulated sectors.",
+      "title": "I help teams turn ambiguity & complexity into products people understand, trust, and adopt.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -1956,7 +2038,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "Vodafone IoT NPS -33 → +62 across 240M+ devices. First designer on one of PlayStation's largest transformation programmes, 3 systems into 1 workflow. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
+            "I lead design on transformation programmes and platform redesigns, working with product teams and founders. I redesigned Vodafone IoT for technical users (NPS −33 → +62 across 240M+ devices) and led the design system and strategic redesign of Tracr, a blockchain supply-chain traceability platform (~2× dev and QA velocity). Now building AI products and prototypes in code: Rios, Merlin, Porter and Bastion."
           ]
         },
         {
@@ -2120,7 +2202,7 @@ export const catalog={
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer. Close to users, close to code.",
+      "role": "Product designer. Deep in craft. Close to users, close to code.",
       "blocks": []
     },
     {
@@ -2293,15 +2375,15 @@ export const catalog={
           "type": "info-card",
           "title": "Product design",
           "paragraphs": [
-            "I design features end to end, working inside your team."
+            "I lead redesign programmes and feature design end to end, working inside your team."
           ]
         },
         {
           "id": "service-webdesign",
           "type": "info-card",
-          "title": "Web design",
+          "title": "End-to-end UX/UI",
           "paragraphs": [
-            "Responsive websites, digital experiences and interfaces."
+            "User research & journeys, information  architecture, interaction & interface, and visual design."
           ]
         },
         {
@@ -2406,9 +2488,9 @@ export const catalog={
         {
           "id": "quote-beatrice",
           "type": "quote",
-          "text": "From SEO insights to accessibility reviews, Przemek has a multidisciplinary profile. He manages stakeholders well and earns their trust.",
-          "attribution": "Beatriz Lopez Mencia, PhD",
-          "label": "UX Manager at Vodafone",
+          "text": "Visionary, inspiring, creative, ambitious. He led the business through the design process and discovery. Przemek is an empathetic storyteller engaging and collaborating with stakeholders on all levels including founders and senior management. ",
+          "attribution": "Cathy Berman",
+          "label": "CMO at Naama",
           "evidenceIds": [
             "quote-beatrice"
           ]
@@ -2445,7 +2527,7 @@ export const catalog={
         {
           "id": "quote-beatrice",
           "kind": "quote",
-          "text": "From SEO insights to accessibility reviews, Przemek has a multidisciplinary profile. He manages stakeholders well and earns their trust.",
+          "text": "Visionary, inspiring, creative, ambitious. He led the business through the design process and discovery. Przemek is an empathetic storyteller engaging and collaborating with stakeholders on all levels including founders and senior management. ",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"
@@ -3707,7 +3789,7 @@ export const catalog={
       "url": "assets/bastion.mp4",
       "alt": "",
       "width": 1920,
-      "height": 1200
+      "height": 1440
     },
     {
       "id": "porter-cover",

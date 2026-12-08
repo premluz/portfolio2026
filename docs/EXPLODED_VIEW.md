@@ -3,7 +3,7 @@ title: Exploded view and hero projects
 type: guide
 status: active
 owner: Prem
-updated: 2026-12-07
+updated: 2026-12-08
 summary: How the exploded interface view is built (capture, scene, engine, decor), how it behaves on the home page, and how to add or retune a hero project.
 tags: [area/home, area/motion, area/images, kind/feature]
 related: [TASKS.md, PROGRESS.md, MOTION.md]
@@ -145,7 +145,7 @@ A lifted panel can play a short muted loop over its still. Merlin's Ask pane doe
 - **Recording:** a fresh browser records the screen (`scripts/exploded-clips.mjs`), and ffmpeg (`brew install ffmpeg`) cuts each layer's rectangle as muted H.264, with `faststart`. It runs once per colour scheme, like the stills. Output is `<id>.mp4` and `<id>.dark.mp4`, recorded in `exploded-captures.js` as `clip:{src,darkSrc}` beside the still.
 - **End on a settled frame.** The `hold` freezes the last frame, so `seconds` must run past any reveal animation in the app. Merlin blurs its answer in as it arrives (about 5.8 s into the flow); at `seconds:6.4` the freeze landed mid-blur, which the owner spotted, and `8` ends sharp. Look at the last frame of a new clip (`ffmpeg -sseof -0.3 -i clip.mp4 -frames:v 1 last.png`). Comparing it with the still by SSIM does not tell blurred from sharp, because the 1× clip scores about 0.93 against the 2× still either way.
 - **It must move.** The recorder compares the clip with itself one second later and stops, naming the layer, if it barely changes. A still serves that panel better.
-- **Resolution is 1×.** Chromium records the page at CSS pixels whatever size or device scale is requested (a larger size only fills the top-left corner of the frame), so a clip is a little softer than its 2× still. A clip of a panel as big as Merlin's pane is about 100 KB.
+- **Resolution.** Playwright's recorder captures at CSS pixels whatever size or device scale is requested, so by default a clip is 1× and softer than its still (a panel as big as Merlin's pane is about 100 KB). A recipe with `clipScale` (Bastion: 2) records Chrome's screencast instead, from a second browser with that device scale forced (`scripts/exploded-screencast.mjs`); `clipCrf` sets its H.264 quality (Bastion: 21, default 27). Bastion Home's 2× clip is about 1.4 MB, against 0.33 MB at 1×.
 - **Playback (engine):** the still stays underneath as the poster, and the `<video>` (muted, loop, `playsinline`) fades in over it once it is playing. It plays only while the section is near the screen and pauses when it leaves. It follows the site theme, swapping to the dark clip. **Under reduced motion no video is built**: the still is all there is.
 - **Autoplay** is allowed only because the clip is muted. If a browser refuses anyway, the still simply stays.
 

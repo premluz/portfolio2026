@@ -8,19 +8,37 @@
   "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
   "category": "Blockchain traceability",
   "kind": "shipped",
-  "year": "2023",
+  "year": "2024",
   "projectStatus": "Launched",
   "disciplines": [
     "Design system",
     "Product",
-    "Brand"
+    "Strategy"
   ],
   "glance": [
-    {"label": "Role", "value": "Product designer"},
-    {"label": "Architecture", "value": "10 sections to 3"}
+    {
+      "label": "Role",
+      "value": "IC lead product designer, one of 3 senior designers"
+    },
+    {
+      "label": "Design system as delivery",
+      "value": "Tokens and components became the way to roll out platform-wide change without a risky rewrite."
+    },
+    {
+      "label": "Architecture around the diamond",
+      "value": "Ten feature-led sections became three, with more capability than before."
+    },
+    {
+      "label": "One action model",
+      "value": "Five independently designed workflows unified around a reusable drawer: 3× workflow efficiency."
+    }
   ],
   "outcomes": [
-    {"id": "velocity", "metric": "~2×", "claim": "Faster development and QA"}
+    {
+      "id": "velocity",
+      "metric": "~2×",
+      "claim": "Faster design, development and QA after the design system arrived."
+    }
   ],
   "shortCategory": "Blockchain traceability",
   "heroTitle": "Blockchain traceability",
@@ -39,11 +57,11 @@
       "mediaId": "tracr-hero"
     }
   ],
-  "context": "Blockchain-based provenance and traceability across the regulated global diamond supply chain, including complex statuses, exceptions and conflict management.",
-  "role": "Poduct designer. Owned the design system, product redesign and web design. Governance and adoption, product architecture, North Star and strategic design direction",
+  "context": "Secure provenance and traceability across the regulated global diamond supply chain, built on blockchain and IoT. Complex statuses, exceptions, conflict management and issue surfacing.",
+  "role": "IC lead product designer, one of three senior product designers. Owned the design system, its governance and adoption, product architecture and the North Star, with design ops, leadership and mentoring.",
   "highlights": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
-  "keyWork": "Used the design system as a vehicle for incremental redesign of the web identity, reframed the architecture around the diamond and unified five independent workflows through one reusable action model.",
-  "impact": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
+  "keyWork": "Used the design system as a vehicle for incremental redesign, reframed the architecture around the diamond, unified five workflows through one reusable drawer and action model, and set up governance and contribution so teams kept using it.",
+  "impact": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
   "heroMediaId": "tracr-hero",
   "hoverVideoId": "tracr-walkthrough",
   "blocks": [
@@ -61,24 +79,120 @@
       }
     },
     {
+      "id": "tracr-reframe",
+      "type": "text",
+      "label": "Decision",
+      "title": "The brief wasn't the problem",
+      "paragraphs": [
+        "I was brought in for a design system. An audit and user research showed it wouldn't be enough: a visual restyle wouldn't deliver business value, and a component library alone wouldn't fix usability or engineering pain.",
+        "So I proposed using the design system as a delivery vehicle. Redesign the platform incrementally instead of risking a rewrite, and start with changes that unlock both user and engineering value, so each release earned trust for the next."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "tracr-diamond",
+      "type": "text",
+      "label": "Decision",
+      "title": "The diamond is the only object that matters",
+      "paragraphs": [
+        "The platform had grown by adding a section per feature: Shipments here, Integration there, Monitoring somewhere else. The navigation reflected the order things were requested in, not how anyone thought.",
+        "But every action on the platform relates to a diamond. Making the diamond the centre collapsed the architecture from ten sections to three, and the new platform does more than the old one."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
       "id": "tracr-assets-row-1",
       "type": "section",
       "title": "",
-      "layout": {"columns": 2},
+      "layout": {
+        "columns": 2
+      },
       "items": [
-        {"id": "tracr-asset-1", "type": "image", "mediaId": "tracr-asset-01", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "tracr-asset-2", "type": "image", "mediaId": "tracr-asset-02", "title": "", "caption": ""},
-        {"id": "tracr-asset-3", "type": "image", "mediaId": "tracr-asset-03", "title": "", "caption": ""},
-        {"id": "tracr-asset-4", "type": "image", "mediaId": "tracr-asset-04", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+        {
+          "id": "tracr-asset-1",
+          "type": "image",
+          "mediaId": "tracr-asset-01",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "tracr-asset-2",
+          "type": "image",
+          "mediaId": "tracr-asset-02",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "tracr-asset-3",
+          "type": "image",
+          "mediaId": "tracr-asset-03",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "tracr-asset-4",
+          "type": "image",
+          "mediaId": "tracr-asset-04",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        }
       ]
+    },
+    {
+      "id": "tracr-drawer",
+      "type": "text",
+      "label": "Decision",
+      "title": "One drawer, many problems",
+      "paragraphs": [
+        "Five workflows had been designed independently, each with its own patterns. I replaced them with one action model built on a reusable drawer: a single container for details, actions and contextual content anywhere on the platform.",
+        "It brought consistency where there was fragmentation, left room for new features to land, and made workflows three times more efficient to design, build and test."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "tracr-system",
+      "type": "text",
+      "label": "Design system",
+      "title": "Adoption is the product",
+      "paragraphs": [
+        "A design system nobody uses is a library. I set up governance and a contribution model, and worked with design, engineering and QA to build it into their everyday work. Integrating design tokens made handoff three times faster and design, development and QA about twice as fast."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "tracr-testimonial",
+      "type": "quote",
+      "label": "Testimonial",
+      "text": "He’s someone you can rely on to solve complex problems thoughtfully and systematically. I would strongly recommend Przemek to any team looking for a technically strong, systems-minded product designer.",
+      "attribution": "Matt Bindoff, Lead Engineer at Tracr",
+      "layout": {
+        "columns": 2
+      }
     }
   ],
   "featured": true,
   "client": "Tracr",
-  "pageTitle": "Hired for a design system. Found the real problem underneath and redesigned the platform around a unified interaction model.",
-  "intro": "The real problem was fragmented architecture, so the remit grew into vision, strategy and an incremental redesign.",
-  "challenge": "The live platform had inconsistent workflows, repeated solutions and low design maturity. Every improvement needed to ship incrementally while rebuilding stakeholder trust.",
+  "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the platform around the diamond",
+  "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
+  "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
   "prototype": {
     "label": "View prototype"
-  }
+  },
+  "lesson": "I was hired for a design system and the biggest impact came from asking why the platform was organised the way it was. Every visible improvement made the next one easier to sell, so I started small and bought permission for the structural work."
 }

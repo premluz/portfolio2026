@@ -1,0 +1,158 @@
+{
+  "id": "merlin",
+  "slug": "merlin",
+  "title": "R&D that got out of hand and became a live AI financial investigation workspace",
+  "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
+  "name": "AI financial intelligence workspace",
+  "client": "Merlin",
+  "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
+  "category": "AI financial intelligence · MVP",
+  "kind": "lab",
+  "year": "2026",
+  "projectStatus": "R&D",
+  "disciplines": [
+    "Agentic AI",
+    "Generative UI",
+    "Design system",
+    "Prototype in code"
+  ],
+  "glance": [
+    {"label": "Role", "value": "Sole designer and builder"},
+    {"label": "Agentic AI assistant", "value": "The model plans the answer, retrieves live data, analyses it and composes the interface, checking its plan against what's available and retrying when it fails. Every step shows in a reasoning trail with sources and confidence."},
+    {"label": "Live data feeds & portfolio", "value": "Real-time stock and crypto prices, visualised in charts, tables and risk gauges. Upload a broker statement PDF to analyse your holdings."}
+  ],
+  "outcomes": [
+    {"id": "themes", "metric": "0 → MVP", "claim": "Live market and portfolio data. Now in beta."}
+  ],
+  "shortCategory": "AI financial analysis",
+  "heroTitle": "Financial intelligence",
+  "heroSentence": "A platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
+  "homeCards": [
+    {
+      "id": "merlin-home-1",
+      "mediaId": "merlin-cover"
+    },
+    {
+      "id": "merlin-home-2",
+      "mediaId": "merlin-cover"
+    },
+    {
+      "id": "merlin-home-3",
+      "mediaId": "merlin-cover"
+    }
+  ],
+  "intro": "I designed and built a tool where analysts follow the AI's reasoning and keep working in the interfaces it assembles. The model plans each answer, pulls live data, checks its plan and builds the screen. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
+  "context": "Financial intelligence for analysts: ask a question, check the reasoning, keep working in the interface built around the answer. Built solo from July to December 2026, now in beta.",
+  "challenge": "Most AI finance tools answer in a chat bubble with a chart attached. The answer scrolls away, and its numbers are hard to trace. I wanted answers an analyst could check, keep and build on, in a tool calm and premium enough to spend a working day in.",
+  "role": "Sole designer and builder: product direction, interaction model, design system, motion, and the constitution the coding agents work under.",
+  "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Recharts, D3, Lightweight Charts, pdf.js, MCP, a Node data gateway, OpenAI, Anthropic or Ollama, Storybook, Playwright, Vitest.",
+  "factLabels": {"keyWork": "Stack"},
+  "impact": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
+  "lesson": "Agents follow what the build checks and drift from everything else. Writing the rules took a day; making the build enforce them is what kept 37 phases looking like one product. I still can't build everything I can imagine, so each phase had to leave Merlin useful on its own.",
+  "heroMediaId": "merlin-cover",
+  "hoverVideoId": "merlin-walkthrough",
+  "hoverVideo": "on",
+  "type": "portfolio-item",
+  "status": "published",
+  "featured": false,
+  "blocks": [
+    {
+      "id": "merlin-walkthrough",
+      "type": "video",
+      "label": "Project walkthrough",
+      "title": "Product in motion",
+      "mediaId": "merlin-walkthrough",
+      "posterMediaId": "merlin-cover",
+      "caption": "Walkthrough video",
+      "layout": {
+        "columns": 2,
+        "mediaFit": "contain"
+      }
+    },
+    {"id": "merlin-why", "type": "text", "label": "Why I built it", "title": "Interfaces that assemble themselves", "paragraphs": ["I follow financial markets closely, and the tools I used were either dense terminals or chat apps. I wanted something calm and premium that still gets to an answer fast.", "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artifact, its components stay usable, and analysis can be built up in one workspace and shared with others.", "The limit was always time. I'm one person and could imagine far more than I could build, so I treated Merlin as a test of how far one designer, a strict system and coding agents can push a real product, and kept it useful at every step."], "layout": {"columns": 2}},
+    {"id": "merlin-ask", "type": "text", "label": "Decision", "title": "One calm starting point", "paragraphs": ["The first screen asks one question and offers three starting investigations. I kept it nearly empty on purpose. Markets are noisy, and the first thing an analyst sees should be an invitation to ask. The cost is discoverability, so everything else sits one click away in the side rail."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-ask",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-1", "type": "image", "mediaId": "merlin-asset-01", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-reasoning", "type": "text", "label": "Decision", "title": "Show the work, then get out of the way", "paragraphs": ["An answer is only useful if you can check it. The model plans, pulls data, checks its plan against what it found and builds the screen, and every step lands in a trail with its timing and sources. Once the screen is ready, the trail folds into one line so the result gets the space.", "I had to tune the pace. Live answers replay each recorded step for at most 300 ms, because the analyst already waited while the model worked, and replaying it in full doubled the time to an answer."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-reasoning",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-2", "type": "image", "mediaId": "merlin-asset-02", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-cards", "type": "text", "label": "Design system", "title": "One card, everywhere an asset appears", "paragraphs": ["An asset looks the same wherever it shows up: a table row, a strip of movers, a card in Discover, a card in a chat answer and the header of its own page. The logo, name and type line come from one component and the trend line from another, so a reader learns the pattern once.", "When the model answers a browsing question, it reuses Discover's own card. I could have given generated answers a look of their own. I chose familiarity, because analysts trust what they already recognise."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-cards",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-3", "type": "image", "mediaId": "merlin-asset-03", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-asset", "type": "text", "label": "Where the AI stops", "title": "Explain the number, leave the decision", "paragraphs": ["Each asset page pairs an interactive price chart with analyst consensus, key issues and a short AI note on why the price is moving. The note follows written rules: one or two sentences, only where a number needs interpreting, describing what happened and never recommending.", "The agent's prose is set in its own typeface, used for nothing else, so you can always tell the AI's voice from the data."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-asset",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-4", "type": "image", "mediaId": "merlin-asset-04", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-portfolio", "type": "text", "label": "Decision", "title": "Your portfolio stays in your browser", "paragraphs": ["Upload a broker statement PDF and Merlin reads the holdings in the browser; the file is never sent anywhere. It prices them and shows allocation, where the day's value came from and how close each risk limit is. Each limit sits on a dial that runs to twice its value, so a breach reads at a glance."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-portfolio",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-5", "type": "image", "mediaId": "merlin-asset-05", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-screener", "type": "text", "label": "Decision", "title": "Filters that say what they do", "paragraphs": ["Popular screens set every filter in one click. Each filter is one pill that shows its current value and opens its control in a popover, and the popover says what the filter can't catch, such as assets with no yield on record."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-screener",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-6", "type": "image", "mediaId": "merlin-asset-06", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-system", "type": "text", "label": "How it’s built", "title": "A contract the model has to follow", "paragraphs": ["The model never writes interface code. It writes a scene, a JSON description checked against a schema, and a registry of about 40 component types renders it. A part the registry doesn't know becomes an error card, and the rest of the screen still renders.", "Other agents can push scenes in over MCP, and they appear without a reload."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-system",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-7", "type": "image", "mediaId": "merlin-asset-07", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    },
+    {"id": "merlin-themes", "type": "text", "label": "Design system", "title": "A constitution against drift", "paragraphs": ["Merlin was built with coding agents, and agents drift. Left alone they inline a colour, copy a component or quietly refactor a neighbouring layer. So the project runs on a written constitution: fifteen rules, a closed dependency list and a fixed architecture, read at the start of every session.", "The build enforces it. Components only read semantic tokens, and a lint fails on any raw colour; there are none in 730 source files. Every generated component ships with a schema, a story and visual baselines, 576 across five themes. Files stay under 200 lines, and the list of exceptions can only shrink. Lessons from each session become rules only after I review them at a phase gate.", "The payoff shows in themes. A theme is one mapping file, and switching it restyles every screen live, generated ones included, with no component changes."], "layout": {"columns": 2}},
+    {
+      "id": "merlin-assets-themes",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "merlin-asset-8", "type": "image", "mediaId": "merlin-asset-08", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}}
+      ]
+    }
+  ],
+  "prototype": {
+    "label": "View prototype",
+    "url": "https://merlin-sazb.vercel.app/"
+  }
+}
