@@ -16,6 +16,16 @@
     "Interaction"
   ],
   "shortCategory": "Publishing pipeline",
+  "heroTitle": "Publishing pipeline",
+  "heroSentence": "Self-service content pipeline for developers and publishers managing product details, regional rules and publishing across PlayStation Network.",
+  "glance": [
+    {"label": "Role", "value": "First designer. Led end-to-end design from discovery through launch, scaling the team from 1 to 5."},
+    {"label": "One workflow", "value": "Unified three regional systems into one publishing workflow."},
+    {"label": "Alignment", "value": "4 teams aligned • Hundreds of hours saved across partner and internal workflows"}
+  ],
+  "outcomes": [
+    {"id": "workflow", "metric": "3 → 1", "claim": "Three regional systems unified into one publishing workflow."}
+  ],
   "homeCards": [
     {
       "id": "playstation-home-1",
@@ -50,6 +60,153 @@
         "columns": 2,
         "mediaFit": "contain"
       }
+    },
+    {
+      "id": "playstation-before",
+      "type": "section",
+      "label": "Before",
+      "title": "Three obsolete systems, one coherent experience",
+      "items": [
+        {
+          "id": "playstation-before-text",
+          "type": "text",
+          "paragraphs": [
+            "A single coherent model meant PlayStation could meet publishing needs driven by the growth of the ecosystem, and the platform could scale. Maintenance cost fell, instead of patching and layering fixes on three platforms.",
+            "It gave the organisation something the earlier efforts hadn’t: a shared foundation design, engineering and three regional divisions could actually build on together."
+          ]
+        },
+        {
+          "id": "playstation-before-image",
+          "type": "image",
+          "mediaId": "playstation-asset-old-vs-new",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "960"
+          }
+        }
+      ]
+    },
+    {
+      "id": "playstation-research",
+      "type": "section",
+      "label": "Research",
+      "title": "Defined research-informed personas",
+      "items": [
+        {
+          "id": "playstation-research-text",
+          "type": "text",
+          "paragraphs": [
+            "External consultancy Foolproof spoke with 7 users across 5 publishers. I used that research to build 3 personas capturing distinct user types to align the team and drive decisions."
+          ]
+        },
+        {
+          "id": "playstation-research-image",
+          "type": "image",
+          "mediaId": "playstation-asset-personas",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "1280"
+          }
+        }
+      ]
+    },
+    {
+      "id": "playstation-architecture",
+      "type": "section",
+      "label": "Decision",
+      "title": "Created an architecture artifact that helped bring cross-team alignment",
+      "items": [
+        {
+          "id": "playstation-architecture-text",
+          "type": "text",
+          "paragraphs": [
+            "The challenge was that the project was divided into work packages across different project teams and information was scattered. I started by understanding the system myself, creating a systems architecture map. This became a key tool for cross-team alignment, especially for new joiners."
+          ]
+        },
+        {
+          "id": "playstation-architecture-image",
+          "type": "image",
+          "mediaId": "playstation-asset-architecture",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "playstation-onboarding",
+      "type": "section",
+      "label": "Decision",
+      "title": "Simplified onboarding",
+      "items": [
+        {
+          "id": "playstation-onboarding-text",
+          "type": "text",
+          "paragraphs": [
+            "I simplified onboarding from an extensive one-page form requiring repeated data entry into a stepped process. One of the key improvements driven by the research findings was the ability to save the concept as a draft, a feature the users appreciated in testing."
+          ]
+        },
+        {
+          "id": "playstation-onboarding-flow",
+          "type": "image",
+          "mediaId": "playstation-asset-onboarding",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "page"
+          }
+        },
+        {
+          "id": "playstation-onboarding-step",
+          "type": "image",
+          "mediaId": "playstation-asset-02-onboarding",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "960"
+          }
+        }
+      ]
+    },
+    {
+      "id": "playstation-pricing",
+      "type": "section",
+      "label": "Decision",
+      "title": "Designed a complex pricing matrix",
+      "items": [
+        {
+          "id": "playstation-pricing-text",
+          "type": "text",
+          "paragraphs": [
+            "The pricing matrix was one of the most complex parts of the system — each Sony region operated under its own rules. Publishers submitted Terms of Sale, which a Sony reviewer would approve or reject, providing a reason for any rejection.",
+            "Managing pricing rules across all countries • Automated and manual pricing • Setting differential prices • Scheduling discounts • Exception handling • Surfacing which price takes priority when rules overlap • Review workflow: Sony approval or rejection, with reason codes"
+          ]
+        },
+        {
+          "id": "playstation-pricing-wireflows",
+          "type": "image",
+          "mediaId": "playstation-asset-wireflows",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "page"
+          }
+        },
+        {
+          "id": "playstation-pricing-availability",
+          "type": "image",
+          "mediaId": "playstation-asset-availability",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "width": "page"
+          }
+        }
+      ]
     },
     {
       "id": "playstation-assets-row-1",

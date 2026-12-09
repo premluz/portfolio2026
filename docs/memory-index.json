@@ -253,7 +253,7 @@
         "TASKS.md",
         "PROJECT_STATE.md"
       ],
-      "hash": "cb8d9f8ffddd9f3a63d4c60ba7f8c0399ad569c6",
+      "hash": "6bd5925fa7969b2aacfb834bd5cb538aa7617902",
       "items": []
     },
     {
@@ -1110,7 +1110,7 @@
       "title": "Exploded view and hero projects",
       "type": "guide",
       "status": "active",
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "summary": "How the exploded interface view is built (capture, scene, engine, decor), how it behaves on the home page, and how to add or retune a hero project.",
       "tags": [
         "area/home",
@@ -1123,7 +1123,7 @@
         "PROGRESS.md",
         "MOTION.md"
       ],
-      "hash": "909a7f994cb0fda0d8b1f9d2f5019303cc1220e1",
+      "hash": "512db917bf980443cfcb5bfd4ce6fd98cab9bbd3",
       "items": []
     },
     {

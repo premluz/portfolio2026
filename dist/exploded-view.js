@@ -47,6 +47,13 @@ export function resolveScene(scene,captures){
  });
  return {...EXPLODED_DEFAULTS,mirrored:false,...scene,pose,width:capture.width,height:capture.height,layers};
 }
+// Captured records (exploded-captures.js, rewritten by the capture script) beside hand-authored ones (exploded-manual.js, for
+// projects with no running app). A project lives in one file only, so a recapture can never silently shadow a manual record.
+export function mergeCaptures(generated,manual){
+ const both=Object.keys(manual).filter(id=>Object.hasOwn(generated,id));
+ if(both.length)throw new Error(`Exploded capture ${both.map(id=>`"${id}"`).join(', ')} is in both exploded-captures.js and exploded-manual.js; keep it in one`);
+ return {...generated,...manual};
+}
 // 0 as the section's top reaches the bottom of the viewport, 1 as it reaches the top.
 export const EXPLODED_FLAT_MEDIA='(max-width: 750px), (hover: none) and (pointer: coarse) and (max-width: 900px)';
 // The Flat hero projects setting (`data-exploded-flat-all="on"` on <html>) gives every width the phone's flat 2D stage.

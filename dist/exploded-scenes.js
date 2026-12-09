@@ -169,10 +169,21 @@ export const explodedScenes=Object.freeze({
    // in front of it (owner's choice, 2026-11-30). It had no hole in the base, so it fades in as it lifts.
    {id:'lab',depth:240,thickness:10,x:1360,y:560,appears:true,edge:'dark'}
   ]
+ },
+ // No running app: a hand-authored capture (exploded-manual.js) whose ground plays the Concept Proposal recording whole, like
+ // Vodafone's Action scene. The recording exists only in light, so the scene is pinned light and its edge is light on a dark
+ // site too.
+ playstation:{
+  id:'playstation',documentId:'playstation',capture:'playstation',label:'Concept proposal',
+  scheme:'light',
+  pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'light'}
+  ]
  }
 });
 // Projects shown as full-viewport exploded views on the home page, in order. Every second one leans the other way.
-export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr']);
+export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr','playstation']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
 export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-discover','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-mortgage','bastion-explore','bastion-btc'])});

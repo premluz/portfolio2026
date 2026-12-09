@@ -191,9 +191,11 @@ A decor module exports `mountDecor(stage,{reduced})` and returns `{paint(e), des
 - **Prototype button.** Shown only when the project document has `prototype.url` (Merlin yes, Vodafone no). It stays inside the section because the button carries `data-media-focus="prototype"`, so `main`'s existing click delegation calls `openMediaAction` in `app.js`. A click from a hero stage passes the stage's ground image (`[data-exploded-focus]`) as the source and the scene as the element to hide, into the **same** `ProjectMediaFocus` dialog that project pages use. The prototype is the deployed app in an iframe. Nothing of the product is built into the portfolio.
 - `fitHeroToViewport` treats the hero projects as what follows the hero when they are on.
 
-## Projects with no running app (Figma only): not built yet
+## Projects with no running app: hand-authored captures
 
-Status: **planned, not implemented.** Today a project needs a running app, because the layers come from the capture script. This section records what a Figma-only project would need, so it can be built without rediscovering it.
+Status: **built 2026-12-09** for PlayStation. Records for projects with no running app live in the hand-authored `dist/exploded-manual.js` (`explodedManualCaptures`), in the same shape as the generated file. `mergeCaptures(generated,manual)` in `exploded-view.js` joins them for `hero-projects.js`, `tests/exploded-view.mjs` and `scripts/check-exploded-edges.mjs`, and throws if a project id is in both. **PlayStation** (`playstation`, label "Concept proposal") is one plane whose ground plays `assets/sony-content-pipeline.mp4` whole (1440×900, 17 s), like Vodafone’s Action scene; it is pinned `scheme:'light'` because the recording exists only in light. Its still is the video’s frame at 1 s, made by `node scripts/exploded-poster.mjs assets/sony-content-pipeline.mp4 assets/exploded/playstation/base.webp 1` (Chromium decodes and encodes, so no ffmpeg; it prints the size for the record). Known gap: on the dark site the light edge token turns dark, so `check:edges` reports the white screen on a dark wall; it needs an owner decision on a pinned-light edge token.
+
+The rest of this section records what a Figma-only project needs.
 
 The engine does not care where layers come from. It needs, per project, a record in `explodedCaptures` (`width`, `height`, and per layer `src`, `x`, `y`, `width`, `height`, `radius`, optional `darkSrc`) and a scene in `explodedScenes`. `dist/exploded-captures.js` is generated, so a hand-made record must not live in it: the capture script rewrites that file.
 
@@ -203,7 +205,7 @@ The engine does not care where layers come from. It needs, per project, a record
 
 `x`, `y`, `width`, `height` and corner `radius` are the layer's values in Figma, in the screen's own pixels (the capture records pixels at 1×, so divide a 2× export size by two). The record's `width` and `height` are the screen frame's size. A dark twin is a second export of every layer, as for captures.
 
-**Proposed shape (recommended):** a hand-authored `dist/exploded-manual.js` with the same record format, read by the engine beside the generated file and checked by `tests/exploded-view.mjs` in the same way (every image exists, dark twins are all or none). The capture script never touches it. A project id may appear in only one of the two files. The alternative is a script that reads `assets/exploded/<project>/` plus a JSON of Figma positions and writes the same record; it costs more and suits many projects.
+**Shape (built):** a hand-authored `dist/exploded-manual.js` with the same record format, read by the engine beside the generated file and checked by `tests/exploded-view.mjs` in the same way (every image exists, dark twins are all or none). The capture script never touches it. A project id may appear in only one of the two files. The alternative is a script that reads `assets/exploded/<project>/` plus a JSON of Figma positions and writes the same record; it costs more and suits many projects.
 
 Either way the scene is written exactly as in step 2: depths, shifts, pose, `heroProjectScenes` order.
 

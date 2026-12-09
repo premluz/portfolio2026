@@ -128,20 +128,6 @@
           "type": "image",
           "mediaId": "tracr-asset-02",
           "title": "",
-          "caption": ""
-        },
-        {
-          "id": "tracr-asset-3",
-          "type": "image",
-          "mediaId": "tracr-asset-03",
-          "title": "",
-          "caption": ""
-        },
-        {
-          "id": "tracr-asset-4",
-          "type": "image",
-          "mediaId": "tracr-asset-04",
-          "title": "",
           "caption": "",
           "layout": {
             "span": 2,
@@ -162,6 +148,41 @@
       "layout": {
         "columns": 2
       }
+    },
+    {
+      "id": "tracr-assets-row-2",
+      "type": "section",
+      "title": "",
+      "layout": {
+        "columns": 2
+      },
+      "items": [
+        {
+          "id": "tracr-asset-3",
+          "type": "image",
+          "mediaId": "tracr-asset-03",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "tracr-asset-4",
+          "type": "image",
+          "mediaId": "tracr-asset-04",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "tracr-asset-5",
+          "type": "image",
+          "mediaId": "tracr-asset-05",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "1280"
+          }
+        }
+      ]
     },
     {
       "id": "tracr-system",

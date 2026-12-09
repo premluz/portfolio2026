@@ -48,28 +48,35 @@
     "type": "image",
     "status": "published",
     "url": "assets/ui/tracr/trac-asset-01.png",
-    "alt": "Tracr platform interface, screen 1"
+    "alt": "Tracr polished inventory table with status, lab eligibility and shape columns"
   },
   {
     "id": "tracr-asset-02",
     "type": "image",
     "status": "published",
-    "url": "assets/ui/tracr/trac-asset-02.png",
-    "alt": "Tracr platform interface, screen 2"
+    "url": "assets/ui/tracr/trac-asset-02-architecture.png",
+    "alt": "Tracr platform architecture organised around the diamond"
   },
   {
     "id": "tracr-asset-03",
     "type": "image",
     "status": "published",
-    "url": "assets/ui/tracr/trac-asset-03.png",
-    "alt": "Tracr platform interface, screen 3"
+    "url": "assets/ui/tracr/trac-asset-03-drawer.png",
+    "alt": "Tracr reusable action drawer"
   },
   {
     "id": "tracr-asset-04",
     "type": "image",
     "status": "published",
-    "url": "assets/ui/tracr/trac-asset-04.png",
-    "alt": "Tracr platform interface, screen 4"
+    "url": "assets/ui/tracr/trac-asset-04-universal-action.png",
+    "alt": "Tracr universal action flow"
+  },
+  {
+    "id": "tracr-asset-05",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/tracr/trac-asset-05-wires.png",
+    "alt": "Tracr transfer flows: primary and secondary flows and the universal action page, laid out as wireflows"
   },
   {
     "id": "vodtra-asset-01",
@@ -618,5 +625,54 @@
     "status": "published",
     "url": "assets/generic-bg.jpg",
     "alt": ""
+  },
+  {
+    "id": "playstation-asset-old-vs-new",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-old-vs-new.png",
+    "alt": "Three obsolete PlayStation partner portals (project, developer and partner) replaced by one coherent Content Pipeline product page"
+  },
+  {
+    "id": "playstation-asset-personas",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-personas.png",
+    "alt": "Three personas: Laura the reviewer, Greg the indie developer and Gemma the game publisher, each with goals, behaviours and what the product must and must not do"
+  },
+  {
+    "id": "playstation-asset-architecture",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-architecture.png",
+    "alt": "Systems architecture map of the Content Pipeline, grouped by work package from WP1 to WP9"
+  },
+  {
+    "id": "playstation-asset-onboarding",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-onboarding.png",
+    "alt": "Stepped concept submission flow: sign in, concepts home, then Concept Information, Platform Information and Compliance steps"
+  },
+  {
+    "id": "playstation-asset-02-onboarding",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-02-onboarding.png",
+    "alt": "Concept Proposal step one with the regional availability map and a tooltip listing the countries in the SIEA region"
+  },
+  {
+    "id": "playstation-asset-wireflows",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-wireflows.png",
+    "alt": "Wireflow for submitting Terms of Sale, from creating the terms through entitlement configuration to eligibility"
+  },
+  {
+    "id": "playstation-asset-availability",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/playstation/playstation-asset-availability.png",
+    "alt": "Availability date-range calendars showing overlapping Terms of Sale between countries, and the Price and Availability table"
   }
 ]

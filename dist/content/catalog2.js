@@ -400,8 +400,10 @@ export const catalog={
       "year": "2024",
       "projectStatus": "Launched",
       "disciplines": [
+        "End-to-end",
+        "Architecture",
         "Design system",
-        "Product",
+        "Interaction model",
         "Strategy"
       ],
       "glance": [
@@ -517,20 +519,6 @@ export const catalog={
               "type": "image",
               "mediaId": "tracr-asset-02",
               "title": "",
-              "caption": ""
-            },
-            {
-              "id": "tracr-asset-3",
-              "type": "image",
-              "mediaId": "tracr-asset-03",
-              "title": "",
-              "caption": ""
-            },
-            {
-              "id": "tracr-asset-4",
-              "type": "image",
-              "mediaId": "tracr-asset-04",
-              "title": "",
               "caption": "",
               "layout": {
                 "span": 2,
@@ -551,6 +539,41 @@ export const catalog={
           "layout": {
             "columns": 2
           }
+        },
+        {
+          "id": "tracr-assets-row-2",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "tracr-asset-3",
+              "type": "image",
+              "mediaId": "tracr-asset-03",
+              "title": "",
+              "caption": ""
+            },
+            {
+              "id": "tracr-asset-4",
+              "type": "image",
+              "mediaId": "tracr-asset-04",
+              "title": "",
+              "caption": ""
+            },
+            {
+              "id": "tracr-asset-5",
+              "type": "image",
+              "mediaId": "tracr-asset-05",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "1280"
+              }
+            }
+          ]
         },
         {
           "id": "tracr-system",
@@ -1478,11 +1501,35 @@ export const catalog={
       "year": "2018",
       "projectStatus": "Launched",
       "disciplines": [
-        "Visual language",
-        "Product",
-        "Interaction"
+        "First designer",
+        "End-to-end",
+        "Design foundations",
+        "Scaled team"
       ],
       "shortCategory": "Publishing pipeline",
+      "heroTitle": "Publishing pipeline",
+      "heroSentence": "Self-service content pipeline for developers and publishers managing product details, regional rules and publishing across PlayStation Network.",
+      "glance": [
+        {
+          "label": "Role",
+          "value": "First designer. Led end-to-end design from discovery through launch, scaling the team from 1 to 5."
+        },
+        {
+          "label": "One workflow",
+          "value": "Unified three regional systems into one publishing workflow."
+        },
+        {
+          "label": "Alignment",
+          "value": "4 teams aligned • Hundreds of hours saved across partner and internal workflows"
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "workflow",
+          "metric": "3 → 1",
+          "claim": "Three regional systems unified into one publishing workflow."
+        }
+      ],
       "homeCards": [
         {
           "id": "playstation-home-1",
@@ -1517,6 +1564,153 @@ export const catalog={
             "columns": 2,
             "mediaFit": "contain"
           }
+        },
+        {
+          "id": "playstation-before",
+          "type": "section",
+          "label": "Before",
+          "title": "Three obsolete systems, one coherent experience",
+          "items": [
+            {
+              "id": "playstation-before-text",
+              "type": "text",
+              "paragraphs": [
+                "A single coherent model meant PlayStation could meet publishing needs driven by the growth of the ecosystem, and the platform could scale. Maintenance cost fell, instead of patching and layering fixes on three platforms.",
+                "It gave the organisation something the earlier efforts hadn’t: a shared foundation design, engineering and three regional divisions could actually build on together."
+              ]
+            },
+            {
+              "id": "playstation-before-image",
+              "type": "image",
+              "mediaId": "playstation-asset-old-vs-new",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "960"
+              }
+            }
+          ]
+        },
+        {
+          "id": "playstation-research",
+          "type": "section",
+          "label": "Research",
+          "title": "Defined research-informed personas",
+          "items": [
+            {
+              "id": "playstation-research-text",
+              "type": "text",
+              "paragraphs": [
+                "External consultancy Foolproof spoke with 7 users across 5 publishers. I used that research to build 3 personas capturing distinct user types to align the team and drive decisions."
+              ]
+            },
+            {
+              "id": "playstation-research-image",
+              "type": "image",
+              "mediaId": "playstation-asset-personas",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "1280"
+              }
+            }
+          ]
+        },
+        {
+          "id": "playstation-architecture",
+          "type": "section",
+          "label": "Decision",
+          "title": "Created an architecture artifact that helped bring cross-team alignment",
+          "items": [
+            {
+              "id": "playstation-architecture-text",
+              "type": "text",
+              "paragraphs": [
+                "The challenge was that the project was divided into work packages across different project teams and information was scattered. I started by understanding the system myself, creating a systems architecture map. This became a key tool for cross-team alignment, especially for new joiners."
+              ]
+            },
+            {
+              "id": "playstation-architecture-image",
+              "type": "image",
+              "mediaId": "playstation-asset-architecture",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "playstation-onboarding",
+          "type": "section",
+          "label": "Decision",
+          "title": "Simplified onboarding",
+          "items": [
+            {
+              "id": "playstation-onboarding-text",
+              "type": "text",
+              "paragraphs": [
+                "I simplified onboarding from an extensive one-page form requiring repeated data entry into a stepped process. One of the key improvements driven by the research findings was the ability to save the concept as a draft, a feature the users appreciated in testing."
+              ]
+            },
+            {
+              "id": "playstation-onboarding-flow",
+              "type": "image",
+              "mediaId": "playstation-asset-onboarding",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "page"
+              }
+            },
+            {
+              "id": "playstation-onboarding-step",
+              "type": "image",
+              "mediaId": "playstation-asset-02-onboarding",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "960"
+              }
+            }
+          ]
+        },
+        {
+          "id": "playstation-pricing",
+          "type": "section",
+          "label": "Decision",
+          "title": "Designed a complex pricing matrix",
+          "items": [
+            {
+              "id": "playstation-pricing-text",
+              "type": "text",
+              "paragraphs": [
+                "The pricing matrix was one of the most complex parts of the system — each Sony region operated under its own rules. Publishers submitted Terms of Sale, which a Sony reviewer would approve or reject, providing a reason for any rejection.",
+                "Managing pricing rules across all countries • Automated and manual pricing • Setting differential prices • Scheduling discounts • Exception handling • Surfacing which price takes priority when rules overlap • Review workflow: Sony approval or rejection, with reason codes"
+              ]
+            },
+            {
+              "id": "playstation-pricing-wireflows",
+              "type": "image",
+              "mediaId": "playstation-asset-wireflows",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "page"
+              }
+            },
+            {
+              "id": "playstation-pricing-availability",
+              "type": "image",
+              "mediaId": "playstation-asset-availability",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "width": "page"
+              }
+            }
+          ]
         },
         {
           "id": "playstation-assets-row-1",
@@ -1581,7 +1775,7 @@ export const catalog={
       ],
       "featured": true,
       "client": "PlayStation",
-      "pageTitle": "Transformation saving hundreds of hours for developers and publishers",
+      "pageTitle": "First designer on transformation saving hundreds of hours for developers and publishers",
       "intro": "I joined as the first designer on a programme that had already failed twice and was later described as the largest IT transformation in PlayStation history.",
       "challenge": "Three ageing regional systems created duplicated work, inconsistent workflows and operational overhead, while three organisations had to align around a programme with little inherited trust.",
       "aliases": [
@@ -3337,7 +3531,7 @@ export const catalog={
       "type": "image",
       "status": "published",
       "url": "assets/ui/tracr/trac-asset-01.png",
-      "alt": "Tracr platform interface, screen 1",
+      "alt": "Tracr polished inventory table with status, lab eligibility and shape columns",
       "width": 3200,
       "height": 2400
     },
@@ -3345,8 +3539,8 @@ export const catalog={
       "id": "tracr-asset-02",
       "type": "image",
       "status": "published",
-      "url": "assets/ui/tracr/trac-asset-02.png",
-      "alt": "Tracr platform interface, screen 2",
+      "url": "assets/ui/tracr/trac-asset-02-architecture.png",
+      "alt": "Tracr platform architecture organised around the diamond",
       "width": 3200,
       "height": 2400
     },
@@ -3354,8 +3548,8 @@ export const catalog={
       "id": "tracr-asset-03",
       "type": "image",
       "status": "published",
-      "url": "assets/ui/tracr/trac-asset-03.png",
-      "alt": "Tracr platform interface, screen 3",
+      "url": "assets/ui/tracr/trac-asset-03-drawer.png",
+      "alt": "Tracr reusable action drawer",
       "width": 3200,
       "height": 2400
     },
@@ -3363,10 +3557,19 @@ export const catalog={
       "id": "tracr-asset-04",
       "type": "image",
       "status": "published",
-      "url": "assets/ui/tracr/trac-asset-04.png",
-      "alt": "Tracr platform interface, screen 4",
+      "url": "assets/ui/tracr/trac-asset-04-universal-action.png",
+      "alt": "Tracr universal action flow",
       "width": 3200,
       "height": 2564
+    },
+    {
+      "id": "tracr-asset-05",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/tracr/trac-asset-05-wires.png",
+      "alt": "Tracr transfer flows: primary and secondary flows and the universal action page, laid out as wireflows",
+      "width": 3200,
+      "height": 4869
     },
     {
       "id": "vodtra-asset-01",
@@ -4055,6 +4258,69 @@ export const catalog={
       "status": "published",
       "url": "assets/generic-bg.jpg",
       "alt": ""
+    },
+    {
+      "id": "playstation-asset-old-vs-new",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-old-vs-new.png",
+      "alt": "Three obsolete PlayStation partner portals (project, developer and partner) replaced by one coherent Content Pipeline product page",
+      "width": 3200,
+      "height": 4574
+    },
+    {
+      "id": "playstation-asset-personas",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-personas.png",
+      "alt": "Three personas: Laura the reviewer, Greg the indie developer and Gemma the game publisher, each with goals, behaviours and what the product must and must not do",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "playstation-asset-architecture",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-architecture.png",
+      "alt": "Systems architecture map of the Content Pipeline, grouped by work package from WP1 to WP9",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "playstation-asset-onboarding",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-onboarding.png",
+      "alt": "Stepped concept submission flow: sign in, concepts home, then Concept Information, Platform Information and Compliance steps",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "playstation-asset-02-onboarding",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-02-onboarding.png",
+      "alt": "Concept Proposal step one with the regional availability map and a tooltip listing the countries in the SIEA region",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "playstation-asset-wireflows",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-wireflows.png",
+      "alt": "Wireflow for submitting Terms of Sale, from creating the terms through entitlement configuration to eligibility",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "playstation-asset-availability",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/playstation/playstation-asset-availability.png",
+      "alt": "Availability date-range calendars showing overlapping Terms of Sale between countries, and the Price and Availability table",
+      "width": 3200,
+      "height": 2400
     }
   ],
   "presentations": [

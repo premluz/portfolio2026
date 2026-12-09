@@ -1,14 +1,19 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {EXPLODED_FLAT_MEDIA,explodedFlat,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS} from '../dist/exploded-view.js';
+import {EXPLODED_FLAT_MEDIA,explodedFlat,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS,mergeCaptures} from '../dist/exploded-view.js';
 import {extrusionFaces} from '../dist/gallery-extrusion.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from '../dist/exploded-scenes.js';
 import {CAROUSEL_START,carouselTarget,swapMix,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
-import {explodedCaptures} from '../dist/exploded-captures.js';
+import {explodedCaptures as capturedRecords} from '../dist/exploded-captures.js';
+import {explodedManualCaptures} from '../dist/exploded-manual.js';
 import {HOME_SECTION_DEFAULTS} from '../dist/home-sections.js';
 import {clientStyles} from '../scripts/client-styles.mjs';
 
 const dist=new URL('../dist/',import.meta.url);
+// Shipped scenes read generated and hand-authored captures together; a project in both files fails loud.
+const explodedCaptures=mergeCaptures(capturedRecords,explodedManualCaptures);
+assert.throws(()=>mergeCaptures({tracr:{}},{tracr:{}}),/"tracr" is in both exploded-captures\.js and exploded-manual\.js/);
+assert(Object.keys(explodedManualCaptures).every(id=>!Object.hasOwn(capturedRecords,id)),'No manual record shadows a capture');
 const captures={demo:{width:1000,height:600,layers:{base:{src:'base.webp',x:0,y:0,width:1000,height:600,radius:0},card:{src:'card.webp',x:100,y:50,width:300,height:200,radius:12}}}};
 const authored={id:'demo',capture:'demo',pose:{from:{rx:60,y:.3},to:{rx:20,ry:-24,rz:5}},layers:[{id:'base',thickness:16,edge:'dark'},{id:'card',depth:80,shift:[10,-20]}]};
 const scene=resolveScene(authored,captures);

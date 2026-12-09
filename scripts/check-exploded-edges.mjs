@@ -5,9 +5,12 @@
 // Usage: `node scripts/check-exploded-edges.mjs`. Exits 1 and lists each mismatch.
 import {readFile} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
-import {resolveScene,layerSource,SCHEMES} from '../dist/exploded-view.js';
+import {resolveScene,layerSource,SCHEMES,mergeCaptures} from '../dist/exploded-view.js';
 import {explodedScenes} from '../dist/exploded-scenes.js';
-import {explodedCaptures} from '../dist/exploded-captures.js';
+import {explodedCaptures as capturedRecords} from '../dist/exploded-captures.js';
+import {explodedManualCaptures} from '../dist/exploded-manual.js';
+
+const explodedCaptures=mergeCaptures(capturedRecords,explodedManualCaptures);
 
 // Relative luminance below which a screen's border counts as dark; captures sit far from it on either side.
 const DARK_BELOW=.5;

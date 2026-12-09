@@ -1,7 +1,8 @@
 import {content} from './content/local.js';
-import {explodedCaptures} from './exploded-captures.js';
+import {explodedCaptures as capturedRecords} from './exploded-captures.js';
+import {explodedManualCaptures} from './exploded-manual.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from './exploded-scenes.js';
-import {resolveScene,mirrorScene,explodedViewMarkup} from './exploded-view.js';
+import {resolveScene,mirrorScene,explodedViewMarkup,mergeCaptures} from './exploded-view.js';
 import {ExplodedView} from './exploded-stage.js';
 import {ExplodedCarousel,carouselMarkup} from './exploded-carousel.js';
 import {heroProjectBriefMarkup,heroProjectLeadMarkup} from './hero-project-brief.js';
@@ -14,6 +15,7 @@ import {heroProjectBriefMarkup,heroProjectLeadMarkup} from './hero-project-brief
 // home-layout.js imports this module on demand, the first time the section is shown.
 // A scene may name a `decor`: a bespoke extra for that project only, loaded with it. A decor module exports
 // mountDecor(stage,{reduced}) returning {paint(e), destroy()}; paint hears the explode progress every frame.
+const explodedCaptures=mergeCaptures(capturedRecords,explodedManualCaptures);
 const DECOR=Object.freeze({'bastion-card':()=>import('./bastion-card.js')});
 // Every second project leans the other way, so a run of them alternates instead of repeating one slant.
 // A carousel's other scenes lean with their first.
