@@ -17,6 +17,11 @@ assert(html.includes(`<span class="brand-name">${escape(name)}</span>`),'index.h
 assert(html.includes(`<span class="brand-role">${escape(role)}</span>`),'index.html brand role matches content');
 assert(html.includes(`aria-label="${escape(name)}, home"`),'index.html brand label matches content');
 assert(html.includes(`<title>${escape(title)}</title>`),'index.html title matches content');
+// Link previewers without og: tags scrape the first h1 and body text, which is the settings panel.
+assert(html.includes(`<meta property="og:title" content="${escape(title)}">`),'index.html og:title matches the title');
+const description=html.match(/<meta name="description" content="([^"]*)">/)?.[1];
+assert(description,'index.html has a meta description');
+assert(html.includes(`<meta property="og:description" content="${description}">`),'index.html og:description matches the meta description');
 const lab=await readFile(new URL('../dist/lab.html',import.meta.url),'utf8');
 assert(lab.includes(`<title>Lab — ${escape(title)}</title>`),'lab.html title matches content');
 
