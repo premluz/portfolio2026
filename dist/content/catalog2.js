@@ -2396,7 +2396,7 @@ export const catalog={
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer. Deep in craft. Close to users, close to code.",
+      "role": "Product designer. Deep in craft, close to users, close to code.",
       "blocks": []
     },
     {
