@@ -49,9 +49,9 @@ export const explodedScenes=Object.freeze({
   pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
   layers:[
    {id:'base',thickness:40,radius:22,edge:'dark'},
-   {id:'movers',depth:46,edge:'dark'},
-   {id:'trending',depth:70,edge:'dark'},
-   {id:'added',depth:96,edge:'dark'},
+   {id:'alderney',depth:46,edge:'dark'},
+   {id:'rosmoor',depth:70,edge:'dark'},
+   {id:'cresthaven',depth:96,edge:'dark'},
    {id:'ostrand',depth:150,shift:[18,-10],edge:'dark'},
    {id:'kesteren',depth:190,shift:[34,6],edge:'dark'}
   ]

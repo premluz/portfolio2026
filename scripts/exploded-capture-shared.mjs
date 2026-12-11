@@ -53,8 +53,14 @@ export async function confirmIdentity(page,spec,origin,project){
 }
 
 // Apps that keep their theme in storage rather than following the system scheme (Vodafone: `vf-iot-theme`) get it written
-// before any script runs, so each scheme's capture loads already themed.
+// before any script runs, so each scheme's capture loads already themed. An app that claims its own scheme inline and saves no
+// choice (Merlin, dark by default) sets `forceScheme`, which overrides that claim the way its own Theme menu would.
 export async function applyTheme(context,spec,scheme){
+ if(spec.forceScheme)await context.addInitScript(value=>{
+  const add=()=>{const style=document.createElement('style');style.textContent=`:root{color-scheme:${value} !important}`;document.documentElement.append(style);};
+  // An init script can run before the page has its root element.
+  if(document.documentElement)add();else new MutationObserver((_,observer)=>{if(document.documentElement){observer.disconnect();add();}}).observe(document,{childList:true});
+ },scheme);
  if(spec.themeStorage)await context.addInitScript(([key,value])=>{localStorage.setItem(key,value);},[spec.themeStorage,scheme]);
 }
 

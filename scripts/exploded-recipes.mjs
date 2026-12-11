@@ -39,6 +39,7 @@ const tracrButtonHover=(name,dwell=350)=>({hover:`internal:role=button[name="${n
 // Typing is quick so the clip dwells on the flow, not the sentence.
 const BASTION_TYPE_MS=25;
 const BASTION_CONTINUE=[{hover:'internal:role=button[name="Continue"s]',glide:500,dwell:400},{press:'Continue'}];
+const BASTION_MORTGAGE_BANNER='Mortgage Friday: $216 short',BASTION_MORTGAGE_SOURCE='Move $216 from Saving',BASTION_MORTGAGE_COVERED='Friday’s mortgage covered';
 const BASTION_SEND_FUNDS='Where should the $50 come from?',BASTION_SEND_STABLE='Consolidate your stable USD balances';
 // The full-screen review renders its buttons about 2 s after its title, so each hover waits on its button by role.
 const BASTION_REVIEW='[role="dialog"][aria-label="Review payment"]';
@@ -53,7 +54,7 @@ const MERLIN_POINTER_AWAY={hover:'.astryx-breadcrumbs',dwell:1000};
 const CAPTURES={
  merlin:{
   // 1760×990 is wide enough for the portfolio's full card layout beside the open Ask pane.
-  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#portfolio',ready:'.astryx-card',base:'base',steps:[
     {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
@@ -77,7 +78,7 @@ const CAPTURES={
  // Merlin's Risk tab, same size and sidebar state as the portfolio so the carousel keeps one footprint. The two tables run past
  // the fold, so their photos are whole and stick out below the base, as Vodafone's do.
  'merlin-risk':{
-  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#portfolio',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},{press:'Risk'},MERLIN_POINTER_AWAY],lift:[
     {id:'exposure',selector:'.astryx-card',heading:'Exposure'},
@@ -87,15 +88,15 @@ const CAPTURES={
    ]}
   ]
  },
- // Merlin's Discover page (`#entities`), same size and sidebar state as the portfolio. The top row's three cards lift, and two
- // tokenized bond cards rise from the grid below them.
+ // Merlin's Discover page (`#entities`), same size and sidebar state as the portfolio. Five tokenized bond cards lift from the
+ // grid; the movers row sits far below the fold.
  'merlin-discover':{
-  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#entities',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},MERLIN_POINTER_AWAY],lift:[
-    {id:'movers',selector:'.astryx-card',heading:'Notable movers'},
-    {id:'trending',selector:'.astryx-card',heading:'Trending'},
-    {id:'added',selector:'.astryx-card',heading:'Newly Added'},
+    {id:'alderney',selector:'.astryx-card',heading:'Alderney Finance 2029'},
+    {id:'rosmoor',selector:'.astryx-card',heading:'Rosmoor Credit Union 2031'},
+    {id:'cresthaven',selector:'.astryx-card',heading:'Cresthaven Bank Note'},
     {id:'ostrand',selector:'.astryx-card',heading:'Ostrand Kreditbank 2030'},
     {id:'kesteren',selector:'.astryx-card',heading:'Kesteren Hypotheek Note'}
    ]}
@@ -104,9 +105,9 @@ const CAPTURES={
  // Merlin's second carousel scene: Zenith's asset page at the same size and sidebar state as the portfolio, so the two
  // share one footprint. Stories & Analysis sits below the fold, so it has no hole on the base and floats in (`appears` in the scene).
  'merlin-asset':{
-  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
-   {route:'#entity-detail/zenith-protocol',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'}],lift:[
+   {route:'#entity-detail/zenith-protocol',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},MERLIN_POINTER_AWAY],lift:[
     {id:'chart',selector:'.astryx-card:has(.tv-lightweight-charts)'},
     {id:'stats',selector:'.astryx-card',heading:'Key statistics'},
     {id:'consensus',selector:'.astryx-card',heading:'Analyst consensus'},
@@ -194,18 +195,19 @@ const CAPTURES={
    ...bastionConfirmAndDone,{gone:BASTION_REVIEW}
   ],from:0,after:1,layers:['base']}]
  },
- // Bastion's mortgage banner resolving in place, same phone and scale: tap Top up on Home's banner, it grows into its question,
- // pick Transfer from USDC, Confirm, the full-screen review, Confirm, Transfer complete, Done, then the banner turns to dust,
- // held .5 s. The banner's labelled button sits under its icon, so the visible "Top up" text is tapped. The still is Home.
+ // Bastion's mortgage banner resolving in place, same phone and scale: tap Home's "Mortgage Friday" banner, it grows into its
+ // question, pick Move $216 from Saving, Confirm, the full-screen review, Confirm, Transfer complete, Done, then the banner
+ // reads "Friday’s mortgage covered" and turns to dust, held .5 s. The banner's labelled button sits under its icon, so its
+ // visible text is tapped. The still is Home.
  'bastion-mortgage':{
   ...BASTION,
   screens:[{route:'/',ready:'.astryx-card',base:'base',lift:[]}],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:'text="Top up"',glide:500,dwell:800},{choose:'Top up'},{wait:'How would you like to cover this?'},
-   {hover:':text-is("Transfer from USDC")',glide:600,dwell:500},{choose:'Transfer from USDC'},
-   {hover:'[role="dialog"][aria-label="Mortgage due today: $190 short"] >> internal:role=button[name="Confirm"s]',glide:500,dwell:400},
+   {hover:`:text-is("${BASTION_MORTGAGE_BANNER}")`,glide:500,dwell:800},{choose:BASTION_MORTGAGE_BANNER},{wait:'How should I cover it?'},
+   {hover:`:text-is("${BASTION_MORTGAGE_SOURCE}")`,glide:600,dwell:500},{choose:BASTION_MORTGAGE_SOURCE},
+   {hover:'[role="dialog"][aria-label="Spending will be $215.89 short on Friday"] >> internal:role=button[name="Confirm"s]',glide:500,dwell:400},
    {press:'Confirm'},{wait:'Review payment'},
-   ...bastionConfirmAndDone,{wait:'Mortgage topped up'},{gone:':text-is("Mortgage topped up")'}
+   ...bastionConfirmAndDone,{wait:BASTION_MORTGAGE_COVERED},{gone:`:text-is("${BASTION_MORTGAGE_COVERED}")`}
   ],from:0,after:.5,layers:['base']}]
  },
  // Bastion's Explore tab (its Discover), same phone and scale as Home so the carousel keeps one footprint. The top Trending row
