@@ -279,6 +279,10 @@ export const catalog={
         "Motion design",
         "Front-end prototyping"
       ],
+      "tags": [
+        "zero-to-one",
+        "consumer"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -495,6 +499,13 @@ export const catalog={
         "Interaction design",
         "Prototyping",
         "Front-end development"
+      ],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build",
+        "design-system",
+        "consumer"
       ],
       "evidence": [
         {
@@ -752,6 +763,12 @@ export const catalog={
         "Design systems ",
         "Product architecture",
         "Incremental redesign"
+      ],
+      "tags": [
+        "b2b",
+        "data-heavy",
+        "design-system",
+        "team-lead"
       ],
       "evidence": [
         {
@@ -1173,6 +1190,13 @@ export const catalog={
         "Prototyping",
         "Front-end development"
       ],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build",
+        "design-system",
+        "data-heavy"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -1465,6 +1489,10 @@ export const catalog={
         "Information architecture",
         "Interaction design"
       ],
+      "tags": [
+        "b2b",
+        "data-heavy"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -1594,6 +1622,10 @@ export const catalog={
             }
           ]
         }
+      ],
+      "tags": [
+        "zero-to-one",
+        "consumer"
       ],
       "evidence": [
         {
@@ -1921,6 +1953,11 @@ export const catalog={
         "Team leadership",
         "Research"
       ],
+      "tags": [
+        "b2b",
+        "data-heavy",
+        "team-lead"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -2007,6 +2044,11 @@ export const catalog={
         "Native app design",
         "Implementation"
       ],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -2070,6 +2112,9 @@ export const catalog={
       "highlights": "Responsive eCommerce on Hybris · Live Q2 2016 · Enrich Not Exploit commitment",
       "featured": false,
       "blocks": [],
+      "tags": [
+        "consumer"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -2165,6 +2210,11 @@ export const catalog={
         "Interaction design",
         "Product design",
         "Implementation"
+      ],
+      "tags": [
+        "zero-to-one",
+        "solo-build",
+        "consumer"
       ],
       "evidence": [
         {
@@ -3573,6 +3623,13 @@ export const catalog={
         "Conversational UI",
         "AI-assisted delivery",
         "Front-end prototyping"
+      ],
+      "tags": [
+        "zero-to-one",
+        "data-heavy",
+        "design-system",
+        "ai-native",
+        "consumer"
       ],
       "evidence": [
         {

@@ -3,14 +3,14 @@ title: Assistant
 type: spec
 status: active
 owner: Prem
-updated: 2026-10-16
+updated: 2026-12-12
 summary: Assistant behaviour, curated knowledge and grounded answers.
 tags: [area/assistant]
 related: [CONTENT_MODEL.md]
 ---
 # Portfolio assistant
 
-The assistant is a dedicated `#assistant` page. Its composer grows from the site's bottom liquid navigation, with a site index on the left and Send on the right. The index groups Home, About, Contact, Shipped and Lab. The page keeps its conversation in browser `sessionStorage` for the current web session, including restored portfolio cards, citations and suggested questions after reload. The server-side answer route is `POST /api/assistant`: the Worker sends the visitor's question, the site's **published** project and profile records, and approved knowledge facts to an OpenAI-compatible model API. Configured AI requests synthesize answers rather than short-circuiting common prompts to canned text. Authored answers remain available for offline recovery.
+The assistant is a dedicated `#assistant` page. Its composer grows from the site's bottom liquid navigation, with a site index on the left and Send on the right. The index groups Home, About, Contact, Shipped and Lab. The page keeps its conversation in browser `sessionStorage` for the current web session, including restored portfolio cards, citations and suggested questions after reload. The server-side answer route is `POST /api/assistant`: the Worker sends the visitor's question, the site's **published** project and profile records, and approved knowledge facts to an OpenAI-compatible model API. A question that exactly matches an authored phrase in `content/knowledge.json` (every suggestion chip is one) is answered in the browser by `authoredAssistantAnswer()` in `dist/assistant-client.js`: no model call, no wait, and it does not count towards the session's question limit. Every other question reaches the model, and the route itself still synthesizes whatever it is sent, so voice turns (which need the server's signed speech token) are never authored. Authored answers also remain the offline recovery copy.
 
 ## What the model can see
 
@@ -31,7 +31,7 @@ Each question carries up to 12 turns within a 48,000-character history budget. A
 
 ## Curated knowledge and answers
 
-Edit `content/knowledge.json` for approved public profile facts (`facts`: stable `id`, `title`, `topic`, `text`, `route`, `tags`, and supporting published `sourceIds`), the offline recovery answers (`answers`) and the suggested questions. `npm run build` validates it (every `sourceId` must be a published document in every content set; ids are unique) and generates `dist/knowledge/profile.js` and `dist/assistant-knowledge.js`, which are never edited by hand. Project details remain in `content/catalog/`; do not duplicate case studies into profile facts. The Worker validates profile provenance and returned source IDs, and links cited knowledge back to its published evidence. All shipped knowledge is public; keep private notes, drafts, credentials and unconfirmed claims outside `dist` and the corpus.
+Edit `content/knowledge.json` for approved public profile facts (`facts`: stable `id`, `title`, `topic`, `text`, `route`, `tags`, and supporting published `sourceIds`), the authored answers (`answers`: `phrases`, `text`, `sourceIds` for the cards and sources shown, an optional `sourceTag` that adds every other project carrying that tag in `content/assistant.json`, filling up to five sources in all (listed sources are never dropped), so a newly tagged project joins the answer without the answer being edited, and `followUps` for the next chips; the `story-*` entries form three paths for recruiters, founders and peers) and the suggested questions that open those paths. `tests/assistant-authored.mjs` fails if a follow-up leads to no authored answer. `npm run build` validates it (every `sourceId` must be a published document in every content set; ids are unique) and generates `dist/knowledge/profile.js` and `dist/assistant-knowledge.js`, which are never edited by hand. Project details remain in `content/catalog/`; do not duplicate case studies into profile facts. The Worker validates profile provenance and returned source IDs, and links cited knowledge back to its published evidence. All shipped knowledge is public; keep private notes, drafts, credentials and unconfirmed claims outside `dist` and the corpus.
 
 Useful additions, when confirmed: problem-framing and validation methods; collaboration and stakeholder responsibilities; actual leadership scope and mentoring; implementation tools linked to projects; exact outcomes with attribution and limitations; lessons and trade-offs; and approved location, availability or engagement preferences. Never infer these from seniority or a job description.
 

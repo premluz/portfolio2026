@@ -1,11 +1,18 @@
 import {assistantLimits} from './assistant-limits.js';
 import {readRequirements} from './assistant-fit-table.js';
 import {answerPublishedQuestion,resolvedAnswer,knowledgeById} from './assistant-answer.js';
-import {suggestionsFor} from './assistant-knowledge.js';
+import {findCuratedAnswer,suggestionsFor} from './assistant-knowledge.js';
+import {curatedSourceIds} from './assistant-knowledge-lookup.js';
 
 export function offlineAssistantAnswer(question,store,history){
  if(question.length>assistantLimits.offlineQuestionCharacters)return resolvedAnswer(store,'A detailed review needs the AI service, which is unavailable right now. Your pasted text has not been evaluated. Please try again shortly.');
  return answerPublishedQuestion(question,{store,history});
+}
+
+// An exact authored question (every suggestion chip is one) is answered from content/knowledge.json: instant, free and identical on every visit.
+export function authoredAssistantAnswer(question,store){
+ const curated=findCuratedAnswer(question);
+ return curated?{...resolvedAnswer(store,curated.text,curatedSourceIds(curated,store.list()),[],curated.followUps),speechToken:null,spoken:null,requirements:[],responseMode:'authored',kind:'grounded',notice:''}:null;
 }
 
 export async function requestAssistant(question,history,{store,sessionId,fetcher=globalThis.fetch}){

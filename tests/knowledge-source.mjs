@@ -10,13 +10,17 @@ import {createKnowledgeLookup} from '../dist/assistant-knowledge-lookup.js';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const knowledge=await readKnowledge(root);
-const published=new Map();
-for(const set of contentSets)published.set(set,new Set(JSON.parse(await fs.readFile(new URL(`../dist/content/${set}.json`,import.meta.url),'utf8')).documents.filter(doc=>doc.status==='published').map(doc=>doc.id)));
+const published=new Map(),projectTags=new Map();
+for(const set of contentSets){
+ const documents=JSON.parse(await fs.readFile(new URL(`../dist/content/${set}.json`,import.meta.url),'utf8')).documents.filter(doc=>doc.status==='published');
+ published.set(set,new Set(documents.map(doc=>doc.id)));
+ projectTags.set(set,new Set(documents.filter(doc=>doc.type==='portfolio-item').flatMap(doc=>doc.tags||[])));
+}
 const clone=()=>structuredClone(knowledge);
-const rejects=(mutate,pattern,label)=>{const k=clone();mutate(k);assert.throws(()=>validateKnowledge(k,published),pattern,label);};
+const rejects=(mutate,pattern,label)=>{const k=clone();mutate(k);assert.throws(()=>validateKnowledge(k,published,projectTags),pattern,label);};
 
 // The source validates, and the generated modules export exactly its values.
-assert.doesNotThrow(()=>validateKnowledge(knowledge,published),'content/knowledge.json is valid against every content set');
+assert.doesNotThrow(()=>validateKnowledge(knowledge,published,projectTags),'content/knowledge.json is valid against every content set');
 assert.deepEqual(JSON.parse(JSON.stringify(profileFacts)),knowledge.facts,'profile.js exports the facts');
 assert.deepEqual(JSON.parse(JSON.stringify(assistantKnowledge)),{version:knowledge.version,facts:knowledge.facts,answers:knowledge.answers,suggestedQuestions:knowledge.suggestedQuestions},'assistant-knowledge.js exports the whole record');
 assert.equal(assistantKnowledge.facts,profileFacts,'The facts are one array, as before');
@@ -26,8 +30,10 @@ assert.equal(spawnSync(process.execPath,['scripts/build-content.mjs','--check'],
 // Every kind of mistake fails the build with a message naming it.
 rejects(k=>{k.facts[0].sourceIds.push('no-such-document');},/fact knowledge-approach names source no-such-document, which is not a published document in catalog/,'an unknown sourceId');
 rejects(k=>{k.answers[0].sourceIds=['no-such-document'];},/answer about-prem names source no-such-document/,'an unknown answer source');
-{const k=clone();const drafts=new Map([...published].map(([set,ids])=>[set,new Set([...ids].filter(id=>id!==k.facts[0].sourceIds[0]))]));assert.throws(()=>validateKnowledge(k,drafts),/is not a published document/,'a source that is not published');}
-{const k=clone();const partial=new Map(published);const [set]=partial.keys();partial.set(set,new Set());assert.throws(()=>validateKnowledge(k,partial),new RegExp(`in ${set}`),'a source missing from one content set');}
+{const k=clone();const drafts=new Map([...published].map(([set,ids])=>[set,new Set([...ids].filter(id=>id!==k.facts[0].sourceIds[0]))]));assert.throws(()=>validateKnowledge(k,drafts,projectTags),/is not a published document/,'a source that is not published');}
+{const k=clone();const partial=new Map(published);const [set]=partial.keys();partial.set(set,new Set());assert.throws(()=>validateKnowledge(k,partial,projectTags),new RegExp(`in ${set}`),'a source missing from one content set');}
+rejects(k=>{k.answers[0].sourceTag='no-such-tag';},/answer about-prem names sourceTag no-such-tag, which no published project carries in/,'a sourceTag no project carries');
+{const k=clone();assert.throws(()=>validateKnowledge(k,published),/has a sourceTag but no project tags were supplied/,'a sourceTag that cannot be checked');}
 rejects(k=>{k.facts[1].id=k.facts[0].id;},/duplicates an id/,'a duplicate id');
 rejects(k=>{k.answers[0].id=k.facts[0].id;},/duplicates an id/,'an id shared by a fact and an answer');
 rejects(k=>{delete k.facts[0].text;},/fact knowledge-approach needs text/,'a fact without text');

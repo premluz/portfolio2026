@@ -44,7 +44,7 @@
       "title": "Assistant",
       "type": "spec",
       "status": "active",
-      "updated": "2026-10-16",
+      "updated": "2026-12-12",
       "summary": "Assistant behaviour, curated knowledge and grounded answers.",
       "tags": [
         "area/assistant"
@@ -52,7 +52,7 @@
       "related": [
         "CONTENT_MODEL.md"
       ],
-      "hash": "857120d3c5a01af5bf1945aa660b83b81795327c",
+      "hash": "7012aa74effb6d33a5ae2c480c5d63cb2a8990e3",
       "items": []
     },
     {

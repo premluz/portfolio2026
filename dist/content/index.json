@@ -20,7 +20,10 @@
         "Motion design",
         "Front-end prototyping"
       ],
-      "tags": [],
+      "tags": [
+        "zero-to-one",
+        "consumer"
+      ],
       "kind": "shipped",
       "client": "Gala",
       "evidenceIds": [
@@ -48,7 +51,13 @@
         "Prototyping",
         "Front-end development"
       ],
-      "tags": [],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build",
+        "design-system",
+        "consumer"
+      ],
       "kind": "lab",
       "client": "Bastion",
       "evidenceIds": [
@@ -73,7 +82,12 @@
         "Product architecture",
         "Incremental redesign"
       ],
-      "tags": [],
+      "tags": [
+        "b2b",
+        "data-heavy",
+        "design-system",
+        "team-lead"
+      ],
       "kind": "shipped",
       "client": "Tracr",
       "evidenceIds": [
@@ -99,7 +113,13 @@
         "Prototyping",
         "Front-end development"
       ],
-      "tags": [],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build",
+        "design-system",
+        "data-heavy"
+      ],
       "kind": "lab",
       "client": "Merlin",
       "evidenceIds": [
@@ -124,7 +144,10 @@
         "Information architecture",
         "Interaction design"
       ],
-      "tags": [],
+      "tags": [
+        "b2b",
+        "data-heavy"
+      ],
       "kind": "shipped",
       "client": "Vodafone",
       "evidenceIds": [
@@ -141,7 +164,10 @@
       "summary": "0 → 1 product • Web design • Brand • Marketing",
       "domains": [],
       "capabilities": [],
-      "tags": [],
+      "tags": [
+        "zero-to-one",
+        "consumer"
+      ],
       "kind": "shipped",
       "client": "Vodafone",
       "evidenceIds": [
@@ -166,7 +192,11 @@
         "Team leadership",
         "Research"
       ],
-      "tags": [],
+      "tags": [
+        "b2b",
+        "data-heavy",
+        "team-lead"
+      ],
       "kind": "shipped",
       "client": "PlayStation",
       "evidenceIds": [
@@ -192,7 +222,11 @@
         "Native app design",
         "Implementation"
       ],
-      "tags": [],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build"
+      ],
       "kind": "lab",
       "client": "Porter",
       "evidenceIds": [
@@ -208,7 +242,9 @@
       "summary": "Responsive eCommerce • New brand identity • Hybris CMS • Live Q2 2016",
       "domains": [],
       "capabilities": [],
-      "tags": [],
+      "tags": [
+        "consumer"
+      ],
       "kind": "shipped",
       "client": "The Body Shop",
       "evidenceIds": [
@@ -233,7 +269,11 @@
         "Product design",
         "Implementation"
       ],
-      "tags": [],
+      "tags": [
+        "zero-to-one",
+        "solo-build",
+        "consumer"
+      ],
       "kind": "shipped",
       "client": "Rios",
       "evidenceIds": [
@@ -512,7 +552,13 @@
         "AI-assisted delivery",
         "Front-end prototyping"
       ],
-      "tags": [],
+      "tags": [
+        "zero-to-one",
+        "data-heavy",
+        "design-system",
+        "ai-native",
+        "consumer"
+      ],
       "kind": "shipped",
       "client": "Gala",
       "evidenceIds": [

@@ -1,5 +1,5 @@
 import {assistantLimits,assistantHistory} from './assistant-limits.js';
-import {requestAssistant} from './assistant-client.js';
+import {authoredAssistantAnswer,requestAssistant} from './assistant-client.js';
 import {knowledgeById} from './assistant-answer.js';
 import {mountThinkingIndicator,playSendWave} from './iconiq-chat-effects.js';
 import {acknowledgementFor,acknowledgementText} from './assistant-acknowledgements.js';
@@ -9,12 +9,14 @@ async function submitQuestion(r,value,{spoken=false}={}){
  if(question.length>assistantLimits.questionCharacters)return {ok:false,message:`Please keep the question or job description under ${assistantLimits.questionCharacters} characters.`};
  const readAloud=r.voiceMode&&r.soundEnabled;r.speech.stop();r.options.onStatus('answer','');r.hideComposerSuggestions();
  if(readAloud){const id=acknowledgementFor(question,r.count);r.speech.acknowledge({id,text:acknowledgementText(id),sessionId:r.sessionId()});}
- r.input.value='';r.page.classList.remove('assistant-empty');r.count++;r.save('prem-ask-count',String(r.count));
+ // Spoken answers need the server's signed speech token, so voice turns still go to the API.
+ const authored=readAloud?null:authoredAssistantAnswer(question,r.store);
+ r.input.value='';r.page.classList.remove('assistant-empty');if(!authored){r.count++;r.save('prem-ask-count',String(r.count));}
  r.persist({role:'user',text:question,documentIds:[]});r.suggestionsEl.remove();r.append('user',question);
  r.pending=true;r.sync();r.dock.classList.add('assistant-working');r.page.setAttribute('aria-busy','true');
  playSendWave(r.form,{reduced:r.options.reducedMotion()});const waiting=r.append('status','');mountThinkingIndicator(waiting,{reduced:r.options.reducedMotion()});
  try{
-  const answer=await requestAssistant(question,assistantHistory(r.transcript.slice(0,-1)),{store:r.store,sessionId:r.sessionId()});waiting.remove();
+  const answer=authored||await requestAssistant(question,assistantHistory(r.transcript.slice(0,-1)),{store:r.store,sessionId:r.sessionId()});waiting.remove();
   if(answer.notice)r.options.onInputError(answer.notice);
   else if(readAloud&&!answer.speechToken)r.options.onInputError('Showing a text answer. Voice could not connect.');
   if(!readAloud||!answer.speechToken)r.speech.release();

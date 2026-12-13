@@ -1,4 +1,5 @@
 import {assistantKnowledge,findCuratedAnswer} from './assistant-knowledge.js';
+import {curatedSourceIds} from './assistant-knowledge-lookup.js';
 const normalize=value=>String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const words=value=>normalize(value).split(' ').filter(Boolean);
 const stop=new Set('a an and are at about can could did do does for from have has he her his how i in is it me my of on or our please prem project projects show some tell the their there these this to us was were what which who with work you your design product products shipped launched live lab role roles result results outcome outcomes impact impacts approach process challenge metric metrics'.split(' '));
@@ -76,7 +77,7 @@ export function resolvedAnswer(store,text,documentIds=[],knowledgeSourceIds=[],s
 /** Each response is assembled from published fields and resolved against canonical IDs. */
 export function answerPublishedQuestion(question,{store,history=[]}={}){
  if(typeof question!=='string'||question.length>240)throw new RangeError('Questions must be text of at most 240 characters.');
- const curated=findCuratedAnswer(question);if(curated)return resolvedAnswer(store,curated.text,curated.sourceIds,[],curated.followUps);
+ const curated=findCuratedAnswer(question);if(curated)return resolvedAnswer(store,curated.text,curatedSourceIds(curated,store.list()),[],curated.followUps);
  const query=normalize(question),tokens=[...new Set(words(query).filter(word=>!stop.has(word)))];
  if(!query)return cited(store,'Ask me about Prem’s work, roles, or results.',[]);
  const portfolio=store.list({type:'portfolio-item'});

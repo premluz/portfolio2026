@@ -20,6 +20,13 @@
         "Prototyping",
         "Front-end development"
       ],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build",
+        "design-system",
+        "data-heavy"
+      ],
       "evidence": [
         {
           "id": "highlights",
@@ -48,6 +55,11 @@
         "Interaction design",
         "Product design",
         "Implementation"
+      ],
+      "tags": [
+        "zero-to-one",
+        "solo-build",
+        "consumer"
       ]
     },
     "playstation": {
@@ -68,6 +80,11 @@
         "Workflow strategy",
         "Team leadership",
         "Research"
+      ],
+      "tags": [
+        "b2b",
+        "data-heavy",
+        "team-lead"
       ]
     },
     "vodafone-iot": {
@@ -88,6 +105,10 @@
         "Research",
         "Information architecture",
         "Interaction design"
+      ],
+      "tags": [
+        "b2b",
+        "data-heavy"
       ]
     },
     "tracr": {
@@ -107,6 +128,12 @@
         "Design systems ",
         "Product architecture",
         "Incremental redesign"
+      ],
+      "tags": [
+        "b2b",
+        "data-heavy",
+        "design-system",
+        "team-lead"
       ]
     },
     "galachain": {
@@ -130,6 +157,10 @@
         "UX and UI",
         "Motion design",
         "Front-end prototyping"
+      ],
+      "tags": [
+        "zero-to-one",
+        "consumer"
       ]
     },
     "bastion": {
@@ -150,6 +181,13 @@
         "Interaction design",
         "Prototyping",
         "Front-end development"
+      ],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build",
+        "design-system",
+        "consumer"
       ],
       "evidence": [
         {
@@ -180,6 +218,11 @@
         "Interaction design",
         "Native app design",
         "Implementation"
+      ],
+      "tags": [
+        "ai-native",
+        "zero-to-one",
+        "solo-build"
       ],
       "evidence": [
         {
@@ -233,6 +276,24 @@
         "Conversational UI",
         "AI-assisted delivery",
         "Front-end prototyping"
+      ],
+      "tags": [
+        "zero-to-one",
+        "data-heavy",
+        "design-system",
+        "ai-native",
+        "consumer"
+      ]
+    },
+    "vodafone-travel": {
+      "tags": [
+        "zero-to-one",
+        "consumer"
+      ]
+    },
+    "thebodyshop": {
+      "tags": [
+        "consumer"
       ]
     }
   }

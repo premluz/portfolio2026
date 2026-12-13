@@ -1,5 +1,6 @@
 import {answerPublishedQuestion} from '../dist/assistant-answer.js';
 import {assistantKnowledge,findCuratedAnswer,suggestionsFor} from '../dist/assistant-knowledge.js';
+import {curatedSourceIds} from '../dist/assistant-knowledge-lookup.js';
 import {signSpeech} from './voice-core.mjs';
 import {assistantLimits,assistantHistory} from '../dist/assistant-limits.js';
 import {requestModel} from './assistant-model.mjs';
@@ -138,7 +139,7 @@ async function answerRequest(context,fetcher){
  const apiKey=env?.AI_API_KEY||env?.OPENAI_API_KEY,baseUrl=env?.AI_API_BASE_URL,model=env?.AI_MODEL;
  if(!apiKey||!baseUrl||!model){
   const curated=findCuratedAnswer(question);
-  if(curated){const documentIds=curated.sourceIds.filter(id=>published.some(record=>record.id===id)),spoken=curated.spoken||spokenLine(curated.text,{shown:documentIds.length>0});return json({text:curated.text,spoken,documentIds,knowledgeSources:[],suggestions:curated.followUps,speechToken:await answerSpeech(spoken,sessionId,env,now)});}
+  if(curated){const documentIds=curatedSourceIds(curated,documents).filter(id=>published.some(record=>record.id===id)),spoken=curated.spoken||spokenLine(curated.text,{shown:documentIds.length>0});return json({text:curated.text,spoken,documentIds,knowledgeSources:[],suggestions:curated.followUps,speechToken:await answerSpeech(spoken,sessionId,env,now)});}
   return recoverAnswer('ai_not_configured',503,context);
  }
  if(!published.length)return recoverAnswer('content_unavailable',503,context);
