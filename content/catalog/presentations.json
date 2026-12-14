@@ -179,7 +179,7 @@
   {
     "documentId": "gala-defi",
     "card": {
-      "orientation": "portrait",
+      "orientation": "landscape",
       "surface": [
         "#f1e5f5",
         "#e1e5f8"

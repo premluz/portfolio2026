@@ -1,6 +1,7 @@
 // Captures the layers of an exploded view (dist/exploded-view.js) from a running app.
-// `node scripts/capture-exploded-layers.mjs <project> [--origin http://localhost:5175/] [--keep-clips]`
+// `node scripts/capture-exploded-layers.mjs <project> [--origin http://localhost:5175/] [--keep-clips | --clips-only]`
 // `--keep-clips` leaves the recorded clips and their poster stills as they are and recaptures everything else.
+// `--clips-only` keeps the existing stills/geometry from dist/exploded-captures.js and re-records clips only.
 // Each screen is loaded once: every lifted panel is photographed on its own and hidden at once, and the first
 // screen is photographed without them as the base. So at rest the layers reassemble the real interface. Because a
 // panel is hidden as soon as it is photographed, list children before their parent (cards inside a pane, then the
@@ -21,18 +22,26 @@ const [project,...flags]=process.argv.slice(2),spec=CAPTURES[project];
 if(!spec)throw new Error(`Unknown project "${project}". Known: ${Object.keys(CAPTURES).join(', ')}`);
 const originFlag=flags.indexOf('--origin'),origin=originFlag<0?spec.origin:flags[originFlag+1];
 if(!origin)throw new Error('--origin needs a URL');
-const keepClips=flags.includes('--keep-clips'),kept=new Set(keepClips?(spec.clips||[]).flatMap(clip=>clip.layers):[]);
+const keepClips=flags.includes('--keep-clips'),clipsOnly=flags.includes('--clips-only');
+if(keepClips&&clipsOnly)throw new Error('Cannot pass both --keep-clips and --clips-only');
+const kept=new Set(keepClips?(spec.clips||[]).flatMap(clip=>clip.layers):[]);
+
+const target=path.join(root,'dist/exploded-captures.js'),PREFIX='export const explodedCaptures=';
+let existing={};
+try{existing=JSON.parse((await fs.readFile(target,'utf8')).split(PREFIX)[1].replace(/;\s*$/,''));}
+catch(error){if(error.code!=='ENOENT')throw new Error(`Cannot read ${target}: ${error.message}`);}
+if(clipsOnly){
+ if(!existing[project]?.layers)throw new Error(`--clips-only: no existing capture for "${project}" in ${target}`);
+ if(!(spec.clips||[]).length)throw new Error(`--clips-only: "${project}" has no clips in its recipe`);
+}
 
 const SAME_PX=1;
 // How far a panel may drift before a kept clip no longer sits over it.
 const KEPT_CLIP_PX=2;
-// Headless Chromium renders WebGL in software; an app with a live 3D element (Bastion's orb) then stalls for seconds per frame,
-// so its recipe sets `gpu` and the browser draws on the machine's GPU instead.
+// Prevent macOS/Chromium background throttling during long screencast captures, and run WebGL apps on the GPU.
+const NO_THROTTLE=['--disable-background-timer-throttling','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding'];
 const GPU_ARGS=['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist'];
-const gpuArgs=spec.gpu?GPU_ARGS:[];
-const browser=await chromium.launch({args:gpuArgs});
-// A sharp clip needs its scale forced on the whole browser, so it records in its own.
-const clipBrowser=spec.clipScale?await chromium.launch({args:[...gpuArgs,`--force-device-scale-factor=${spec.clipScale}`]}):browser;
+const launchArgs=[...NO_THROTTLE,...(spec.gpu?GPU_ARGS:[])];
 let page,encoder;
 
 // Chromium encodes the WebP itself, so the capture needs no image tooling beyond Playwright.
@@ -81,19 +90,39 @@ async function captureScreen(screen,out,layers,suffix){
  layers[screen.base]={src:`assets/exploded/${project}/${screen.base}${suffix}.webp`,x:0,y:0,...spec.viewport,radius:0};
 }
 
-const out=path.join(root,'dist/assets/exploded',project),byScheme={};
+const out=path.join(root,'dist/assets/exploded',project),byScheme={},schemes=spec.schemes||['light'];
 await fs.mkdir(out,{recursive:true});
-try{
- for(const scheme of spec.schemes||['light']){
-  const context=await browser.newContext({viewport:spec.viewport,deviceScaleFactor:spec.scale,colorScheme:scheme,...spec.device});
-  await applyTheme(context,spec,scheme);
-  page=await context.newPage();encoder=await context.newPage();byScheme[scheme]={};
-  const suffix=scheme==='light'?'':'.'+scheme;
-  for(const screen of spec.screens)await captureScreen(screen,out,byScheme[scheme],suffix);
-  await context.close();
-  if(!keepClips)await recordClips({browser:clipBrowser,spec,origin,project,out,scheme,layers:byScheme[scheme],suffix});
+if(clipsOnly){
+ for(const scheme of schemes){
+  byScheme[scheme]=Object.fromEntries(Object.entries(existing[project].layers).map(([id,layer])=>{
+   const {clip:_,...rest}=layer;
+   return [id,{...rest,src:scheme==='light'?rest.src:rest[scheme+'Src']}];
+  }));
  }
-}finally{await browser.close();if(clipBrowser!==browser)await clipBrowser.close();}
+}else{
+ const browser=await chromium.launch({args:launchArgs});
+ try{
+  for(const scheme of schemes){
+   const context=await browser.newContext({viewport:spec.viewport,deviceScaleFactor:spec.scale,colorScheme:scheme,...spec.device});
+   await applyTheme(context,spec,scheme);
+   page=await context.newPage();encoder=await context.newPage();byScheme[scheme]={};
+   const suffix=scheme==='light'?'':'.'+scheme;
+   for(const screen of spec.screens)await captureScreen(screen,out,byScheme[scheme],suffix);
+   await context.close();
+  }
+ }finally{await browser.close();}
+}
+if(!keepClips&&(spec.clips||[]).length){
+ // Launch the clip browser only after closing the still browser so two GPU Chromium instances never contend.
+ const clipArgs=spec.clipScale?[...launchArgs,`--force-device-scale-factor=${spec.clipScale}`]:launchArgs;
+ const clipBrowser=await chromium.launch({args:clipArgs});
+ try{
+  for(const scheme of schemes){
+   const suffix=scheme==='light'?'':'.'+scheme;
+   await recordClips({browser:clipBrowser,spec,origin,project,out,scheme,layers:byScheme[scheme],suffix});
+  }
+ }finally{await clipBrowser.close();}
+}
 
 // The light capture is the reference. Another scheme must match its geometry layer for layer.
 const layers=byScheme.light;
@@ -117,10 +146,6 @@ for(const [id,layer] of Object.entries(layers)){
  }
 }
 
-const target=path.join(root,'dist/exploded-captures.js'),PREFIX='export const explodedCaptures=';
-let existing={};
-try{existing=JSON.parse((await fs.readFile(target,'utf8')).split(PREFIX)[1].replace(/;\s*$/,''));}
-catch(error){if(error.code!=='ENOENT')throw new Error(`Cannot read ${target}: ${error.message}`);}
 // A kept clip was cut from its layer's old rectangle, so it only still fits if the panel has not moved.
 for(const id of kept){
  const layer=layers[id],previous=existing[project]?.layers[id];

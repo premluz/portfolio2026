@@ -91,3 +91,61 @@ test('connected setting buttons keep the highlight on the selected option while 
  await page.mouse.move(0,0);await finish(page);
  expect(await pillOn(page,group)).toEqual({shown:'true',item:selected.trim()});
 });
+
+test('the hero exploded scene picker slides its active pill and shows a faint hover wash',async({page})=>{
+ const picker='.exploded-carousel';
+ await page.addInitScript(()=>{
+  localStorage.setItem('prem-project-display',JSON.stringify({merlin:'hero'}));
+  localStorage.setItem('prem-exploded-carousel','false');
+ });
+ await open(page);
+ await page.evaluate(()=>{document.documentElement.dataset.animation='on';});
+ // Turning on Hero project scenes reveals the picker; the pill places cleanly on the first tab without sliding from offscreen.
+ await page.locator('#explodedCarousel').evaluate(input=>{input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));});
+ await expect(page.locator(picker)).toBeVisible({timeout:BOOT_TIMEOUT});
+ await expect(page.locator(picker+'>.selection-pill')).toHaveCount(1);
+ await finish(page);
+ const first=page.locator(picker+' [data-exploded-carousel-option="0"]'),second=page.locator(picker+' [data-exploded-carousel-option="1"]');
+ const firstLabel=(await first.textContent()).trim(),secondLabel=(await second.textContent()).trim();
+ expect(await pillOn(page,picker)).toEqual({shown:'true',item:firstLabel});
+ const bareOptions=await page.locator(picker).first().evaluate(element=>[...element.querySelectorAll(':scope>.exploded-carousel-option')]
+  .every(item=>{const style=getComputedStyle(item);return style.backgroundImage==='none'&&style.backgroundColor==='rgba(0, 0, 0, 0)';}));
+ expect(bareOptions,'Scene options carry no background of their own').toBe(true);
+ await second.hover();await finish(page);
+ expect(await pillOn(page,picker),'Hover never moves the scene picker pill').toEqual({shown:'true',item:firstLabel});
+ const wash=await washOn(page,second);
+ expect(wash>0&&wash<1,'Hovered unselected tab shows a faint wash').toBe(true);
+ const pill=page.locator(picker+'>.selection-pill');
+ const recordRuns=()=>pill.evaluate(node=>{
+  node.__pillRuns=[];
+  node.__onPillRun=event=>node.__pillRuns.push(event.propertyName);
+  node.addEventListener('transitionrun',node.__onPillRun);
+ });
+ const collectRuns=()=>pill.evaluate(async node=>{
+  await new Promise(requestAnimationFrame);
+  node.removeEventListener('transitionrun',node.__onPillRun);
+  const runs=node.__pillRuns;delete node.__pillRuns;delete node.__onPillRun;
+  return {runs,instant:node.dataset.instant,transition:getComputedStyle(node).transitionProperty};
+ });
+ await recordRuns();
+ await second.click();
+ const glide=await collectRuns();
+ expect(glide.runs,'Clicking glides the active pill: '+JSON.stringify(glide)).toContain('translate');
+ await page.mouse.move(0,0);await finish(page);
+ expect(await pillOn(page,picker)).toEqual({shown:'true',item:secondLabel});
+ // Reverse primary buttons switches the pill fill to --button-reverse-fill while keeping text contrasting.
+ await page.evaluate(()=>{document.documentElement.classList.add('section-cta-reverse');});
+ await finish(page);
+ const reverse=await page.locator(picker).first().evaluate(element=>{
+  const p=element.querySelector(':scope>.selection-pill'),active=element.querySelector(':scope>[aria-pressed="true"]');
+  return {pillBg:getComputedStyle(p).backgroundColor,activeColor:getComputedStyle(active).color};
+ });
+ expect(reverse.pillBg).not.toBe('rgba(0, 0, 0, 0)');
+ expect(reverse.pillBg).not.toBe(reverse.activeColor);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await recordRuns();
+ await first.click();
+ const reduced=await collectRuns();
+ expect(reduced.runs,'Reduced motion moves the scene picker pill without animating it').toEqual([]);
+ expect(await pillOn(page,picker)).toEqual({shown:'true',item:firstLabel});
+});

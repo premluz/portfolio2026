@@ -37,15 +37,17 @@ const BASTION_PERPS=['btc','eth','hype'];
 const TRACR_GROUPS=['eligible for transfer','locked','transferring','missing data'];
 const tracrButtonHover=(name,dwell=350)=>({hover:`internal:role=button[name="${name}"s]`,glide:550,dwell});
 // Typing is quick so the clip dwells on the flow, not the sentence.
-const BASTION_TYPE_MS=25;
-const BASTION_CONTINUE=[{hover:'internal:role=button[name="Continue"s]',glide:500,dwell:400},{press:'Continue'}];
+const BASTION_TYPE_MS=14;
+const BASTION_CONTINUE=[{hover:'internal:role=button[name="Continue"s]',glide:340,dwell:120},{press:'Continue'}];
 const BASTION_MORTGAGE_BANNER='Mortgage Friday: $216 short',BASTION_MORTGAGE_SOURCE='Move $216 from Saving',BASTION_MORTGAGE_COVERED='Friday’s mortgage covered';
 const BASTION_SEND_FUNDS='Where should the $50 come from?',BASTION_SEND_STABLE='Consolidate your stable USD balances';
-// The full-screen review renders its buttons about 2 s after its title, so each hover waits on its button by role.
+// The full-screen review confirms via a slide-to-confirm handle, then reveals Done once the transfer settles.
 const BASTION_REVIEW='[role="dialog"][aria-label="Review payment"]';
+const BASTION_SLIDE=`${BASTION_REVIEW} >> [role="slider"][aria-label="Slide to confirm"]`;
+const BASTION_SLIDE_TRACK=`${BASTION_REVIEW} >> [data-slide-submit]`;
 const bastionConfirmAndDone=[
- {hover:`${BASTION_REVIEW} >> internal:role=button[name="Confirm"s]`,glide:600,dwell:400},{press:'Confirm'},{wait:'Transfer complete'},
- {hover:`${BASTION_REVIEW} >> internal:role=button[name="Done"s]`,glide:500,dwell:600},{press:'Done'}
+ {slide:BASTION_SLIDE,across:BASTION_SLIDE_TRACK,glide:380,dwell:120,drag:520},{wait:'Transfer complete'},
+ {hover:`${BASTION_REVIEW} >> internal:role=button[name="Done"s]`,glide:340,dwell:200},{press:'Done'}
 ];
 // A press leaves the pointer on the button, and Ask's button then shows a white "Close chat" tooltip over the pane, so the
 // pointer rests on the breadcrumb (no hover state) before anything is photographed or recorded. The tooltip fades out after the
@@ -187,28 +189,28 @@ const CAPTURES={
    {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))}
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:'internal:role=button[name="Open assistant"s]',glide:500,dwell:600},{press:'Open assistant'},
+   {hover:'internal:role=button[name="Open assistant"s]',glide:380,dwell:150},{press:'Open assistant'},
    {type:'Send $50 to Daniel for coffee',into:'Message input',delay:BASTION_TYPE_MS},{wait:'Which Daniel did you mean?'},
    // In the chat a pick only selects; Continue moves on.
-   {hover:':text-is("Daniel Jones")',glide:600,dwell:500},{choose:'Daniel Jones'},...BASTION_CONTINUE,{wait:BASTION_SEND_FUNDS},
-   {hover:`:text-is("${BASTION_SEND_STABLE}")`,glide:600,dwell:400},{choose:BASTION_SEND_STABLE},...BASTION_CONTINUE,{wait:'Review payment'},
+   {hover:':text-is("Daniel Jones")',glide:380,dwell:140},{choose:'Daniel Jones'},...BASTION_CONTINUE,{wait:BASTION_SEND_FUNDS},
+   {hover:`:text-is("${BASTION_SEND_STABLE}")`,glide:380,dwell:140},{choose:BASTION_SEND_STABLE},...BASTION_CONTINUE,{wait:'Review payment'},
    ...bastionConfirmAndDone,{gone:BASTION_REVIEW}
-  ],from:0,after:1,layers:['base']}]
+  ],from:0,after:.6,speed:2,layers:['base']}]
  },
  // Bastion's mortgage banner resolving in place, same phone and scale: tap Home's "Mortgage Friday" banner, it grows into its
- // question, pick Move $216 from Saving, Confirm, the full-screen review, Confirm, Transfer complete, Done, then the banner
+ // question, pick Move $216 from Saving, Confirm, the full-screen review, Slide to confirm, Transfer complete, Done, then the banner
  // reads "Friday’s mortgage covered" and turns to dust, held .5 s. The banner's labelled button sits under its icon, so its
  // visible text is tapped. The still is Home.
  'bastion-mortgage':{
   ...BASTION,
   screens:[{route:'/',ready:'.astryx-card',base:'base',lift:[]}],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:`:text-is("${BASTION_MORTGAGE_BANNER}")`,glide:500,dwell:800},{choose:BASTION_MORTGAGE_BANNER},{wait:'How should I cover it?'},
-   {hover:`:text-is("${BASTION_MORTGAGE_SOURCE}")`,glide:600,dwell:500},{choose:BASTION_MORTGAGE_SOURCE},
-   {hover:'[role="dialog"][aria-label="Spending will be $215.89 short on Friday"] >> internal:role=button[name="Confirm"s]',glide:500,dwell:400},
+   {hover:`:text-is("${BASTION_MORTGAGE_BANNER}")`,glide:380,dwell:200},{choose:BASTION_MORTGAGE_BANNER},{wait:'How should I cover it?'},
+   {hover:`:text-is("${BASTION_MORTGAGE_SOURCE}")`,glide:380,dwell:150},{choose:BASTION_MORTGAGE_SOURCE},
+   {hover:'[role="dialog"][aria-label="Spending will be $215.89 short on Friday"] >> internal:role=button[name="Confirm"s]',glide:340,dwell:140},
    {press:'Confirm'},{wait:'Review payment'},
    ...bastionConfirmAndDone,{wait:BASTION_MORTGAGE_COVERED},{gone:`:text-is("${BASTION_MORTGAGE_COVERED}")`}
-  ],from:0,after:.5,layers:['base']}]
+  ],from:0,after:.5,speed:1.8,layers:['base']}]
  },
  // Bastion's Explore tab (its Discover), same phone and scale as Home so the carousel keeps one footprint. The top Trending row
  // and the BTC and ETH perps cards lift from their slots; Home floats those same cards beside the phone.

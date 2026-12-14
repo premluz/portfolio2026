@@ -536,9 +536,9 @@
     {
       "id": "gala-defi",
       "type": "portfolio-item",
-      "title": "Brought coherence to a DeFi ecosystem",
-      "pageTitle": "Designing for trust and ease of use in a DeFi stack that launched without design.",
-      "summary": "0 → 1 • North Star",
+      "title": "Brought coherence and trust to a fragmented DeFi ecosystem",
+      "pageTitle": "Designing for trust and ease of use in a DeFi ecosystem that launched without design",
+      "summary": "$40M+ volume · 250,000+ swaps · North Star · Conversational UI",
       "domains": [
         "DeFi",
         "Web3",
@@ -563,7 +563,8 @@
       "client": "Gala",
       "evidenceIds": [
         "highlights",
-        "impact"
+        "impact",
+        "gala-defi-testimonial"
       ]
     }
   ]

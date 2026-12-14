@@ -94,6 +94,12 @@
           "presentation": "card"
         },
         {
+          "id": "home-project-gala-defi",
+          "type": "reference",
+          "documentId": "gala-defi",
+          "presentation": "card"
+        },
+        {
           "id": "home-project-bastion",
           "type": "reference",
           "documentId": "bastion",

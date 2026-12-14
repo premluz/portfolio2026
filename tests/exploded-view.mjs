@@ -164,6 +164,9 @@ assert(clientStyles.includes('exploded-view.css'));
  assert.equal(explodedFlat(page(),{matches:true}),true,'Phones stay flat whatever the setting');
  assert.equal(explodedFlat(page(),null),false,'No media query, no setting: slanted');
  assert.match(await readFile(new URL('exploded-view.css',dist),'utf8'),/\.exploded-carousel\{[^}]*display:none/,'The picker is hidden unless the setting is on');}
+{const [carouselCode,carouselCss]=await Promise.all(['exploded-carousel.js','exploded-view.css'].map(file=>readFile(new URL(file,dist),'utf8')));
+ assert(carouselCode.includes("mountSelectionPill(this.group,{items:'[data-exploded-carousel-option]',current:'[aria-pressed=\"true\"]'})")&&carouselCode.includes('this.pill.destroy()'),'The scene picker mounts and cleans up the shared sliding selection pill');
+ assert(carouselCss.includes('--control-item-fill:var(--exploded-carousel-pressed)')&&carouselCss.includes(':root.section-cta-reverse .exploded-carousel{--control-item-fill:var(--button-reverse-fill)}'),'The scene picker pill uses the picker pressed fill and follows Reverse primary buttons');}
 const layout=await readFile(new URL('home-layout.js',dist),'utf8');
 assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects" hidden></div>'),'Hero projects follow the hero, hidden until a project is set to Exploded hero');
 assert(layout.includes("import('./hero-projects.js')")&&!/^import .*hero-projects/m.test(layout),'The section is off by default, so its code stays out of the first load');

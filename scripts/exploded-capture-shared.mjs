@@ -1,26 +1,67 @@
 // Steps and the identity check shared by the still capture and the clip recorder (scripts/capture-exploded-layers.mjs).
 // Apps set their title from script after load, so a title identity is waited for rather than read once.
 const IDENTITY_MS=10000;
-// A hover glides the pointer at about one move per frame, so a recorded clip shows a continuous path.
-const FRAME_MS=16,GLIDE_MS=400;
+// A hover glides the pointer continuously against wall-clock time so CDP round-trips never slow or stutter the move.
+const FRAME_MS=8,GLIDE_MS=400;
 
-// Moves the pointer to `at` (shares of the target's box, default its centre) over `glide` ms, waits for `expect` text when given
-// (a tooltip proves the right target was hit), then rests `dwell` ms so a clip can read the hover. The first hover jumps there.
-async function hover(page,step,pointer){
- const target=page.locator(step.hover).filter({visible:true});
+async function oneVisible(page,selector,kind){
+ const target=page.locator(selector).filter({visible:true});
  await target.first().waitFor();
  const count=await target.count();
- if(count!==1)throw new Error(`hover: ${count} visible elements match ${step.hover}; expected exactly one`);
- const box=await target.boundingBox(),[fx,fy]=step.at??[.5,.5],to={x:box.x+box.width*fx,y:box.y+box.height*fy};
- const frames=pointer.x===undefined?1:Math.max(1,Math.round((step.glide??GLIDE_MS)/FRAME_MS)),from={...pointer};
- for(let frame=1;frame<=frames;frame++){
-  const t=frame/frames,ease=t<.5?2*t*t:1-(-2*t+2)**2/2;
-  await page.mouse.move(from.x===undefined?to.x:from.x+(to.x-from.x)*ease,from.y===undefined?to.y:from.y+(to.y-from.y)*ease);
-  if(frames>1)await page.waitForTimeout(FRAME_MS);
+ if(count!==1)throw new Error(`${kind}: ${count} visible elements match ${selector}; expected exactly one`);
+ return target;
+}
+
+async function glideTo(page,pointer,to,ms=GLIDE_MS){
+ if(pointer.x===undefined){
+  const vp=page.viewportSize()??{width:393,height:852};
+  Object.assign(pointer,{x:vp.width*.5,y:vp.height*.58});
+  await page.mouse.move(pointer.x,pointer.y);
+ }
+ const from={...pointer},start=performance.now(),duration=Math.max(1,ms);
+ for(;;){
+  const elapsed=performance.now()-start,t=Math.min(1,elapsed/duration);
+  const ease=t*t*(3-2*t);
+  await page.mouse.move(from.x+(to.x-from.x)*ease,from.y+(to.y-from.y)*ease);
+  if(t>=1)break;
+  const remain=Math.min(FRAME_MS,duration-elapsed);
+  if(remain>1)await page.waitForTimeout(remain);
  }
  Object.assign(pointer,to);
+}
+
+// Moves the pointer to `at` (shares of the target's box, default its centre) over `glide` ms, waits for `expect` text when given
+// (a tooltip proves the right target was hit), then rests `dwell` ms so a clip can read the hover.
+async function hover(page,step,pointer){
+ const target=await oneVisible(page,step.hover,'hover');
+ const box=await target.boundingBox(),[fx,fy]=step.at??[.5,.5];
+ await glideTo(page,pointer,{x:box.x+box.width*fx,y:box.y+box.height*fy},step.glide??GLIDE_MS);
  if(step.expect)await page.getByText(step.expect,{exact:true}).filter({visible:true}).first().waitFor();
  if(step.dwell)await page.waitForTimeout(step.dwell);
+}
+
+async function settledBox(page,locator){
+ let prev=await locator.boundingBox();
+ for(let i=0;i<25;i++){
+  await page.waitForTimeout(40);
+  const next=await locator.boundingBox();
+  if(prev&&next&&Math.abs(next.x-prev.x)<.5&&Math.abs(next.y-prev.y)<.5)return next;
+  prev=next;
+ }
+ return prev;
+}
+
+// Glides to a slider handle, presses, drags it smoothly across its track container to the far end, and releases.
+async function slide(page,step,pointer){
+ const handle=await oneVisible(page,step.slide,'slide'),track=await oneVisible(page,step.across,'slide across');
+ const initial=await settledBox(page,handle);
+ await glideTo(page,pointer,{x:initial.x+initial.width/2,y:initial.y+initial.height/2},step.glide??GLIDE_MS);
+ if(step.dwell)await page.waitForTimeout(step.dwell);
+ const hBox=await handle.boundingBox(),tBox=await track.boundingBox(),y=hBox.y+hBox.height/2;
+ await page.mouse.move(hBox.x+hBox.width/2,y);
+ await page.mouse.down();
+ await glideTo(page,pointer,{x:tBox.x+tBox.width-8,y},step.drag??520);
+ await page.mouse.up();
 }
 
 // `before(index)` runs ahead of each step, so a recorder can mark the moment a step starts.
@@ -38,6 +79,7 @@ export async function runSteps(page,steps=[],{before=()=>{}}={}){
   }
   else if(step.choose)await page.getByText(step.choose,{exact:true}).filter({visible:true}).last().click();
   else if(step.hover)await hover(page,step,pointer);
+  else if(step.slide)await slide(page,step,pointer);
   // `click` clicks the one visible element a selector matches, for targets whose text carries a count.
   else if(step.click)await page.locator(step.click).filter({visible:true}).last().click();
   else if(step.wait)await page.getByText(step.wait,{exact:true}).filter({visible:true}).first().waitFor();

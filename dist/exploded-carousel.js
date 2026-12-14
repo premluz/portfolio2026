@@ -1,6 +1,7 @@
 import {escapeText} from './content/html.js';
 import {DURATION} from './motion-tokens.js';
 import {smooth} from './exploded-view.js';
+import {mountSelectionPill} from './selection-pill.js';
 
 // Carousel: a hero project with more than one scene shows a small picker on its stage. Scroll explodes the first scene as
 // before; a click swaps scenes on a conveyor. Every card of the shown scene, still exploded, slides along the plane's own x axis
@@ -56,6 +57,7 @@ export class ExplodedCarousel{
   assertCarousel(scenes);
   this.view=view;this.scenes=scenes;this.reduced=reduced;this.environment=environment;this.state=CAROUSEL_START;
   this.group=view.root.querySelector('.exploded-carousel');
+  this.pill=mountSelectionPill(this.group,{items:'[data-exploded-carousel-option]',current:'[aria-pressed="true"]'});
   this.onClick=event=>{const option=event.target.closest('[data-exploded-carousel-option]');if(option)this.go(Number(option.dataset.explodedCarouselOption));};
   // Fetch the other scenes before they are asked for: once the first has exploded (if the picker is showing), or the moment
   // a pointer or focus reaches the picker. Either way they stay out of the first paint.
@@ -83,6 +85,7 @@ export class ExplodedCarousel{
  apply(){this.view.setMix(swapMix(this.state,this.scenes).map(({index,layers})=>({set:this.view.addScene(this.scenes[index]),layers})));}
  destroy(){
   this.dead=true;this.environment.cancelAnimationFrame(this.frame);
+  this.pill.destroy();
   this.group.removeEventListener('click',this.onClick);this.group.removeEventListener('pointerenter',this.onReach);this.group.removeEventListener('focusin',this.onReach);
   this.view.root.removeEventListener('exploded-view-settled',this.onSettled);
  }

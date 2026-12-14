@@ -8,6 +8,11 @@
         "featured": false
       },
       {
+        "id": "gala-defi",
+        "documentId": "gala-defi",
+        "featured": true
+      },
+      {
         "id": "bastion",
         "documentId": "bastion",
         "featured": true

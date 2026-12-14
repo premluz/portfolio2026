@@ -2471,6 +2471,12 @@
               "presentation": "card"
             },
             {
+              "id": "home-project-gala-defi",
+              "type": "reference",
+              "documentId": "gala-defi",
+              "presentation": "card"
+            },
+            {
               "id": "home-project-bastion",
               "type": "reference",
               "documentId": "bastion",
@@ -2570,7 +2576,7 @@
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer. Close to users, close to code.",
+      "role": "Product designer. Deep in craft, close to users, close to code.",
       "blocks": []
     },
     {
@@ -3548,16 +3554,46 @@
       "type": "portfolio-item",
       "status": "published",
       "slug": "gala-defi",
-      "title": "Brought coherence to a DeFi ecosystem",
+      "title": "Brought coherence and trust to a fragmented DeFi ecosystem",
       "name": "DeFi swap, pools and wallet",
-      "summary": "0 → 1 • North Star",
-      "category": "Decentralised finance",
+      "summary": "$40M+ volume · 250,000+ swaps · North Star · Conversational UI",
+      "category": "Decentralised finance · Gala",
+      "shortCategory": "DeFi ecosystem",
+      "heroTitle": "DeFi ecosystem",
+      "heroSentence": "Designing for trust, ease of use and natural-language interaction across swap, liquidity pools and wallet onboarding.",
       "kind": "shipped",
       "year": "2025",
       "projectStatus": "Launched",
       "disciplines": [
         "Product",
+        "Strategy",
+        "Interaction model",
         "Conversational UI"
+      ],
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Senior product designer leading the redesign in Gala’s cross-functional “A-team” squad."
+        },
+        {
+          "label": "Risk before commitment",
+          "value": "Replaced raw price-range numbers with a visual chart and named risk postures (Wide, Stable, Upper side, Lower side)."
+        },
+        {
+          "label": "Two modes, one ecosystem",
+          "value": "Easy mode (with Ollie, a conversational helper) for first-timers and Advanced mode for traders, routed through a quiet switch."
+        },
+        {
+          "label": "North Star & delivery",
+          "value": "Defined the visual language and interaction model, introduced AI-assisted workflows and built directly into the production repo."
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "volume",
+          "metric": "$40M+",
+          "claim": "Trading volume, 250,000+ swaps in the first five months and ~200 unique liquidity pools created."
+        }
       ],
       "homeCards": [
         {
@@ -3574,16 +3610,16 @@
         }
       ],
       "client": "Gala",
-      "pageTitle": "Designing for trust and ease of use in a DeFi stack that launched without design.",
-      "intro": "GalaSwap launched fast: outsourced, inconsistent, no shared system. I joined the CEO’s “A-team” squad for priority projects when coherence and ease of use started to define trust.",
-      "context": "Gala’s DeFi ecosystem: swap, liquidity pools and wallet, used by first-timers and experienced traders alike.",
-      "challenge": "Swap, wallet and pools were built by different teams with no shared system. In DeFi that costs trust, because people are putting in real money. Novices and traders needed opposite things. It was a live product with no design system, a small squad and restructuring throughout.",
-      "role": "Senior product designer leading the redesign. I owned the North Star, swap, liquidity pools, wallet onboarding and the conversational UI explorations. I also brought AI-assisted workflows into delivery and built straight into the production repo.",
-      "highlights": "0 → 1 • North Star • Easy mode",
-      "keyWork": "Redesigned incrementally alongside delivery, with a North Star so every tactical call pointed the same way.\nReplaced the raw price-range inputs with a visual chart and named risk postures (Wide, Stable, Upper side, Lower side), so users see where they sit in the market before committing.\nSplit the experience in two after the CEO’s “would your mum get it?” review. Easy mode, with Ollie as a conversational guide, was for first-timers, and Advanced was for speed. I argued against the split, as it meant maintaining two products.\nExplored intent-driven UI (“$100 of GALA” generates the confirmation). It didn’t reach production.",
-      "impact": "North Star aligned design, product and engineering • Easy mode and Ollie shipped • GalaSwap passed $40M+ trading volume, 250,000+ swaps and ~200 liquidity pools",
-      "aftermath": "Gala restructured and eliminated the design function. Ollie launched publicly, then was withdrawn. The vision was handed to product and engineering, but with no designers left to hold the line, the live product drifted from it.",
-      "lesson": "Fast AI-assisted delivery needs a boundary between exploration and production before scale, not after.",
+      "pageTitle": "Designing for trust and ease of use in a DeFi ecosystem that launched without design",
+      "intro": "GalaSwap launched fast: outsourced, inconsistent and with no shared system. I joined the CEO’s “A-team” squad for high-priority strategic projects when coherence, ease of use and brand began to define trust.",
+      "context": "Gala’s decentralised finance ecosystem — swap, liquidity pools and wallet onboarding — serving both first-time users and experienced traders in a live, shipping product.",
+      "challenge": "Swap, wallet and pools had each been built by different teams with no shared design system. In DeFi, inconsistency costs trust quickly: people are committing real money to an ecosystem that feels stitched together. Novices and experienced traders needed opposite things, there was no clean-slate rebuild, the squad was small and organisational restructuring shrank the runway throughout.",
+      "role": "Senior product designer leading the redesign. Owned the North Star vision, swap experience, liquidity pools, wallet onboarding and conversational UI explorations. Defined the visual language and interaction model, introduced AI-assisted workflows and built directly into the production repo.",
+      "highlights": "$40M+ volume · 250,000+ swaps · ~200 liquidity pools · North Star · Easy mode",
+      "keyWork": "Cleaned up the inherited platform incrementally alongside live delivery, anchored by a North Star vision. Redesigned liquidity range selection around a visual chart and named risk postures. Designed Easy mode and Ollie, a conversational helper for first-timers, alongside Advanced mode for traders, and explored intent-driven generative UI.",
+      "impact": "$40M+ trading volume • 250,000+ swaps in first 5 months • ~200 unique liquidity pools • North Star vision aligned product, design and engineering • AI-assisted workflows narrowed the design-to-delivery gap",
+      "aftermath": "Gala restructured through a difficult market and shifted toward AI-led operations, eliminating the design function. Ollie launched publicly, then was withdrawn as organisational capacity ran out — not because the pattern failed users. A structured design vision and pattern language were handed over to product and engineering, but with no designers left to hold the line during AI-assisted, PM-led delivery, the live product drifted from what was designed.",
+      "lesson": "Fast AI-assisted delivery needs a boundary between exploration and production before scale, not after. Without that separation, speed and coherence trade directly against each other — you can no longer tell which artefacts were deliberate and which were simply whatever the model defaulted to.",
       "heroMediaId": "gala-defi-cover",
       "hoverVideoId": "gala-defi-walkthrough",
       "featured": false,
@@ -3600,6 +3636,84 @@
             "columns": 2,
             "mediaFit": "contain"
           }
+        },
+        {
+          "id": "gala-defi-approach",
+          "type": "text",
+          "label": "Approach",
+          "title": "Replacing the engine in flight",
+          "paragraphs": [
+            "There was no clean-slate rebuild. I was cleaning up an inherited, outsourced platform section by section while new features shipped alongside it, with no existing design system and a small cross-functional squad.",
+            "Alongside day-to-day requests, I built a North Star vision so every tactical decision converged toward one coherent platform — drawing on earlier alignment work from Tracr to keep design, product and engineering moving together. I also introduced AI-assisted workflows that measurably narrowed the gap between design and delivery, and built directly into the production repo."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "gala-defi-risk",
+          "type": "text",
+          "label": "Decision",
+          "title": "Making risk legible before commitment",
+          "paragraphs": [
+            "The inherited liquidity flow asked users to set a price range as two raw numbers, with no context for what those numbers meant against current market conditions.",
+            "I redesigned it around a visual price chart with named risk postures — Wide, Stable, Upper side and Lower side — so users could see where their position sat relative to the market before committing capital, rather than typing numbers and hoping."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "gala-defi-modes",
+          "type": "text",
+          "label": "Decision",
+          "title": "Two modes, effectively two products",
+          "paragraphs": [
+            "In a review of the cleaned-up platform, CEO Eric Schiermeyer asked: “Would your mum get it?” Stress-testing every screen against that question made clear that a first-timer and an experienced trader could not share the same interface.",
+            "Three explorations converged on splitting the experience: Easy mode for intuitiveness and reassurance, and Advanced mode for speed, shortcuts and contextual actions — each with its own colour theme, language and flow. I advocated against the split, because it effectively meant building and maintaining two products instead of one, with twice the surface area and complexity. It was a real product decision with lasting design consequences."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "gala-defi-switch",
+          "type": "text",
+          "label": "Decision",
+          "title": "Quiet routing over a loud switch",
+          "paragraphs": [
+            "Even the mode switch took three iterations: a dropdown, an action toggle showing what you would switch to, and a state toggle showing the current mode. Product wanted something expressive; design wanted quiet.",
+            "Switching modes is a routing decision, not a frequent action. The dropdown’s extra click was a worthwhile trade-off for the lowest visual noise and no state ambiguity."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "gala-defi-ollie",
+          "type": "text",
+          "label": "Direction",
+          "title": "Conversational DeFi and intent-driven interfaces",
+          "paragraphs": [
+            "Crypto was moving toward trading bots, AI agents and natural-language interfaces that hide the machinery underneath. Easy mode was our shipped expression of that strategy: Ollie, a conversational crypto helper guiding first-time users through a few human-language steps to start earning from swap fees, without touching charts, leverage or trading screens.",
+            "I explored a further step beyond Ollie — an interface where a user’s stated intent (“$100 of GALA”) generated the interaction itself as a confirmation snippet with the relevant details, no navigation required. That version did not reach production. It showed where the strategy was heading rather than what had been validated and built, and it remains an honest example of designing into a direction the organisation ran out of runway to see through."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "gala-defi-testimonial",
+          "type": "quote",
+          "label": "Testimonial",
+          "text": "Przemek has played a key role in shaping and optimizing products across entertainment, Web3, and DeFi, including wallets, DEXs, and multiple platform launches. Especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance. A real talent for bringing clarity to ambiguous, fast-moving environments.",
+          "attribution": "Paul Wilsher, Product Owner at Gala",
+          "layout": {
+            "columns": 2
+          },
+          "evidenceIds": [
+            "gala-defi-testimonial"
+          ]
         }
       ],
       "aliases": [
@@ -3634,7 +3748,7 @@
         {
           "id": "highlights",
           "kind": "statement",
-          "text": "0 → 1 • North Star • Easy mode",
+          "text": "$40M+ volume · 250,000+ swaps · ~200 liquidity pools · North Star · Easy mode",
           "provenance": {
             "kind": "author-provided"
           }
@@ -3642,9 +3756,18 @@
         {
           "id": "impact",
           "kind": "statement",
-          "text": "North Star aligned design, product and engineering • Easy mode and Ollie shipped • GalaSwap passed $40M+ trading volume, 250,000+ swaps and ~200 liquidity pools",
+          "text": "$40M+ trading volume • 250,000+ swaps in first 5 months • ~200 unique liquidity pools • North Star vision aligned product, design and engineering • AI-assisted workflows narrowed the design-to-delivery gap",
           "provenance": {
             "kind": "author-provided"
+          }
+        },
+        {
+          "id": "gala-defi-testimonial",
+          "kind": "quote",
+          "text": "Przemek has played a key role in shaping and optimizing products across entertainment, Web3, and DeFi, including wallets, DEXs, and multiple platform launches. Especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance. A real talent for bringing clarity to ambiguous, fast-moving environments.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
           }
         }
       ]
@@ -3667,8 +3790,8 @@
       "status": "published",
       "url": "assets/sony-content-pipeline.mp4",
       "alt": "",
-      "width": 1440,
-      "height": 900
+      "width": 1920,
+      "height": 1440
     },
     {
       "id": "galachain-wallet",
@@ -4307,8 +4430,8 @@
       "status": "published",
       "url": "assets/ui/galadefi-hero.png",
       "alt": "GalaSwap decentralised exchange interface with swap, liquidity pool and wallet views",
-      "width": 1440,
-      "height": 1459
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "gala-defi-walkthrough",
@@ -4316,8 +4439,8 @@
       "status": "published",
       "url": "assets/gala-defi.mp4",
       "alt": "",
-      "width": 1152,
-      "height": 720
+      "width": 1920,
+      "height": 1440
     },
     {
       "id": "gala-asset-01",
@@ -4685,7 +4808,7 @@
     {
       "documentId": "gala-defi",
       "card": {
-        "orientation": "portrait",
+        "orientation": "landscape",
         "surface": [
           "#f1e5f5",
           "#e1e5f8"
@@ -4704,6 +4827,11 @@
           "id": "galachain",
           "documentId": "galachain",
           "featured": false
+        },
+        {
+          "id": "gala-defi",
+          "documentId": "gala-defi",
+          "featured": true
         },
         {
           "id": "bastion",
