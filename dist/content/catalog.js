@@ -2407,7 +2407,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "Vodafone IoT NPS -33 → +62 across 240M+ devices. First designer on one of PlayStation's largest transformation programmes, 3 systems into 1 workflow. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
+            "I design web & mobile products, brand experiences, and scalable system. Vodafone IoT NPS -33 → +62 across 240M+ devices. First designer on one of PlayStation's largest transformation programmes, 3 systems into 1 workflow. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
           ]
         },
         {
