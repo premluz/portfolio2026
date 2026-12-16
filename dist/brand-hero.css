@@ -6,6 +6,7 @@
 :root.brand-hero:has(#main.home-canvas .home-hero) header .discipline{display:block;text-align:center;line-height:var(--line-height-body)}
 /* Stacked under the avatar, name and description stay on two lines even with "Brand on one line" on; inline they ran together with no gap. */
 :root.brand-hero:has(#main.home-canvas .home-hero) header :is(.brand-name,.brand-role){display:block}
+:root.brand-hero.brand-role-hidden:has(#main.home-canvas .home-hero) header .brand-role{display:none}
 :root.brand-hero.brand-role-hidden:has(#main.home-canvas .home-hero){--brand-hero-text:calc(var(--font-size-body) * var(--line-height-body))}
 /* The hero keeps whichever heading space is chosen, measured from the old one-row header; it moves down by
    the height the stacked avatar and name add below that row. --page-content-top already centres on the avatar, which in

@@ -263,6 +263,8 @@
   --type-floor-reading: 16px;
   --type-floor-reading-min: 13px;
   --font-size-home-heading: clamp(calc(31px * var(--heading-scale)), calc(2.86vw * var(--heading-scale)), calc(44px * var(--heading-scale)));
+  --hero-heading-scale: var(--heading-scale);
+  --font-size-hero-h1: clamp(calc(31px * var(--hero-heading-scale)), calc(2.86vw * var(--hero-heading-scale)), calc(44px * var(--hero-heading-scale)));
   --font-size-section-heading: clamp(calc(20px * var(--heading-scale)), calc(1.6vw * var(--heading-scale)), calc(26px * var(--heading-scale)));
   --font-size-footer-heading: var(--font-size-home-heading);
   --font-size-hero-support: var(--font-size-body);
@@ -685,11 +687,11 @@
 }
 
 @media (max-width: 1000px) {
-  :root { --font-size-home-heading: clamp(calc(24.5px * var(--heading-scale)), calc(3.1vw * var(--heading-scale)), calc(34.5px * var(--heading-scale))); }
+  :root { --font-size-home-heading: clamp(calc(24.5px * var(--heading-scale)), calc(3.1vw * var(--heading-scale)), calc(34.5px * var(--heading-scale))); --font-size-hero-h1: clamp(calc(24.5px * var(--hero-heading-scale)), calc(3.1vw * var(--hero-heading-scale)), calc(34.5px * var(--hero-heading-scale))); }
 }
 
 @media (max-width: 600px) {
-  :root { --font-size-home-heading: clamp(calc(22px * var(--heading-scale)), calc(5.5vw * var(--heading-scale)), calc(30px * var(--heading-scale))); }
+  :root { --font-size-home-heading: clamp(calc(22px * var(--heading-scale)), calc(5.5vw * var(--heading-scale)), calc(30px * var(--heading-scale))); --font-size-hero-h1: clamp(calc(22px * var(--hero-heading-scale)), calc(5.5vw * var(--hero-heading-scale)), calc(30px * var(--hero-heading-scale))); }
   :root { --card-gap: var(--card-gap-mobile); }
   /* Tighter vertical rhythm on phones so the carousel starts higher. */
   :root { --hero-gap: var(--space-6); --overview-column-gap: var(--space-4); }

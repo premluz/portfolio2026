@@ -18,7 +18,7 @@ function fakePanel(values){
  for(const proxy of SETTING_PROXIES)nodes[proxy.id]=fakeInput(proxy.id,'');
  return {nodes,querySelector:selector=>nodes[selector.slice(1)]??null,addEventListener:(type,listener)=>{if(type==='change')panelListeners.push(listener);}};
 }
-const defaults={cardShowClient:false,cardClientInline:false,cardClientAbove:false,cardShowTitle:true,cardShowCategory:true,cardShowDescription:true,cardCompanyYear:true,hideCardHover:true,cardHoverEffect:'glow',hideBranding:false,hideBrandAvatar:false,brandOneLine:true};
+const defaults={cardShowClient:false,cardClientInline:false,cardClientAbove:false,cardShowTitle:true,cardShowCategory:true,cardShowDescription:true,cardCompanyYear:true,hideCardHover:true,cardHoverEffect:'glow',hideBranding:false,hideBrandAvatar:false,brandOneLine:false,hideBrandRole:true};
 
 for(const proxy of SETTING_PROXIES){
  assert(html.includes(`id="${proxy.id}"`),`${proxy.id} menu is in the settings panel`);
@@ -40,7 +40,7 @@ assert.equal(panel.nodes.hideCardHover.checked,false);assert.equal(panel.nodes.c
 assert.equal(panel.nodes.cardHoverProxy.value,'tint','The menu shows the state it wrote');
 
 // A switch changed elsewhere (or an import) is reflected; a combination no option describes shows blank.
-panel.nodes.brandOneLine.checked=false;panel.nodes.brandOneLine.dispatchEvent({type:'change'});
+panel.nodes.hideBrandRole.checked=false;panel.nodes.hideBrandRole.dispatchEvent({type:'change'});
 assert.equal(panel.nodes.brandProxy.value,'avatarStacked');
 assert.equal(proxyValue(SETTING_PROXIES.find(proxy=>proxy.id==='cardClientProxy'),{cardShowClient:{type:'checkbox',checked:true},cardClientAbove:{type:'checkbox',checked:false},cardClientInline:{type:'checkbox',checked:true}}),'inline');
 assert.throws(()=>mountSettingProxies({querySelector:()=>null,addEventListener(){}}),/menu #cardClientProxy is missing/);

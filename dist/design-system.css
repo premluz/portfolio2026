@@ -11,6 +11,14 @@
 :root[data-heading-size="large"]{--heading-scale:.78}
 :root[data-heading-size="xlarge"]{--heading-scale:1.1}
 :root[data-heading-size="display"]{--heading-scale:1.5}
+/* Home hero h1 size override: Auto (no rule) follows Heading size; any preset scales only the home hero h1. */
+:root[data-hero-heading-size="small"]{--hero-heading-scale:.6}
+:root[data-hero-heading-size="medium"]{--hero-heading-scale:.68}
+:root[data-hero-heading-size="large"]{--hero-heading-scale:.78}
+:root[data-hero-heading-size="xlarge"]{--hero-heading-scale:1.1}
+:root[data-hero-heading-size="display"]{--hero-heading-scale:1.5}
+:root[data-hero-heading-size="giant"]{--hero-heading-scale:2}
+:root[data-hero-heading-size]:not([data-hero-heading-size="auto"]) .home-canvas .home-hero .hero-about h1{font-size:var(--font-size-hero-h1);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading)}
 :root[data-space-size="xsmall"]{--space-density:.6}
 :root[data-space-size="small"]{--space-density:.8}
 :root[data-space-size="large"]{--space-density:1.2}
@@ -142,9 +150,9 @@ header .discipline{--swap-in:1;--swap-out:3}
 /* Hide navigation (dev setting): the menu dock goes, except as the chat composer, and the logo centres in the header. */
 :root.nav-hidden #dock:not(.is-composer){display:none}
 :root.nav-hidden header{justify-content:center}
-:root.brand-role-hidden header .brand-role{display:none}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
+:root.brand-role-hidden header .discipline .brand-role{display:none}
 /* The role sits one step quieter than the name, on the same tone as eyebrows. */
 /* Name and role read at body-text contrast (AA on the page); hover still lifts the name to full ink. */
 .brand-name,.brand-role{color:var(--body-ink)}

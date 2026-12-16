@@ -6,6 +6,14 @@ body{width:100%;max-width:var(--app-max-width);margin-inline:auto}
 body>header,body.wide-project-hero-page>header{width:100%;max-width:var(--nav-shell-width);padding-inline:var(--nav-gutter)}
 :is(#main,.retained-home),.site-footer{margin-inline:auto}
 :is(#main,.retained-home) .home-hero{padding-inline:0}
+/* Independent width override for the Home hero section (Content -> Home -> Hero); `page` keeps the page's own width. */
+:root[data-hero-width="xsmall"]{--hero-section-width:var(--content-width-xs)}
+:root[data-hero-width="small"]{--hero-section-width:var(--content-width-sm)}
+:root[data-hero-width="medium"]{--hero-section-width:var(--content-width-md)}
+:root[data-hero-width="large"]{--hero-section-width:var(--content-width-lg)}
+:root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero{--hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--hero-section-width));width:var(--hero-box-width);max-width:none;margin-inline:calc((100% - var(--hero-box-width)) / 2)}
+:root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero .hero-about :is(h1,.hero-strapline){max-width:none}
+:root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero .hero-copy>[data-hero-description]{grid-column:1 / -1;width:100%;max-width:none}
 :is(#main,.retained-home)>.story,:is(#main,.retained-home)>.detail-footer{width:100%;max-width:100%}
 :is(#main,.retained-home):not(.home-view-split) .gallery-grid{max-width:none}
 /* Section breakouts share the app cap. App preserves gutters; edge reaches the canvas edges. */

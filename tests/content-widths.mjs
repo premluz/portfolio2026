@@ -31,7 +31,7 @@ assert(html.includes('<select id="articleImages"><option value="text" selected>T
 assert(css.includes('--content-width-media-wide:1280px;')&&article.includes(':root[data-article-images="960"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:var(--content-width-xs)}')&&article.includes(':root[data-article-images="1280"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:var(--content-width-media-wide)}'),'Article images can also be 960px or 1280px wide');
 const projectStyles=await read('project-media-focus.css');
 assert(projectStyles.includes('.surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.description dd{max-width:none}'),'Project facts fill the same reading column as article text');
-assert.equal((html.match(/<option value="xsmall">Extra small · 960px<\/option>/g)||[]).length,5,'Every page-width dropdown, including the navigation one, offers Extra small');
+assert.equal((html.match(/<option value="xsmall">Extra small · 960px<\/option>/g)||[]).length,6,'Every page-width dropdown, including navigation and hero, offers Extra small');
 assert(html.includes('<select id="navContentWidth"><option value="page" selected>Same as the page</option>'),'The navigation width follows the page unless chosen');
 assert(html.includes('<select id="chatWidth"><option value="default" selected>Default</option>'),'The chat page has its own width dropdown, starting on its default column');
 const chatCss=await read('portfolio-assistant.css');assert(chatCss.includes('.assistant-thread{width:min(100%,var(--chat-width,900px))'),'The chat column follows --chat-width, 900px by default');

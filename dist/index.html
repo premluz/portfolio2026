@@ -75,6 +75,8 @@
 <label class="check"><input id="heroHeadingCenter" type="checkbox"> Hero heading centred (also project details when title is above the image)</label>
 <label class="check"><input id="pageHeadingCenter" type="checkbox"> Page headings centred (About and Contact)</label>
 <label>Hero heading space <select id="heroHeadingSpace"><option value="default" selected>Default</option><option value="roomy">Roomy</option><option value="spacious">Spacious (hero)</option><option value="grand">Extra spacious (hero XL)</option><option value="stage">Stage (hero 2XL)</option></select></label>
+<label>Hero width <select id="heroWidth"><option value="page" selected>Same as the page</option><option value="xsmall">Extra small · 960px</option><option value="small">Small · 1340px</option><option value="medium">Medium · 1440px</option><option value="large">Large · 1760px</option></select></label>
+<label>Hero heading (h1) size <select id="heroHeadingSize"><option value="auto" selected>Auto (follows Heading size)</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option><option value="xlarge">Extra large</option><option value="display">Display</option><option value="giant">Giant (hero 2XL)</option></select></label>
 <label class="check"><input type="checkbox" data-home-section-control="available" checked> Available badge · above the hero heading</label>
 <label class="check"><input type="checkbox" data-home-section-control="strapline"> Strapline · one line under the hero heading</label>
 <label class="check"><input type="checkbox" data-home-section-control="overview"> At a glance · three columns under the hero</label><label class="check"><input id="explodedCarousel" type="checkbox"> Hero project scenes · a picker swaps between a project's views (Merlin)</label><label class="check"><input id="explodedFlat" type="checkbox"> Flat hero projects · no slant or lift on desktop either, as on phones</label><label class="check"><input id="heroProjectLead" type="checkbox"> Hero project lead · small company name, short title, one sentence and tags on the stage (tags leave the description)</label>
@@ -258,11 +260,11 @@
 <label class="check"><input id="navHidden" type="checkbox"> Hide navigation (the logo centres; the chat composer still shows)</label>
 <label class="check"><input id="brandHero" type="checkbox"> Hero avatar (home: larger, centred, name underneath)</label>
 <div class="setting-subsection">Header</div>
-<label>Name and description <select id="brandProxy" data-settings-scope="proxy"><option value="hidden">Hidden</option><option value="stacked">Two lines</option><option value="line">One line</option><option value="avatarStacked">Avatar · two lines</option><option value="avatarLine">Avatar · one line</option></select></label>
+<label>Name and description <select id="brandProxy" data-settings-scope="proxy"><option value="hidden">Hidden</option><option value="stacked">Two lines (name &amp; role)</option><option value="line">One line (name only)</option><option value="avatarStacked">Avatar · two lines (name &amp; role)</option><option value="avatarLine">Avatar · one line (name only)</option></select></label>
 <label class="check setting-retired"><input id="hideBranding" type="checkbox" checked> Hide logo &amp; tagline</label>
 <label class="check setting-retired"><input id="hideBrandAvatar" type="checkbox"> Hide the avatar (keep the name and description)</label>
 <label class="check setting-retired"><input id="brandOneLine" type="checkbox"> Name and description on one line</label>
-<label class="check"><input id="hideBrandRole" type="checkbox"> Hide description (Product designer &amp; builder)</label>
+<label class="check setting-retired"><input id="hideBrandRole" type="checkbox"> Hide description (Product designer &amp; builder)</label>
 <label class="check"><input id="pinBrand" type="checkbox"> Pin the logo, name and description with the menu (off: they scroll with the page)</label>
 <div class="setting-subsection">Floating dock</div>
 <label>Bottom nav roundness <output id="navRoundingValue">24px</output><input id="navRounding" type="range" min="0" max="100" step="1" value="24"></label>

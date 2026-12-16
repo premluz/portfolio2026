@@ -10,7 +10,7 @@ export const SETTING_PROXIES=[
  {id:'cardTitleProxy',options:{category:{cardShowTitle:true,cardShowCategory:true},title:{cardShowTitle:true,cardShowCategory:false},hidden:{cardShowTitle:false}}},
  {id:'cardDescriptionProxy',options:{companyYear:{cardShowDescription:true,cardCompanyYear:true},description:{cardShowDescription:true,cardCompanyYear:false},hidden:{cardShowDescription:false}}},
  {id:'cardHoverProxy',options:{off:{hideCardHover:true},reveal:{hideCardHover:false,cardHoverEffect:'reveal'},'reveal-soft':{hideCardHover:false,cardHoverEffect:'reveal-soft'},tint:{hideCardHover:false,cardHoverEffect:'tint'},glow:{hideCardHover:false,cardHoverEffect:'glow'},caption:{hideCardHover:false,cardHoverEffect:'caption'}}},
- {id:'brandProxy',options:{hidden:{hideBranding:true},stacked:{hideBranding:false,hideBrandAvatar:true,brandOneLine:false},line:{hideBranding:false,hideBrandAvatar:true,brandOneLine:true},avatarStacked:{hideBranding:false,hideBrandAvatar:false,brandOneLine:false},avatarLine:{hideBranding:false,hideBrandAvatar:false,brandOneLine:true}}}
+ {id:'brandProxy',options:{hidden:{hideBranding:true},stacked:{hideBranding:false,hideBrandAvatar:true,brandOneLine:false,hideBrandRole:false},line:{hideBranding:false,hideBrandAvatar:true,brandOneLine:false,hideBrandRole:true},avatarStacked:{hideBranding:false,hideBrandAvatar:false,brandOneLine:false,hideBrandRole:false},avatarLine:{hideBranding:false,hideBrandAvatar:false,brandOneLine:false,hideBrandRole:true}}}
 ];
 
 export function proxyValue(proxy,inputs){

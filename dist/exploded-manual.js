@@ -16,5 +16,18 @@ export const explodedManualCaptures=Object.freeze({
     clip:{src:'assets/exploded/playstation/base.mp4'}
    }
   }
+ },
+ // A screen recording of GalaSwap / DeFi (assets/exploded/gala-defi/base.mp4), 1152×720, played whole on
+ // the ground slab. The still is its frame at 1 s.
+ 'gala-defi':{
+  width:1152,
+  height:720,
+  layers:{
+   base:{
+    src:'assets/exploded/gala-defi/base.webp',
+    x:0,y:0,width:1152,height:720,radius:0,
+    clip:{src:'assets/exploded/gala-defi/base.mp4'}
+   }
+  }
  }
 });

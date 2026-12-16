@@ -844,7 +844,7 @@ export const catalog={
       ],
       "shortCategory": "AI financial analysis",
       "heroTitle": "Financial intelligence",
-      "heroSentence": "A platform where users ask questions, follow the reasoning and work with interfaces generated around the answer.",
+      "heroSentence": "AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI built around each query.",
       "homeCards": [
         {
           "id": "merlin-home-1",
@@ -2391,7 +2391,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "10+ years designing complex systems and workflows, including regulated sectors.",
+      "title": "Product designer & builder with 15+ years of experience shaping high-trust platforms, strategic redesigns, and design systems. Today, I focus on AI-native products and experiences.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2412,7 +2412,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "I design web & mobile products, brand experiences, and scalable system. Vodafone IoT NPS -33 → +62 across 240M+ devices. First designer on one of PlayStation's largest transformation programmes, 3 systems into 1 workflow. Tracr design system 0→1, ~2× dev and QA velocity. Introduced AI workflows at Gala, now building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
+            "Building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
           ]
         },
         {
@@ -2582,7 +2582,7 @@ export const catalog={
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer. Deep in craft, close to users, close to code.",
+      "role": "Product designer.",
       "blocks": []
     },
     {

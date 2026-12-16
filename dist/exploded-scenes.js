@@ -180,10 +180,19 @@ export const explodedScenes=Object.freeze({
   layers:[
    {id:'base',thickness:40,radius:22,edge:'light'}
   ]
+ },
+ // No running app: a hand-authored capture (exploded-manual.js) whose ground plays the Gala DeFi recording whole,
+ // like PlayStation and Vodafone's Action scene. Dark only, so its edge is dark in both themes.
+ 'gala-defi':{
+  id:'gala-defi',documentId:'gala-defi',capture:'gala-defi',label:'DeFi ecosystem',
+  pose:{to:{rx:22,ry:-22,rz:4,y:.08}},
+  layers:[
+   {id:'base',thickness:32,radius:18,edge:'dark'}
+  ]
  }
 });
 // Projects shown as full-viewport exploded views on the home page, in order. Every second one leans the other way.
-export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr','playstation']);
+export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr','playstation','gala-defi']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
 export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-discover','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-mortgage','bastion-explore','bastion-btc'])});
