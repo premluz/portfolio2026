@@ -377,6 +377,18 @@
   /* Same recipe as the interaction guide's backdrop, so every full-screen layer dims the page alike. */
   --media-focus-scrim-tint: 82%;
   --media-focus-scrim-blur: 12px;
+  /* Mobile prototype phone shell (iPhone 15: 393×852 screen inside a 12px concentric bezel; twin in project-media-focus.js). */
+  --prototype-phone-bezel: 12px;
+  --prototype-phone-outer-radius: 54px;
+  --prototype-phone-inner-radius: calc(var(--prototype-phone-outer-radius) - var(--prototype-phone-bezel));
+  --prototype-phone-bezel-fill: oklch(.17 .006 260);
+  --prototype-phone-rim-outer: oklch(1 0 0 / .16);
+  --prototype-phone-rim-inner: oklch(1 0 0 / .1);
+  --prototype-phone-speaker-fill: oklch(.09 .004 260);
+  --prototype-phone-speaker-width: 52px;
+  --prototype-phone-speaker-height: 4px;
+  --prototype-phone-speaker-top: 4px;
+  --prototype-phone-shadow: 0 32px 80px oklch(0 0 0 / .36), 0 8px 24px oklch(0 0 0 / .2);
   --media-close-travel: 50%;
   --media-close-enter-scale: .9;
   --media-close-in-duration: 360ms;

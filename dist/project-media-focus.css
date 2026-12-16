@@ -36,6 +36,10 @@
 .project-media-focus-wash::after{background:linear-gradient(100deg,transparent 20%,var(--prototype-loading-beam-cool) 42%,var(--prototype-loading-beam-warm) 58%,transparent 80%);filter:blur(24px);animation:prototype-wash calc(var(--duration-prototype-wash) * 1.6) var(--ease-standard) infinite}
 @keyframes prototype-wash{to{transform:translateX(100%)}}
 .project-media-focus-window>.project-media-focus-prototype{inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+.project-media-focus-window[data-prototype-device="mobile"]{border-radius:var(--prototype-phone-outer-radius);background:var(--prototype-phone-bezel-fill);box-shadow:inset 0 0 0 1px var(--prototype-phone-rim-outer),var(--prototype-phone-shadow)}
+.project-media-focus-window[data-prototype-device="mobile"]::before{content:"";position:absolute;top:var(--prototype-phone-speaker-top);left:50%;transform:translateX(-50%);width:var(--prototype-phone-speaker-width);height:var(--prototype-phone-speaker-height);border-radius:var(--radius-pill);background:var(--prototype-phone-speaker-fill);box-shadow:inset 0 0 0 1px var(--prototype-phone-rim-inner);z-index:2;pointer-events:none}
+.project-media-focus-window[data-prototype-device="mobile"]::after{inset:var(--prototype-phone-bezel);border-radius:var(--prototype-phone-inner-radius);box-shadow:inset 0 0 0 1px var(--prototype-phone-rim-inner)}
+.project-media-focus-window[data-prototype-device="mobile"]>:is(.project-media-focus-prototype,.project-media-focus-wash){inset:var(--prototype-phone-bezel);width:calc(100% - var(--prototype-phone-bezel) * 2);height:calc(100% - var(--prototype-phone-bezel) * 2);border-radius:var(--prototype-phone-inner-radius);background:var(--prototype-loading-surface)}
 /* An embedded page reads prefers-color-scheme from its frame's color-scheme, so without this it takes the portfolio's theme.
    light dark = the visitor's device preference, as when the prototype is opened on its own. */
 .project-media-focus-prototype{color-scheme:light dark}

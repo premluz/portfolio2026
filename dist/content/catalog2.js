@@ -346,6 +346,11 @@ export const catalog={
           }
         }
       ],
+      "prototype": {
+        "label": "View prototype",
+        "url": "https://bastion-ruddy.vercel.app/",
+        "device": "mobile"
+      },
       "watchPrototype": {
         "label": "",
         "url": ""
@@ -420,7 +425,7 @@ export const catalog={
       "glance": [
         {
           "label": "Role",
-          "value": "IC lead product designer, one of 3 senior designers"
+          "value": "IC lead product designer"
         },
         {
           "label": "Design system as delivery",
@@ -1112,7 +1117,7 @@ export const catalog={
       "glance": [
         {
           "label": "Role",
-          "value": "Senior product designer, 1 of 3"
+          "value": "Senior product designer"
         },
         {
           "label": "Research-informed IA",
@@ -1154,7 +1159,7 @@ export const catalog={
       "context": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale. Used by different sectors, with very different goals, skills and how often they log in.",
       "role": "Senior product designer, one of three alongside a design manager. Owned research, IA, interaction design, UI, prototyping, testing and delivery support.",
       "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
-      "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, and alerts for failed operations.",
+      "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, analytics, and alerts for failed operations.",
       "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
       "heroMediaId": "vodafone-cover",
       "hoverVideoId": "vodafone-walkthrough",
@@ -1582,14 +1587,14 @@ export const catalog={
       "keyWork": "Unified three regional systems into one publishing workflow and established design foundations across onboarding, international pricing, entitlements and issue management.",
       "impact": "3 systems → 1 workflow • 4 teams aligned • Hundreds of hours saved across partner and internal workflows",
       "heroMediaId": "playstation-cover",
-      "hoverVideoId": "playstation-walkthrough",
+      "hoverVideoId": "sony-content-pipeline",
       "blocks": [
         {
           "id": "playstation-walkthrough",
           "type": "video",
           "label": "Project walkthrough",
           "title": "Product in motion",
-          "mediaId": "playstation-walkthrough",
+          "mediaId": "sony-content-pipeline",
           "posterMediaId": "playstation-cover",
           "caption": "Walkthrough video",
           "layout": {

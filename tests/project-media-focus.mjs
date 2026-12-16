@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {focusedImageRect,descriptionExitTargets,mediaExitKeyframes,ProjectMediaFocus,originTransform} from '../dist/project-media-focus.js';
+import {focusedImageRect,descriptionExitTargets,mediaExitKeyframes,ProjectMediaFocus,originTransform,prototypeArea,PROTOTYPE_PHONE_WIDTH,PROTOTYPE_PHONE_HEIGHT,PROTOTYPE_PHONE_BEZEL} from '../dist/project-media-focus.js';
 {const target={left:100,top:50,width:1000,height:500},button={left:500,top:700,width:200,height:40};const [x,y,s]=originTransform(button,target).match(/-?[\d.]+/g).map(Number);assert.equal(s,.2,'The focus starts one uniform scale, just covering the pressed control');assert.equal(target.left+x+target.width*s/2,600);assert.equal(target.top+y+target.height*s/2,720,'and centred on it, so it grows from the click.');}
 import {contentModel} from '../dist/content/model.js';
 import {catalog} from '../dist/content/catalog.js';
@@ -13,7 +13,8 @@ for(const viewport of [{width:1800,height:1200},{width:390,height:844},{width:90
   assert(r.width<=1440);assert(r.left>=24-.001);if(portrait)assert(r.height<=viewport.height*.85+.001);
  }
 }
-assert.deepEqual(catalog.documents.filter(doc=>doc.prototype?.url||doc.watchPrototype?.url).map(doc=>doc.id).sort(),['galachain','merlin','porter'],'Only the supplied projects (a prototype or a watch link) expose working prototype actions');
+assert.deepEqual(catalog.documents.filter(doc=>doc.prototype?.url||doc.watchPrototype?.url).map(doc=>doc.id).sort(),['bastion','galachain','merlin','porter'],'Only the supplied projects (a prototype or a watch link) expose working prototype actions');
+assert.equal(catalog.documents.find(doc=>doc.id==='bastion').prototype.device,'mobile','Bastion specifies a mobile prototype shell');
 for(const [size,portrait] of [[{width:1920,height:1080},false],[{width:600,height:1280},true]]){
  const pane=Object.create(ProjectMediaFocus.prototype);globalThis.innerWidth=390;globalThis.innerHeight=844;
  Object.assign(pane,{source:{naturalWidth:size.width,naturalHeight:size.height},sourceRect:{...size,left:20,top:100},portrait,image:{style:{}},settled:false});
@@ -22,6 +23,13 @@ for(const [size,portrait] of [[{width:1920,height:1080},false],[{width:600,heigh
 {const pane=Object.create(ProjectMediaFocus.prototype);globalThis.innerWidth=1440;globalThis.innerHeight=900;
  Object.assign(pane,{prototypeUrl:'https://example.com/prototype',source:{naturalWidth:1920,naturalHeight:1080},sourceRect:{width:1920,height:1080,left:20,top:100},portrait:false,image:{style:{}},settled:false});pane.layout();
  assert.deepEqual(pane.image.style,{left:'24px',top:'24px',width:'1392px',height:'852px'},'A prototype window fills the screen but for the same margin on every side; Close floats over it');}
+{assert.deepEqual(prototypeArea({width:1440,height:1080},'mobile'),{left:512,top:52,width:PROTOTYPE_PHONE_WIDTH+PROTOTYPE_PHONE_BEZEL*2,height:PROTOTYPE_PHONE_HEIGHT+PROTOTYPE_PHONE_BEZEL*2},'A mobile prototype uses the iPhone 15 393×852 screen plus its 12px bezel, centred above Close');
+ assert.deepEqual(prototypeArea({width:1440,height:900},'mobile'),{left:512,top:16,width:417,height:768},'Shorter laptop viewports clamp height 12px above the Close control while keeping iPhone 15 width');
+ assert.deepEqual(prototypeArea({width:390,height:844},'mobile'),{left:24,top:24,width:342,height:796},'On an actual mobile viewport the mocked phone bezel steps aside');
+ const pane=Object.create(ProjectMediaFocus.prototype);globalThis.innerWidth=1440;globalThis.innerHeight=1080;
+ Object.assign(pane,{prototypeUrl:'https://bastion-ruddy.vercel.app/',prototypeDevice:'mobile',sourceRadius:'24px',source:{naturalWidth:1179,naturalHeight:2556},sourceRect:{width:393,height:852,left:20,top:100},portrait:false,image:{style:{borderRadius:'24px'},dataset:{}},settled:false});pane.layout();
+ assert.equal(pane.image.dataset.prototypeDevice,'mobile');assert.equal(pane.image.style.borderRadius,'','Mobile frame uses the phone outer radius token instead of the card radius');
+ globalThis.innerWidth=390;pane.layout();assert.equal(pane.image.dataset.prototypeDevice,'desktop');assert.equal(pane.image.style.borderRadius,'24px','Narrow viewports restore the unframed window radius');}
 const targets=[120,700,350].map(top=>({getBoundingClientRect:()=>({top})}));assert.deepEqual(descriptionExitTargets({querySelectorAll:()=>targets}),[targets[1],targets[2],targets[0]],'Description exits from bottom upward');
 const copy=structuredClone(catalog);copy.documents.find(d=>d.id==='playstation').prototype={url:'https://example.com/prototype',label:'View prototype'};
 assert.equal(contentModel.validate(copy).length,0);const store=createContentStore(copy);assert.equal(store.getCard('playstation').prototype.url,'https://example.com/prototype');
@@ -32,6 +40,8 @@ assert(projectMediaCss.includes('--media-close-position:translate(-50%,-50%)')&&
 assert(projectMediaCss.includes(':is(#dock .project-media-focus-close,.project-media-focus-close.is-floating):hover:not(:active){transform:var(--media-close-position) scale(var(--card-hover-scale))')&&projectMediaCss.includes(':is(#dock .project-media-focus-close,.project-media-focus-close.is-floating):active{transform:var(--media-close-position) scale(var(--glass-button-press-scale))'),'Close uses the shared hover and press scales.');
 const actionFrames=mediaExitKeyframes({matches:selector=>selector==='.detail-media-actions'},'.8');assert.deepEqual(actionFrames,[{opacity:'.8',transform:'translateY(0px)'},{opacity:0,transform:'translateY(18px)'}],'Media actions fade and slide down on fullscreen entry, then reverse on close.');
 copy.documents.find(d=>d.id==='playstation').prototype.url='javascript:alert(1)';assert(contentModel.validate(copy).some(issue=>issue.includes('prototype')));
+{const badDevice=structuredClone(catalog);badDevice.documents.find(d=>d.id==='playstation').prototype={url:'https://example.com/prototype',label:'View prototype',device:'tablet'};assert(contentModel.validate(badDevice).some(issue=>issue.includes('device')),'Only desktop and mobile prototype devices are valid');}
+assert.match(mediaTokens,new RegExp(`--prototype-phone-bezel:\\s*${PROTOTYPE_PHONE_BEZEL}px\\b`),'The phone bezel CSS token matches its JavaScript twin');
 // Escape reverses existing animations, without rebuilding them or losing their phase.
 // close() detaches its window-level blur and focus-trap listeners; outside a browser there is no window to detach from.
 globalThis.removeEventListener??=()=>{};

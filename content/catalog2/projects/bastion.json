@@ -152,6 +152,11 @@
       }
     }
   ],
+  "prototype": {
+    "label": "View prototype",
+    "url": "https://bastion-ruddy.vercel.app/",
+    "device": "mobile"
+  },
   "watchPrototype": {
     "label": "",
     "url": ""

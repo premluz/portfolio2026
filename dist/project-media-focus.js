@@ -6,7 +6,21 @@ export const FOCUS_MAX_WIDTH=1200,FOCUS_EDGE_BAND=136;
 // A live prototype is used, not looked at, so it takes the whole screen but for the same margin on every side; Close floats
 // over the window's bottom edge rather than keeping a band of its own.
 export const PROTOTYPE_MARGIN=24;
-export function prototypeArea({width:vw,height:vh}){
+// Mobile prototypes sit in a centred iPhone 15 shell (393×852 screen + 12px bezel, twin --prototype-phone-bezel) above Close;
+// on narrow phone viewports the mocked bezel steps aside for the full-screen window.
+export const PROTOTYPE_PHONE_WIDTH=393,PROTOTYPE_PHONE_HEIGHT=852,PROTOTYPE_PHONE_BEZEL=12;
+export const PROTOTYPE_PHONE_TOP=16,PROTOTYPE_PHONE_BOTTOM=116;
+export const PROTOTYPE_PHONE_BREAKPOINT=PROTOTYPE_PHONE_WIDTH+PROTOTYPE_PHONE_BEZEL*2+PROTOTYPE_MARGIN*2;
+export function isMobilePrototypeFrame(device,viewportWidth){
+ return device==='mobile'&&viewportWidth>PROTOTYPE_PHONE_BREAKPOINT;
+}
+export function prototypeArea({width:vw,height:vh},device='desktop'){
+ if(isMobilePrototypeFrame(device,vw)){
+  const width=PROTOTYPE_PHONE_WIDTH+PROTOTYPE_PHONE_BEZEL*2;
+  const availH=Math.max(320,vh-PROTOTYPE_PHONE_TOP-PROTOTYPE_PHONE_BOTTOM);
+  const height=Math.min(PROTOTYPE_PHONE_HEIGHT+PROTOTYPE_PHONE_BEZEL*2,availH);
+  return {left:Math.round((vw-width)/2),top:Math.round(PROTOTYPE_PHONE_TOP+(availH-height)/2),width,height};
+ }
  return {left:PROTOTYPE_MARGIN,top:PROTOTYPE_MARGIN,width:Math.max(1,vw-PROTOTYPE_MARGIN*2),height:Math.max(1,vh-PROTOTYPE_MARGIN*2)};
 }
 export function focusedImageRect({width,height},{width:vw,height:vh},portrait=false){
@@ -42,12 +56,12 @@ function youtubeEmbedUrl(value){
 export class ProjectMediaFocus{
  constructor(root,{dock,duration=()=>400,reduced=()=>false}={}){this.root=root;this.dock=dock;this.duration=duration;this.reduced=reduced;this.animations=[];this.active=false;this.epoch=0;this.resize=()=>{if(this.active&&this.settled)this.layout();};addEventListener('resize',this.resize);}
  // Off a project page there is no `.detail`: the caller (a hero project stage) names the image to grow from and the element to hide.
- open(button,{prototypeUrl,prototypeTitle,detail=button.closest('.detail'),source=detail?.querySelector('.visual img'),visual=detail?.querySelector('.visual')}={}){
+ open(button,{prototypeUrl,prototypeTitle,prototypeDevice='desktop',detail=button.closest('.detail'),source=detail?.querySelector('.visual img'),visual=detail?.querySelector('.visual')}={}){
   if(this.active)return;
   if(!source)return;
   this.active=true;this.target=true;this.settled=false;this.trigger=button;this.source=source;this.sourceRect=source.getBoundingClientRect();const pressed=button.getBoundingClientRect();this.originRect=pressed.width&&pressed.height?pressed:this.sourceRect;this.portrait=detail?.dataset.cardOrientation==='portrait';
   this.saved={visibility:source.style.visibility,inert:this.root.inert,overflow:document.body.style.overflow};
-  const radius=getComputedStyle(source).borderRadius;
+  const radius=getComputedStyle(source).borderRadius;this.sourceRadius=radius;this.prototypeDevice=prototypeDevice==='mobile'?'mobile':'desktop';
   this.layer=document.createElement('div');this.layer.className='project-media-focus';this.layer.setAttribute('role','dialog');this.layer.setAttribute('aria-modal','true');this.layer.setAttribute('aria-label',prototypeUrl?prototypeTitle||'Project prototype':'Project image full screen');
   // A picture scaled up to a full-screen window only shows a crop of it, so a prototype grows an empty window of surface instead.
   this.image=prototypeUrl?this.prototypeWindow():document.createElement('img');this.image.classList.add('project-media-focus-image');this.image.style.borderRadius=radius;
@@ -78,7 +92,13 @@ export class ProjectMediaFocus{
   this.closeButton.focus({preventScroll:true});this.awaitEnd();
  }
  layout(){
-  const size={width:this.source.naturalWidth||this.sourceRect.width,height:this.source.naturalHeight||this.sourceRect.height},area=this.prototypeUrl?prototypeArea({width:innerWidth,height:innerHeight}):null;
+  const size={width:this.source.naturalWidth||this.sourceRect.width,height:this.source.naturalHeight||this.sourceRect.height};
+  const mobile=Boolean(this.prototypeUrl)&&isMobilePrototypeFrame(this.prototypeDevice,innerWidth);
+  const area=this.prototypeUrl?prototypeArea({width:innerWidth,height:innerHeight},this.prototypeDevice):null;
+  if(this.prototypeUrl){
+   if(this.image.dataset)this.image.dataset.prototypeDevice=mobile?'mobile':'desktop';
+   if(this.sourceRadius!==undefined)this.image.style.borderRadius=mobile?'':this.sourceRadius;
+  }
   this.rect=area||focusedImageRect(size,{width:innerWidth,height:innerHeight},this.portrait);
   for(const key of ['left','top','width','height'])this.image.style[key]=this.rect[key]+'px';
   if(!area&&this.source.srcset){this.image.fetchPriority='high';this.image.sizes=Math.ceil(this.rect.width)+'px';this.image.srcset=this.source.srcset;}

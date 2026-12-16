@@ -4,7 +4,7 @@
 // Positions and sizes are in the screen's own pixels. A ground still made from a video comes from
 // `node scripts/exploded-poster.mjs <video> <still> [seconds]`, which also prints the video's size.
 export const explodedManualCaptures=Object.freeze({
- // A screen recording of the Concept Proposal wizard (the catalog's sony-content-pipeline video), 1440×900, played whole on
+ // A screen recording of the Concept Proposal wizard (assets/exploded/playstation/base.mp4), 1440×900, played whole on
  // the ground slab. The still is its frame at 1 s.
  playstation:{
   width:1440,
@@ -13,7 +13,7 @@ export const explodedManualCaptures=Object.freeze({
    base:{
     src:'assets/exploded/playstation/base.webp',
     x:0,y:0,width:1440,height:900,radius:0,
-    clip:{src:'assets/sony-content-pipeline.mp4'}
+    clip:{src:'assets/exploded/playstation/base.mp4'}
    }
   }
  }

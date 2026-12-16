@@ -378,6 +378,18 @@
   /* Same recipe as the interaction guide's backdrop, so every full-screen layer dims the page alike. */
   --media-focus-scrim-tint: 82%;
   --media-focus-scrim-blur: 12px;
+  /* Mobile prototype phone shell (iPhone 15: 393×852 screen inside a 12px concentric bezel; twin in project-media-focus.js). */
+  --prototype-phone-bezel: 12px;
+  --prototype-phone-outer-radius: 54px;
+  --prototype-phone-inner-radius: calc(var(--prototype-phone-outer-radius) - var(--prototype-phone-bezel));
+  --prototype-phone-bezel-fill: oklch(.17 .006 260);
+  --prototype-phone-rim-outer: oklch(1 0 0 / .16);
+  --prototype-phone-rim-inner: oklch(1 0 0 / .1);
+  --prototype-phone-speaker-fill: oklch(.09 .004 260);
+  --prototype-phone-speaker-width: 52px;
+  --prototype-phone-speaker-height: 4px;
+  --prototype-phone-speaker-top: 4px;
+  --prototype-phone-shadow: 0 32px 80px oklch(0 0 0 / .36), 0 8px 24px oklch(0 0 0 / .2);
   --media-close-travel: 50%;
   --media-close-enter-scale: .9;
   --media-close-in-duration: 360ms;
@@ -2392,6 +2404,10 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 .project-media-focus-wash::after{background:linear-gradient(100deg,transparent 20%,var(--prototype-loading-beam-cool) 42%,var(--prototype-loading-beam-warm) 58%,transparent 80%);filter:blur(24px);animation:prototype-wash calc(var(--duration-prototype-wash) * 1.6) var(--ease-standard) infinite}
 @keyframes prototype-wash{to{transform:translateX(100%)}}
 .project-media-focus-window>.project-media-focus-prototype{inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity var(--duration-prototype-reveal) var(--ease-settle)}
+.project-media-focus-window[data-prototype-device="mobile"]{border-radius:var(--prototype-phone-outer-radius);background:var(--prototype-phone-bezel-fill);box-shadow:inset 0 0 0 1px var(--prototype-phone-rim-outer),var(--prototype-phone-shadow)}
+.project-media-focus-window[data-prototype-device="mobile"]::before{content:"";position:absolute;top:var(--prototype-phone-speaker-top);left:50%;transform:translateX(-50%);width:var(--prototype-phone-speaker-width);height:var(--prototype-phone-speaker-height);border-radius:var(--radius-pill);background:var(--prototype-phone-speaker-fill);box-shadow:inset 0 0 0 1px var(--prototype-phone-rim-inner);z-index:2;pointer-events:none}
+.project-media-focus-window[data-prototype-device="mobile"]::after{inset:var(--prototype-phone-bezel);border-radius:var(--prototype-phone-inner-radius);box-shadow:inset 0 0 0 1px var(--prototype-phone-rim-inner)}
+.project-media-focus-window[data-prototype-device="mobile"]>:is(.project-media-focus-prototype,.project-media-focus-wash){inset:var(--prototype-phone-bezel);width:calc(100% - var(--prototype-phone-bezel) * 2);height:calc(100% - var(--prototype-phone-bezel) * 2);border-radius:var(--prototype-phone-inner-radius);background:var(--prototype-loading-surface)}
 /* An embedded page reads prefers-color-scheme from its frame's color-scheme, so without this it takes the portfolio's theme.
    light dark = the visitor's device preference, as when the prototype is opened on its own. */
 .project-media-focus-prototype{color-scheme:light dark}

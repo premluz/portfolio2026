@@ -10,7 +10,7 @@ export const GLANCE_TITLE='Project at a glance';
 const tags=(list,element='p')=>list?.length?`<${element} class="hero-project-tags text-eyebrow">${list.map(tag=>`<span>${escapeText(tag)}</span>`).join('')}</${element}>`:'';
 // `readMore:false` (the project's Click-through is off) drops the case-study link; the prototype button stays.
 function actions(doc,{readMore=true}={}){
- const prototype=doc.prototype?.url?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-section-cta data-media-focus="prototype" data-prototype-url="${escapeText(doc.prototype.url)}" data-prototype-title="${escapeText(doc.prototype.label||'View prototype')}">${escapeText(doc.prototype.label||'View prototype')}</button>`:'';
+ const prototype=doc.prototype?.url?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-section-cta data-media-focus="prototype" data-prototype-url="${escapeText(doc.prototype.url)}" data-prototype-title="${escapeText(doc.prototype.label||'View prototype')}"${doc.prototype.device?` data-prototype-device="${escapeText(doc.prototype.device)}"`:''}>${escapeText(doc.prototype.label||'View prototype')}</button>`:'';
  const read=readMore?`<a class="detail-media-action glass-surface hero-project-read"${prototype?'':' data-section-cta'} href="#${escapeText(doc.id)}">${READ_CASE_STUDY}</a>`:'';
  return prototype||read?`<div class="hero-project-actions">${prototype}${read}</div>`:'';
 }
