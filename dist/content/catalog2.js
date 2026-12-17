@@ -2266,7 +2266,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "I help teams turn ambiguity & complexity into products people understand, trust, and adopt.",
+      "title": "Product designer & builder with 10+ years of experience shaping high-trust platforms, strategic redesigns, and design systems. Today, I focus on AI-native products and experiences.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2287,7 +2287,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "I lead design on transformation programmes and platform redesigns, working with product teams and founders. I redesigned Vodafone IoT for technical users (NPS −33 → +62 across 240M+ devices) and led the design system and strategic redesign of Tracr, a blockchain supply-chain traceability platform (~2× dev and QA velocity). Now building AI products and prototypes in code: Rios, Merlin, Porter and Bastion."
+            "Recently built products and prototypes in code: Rios, Merlin, Porter & Bastion."
           ]
         },
         {
@@ -2739,16 +2739,6 @@ export const catalog={
           "evidenceIds": [
             "quote-matt"
           ]
-        },
-        {
-          "id": "quote-beatrice",
-          "type": "quote",
-          "text": "Visionary, inspiring, creative, ambitious. He led the business through the design process and discovery. Przemek is an empathetic storyteller engaging and collaborating with stakeholders on all levels including founders and senior management. ",
-          "attribution": "Cathy Berman",
-          "label": "CMO at Naama",
-          "evidenceIds": [
-            "quote-beatrice"
-          ]
         }
       ],
       "evidence": [
@@ -2774,15 +2764,6 @@ export const catalog={
           "id": "quote-matt",
           "kind": "quote",
           "text": "He played a key role in creating and scaling the design system at Tracr. He’s someone you can rely on to solve complex problems thoughtfully and systematically.",
-          "provenance": {
-            "kind": "author-provided",
-            "label": "Testimonial supplied by Prem"
-          }
-        },
-        {
-          "id": "quote-beatrice",
-          "kind": "quote",
-          "text": "Visionary, inspiring, creative, ambitious. He led the business through the design process and discovery. Przemek is an empathetic storyteller engaging and collaborating with stakeholders on all levels including founders and senior management. ",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"

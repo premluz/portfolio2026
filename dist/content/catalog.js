@@ -353,8 +353,8 @@ export const catalog={
           "value": "A written constitution and a decision ledger, enforced by the build, so coding agents can't drift from the system."
         }
       ],
-      "shortCategory": "AI wallet",
-      "heroTitle": "AI wallet",
+      "shortCategory": "Agentic wallet",
+      "heroTitle": "Agentic wallet",
       "heroSentence": "A mobile wallet where the AI assistant builds a screen around each question and moves money only once you confirm.",
       "homeCards": [
         {
@@ -2391,7 +2391,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer & builder with 15+ years of experience shaping high-trust platforms, strategic redesigns, and design systems. Today, I focus on AI-native products and experiences.",
+      "title": "Product designer & builder with 10+ years of experience shaping high-trust platforms, strategic redesigns, and design systems. Today, I focus on AI-native products and experiences.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2412,7 +2412,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "Building AI products and prototypes in code: Rios, Merlin, Porter & Bastion."
+            "Recently built products and prototypes in code: Rios, Merlin, Porter & Bastion."
           ]
         },
         {
@@ -2864,16 +2864,6 @@ export const catalog={
           "evidenceIds": [
             "quote-matt"
           ]
-        },
-        {
-          "id": "quote-beatrice",
-          "type": "quote",
-          "text": "Visionary, inspiring, creative, ambitious. He led the business through the design process and discovery. Przemek is an empathetic storyteller engaging and collaborating with stakeholders on all levels including founders and senior management. ",
-          "attribution": "Cathy Berman",
-          "label": "CMO at Naama",
-          "evidenceIds": [
-            "quote-beatrice"
-          ]
         }
       ],
       "evidence": [
@@ -2899,15 +2889,6 @@ export const catalog={
           "id": "quote-matt",
           "kind": "quote",
           "text": "He played a key role in creating and scaling the design system at Tracr. He’s someone you can rely on to solve complex problems thoughtfully and systematically.",
-          "provenance": {
-            "kind": "author-provided",
-            "label": "Testimonial supplied by Prem"
-          }
-        },
-        {
-          "id": "quote-beatrice",
-          "kind": "quote",
-          "text": "Visionary, inspiring, creative, ambitious. He led the business through the design process and discovery. Przemek is an empathetic storyteller engaging and collaborating with stakeholders on all levels including founders and senior management. ",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"
