@@ -1,0 +1,81 @@
+{
+  "id": "galachain",
+  "type": "portfolio-item",
+  "status": "published",
+  "slug": "galachain",
+  "title": "Made Web3 wiring invisible for fans and creators on a greenfield platform",
+  "name": "Web3 film platform",
+  "summary": "End-to-end 0 → 1 → Growth and continuous improvements",
+  "category": "Web3 entertainment · Film and music",
+  "kind": "shipped",
+  "year": "2025",
+  "projectStatus": "Launched",
+  "disciplines": [
+    "Digital",
+    "Product",
+    "Brand",
+    ""
+  ],
+  "shortCategory": "Web3 film platform",
+  "homeCards": [
+    {
+      "id": "galachain-home-1",
+      "mediaId": "gala-cover"
+    },
+    {
+      "id": "galachain-home-2",
+      "mediaId": "gala-cover"
+    },
+    {
+      "id": "galachain-home-3",
+      "mediaId": "gala-cover"
+    }
+  ],
+  "context": "Web3 ecosystems where creators monetise their work directly and reward participating fans.",
+  "role": "Product designer dedicated to Gala Film from 0→1, with supporting work across Gala Music and the broader ecosystem. Worked across UX, UI, web, digital, motion and front-end as priorities shifted.",
+  "highlights": "End-to-end design across 0 → 1 → Growth and continuous improvements",
+  "keyWork": "Designed retention mechanics and creator publishing, validated key concepts with users and maintained a live architecture spanning 15+ interconnected flows across design, product and engineering.",
+  "impact": "MVP launched across film and music • Blockchain mechanics surfaced without Web3 terminology • Reward concepts validated • Creator publishing moved toward self-service",
+  "heroMediaId": "gala-cover",
+  "blocks": [
+    {
+      "id": "galachain-walkthrough",
+      "type": "video",
+      "label": "Project walkthrough",
+      "title": "Product in motion",
+      "mediaId": "gala-walkthrough",
+      "posterMediaId": "gala-cover",
+      "caption": "Walkthrough video",
+      "layout": {
+        "columns": 2,
+        "mediaFit": "contain"
+      }
+    },
+    {
+      "id": "galachain-assets-row-1",
+      "type": "section",
+      "title": "",
+      "layout": {"columns": 2},
+      "items": [
+        {"id": "galachain-asset-1", "type": "image", "mediaId": "gala-asset-01", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
+        {"id": "galachain-asset-2", "type": "image", "mediaId": "gala-asset-02", "title": "", "caption": ""},
+        {"id": "galachain-asset-3", "type": "image", "mediaId": "gala-asset-03", "title": "", "caption": ""},
+        {"id": "galachain-asset-4", "type": "image", "mediaId": "gala-asset-04", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
+        {"id": "galachain-asset-5", "type": "image", "mediaId": "gala-asset-05", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
+        {"id": "galachain-asset-6", "type": "image", "mediaId": "gala-asset-06", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
+        {"id": "galachain-asset-7", "type": "image", "mediaId": "gala-asset-07", "title": "", "caption": ""},
+        {"id": "galachain-asset-8", "type": "image", "mediaId": "gala-asset-08", "title": "", "caption": ""}
+      ]
+    }
+  ],
+  "featured": false,
+  "client": "Gala",
+  "pageTitle": "Designed Web3 film platform rewarding creators and fans",
+  "intro": "I designed a decentralised entertainment platform where fans could watch, collect and earn while creators could publish and monetise directly.",
+  "challenge": "",
+  "hoverVideoId": "gala-walkthrough",
+  "watchPrototype": {
+    "label": "Launch reel",
+    "url": "https://www.youtube.com/watch?v=SZioWD7iLxQ"
+  }
+}

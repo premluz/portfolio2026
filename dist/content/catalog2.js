@@ -2266,7 +2266,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer & builder with 10+ years of experience shaping high-trust platforms, strategic redesigns, and design systems. Today, I focus on AI-native products and experiences.",
+      "title": "Product designer & leader with 15+ years of experience shaping high-trust platforms, strategy and vision, and design systems. Today, I focus on AI-native products and experiences.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2457,7 +2457,7 @@ export const catalog={
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer & builder",
+      "role": "Product designer & leader",
       "blocks": []
     },
     {
@@ -2721,13 +2721,13 @@ export const catalog={
           ]
         },
         {
-          "id": "quote-gabriele",
+          "id": "quote-paul",
           "type": "quote",
           "text": "Especially good at tackling complex, trust-sensitive problems with very little steer. A real talent for bringing clarity to ambiguous, fast-moving environments.",
           "attribution": "Paul Wilsher",
           "label": "Product Manager at Gala",
           "evidenceIds": [
-            "quote-gabriele"
+            "quote-paul"
           ]
         },
         {
@@ -2738,6 +2738,26 @@ export const catalog={
           "label": "Lead Engineer at Tracr",
           "evidenceIds": [
             "quote-matt"
+          ]
+        },
+        {
+          "id": "quote-gabriele",
+          "type": "quote",
+          "text": "As a lead designer, he was a source of inspiration and motivation in the team. His ability to communicate ideas and win people over gives him an edge.",
+          "attribution": "Gabriele Ciaccasassi",
+          "label": "Programme manager at PlayStation",
+          "evidenceIds": [
+            "quote-gabriele"
+          ]
+        },
+        {
+          "id": "quote-ellie",
+          "type": "quote",
+          "text": "His leadership was also instrumental in driving the project forward, through difficult challenges. His great communication skills and quick decision-making were assets that ensured project success. ",
+          "attribution": "Elli Sissou",
+          "label": "Product Designer at Vodafone",
+          "evidenceIds": [
+            "quote-ellie"
           ]
         }
       ],
@@ -2752,7 +2772,7 @@ export const catalog={
           }
         },
         {
-          "id": "quote-gabriele",
+          "id": "quote-paul",
           "kind": "quote",
           "text": "Especially good at tackling complex, trust-sensitive problems with very little steer. A real talent for bringing clarity to ambiguous, fast-moving environments.",
           "provenance": {
@@ -2764,6 +2784,24 @@ export const catalog={
           "id": "quote-matt",
           "kind": "quote",
           "text": "He played a key role in creating and scaling the design system at Tracr. He’s someone you can rely on to solve complex problems thoughtfully and systematically.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
+          }
+        },
+        {
+          "id": "quote-gabriele",
+          "kind": "quote",
+          "text": "As a lead designer, he was a source of inspiration and motivation in the team. His ability to communicate ideas and win people over gives him an edge.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
+          }
+        },
+        {
+          "id": "quote-ellie",
+          "kind": "quote",
+          "text": "His leadership was also instrumental in driving the project forward, through difficult challenges. His great communication skills and quick decision-making were assets that ensured project success. ",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"

@@ -1,0 +1,20 @@
+{
+  "id": "contact",
+  "type": "page",
+  "template": "information",
+  "status": "published",
+  "slug": "contact",
+  "title": "Let's connect!",
+  "name": "Contact",
+  "summary": "Have a product, website or an interesting idea?",
+  "category": "Let’s connect",
+  "blocks": [
+    {
+      "id": "contact-body",
+      "type": "text",
+      "paragraphs": [
+        "Have a complex product or an interesting idea?"
+      ]
+    }
+  ]
+}

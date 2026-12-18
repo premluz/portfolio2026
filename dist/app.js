@@ -59,6 +59,8 @@ import {projectPageExit,pageFadeExit} from './project-page-exit.js';
 import {mountHeroCarouselSettings,readHeroCarouselSettings,applyHeroCarouselSettings} from './hero-carousel-settings.js';
 import {mountContentSetControl} from './content-set-control.js';
 import {GRID_PROJECTS_KEY,GRID_ORDER_KEY,PROJECT_DISPLAY_KEY,PROJECT_DISPLAYS,readGridProjects,readGridOrder,readProjectDisplay,rankFromIds,gridHiddenIds,heroShownIds,arrangeGrid,portfolioListMarkup,syncPortfolioList,CLICK_THROUGH_KEY,readProjectClickThrough} from './portfolio-grid.js';
+import {TESTIMONIALS_VISIBLE_KEY,TESTIMONIALS_ORDER_KEY,readTestimonialsVisible,readTestimonialsOrder,testimonialBlocks,testimonialListMarkup,syncTestimonialList,applyTestimonialSelection} from './testimonial-settings.js';
+import {content} from './content/local.js';
 import {ProjectClickThrough} from './project-click-through.js';
 import {mountPortfolioOrder} from './portfolio-order.js';
 import {EdgeShades} from './edge-shades.js';
@@ -105,8 +107,9 @@ import {mountSettingProxies} from './settings-proxies.js';
 import {mountFocusReturn} from './focus-return.js';
 import {DetailEdgeCursor} from './detail-edge-cursor.js';
 applyDefaultSettings();applyHeroGlimmer(document.documentElement,heroGlimmerOptions(readTextEffects()));
-// The per-project switches are settings, so they exist before a published profile is checked against the controls.
+// The per-project and per-testimonial switches are settings, so they exist before a published profile is checked against the controls.
 document.querySelector('#portfolioProjectList').innerHTML=portfolioListMarkup(homeProjects.filter(doc=>!doc.body));
+document.querySelector('#testimonialList').innerHTML=testimonialListMarkup(testimonialBlocks(content.get('home-testimonials')));
 applyActiveSettings(siteConfig.settings);
 mountProjectRouteAliases(window);
 const $=s=>document.querySelector(s), main=$('#main'), systemReduce=matchMedia('(prefers-reduced-motion: reduce)'), desktopLabelMode=matchMedia('(min-width:601px)');
@@ -334,6 +337,12 @@ function syncPortfolioGrid(){syncPortfolioList($('#portfolioProjectList'),portfo
 $('#portfolioProjectList').onchange=e=>{const click=e.target.dataset.portfolioClickControl;if(click){if(busy){e.target.checked=projectClickable(click);return;}projectClickThrough={...projectClickThrough,[click]:e.target.checked};saveProjectMap(CLICK_THROUGH_KEY,projectClickThrough);syncPortfolioGrid();return;}const display=e.target.dataset.portfolioDisplayControl;if(display){if(busy||!PROJECT_DISPLAYS.includes(e.target.value)){e.target.value=projectDisplay[display]||'grid';return;}projectDisplay={...projectDisplay,[display]:e.target.value};saveProjectMap(PROJECT_DISPLAY_KEY,projectDisplay);syncPortfolioGrid();return;}const id=e.target.dataset.portfolioProjectControl;if(!id)return;if(busy){e.target.checked=gridProjects[id]!==false;return;}gridProjects={...gridProjects,[id]:e.target.checked};saveProjectMap(GRID_PROJECTS_KEY,gridProjects);syncPortfolioGrid();};
 new ProjectClickThrough(main,{isLocked:id=>!projectClickable(id)});
 mountPortfolioOrder($('#portfolioProjectList'),{canChange:()=>!busy,onReorder:ids=>{gridOrder=rankFromIds(ids);saveProjectMap(GRID_ORDER_KEY,gridOrder);syncPortfolioGrid();}});syncPortfolioGrid();
+// Content › Testimonials: per-quote visibility switches and order (testimonial-settings.js).
+let testimonialsVisible=readTestimonialsVisible(),testimonialsOrder=readTestimonialsOrder();
+const testimonialState=()=>({visible:testimonialsVisible,order:testimonialsOrder});
+function syncTestimonials(){syncTestimonialList($('#testimonialList'),testimonialState());applyTestimonialSelection(main,testimonialState());}
+$('#testimonialList').onchange=e=>{const id=e.target.dataset.testimonialControl;if(!id)return;if(busy){e.target.checked=testimonialsVisible[id]!==false;return;}testimonialsVisible={...testimonialsVisible,[id]:e.target.checked};saveProjectMap(TESTIMONIALS_VISIBLE_KEY,testimonialsVisible);syncTestimonials();};
+mountPortfolioOrder($('#testimonialList'),{rowAttr:'data-testimonial-item',handleAttr:'data-testimonial-handle',canChange:()=>!busy,onReorder:ids=>{testimonialsOrder=rankFromIds(ids);saveProjectMap(TESTIMONIALS_ORDER_KEY,testimonialsOrder);syncTestimonials();}});syncTestimonials();
 pageImageCardSlider.oninput=e=>{pageImageCardPadding=pageImageCardPaddingOf(e.target.value);try{localStorage.setItem('prem-page-image-card-share',String(pageImageCardPadding));}catch(error){console.warn('Page image card padding not saved',error);}applyPageImageCards();};
 // Featured cards take two columns in a 3+ column masonry grid unless this is off; the Lab has its own value.
 let featuredLarger=true;try{featuredLarger=localStorage.getItem('prem-featured-larger')!=='false';}catch(error){console.warn('Featured cards preference unreadable; using larger',error);}
@@ -403,6 +412,7 @@ function mountCardWorldFor(root){
 function syncCardGalleries(){
  for(const gallery of cardGalleries)if(gallery instanceof CardGallery){gallery.setArcSettings(carouselSettings);gallery.setDescriptionInCard(carouselDescriptionInCard);if(gallery.root.dataset.cardGallery==='home-projects')gallery.setCardCopyPosition(multiColumnPosition);if(gallery.root.dataset.galleryReduced!==String(reduce.matches))gallery.setVariant(gallery.variant);}
  applySectionPresentation(main,{servicesLayout,servicesCarouselAlignment,servicesCardBackground,testimonialStyle,testimonialFeatured,testimonialHeading});
+ applyTestimonialSelection(main,testimonialState());
  cardGalleries=cardGalleries.filter(gallery=>{if(main.contains(gallery.root))return true;gallery.destroy();return false;});
  serviceArtMotions=serviceArtMotions.filter(motion=>{if(main.contains(motion.root))return true;motion.destroy();return false;});
  for(const root of main.querySelectorAll('[data-component="services"]'))if(!serviceArtMotions.some(motion=>motion.root===root))serviceArtMotions.push(mountServiceArtMotion(root,{reduced:()=>reduce.matches}));

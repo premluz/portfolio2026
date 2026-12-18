@@ -3,6 +3,7 @@ import {MASCOT_STORAGE_KEYS} from './mascot-settings.js';
 import {READER_TEXT_KEY,READER_TEXT_SIZES,normalizeReaderTextSize} from './site-preferences.js';
 import {TEXT_EFFECTS_KEY} from './text-effects-settings.js';
 import {GRID_PROJECTS_KEY,GRID_ORDER_KEY,MAX_GRID_RANK,PROJECT_CONTROL_PREFIX,ORDER_CONTROL_PREFIX,PROJECT_DISPLAY_KEY,DISPLAY_CONTROL_PREFIX,CLICK_THROUGH_KEY,CLICK_CONTROL_PREFIX} from './portfolio-grid.js';
+import {TESTIMONIALS_VISIBLE_KEY,TESTIMONIALS_ORDER_KEY,MAX_TESTIMONIAL_RANK,TESTIMONIAL_CONTROL_PREFIX,TESTIMONIAL_ORDER_PREFIX} from './testimonial-settings.js';
 
 const FORMAT='prem-portfolio-settings';
 const VERSION=1;
@@ -39,6 +40,7 @@ export function settingsSchema(panel,root=document){
   if(input.dataset.portfolioProjectControl){key=PROJECT_CONTROL_PREFIX+input.dataset.portfolioProjectControl;storage=GRID_PROJECTS_KEY;path=input.dataset.portfolioProjectControl;}
   if(input.dataset.portfolioDisplayControl){key=DISPLAY_CONTROL_PREFIX+input.dataset.portfolioDisplayControl;storage=PROJECT_DISPLAY_KEY;path=input.dataset.portfolioDisplayControl;}
   if(input.dataset.portfolioClickControl){key=CLICK_CONTROL_PREFIX+input.dataset.portfolioClickControl;storage=CLICK_THROUGH_KEY;path=input.dataset.portfolioClickControl;}
+  if(input.dataset.testimonialControl){key=TESTIMONIAL_CONTROL_PREFIX+input.dataset.testimonialControl;storage=TESTIMONIALS_VISIBLE_KEY;path=input.dataset.testimonialControl;}
   if(motionIds.includes(key)){storage=motionKey;path=key;}
   if(/^cardPadding(Top|Right|Bottom|Left)$/.test(key)){storage='prem-card-padding-'+key.slice(11).toLowerCase();nullable=['cardPaddingRight','cardPaddingLeft'].includes(key);}
   if(key==='cardBackground'){storage='prem-hide-card-background';invert=true;}
@@ -51,6 +53,8 @@ export function settingsSchema(panel,root=document){
  // The grid order is the list's row order, exported as one rank per project.
  const projectRows=()=>[...panel.querySelectorAll('[data-portfolio-project-control]')].map(input=>input.dataset.portfolioProjectControl).filter(Boolean);
  for(const id of projectRows())schema.set(ORDER_CONTROL_PREFIX+id,{key:ORDER_CONTROL_PREFIX+id,storage:GRID_ORDER_KEY,path:id,kind:'number',min:0,max:MAX_GRID_RANK,read:()=>projectRows().indexOf(id)});
+ const testimonialRows=()=>[...panel.querySelectorAll('[data-testimonial-control]')].map(input=>input.dataset.testimonialControl).filter(Boolean);
+ for(const id of testimonialRows())schema.set(TESTIMONIAL_ORDER_PREFIX+id,{key:TESTIMONIAL_ORDER_PREFIX+id,storage:TESTIMONIALS_ORDER_KEY,path:id,kind:'number',min:0,max:MAX_TESTIMONIAL_RANK,read:()=>testimonialRows().indexOf(id)});
  for(const [path,,options] of designSettingControls){
   const key='design.'+path;
   if(!schema.has(key))schema.set(key,{key,storage:'prem-design-system',path,kind:'enum',options});
