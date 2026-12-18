@@ -17,6 +17,9 @@
     "Mobile",
     "Prototype in code"
   ],
+  "outcomes": [
+    {"id": "themes", "metric": "~0 drift", "claim": "AI-native design system governing every screen, from agentic coding to generative UI."}
+  ],
   "glance": [
     {
       "label": "Role",
@@ -31,8 +34,8 @@
       "value": "A written constitution and a decision ledger, enforced by the build, so coding agents can't drift from the system."
     }
   ],
-  "shortCategory": "AI wallet",
-  "heroTitle": "AI wallet",
+  "shortCategory": "Agentic wallet",
+  "heroTitle": "Agentic wallet",
   "heroSentence": "A mobile wallet where the AI assistant builds a screen around each question and moves money only once you confirm.",
   "homeCards": [
     {

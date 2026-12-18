@@ -17,6 +17,9 @@
     "Mobile",
     "Prototype in code"
   ],
+  "outcomes": [
+    {"id": "themes", "metric": "~0 drift", "claim": "AI-native design system governing every screen, from agentic coding to generative UI."}
+  ],
   "glance": [
     {
       "label": "Role",

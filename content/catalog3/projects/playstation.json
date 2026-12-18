@@ -11,10 +11,9 @@
   "year": "2018",
   "projectStatus": "Launched",
   "disciplines": [
-   "First designer",
-   "End-to-end",
-   "Design foundations",
-    "Scaled team"
+   "Visual language",
+    "Product",
+    "Interaction"
   ],
   "shortCategory": "Publishing pipeline",
   "heroTitle": "Publishing pipeline",
@@ -226,7 +225,7 @@
   ],
   "featured": true,
   "client": "PlayStation",
-  "pageTitle": "First designer on transformation saving hundreds of hours for developers and publishers",
+  "pageTitle": "Transformation saving hundreds of hours for developers and publishers",
   "intro": "I joined as the first designer on a programme that had already failed twice and was later described as the largest IT transformation in PlayStation history.",
   "challenge": "Three ageing regional systems created duplicated work, inconsistent workflows and operational overhead, while three organisations had to align around a programme with little inherited trust."
 }

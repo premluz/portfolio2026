@@ -1,8 +1,8 @@
 {
   "id": "merlin",
   "slug": "merlin",
-  "title": "R&D that got out of hand and became a live AI financial investigation workspace",
-  "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
+  "title": "R&D that became a live AI financial investigation workspace",
+  "pageTitle": "R&D that became a live AI financial investigation workspace",
   "name": "AI financial intelligence workspace",
   "client": "Merlin",
   "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
@@ -22,7 +22,7 @@
     {"label": "Live data feeds & portfolio", "value": "Real-time stock and crypto prices, visualised in charts, tables and risk gauges. Upload a broker statement PDF to analyse your holdings."}
   ],
   "outcomes": [
-    {"id": "themes", "metric": "0 → MVP", "claim": "Live market and portfolio data. Now in beta."}
+    {"id": "themes", "metric": "0 → MVP", "claim": "Live market and portfolio data in beta—shipped via agentic coding on an AI-native design system with near-zero UI drift."}
   ],
   "shortCategory": "AI financial analysis",
   "heroTitle": "Financial intelligence",

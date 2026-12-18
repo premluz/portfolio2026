@@ -11,10 +11,10 @@
   "year": "2025",
   "projectStatus": "Launched",
   "disciplines": [
-    "Digital",
     "Product",
-    "Brand",
-    ""
+    "Gamification",
+    "Creator tools",
+    "Front-end"
   ],
   "shortCategory": "Web3 film platform",
   "homeCards": [
@@ -31,11 +31,11 @@
       "mediaId": "gala-cover"
     }
   ],
-  "context": "Web3 ecosystems where creators monetise their work directly and reward participating fans.",
-  "role": "Product designer dedicated to Gala Film from 0→1, with supporting work across Gala Music and the broader ecosystem. Worked across UX, UI, web, digital, motion and front-end as priorities shifted.",
+  "context": "A decentralised entertainment platform where creators monetise directly and fans are rewarded for taking part. The platform has since reached its sunset phase.",
+  "role": "Product designer dedicated to Gala Film from zero to one, with supporting work on Gala Music and the wider ecosystem. Moved between UX, UI, motion and production front-end code as priorities shifted, and shaped what to build with engineering and leadership.",
   "highlights": "End-to-end design across 0 → 1 → Growth and continuous improvements",
-  "keyWork": "Designed retention mechanics and creator publishing, validated key concepts with users and maintained a live architecture spanning 15+ interconnected flows across design, product and engineering.",
-  "impact": "MVP launched across film and music • Blockchain mechanics surfaced without Web3 terminology • Reward concepts validated • Creator publishing moved toward self-service",
+  "keyWork": "Fan discovery, onboarding and gamified retention; the creator publishing pipeline from upload to storefront; user testing with the community; a live architecture map of 15+ interconnected flows shared across design, engineering and product.",
+  "impact": "MVP launched across film and music • Fans used blockchain features without meeting Web3 terminology • Collection and reward mechanics validated with the community • Creator publishing moved toward self-service",
   "heroMediaId": "gala-cover",
   "blocks": [
     {
@@ -52,30 +52,200 @@
       }
     },
     {
+      "id": "galachain-invisible",
+      "type": "text",
+      "label": "Decision",
+      "title": "Bury the blockchain",
+      "paragraphs": [
+        "Fans just watched, collected and earned. We deliberately kept Web3 terminology out of the interface: collectibles were never called NFTs, and rewards were never called tokens.",
+        "Complexity is progressive. Casual watchers never meet the mechanics; power users find them when they go looking. The infrastructure did its job by staying out of the way."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "galachain-gamification",
+      "type": "text",
+      "label": "Decision",
+      "title": "Retention is psychology",
+      "paragraphs": [
+        "Every mechanic was built around how people behave: the urge to complete a set, the thrill of something rare, the pull of what's next. Users level up through watching, collecting and referring, and each level unlocks perks. Badges are the visual memory of everything they've done.",
+        "Expansions turn viewing into a puzzle: shards collected across the platform piece together unlockable layers, and the closer you get the harder it is to stop. Scenes let fans own iconic film moments, and holding them earned a share of the film's reward pool, rewarding collection over speculation."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "galachain-mystery",
+      "type": "text",
+      "label": "Testing",
+      "title": "Seven in ten would open the box",
+      "paragraphs": [
+        "Mystery Boxes follow the gacha loop: open, reveal, react. I treated the anticipation as part of the reward, like opening a pack of trading cards.",
+        "I tested the flow with 10 users. They called it \"a slot machine\" and \"a mini-game\", and 7 of 10 said they'd use it for real. They also wanted clearer transitions between the reveal and their collection, which shaped the next round. The MVP shipped the core loop: receive, open, reveal, collect."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
       "id": "galachain-assets-row-1",
       "type": "section",
       "title": "",
-      "layout": {"columns": 2},
+      "layout": {
+        "columns": 2
+      },
       "items": [
-        {"id": "galachain-asset-1", "type": "image", "mediaId": "gala-asset-01", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "galachain-asset-2", "type": "image", "mediaId": "gala-asset-02", "title": "", "caption": ""},
-        {"id": "galachain-asset-3", "type": "image", "mediaId": "gala-asset-03", "title": "", "caption": ""},
-        {"id": "galachain-asset-4", "type": "image", "mediaId": "gala-asset-04", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "galachain-asset-5", "type": "image", "mediaId": "gala-asset-05", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "galachain-asset-6", "type": "image", "mediaId": "gala-asset-06", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "galachain-asset-7", "type": "image", "mediaId": "gala-asset-07", "title": "", "caption": ""},
-        {"id": "galachain-asset-8", "type": "image", "mediaId": "gala-asset-08", "title": "", "caption": ""}
+        {
+          "id": "galachain-asset-1",
+          "type": "image",
+          "mediaId": "gala-asset-01",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "galachain-asset-2",
+          "type": "image",
+          "mediaId": "gala-asset-02",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "galachain-asset-3",
+          "type": "image",
+          "mediaId": "gala-asset-03",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "galachain-asset-4",
+          "type": "image",
+          "mediaId": "gala-asset-04",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "galachain-asset-5",
+          "type": "image",
+          "mediaId": "gala-asset-05",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "galachain-asset-6",
+          "type": "image",
+          "mediaId": "gala-asset-06",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "galachain-asset-7",
+          "type": "image",
+          "mediaId": "gala-asset-07",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "galachain-asset-8",
+          "type": "image",
+          "mediaId": "gala-asset-08",
+          "title": "",
+          "caption": ""
+        }
       ]
+    },
+    {
+      "id": "galachain-publishing",
+      "type": "text",
+      "label": "Decision",
+      "title": "Start manual, automate upward",
+      "paragraphs": [
+        "I mapped the full creator pipeline across creators, admins and fans: eight stages from sign-up to a film going live, with dashboards, community voting, Web3 setup and CMS integration.",
+        "Then we deliberately didn't build it all. The MVP ran on Typeform and manual steps, to learn what creators actually needed before committing to a custom build. Each layer was designed so the next could automate it without a rebuild."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "galachain-architecture",
+      "type": "text",
+      "label": "How it worked",
+      "title": "One map for the whole team",
+      "paragraphs": [
+        "I mapped all 15+ interconnected flows, from onboarding to collection management to creator tools, and kept the map live. It became the shared reference for design, engineering and product: what existed, what was shipping and what was next.",
+        "I also shipped production front-end code alongside the engineers."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "galachain-testimonial-paul",
+      "type": "quote",
+      "label": "Testimonial",
+      "text": "Przemek adapts easily as priorities change, moving fluidly between UX, UI, animation and even front-end work when needed [...] he’s especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance.",
+      "attribution": "Paul Wilsher, Product Owner at Gala",
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "galachain-testimonial-jonathan",
+      "type": "quote",
+      "label": "Testimonial",
+      "text": "He contributed directly to our repos, shipping production front-end code alongside the engineering team. He brought AI workflows into our design-to-dev process in ways that genuinely sped things up.",
+      "attribution": "Jonathan Burk, Lead Engineer at Gala",
+      "layout": {
+        "columns": 2
+      }
     }
   ],
   "featured": false,
   "client": "Gala",
-  "pageTitle": "Designed Web3 film platform rewarding creators and fans",
-  "intro": "I designed a decentralised entertainment platform where fans could watch, collect and earn while creators could publish and monetise directly.",
-  "challenge": "",
+  "pageTitle": "Fans collected NFTs without knowing they were NFTs: designing a Web3 film platform from zero to one",
+  "intro": "I designed Gala Film end to end, a platform where fans watch, collect and earn, and creators publish and monetise without a middleman. The brief was to make Web3 invisible. Fans collected digital items without knowing they were NFTs and earned rewards without knowing they were tokens.",
+  "challenge": "Ownership, monetisation and distribution work differently in Web3 from anything fans and creators had used before. The question was how to make that technology invisible, so people felt at home on day one.",
   "hoverVideoId": "gala-walkthrough",
   "watchPrototype": {
     "label": "Launch reel",
     "url": "https://www.youtube.com/watch?v=SZioWD7iLxQ"
-  }
+  },
+  "glance": [
+    {
+      "label": "Role",
+      "value": "Product designer dedicated to Gala Film, 0 → 1, with support across Gala Music"
+    },
+    {
+      "label": "Web3 without the jargon",
+      "value": "Blockchain mechanics power the experience but only surface when users are ready for them."
+    },
+    {
+      "label": "Gamified retention",
+      "value": "Levels, badges, expansions and mystery boxes turn passive viewers into returning collectors."
+    },
+    {
+      "label": "Self-service publishing",
+      "value": "From a manual Typeform pipeline to a self-service flow from upload through tokenisation to storefront."
+    }
+  ],
+  "lesson": "Designing for something that doesn't exist yet is humbling: every decision is a bet. The MVP taught us more in weeks than months of planning would have. Constraints beat roadmaps."
 }
