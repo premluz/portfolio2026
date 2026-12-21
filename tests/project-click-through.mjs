@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {lockedProjectLink,PROJECT_LINK_SELECTOR,ProjectClickThrough,NDA_CURSOR_LABEL,LOCK_ICON} from '../dist/project-click-through.js';
+import {lockedProjectLink,heroReadLink,PROJECT_LINK_SELECTOR,HERO_READ_LINK_SELECTOR,ProjectClickThrough,NDA_CURSOR_LABEL,LOCK_ICON,READ_MORE_CURSOR_LABEL} from '../dist/project-click-through.js';
 import {heroProjectsMarkup} from '../dist/hero-projects.js';
 
 // A minimal element: closest() answers for the one selector the module uses.
@@ -30,6 +30,24 @@ assert(PROJECT_LINK_SELECTOR.startsWith('.homepage-layout'),'Only Home surfaces 
  assert(html.includes(LOCK_ICON)&&html.includes(`<span>${NDA_CURSOR_LABEL}</span>`)&&html.indexOf(LOCK_ICON)<html.indexOf(NDA_CURSOR_LABEL),'The cursor shows the lock above NDA');
  assert.equal(card.dataset.clickThrough,'off','The hovered card hides the pointer');
  listeners.pointerleave.fn();assert(!('clickThrough' in card.dataset),'Leaving restores it');
+}
+
+// Hero project Read more cursor: unlocked exploded hero links show "Read more" (no icon) when enabled, and still allow clicks.
+{
+ const listeners={},root={addEventListener:(type,fn,capture)=>{listeners[type]={fn,capture};},removeEventListener:()=>{}};
+ const doc={createElement:()=>({classList:{add(){},remove(){},toggle(){}},style:{},setAttribute(){},isConnected:true,textContent:''}),body:{append(){}}};
+ const win={matchMedia:()=>({matches:true}),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
+ const heroLink={dataset:{},getAttribute:name=>name==='href'?'#tracr':null,closest:selector=>selector===HERO_READ_LINK_SELECTOR?heroLink:null};
+ const guard=new ProjectClickThrough(root,{isLocked:locked,readCursor:()=>true,doc,win});
+ assert.equal(heroReadLink(heroLink,locked),heroLink,'Unlocked exploded hero link is caught');
+ assert.equal(heroReadLink(heroLink,()=>true),null,'Locked exploded hero link stays on NDA cursor');
+ listeners.pointermove.fn({pointerType:'mouse',target:heroLink,clientX:10,clientY:20});
+ assert.equal(guard.follower.cursor.textContent,READ_MORE_CURSOR_LABEL,'The cursor shows Read more without an icon');
+ assert.equal(heroLink.dataset.heroReadCursor,'on','The hovered hero link hides the native pointer');
+ let prevented=0;
+ listeners.click.fn({target:heroLink,preventDefault:()=>prevented++,stopPropagation:()=>prevented++});
+ assert.equal(prevented,0,'Unlocked hero link click is not blocked');
+ assert(!('heroReadCursor' in heroLink.dataset),'Clicking clears the cursor state before navigation');
 }
 
 // The exploded hero brief drops Read more for a locked project.

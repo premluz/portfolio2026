@@ -39,7 +39,10 @@ export const catalog={
       "role": "Product designer dedicated to Gala Film from zero to one, with supporting work on Gala Music and the wider ecosystem. Moved between UX, UI, motion and production front-end code as priorities shifted, and shaped what to build with engineering and leadership.",
       "highlights": "End-to-end design across 0 → 1 → Growth and continuous improvements",
       "keyWork": "Fan discovery, onboarding and gamified retention; the creator publishing pipeline from upload to storefront; user testing with the community; a live architecture map of 15+ interconnected flows shared across design, engineering and product.",
-      "impact": "MVP launched across film and music • Fans used blockchain features without meeting Web3 terminology • Collection and reward mechanics validated with the community • Creator publishing moved toward self-service",
+      "impact": "Product, Gamification, Creator tools, Front-end",
+      "factLabels": {
+        "impact": "Scope"
+      },
       "heroMediaId": "gala-cover",
       "blocks": [
         {
@@ -295,7 +298,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "MVP launched across film and music • Fans used blockchain features without meeting Web3 terminology • Collection and reward mechanics validated with the community • Creator publishing moved toward self-service",
+          "text": "Product, Gamification, Creator tools, Front-end",
           "provenance": {
             "kind": "author-provided"
           }
@@ -323,20 +326,19 @@ export const catalog={
     {
       "id": "bastion",
       "slug": "bastion",
-      "title": "A wallet that builds itself around your question, on a design system that can't drift",
-      "pageTitle": "A wallet that builds itself around your question, on a design system that can't drift",
+      "title": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
+      "pageTitle": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
       "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
       "category": "AI wallet · R&D prototype",
       "kind": "lab",
-      "year": "2025",
+      "year": "2026",
       "projectStatus": "R&D",
       "disciplines": [
         "Agentic AI",
         "Generative UI",
         "Design system",
-        "Mobile",
         "Prototype in code"
       ],
       "outcomes": [
@@ -377,12 +379,25 @@ export const catalog={
           "mediaId": "bastion-cover"
         }
       ],
-      "intro": "I designed and built a mobile wallet where you ask in text or voice and the answer comes back as an interface assembled for that question. When the assistant acts, the confirmation grows out of what you tapped and folds back into it. A design system written as law keeps every generated screen looking like one product.",
-      "context": "A mobile crypto wallet with an AI assistant at its centre, designed for one column and one thumb. Balances are simulated; the interaction model and the design system are real.",
+      "intro": "I designed and built an agentic mobile wallet for conversational queries, human-in-the-loop approvals, and generative UI assembled around each request. Every action stays inside a strict, token-governed design system so generated screens remain consistent.",
       "challenge": "Finance apps are either dense and anxious or calm and hollow, and AI usually arrives as a chat tab bolted on the side. I wanted a wallet that feels calm and premium, where the assistant is the interface rather than a feature in it.",
-      "role": "Sole designer and builder: interaction model, design system, motion, the 3D assistant, and the rules the coding agents work under.",
+      "role": "Sole designer and builder",
       "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Three.js, React Three Fiber, Capacitor, MCP, Storybook, Playwright, Vitest.",
-      "impact": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
+      "impact": "Agentic AI, Generative UI, Design system, Prototype in code",
+      "impactMetrics": [
+        {
+          "value": "0 → 1",
+          "label": "Agentic mobile wallet prototype"
+        },
+        {
+          "value": "80+",
+          "label": "Design decisions on record"
+        },
+        {
+          "value": "0",
+          "label": "Design system drift across generated UI"
+        }
+      ],
       "heroMediaId": "bastion-cover",
       "hoverVideoId": "bastion-walkthrough",
       "hoverVideo": "on",
@@ -415,6 +430,41 @@ export const catalog={
           "layout": {
             "columns": 2
           }
+        },
+        {
+          "id": "bastion-personas",
+          "type": "text",
+          "label": "Personas",
+          "title": "Three synthetic personas shaping the wallet",
+          "paragraphs": [
+            "To test whether one adaptive interface could serve very different money habits, I used three synthetic personas: the Everyday Juggler, a novice managing rent, split dinners, and small recurring ETH buys who wants plain-language answers; and the Steady Household Planner, a seasoned homeowner prioritising predictable bills, a six-month buffer, and low overdraft risk.",
+            "At the expert end, the Cross-Border Operator runs daily USD, EUR, and USDC payouts and expects fast confirmations with receipt-backed detail."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "bastion-assets-personas",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "bastion-personas-video",
+              "type": "video",
+              "mediaId": "bastion-personas",
+              "autoplay": true,
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
         },
         {
           "id": "bastion-fluid",
@@ -490,9 +540,10 @@ export const catalog={
         "label": "",
         "url": ""
       },
-      "lesson": "A generative interface multiplies drift: every screen is new, so every screen is a chance to go off-system. The fix wasn't more taste, it was turning taste into rules a build can check. I still can't build everything I imagine, so I went deep on a few flows and pushed them as far as they would go.",
+      "lesson": "A generative interface multiplies drift: every screen is new, so every screen is a chance to go off-system. Turning taste into rules a build can check is what keeps it coherent. I still can't build everything I imagine, so I went deep on a few flows and pushed them as far as they would go.",
       "factLabels": {
-        "keyWork": "Stack"
+        "keyWork": "Stack",
+        "impact": "Scope"
       },
       "aliases": [
         "Bastion",
@@ -531,7 +582,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
+          "text": "Agentic AI, Generative UI, Design system, Prototype in code",
           "provenance": {
             "kind": "author-provided"
           }
@@ -543,17 +594,18 @@ export const catalog={
       "type": "portfolio-item",
       "status": "published",
       "slug": "tracr",
-      "title": "Strategic redesign of fragmented blockchain platform",
+      "title": "Hired for a design system; expanded the remit into a strategic platform redesign",
       "name": "Blockchain traceability",
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
       "category": "Blockchain traceability",
       "kind": "shipped",
-      "year": "2024",
+      "year": "2023",
       "projectStatus": "Launched",
       "disciplines": [
         "Design system",
-        "Product",
-        "Strategy"
+        "Architecture",
+        "Interaction model",
+        "Vision and strategy"
       ],
       "glance": [
         {
@@ -601,7 +653,24 @@ export const catalog={
       "role": "IC lead product designer, one of three senior product designers. Owned the design system, its governance and adoption, product architecture and the North Star, with design ops, leadership and mentoring.",
       "highlights": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
       "keyWork": "Used the design system as a vehicle for incremental redesign, reframed the architecture around the diamond, unified five workflows through one reusable drawer and action model, and set up governance and contribution so teams kept using it.",
-      "impact": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
+      "impact": "Design system, Architecture, Interaction model, Vision and strategy",
+      "factLabels": {
+        "impact": "Scope"
+      },
+      "impactMetrics": [
+        {
+          "value": "~2×",
+          "label": "Faster design, dev and QA"
+        },
+        {
+          "value": "5 → 1",
+          "label": "Operations unified through interaction model"
+        },
+        {
+          "value": "10 → 3",
+          "label": "Architecture simplified"
+        }
+      ],
       "heroMediaId": "tracr-hero",
       "hoverVideoId": "tracr-walkthrough",
       "blocks": [
@@ -619,26 +688,25 @@ export const catalog={
           }
         },
         {
-          "id": "tracr-reframe",
-          "type": "text",
-          "label": "Decision",
-          "title": "The brief wasn't the problem",
-          "paragraphs": [
-            "I was brought in for a design system. An audit and user research showed it wouldn't be enough: a visual restyle wouldn't deliver business value, and a component library alone wouldn't fix usability or engineering pain.",
-            "So I proposed using the design system as a delivery vehicle. Redesign the platform incrementally instead of risking a rewrite, and start with changes that unlock both user and engineering value, so each release earned trust for the next."
-          ],
+          "id": "tracr-before-after",
+          "type": "before-after",
+          "title": "Before & after",
+          "beforeMediaId": "tracr-before",
+          "afterMediaId": "tracr-after",
+          "ratio": 1.3333,
           "layout": {
-            "columns": 2
+            "width": "page"
           }
         },
         {
-          "id": "tracr-diamond",
+          "id": "tracr-reframe",
           "type": "text",
           "label": "Decision",
-          "title": "The diamond is the only object that matters",
+          "title": "Reframing the problem",
           "paragraphs": [
-            "The platform had grown by adding a section per feature: Shipments here, Integration there, Monitoring somewhere else. The navigation reflected the order things were requested in, not how anyone thought.",
-            "But every action on the platform relates to a diamond. Making the diamond the centre collapsed the architecture from ten sections to three, and the new platform does more than the old one."
+            "I was brought in for the design system. Reframing the problem was where the real value landed.",
+            "Early on, it became clear that a pure visual restyle would not deliver meaningful business value, and a design system alone wouldn’t fix usability or dev pain. Every change needed clear functional and usability improvements, with value visible immediately to maintain stakeholder support.",
+            "I proposed using the design system as a delivery vehicle — redesigning the platform incrementally instead of risking a rewrite, and starting with changes that delivered both UX and engineering value."
           ],
           "layout": {
             "columns": 2
@@ -662,7 +730,30 @@ export const catalog={
                 "span": 2,
                 "width": "page"
               }
-            },
+            }
+          ]
+        },
+        {
+          "id": "tracr-diamond",
+          "type": "text",
+          "label": "Decision",
+          "title": "Simplifying what was never complex",
+          "paragraphs": [
+            "The platform had grown by bolting on sections as features arrived: Shipments here, Integration there, Monitoring somewhere else. But every action on the platform relates to a diamond.",
+            "I stepped back and asked: what if the diamond is the only object that matters? That reframe collapsed the entire architecture — three nav items instead of ten, with more features than the original ever had."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "tracr-assets-architecture",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
             {
               "id": "tracr-asset-2",
               "type": "image",
@@ -752,7 +843,7 @@ export const catalog={
       ],
       "featured": true,
       "client": "Tracr",
-      "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the platform around the diamond",
+      "pageTitle": "Hired for a design system; expanded the remit into a strategic platform redesign",
       "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
       "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
       "prototype": {
@@ -794,7 +885,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
+          "text": "Design system, Architecture, Interaction model, Vision and strategy",
           "provenance": {
             "kind": "author-provided"
           }
@@ -846,7 +937,7 @@ export const catalog={
         {
           "id": "themes",
           "metric": "0 → MVP",
-          "claim": "Live market and portfolio data in beta—shipped via agentic coding on an AI-native design system with near-zero UI drift."
+          "claim": "Live market and portfolio data in beta — shipped via agentic coding on an AI-native design system with near-zero UI drift."
         }
       ],
       "shortCategory": "AI financial analysis",
@@ -866,15 +957,29 @@ export const catalog={
           "mediaId": "merlin-cover"
         }
       ],
-      "intro": "I designed and built a tool where analysts follow the AI's reasoning and keep working in the interfaces it assembles. The model plans each answer, pulls live data, checks its plan and builds the screen. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
-      "context": "Financial intelligence for analysts: ask a question, check the reasoning, keep working in the interface built around the answer. Built solo from July to December 2026, now in beta.",
+      "intro": "I designed an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI built around each query. It started as an experiment, and became the foundation of a real product, now in beta.",
       "challenge": "Most AI finance tools answer in a chat bubble with a chart attached. The answer scrolls away, and its numbers are hard to trace. I wanted answers an analyst could check, keep and build on, in a tool calm and premium enough to spend a working day in.",
-      "role": "Sole designer and builder: product direction, interaction model, design system, motion, and the constitution the coding agents work under.",
+      "role": "Sole designer and builder",
+      "impact": "Agentic AI, Generative UI, Design system, Prototype in code",
       "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Recharts, D3, Lightweight Charts, pdf.js, MCP, a Node data gateway, OpenAI, Anthropic or Ollama, Storybook, Playwright, Vitest.",
       "factLabels": {
-        "keyWork": "Stack"
+        "keyWork": "Stack",
+        "impact": "Scope"
       },
-      "impact": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
+      "impactMetrics": [
+        {
+          "value": "0 → MVP",
+          "label": "Live workspace now in beta"
+        },
+        {
+          "value": "0",
+          "label": "Raw colour values in 730 source files"
+        },
+        {
+          "value": "~40",
+          "label": "Generated component types with schema and story"
+        }
+      ],
       "lesson": "Agents follow what the build checks and drift from everything else. Writing the rules took a day; making the build enforce them is what kept 37 phases looking like one product. I still can't build everything I can imagine, so each phase had to leave Merlin useful on its own.",
       "heroMediaId": "merlin-cover",
       "hoverVideoId": "merlin-walkthrough",
@@ -903,12 +1008,47 @@ export const catalog={
           "title": "Interfaces that assemble themselves",
           "paragraphs": [
             "I follow financial markets closely, and the tools I used were either dense terminals or chat apps. I wanted something calm and premium that still gets to an answer fast.",
-            "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artifact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
+            "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artefact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
             "The limit was always time. I'm one person and could imagine far more than I could build, so I treated Merlin as a test of how far one designer, a strict system and coding agents can push a real product, and kept it useful at every step."
           ],
           "layout": {
             "columns": 2
           }
+        },
+        {
+          "id": "merlin-personas",
+          "type": "text",
+          "label": "Personas",
+          "title": "Three synthetic personas shaping the workspace",
+          "paragraphs": [
+            "To keep the workspace grounded across experience levels, I used three synthetic personas: the Retail Growth Builder, a novice looking for high-conviction entries and catalysts through visual breakdowns rather than dense 10-K tables; and the Retired Wealth Preserver, a seasoned investor focused on capital protection, steady yield, and low drawdown risk.",
+            "At the institutional end, the Cross-Asset Risk Analyst tracks intraday anomalies, filings, and FX volatility and expects zero-wait, source-linked evidence."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-personas",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-personas-video",
+              "type": "video",
+              "mediaId": "merlin-personas",
+              "autoplay": true,
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
         },
         {
           "id": "merlin-ask",
@@ -1221,7 +1361,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
+          "text": "Agentic AI, Generative UI, Design system, Prototype in code",
           "provenance": {
             "kind": "author-provided"
           }
@@ -1238,7 +1378,7 @@ export const catalog={
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "category": "Enterprise IoT platform",
       "kind": "shipped",
-      "year": "2020",
+      "year": "2021",
       "projectStatus": "Launched",
       "disciplines": [
         "Research",
@@ -1293,7 +1433,24 @@ export const catalog={
       "role": "Senior product designer, one of three alongside a design manager. Owned research, IA, interaction design, UI, prototyping, testing and delivery support.",
       "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
       "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, and alerts for failed operations.",
-      "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
+      "impact": "Research, Information architecture, Interaction model, Anomaly alerts, Prototype",
+      "factLabels": {
+        "impact": "Scope"
+      },
+      "impactMetrics": [
+        {
+          "value": "240M",
+          "label": "Devices connected"
+        },
+        {
+          "value": "−33 → +62",
+          "label": "NPS improved"
+        },
+        {
+          "value": "<10s",
+          "label": "Operations down from ~1 minute"
+        }
+      ],
       "heroMediaId": "vodafone-cover",
       "hoverVideoId": "vodafone-walkthrough",
       "blocks": [
@@ -1308,6 +1465,17 @@ export const catalog={
           "layout": {
             "columns": 2,
             "mediaFit": "contain"
+          }
+        },
+        {
+          "id": "vodafone-iot-before-after",
+          "type": "before-after",
+          "title": "Before & after",
+          "beforeMediaId": "vodafone-iot-before",
+          "afterMediaId": "vodafone-iot-after",
+          "ratio": 1.6,
+          "layout": {
+            "width": "page"
           }
         },
         {
@@ -1479,8 +1647,8 @@ export const catalog={
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "I led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
-      "intro": "I redesigned the platform enterprises use to run IoT connectivity across 240M+ devices. Research reframed its users into two behavioural types, the information architecture followed how operators described their work, and one interaction model let people act, and catch failures, where they already were.",
+      "pageTitle": "Led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
+      "intro": "Led a workstream on an enterprise transformation programme to revamp an IoT connectivity platform supporting 240M+ devices. Owned the dashboard, analytics, and operational workflows.",
       "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
       "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier.",
       "aliases": [
@@ -1517,7 +1685,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
+          "text": "Research, Information architecture, Interaction model, Anomaly alerts, Prototype",
           "provenance": {
             "kind": "author-provided"
           }
@@ -1573,7 +1741,10 @@ export const catalog={
       "challenge": "",
       "role": "Owned design and drove the process end to end, from discovery through ideation and design to development. Planned the work, managed stakeholders and communicated the design aspiration, making sure user needs shaped the final implementation.",
       "keyWork": "Designed the web experience, UI and brand expression for the new product, along with the marketing pages that introduce it. Shaped a short journey: choose a destination, pick a plan, then activate in minutes with a QR code or the app. Brought SEO insights and accessibility reviews into the design so the product could be found and used by everyone.",
-      "impact": "New product launched from zero on a tight timeframe • Instant setup by QR code or app • Coverage in 40+ countries with 5G where supported • SEO and accessibility built into the design",
+      "impact": "Web, Product, Brand",
+      "factLabels": {
+        "impact": "Scope"
+      },
       "highlights": "0 → 1 launch · 40+ countries · Web design, brand and marketing",
       "featured": false,
       "blocks": [
@@ -1651,7 +1822,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "New product launched from zero on a tight timeframe • Instant setup by QR code or app • Coverage in 40+ countries with 5G where supported • SEO and accessibility built into the design",
+          "text": "Web, Product, Brand",
           "provenance": {
             "kind": "author-provided"
           }
@@ -1665,15 +1836,16 @@ export const catalog={
       "slug": "playstation",
       "title": "First designer on large-scale transformation, set scalable foundations",
       "name": "Publishing pipeline",
-      "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 ",
+      "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5",
       "category": "Publishing pipeline · PlayStation Network",
       "kind": "shipped",
       "year": "2018",
       "projectStatus": "Launched",
       "disciplines": [
-        "Visual language",
-        "Product",
-        "Interaction"
+        "Architecture",
+        "Interaction model",
+        "Vision and strategy",
+        "Visual language"
       ],
       "shortCategory": "Publishing pipeline",
       "heroTitle": "Publishing pipeline",
@@ -1715,9 +1887,22 @@ export const catalog={
       ],
       "context": "Self-service content pipeline for developers and publishers managing product details, regional rules and publishing across PlayStation Network.",
       "role": "First designer. Led end-to-end design across discovery, research, prototyping, testing and implementation support through launch, while helping align four product teams.",
-      "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 • 4 teams aligned",
+      "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5 • 4 teams aligned",
       "keyWork": "Unified three regional systems into one publishing workflow and established design foundations across onboarding, international pricing, entitlements and issue management.",
-      "impact": "3 systems → 1 workflow • 4 teams aligned • Hundreds of hours saved across partner and internal workflows",
+      "impact": "Architecture, Interaction model, Vision and strategy, Visual language",
+      "factLabels": {
+        "impact": "Scope"
+      },
+      "impactMetrics": [
+        {
+          "value": "3 → 1",
+          "label": "Regional systems unified into one workflow"
+        },
+        {
+          "value": "4",
+          "label": "Teams aligned"
+        }
+      ],
       "heroMediaId": "playstation-cover",
       "hoverVideoId": "sony-content-pipeline",
       "blocks": [
@@ -1974,7 +2159,7 @@ export const catalog={
         {
           "id": "highlights",
           "kind": "statement",
-          "text": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 • 4 teams aligned",
+          "text": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5 • 4 teams aligned",
           "provenance": {
             "kind": "author-provided"
           }
@@ -1982,7 +2167,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "3 systems → 1 workflow • 4 teams aligned • Hundreds of hours saved across partner and internal workflows",
+          "text": "Architecture, Interaction model, Vision and strategy, Visual language",
           "provenance": {
             "kind": "author-provided"
           }
@@ -1994,8 +2179,8 @@ export const catalog={
       "type": "portfolio-item",
       "status": "published",
       "slug": "porter",
-      "title": "Created a switchboard for AI agents",
-      "pageTitle": "I designed and built a Mac app that keeps track of your AI agents, so you never lose one or keep one waiting",
+      "title": "A native Mac switcher for every AI conversation",
+      "pageTitle": "A native Mac switcher for every AI conversation",
       "name": "AI agent switchboard",
       "client": "Porter",
       "summary": "Everything solo",
@@ -2004,9 +2189,11 @@ export const catalog={
       "year": "2026",
       "projectStatus": "Building",
       "disciplines": [
-        "Product",
-        "Brand",
-        "Build"
+        "macOS app",
+        "Browser & editor connectors",
+        "Design & motion system",
+        "Local IPC",
+        "Specs & memory tooling"
       ],
       "homeCards": [
         {
@@ -2026,14 +2213,117 @@ export const catalog={
       "heroMediaId": "porter-cover",
       "hoverVideoId": "porter-walkthrough",
       "hoverVideo": "on",
-      "intro": "People now work with several AI agents at once, and the real bottleneck is knowing which one needs attention and switching between multiple windows they operate in.",
-      "context": "A native Mac utility that lists conversations from Claude, ChatGPT, Codex and Claude Code, wherever they live, and takes you to the exact tab or window in one click.",
-      "challenge": "Agents are scattered across browser tabs, editor windows, desktop apps and terminals, and none of them can see the others. You can't tell which one is working, which has finished, or which is waiting for you, so an agent sits idle while you look in the wrong place. The tool also had to earn trust: it could not read conversations, send anything off the Mac, or claim a status it couldn't know.",
-      "role": "Sole product designer and builder. I defined the interaction model, information architecture, status language, character, motion and the native implementation.",
-      "keyWork": "• Designed a panel that lives at the screen edge in three states: a black docked tab, a capsule of status dots on hover, and an expanded pane. The shape morphs between them as one liquid form.\n• Built the status model around honesty. Waiting questions outrank working agents, and when Porter can't see a state it shows nothing, never a guess.\n• Replaced a dashboard of badges with one small face that carries the state of every agent at once. It follows your pointer, blinks, and turns amber when something needs you.\n• Treated privacy as a design constraint: only titles and status signals are read, and nothing leaves the Mac.",
-      "impact": "0→1 product • 7 sources → 1 list • 3 panel states",
+      "intro": "I designed and built Porter, a macOS edge pane that gathers open, recent, and pinned AI conversations across browsers, desktop apps, and editors, and returns you to the exact original destination.",
+      "challenge": "AI work doesn’t live in one place. Conversations scatter across Chrome profiles, Safari, desktop apps, VS Code tabs, and editor side panels. It’s easy to lose track of what’s still running, what needs a reply, and which account owns it. I didn’t want another chat wrapper or replacement runtime — I wanted a calm, native way back to the work.",
+      "role": "Sole designer and builder",
+      "keyWork": "Swift, SwiftUI, AppKit, Liquid Glass, SQLite, TypeScript, Chrome MV3, VS Code Extension API, JSON Schema, Apple Events, Accessibility API, same-user Unix domain sockets, Claude Code hooks, Python tooling.",
+      "impact": "macOS app, Browser & editor connectors, Design & motion system, Local IPC, Specs & memory tooling",
+      "factLabels": {
+        "keyWork": "Stack",
+        "impact": "Scope"
+      },
+      "impactMetrics": [
+        {
+          "value": "Local-first",
+          "label": "Native macOS app, iPhone sample companion in progress"
+        },
+        {
+          "value": "13",
+          "label": "JSON Schemas shared between Swift and TypeScript"
+        },
+        {
+          "value": "10",
+          "label": "Constitution rules enforced across agent sessions"
+        }
+      ],
+      "lesson": "Simulating integrations is easy; keeping identity and status honest against real browsers, editors, and desktop apps is the hard part. Making unknown a first-class state and defining strict contracts early kept a multi-host tool coherent before polishing the glass.",
       "featured": false,
-      "blocks": [],
+      "blocks": [
+        {
+          "id": "porter-why",
+          "type": "text",
+          "label": "Why I built it",
+          "title": "Return people to their work",
+          "paragraphs": [
+            "Porter is a switcher, not a new home for your chats. The original tool keeps ownership of the conversation, login, execution, and permissions. Porter’s job is finding the right thread, showing its state only when it actually has evidence, and opening it where it lives."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "porter-status",
+          "type": "text",
+          "label": "Decision",
+          "title": "Honest status, never a guessed “done”",
+          "paragraphs": [
+            "Working, needs-you, new-response, idle, and unknown are distinct states. Freshness and reachability are tracked separately. If Porter loses observation — a closed tab, an expired claim, a crashed process — status stays unknown rather than pretending a task finished. Pinned links stay useful even with zero live status."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "porter-identity",
+          "type": "text",
+          "label": "Decision",
+          "title": "Exact destination identity",
+          "paragraphs": [
+            "A click targets a conversation and its destination: browser profile, window, tab, desktop app, or editor window. Tab IDs are treated as temporary locators, and when account identity is unknown, Porter refuses to merge conversations automatically or silently substitute a different account."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "porter-states",
+          "type": "text",
+          "label": "Decision",
+          "title": "One shape, three states",
+          "paragraphs": [
+            "Porter sits quietly on the screen edge as a docked tab with a live animated mascot driven by a shared character spec. Drag it off the edge and it becomes a floating capsule; open it and it fuses with the edge as a black pane (with a detached glass option). One geometry spec powers all three states, respecting Reduce Motion and Reduce Transparency."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "porter-approvals",
+          "type": "text",
+          "label": "Where it stops",
+          "title": "One opt-in exception for approvals",
+          "paragraphs": [
+            "Approval controls stay in the source app — with one narrow, opt-in exception for Claude Code shell commands (ADR-009). Through Claude Code’s own PermissionRequest hook, Porter shows the full, untruncated command in memory only, with Deny as the default and Allow once armed after a short delay. Return never allows, and closing or timing out falls straight back to Claude Code."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "porter-architecture",
+          "type": "text",
+          "label": "How it’s built",
+          "title": "Local bridges, strict contracts",
+          "paragraphs": [
+            "A same-user Unix domain socket relay connects a Chrome MV3 extension, a VS Code companion (also installable in Cursor and Windsurf), native Apple Events and Accessibility connectors, and the Mac app’s embedded registry. Thirteen JSON Schemas validate the boundary between Swift and TypeScript. A local-first setup works without a cloud account or network, and permissions are asked for by capability."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "porter-guardrails",
+          "type": "text",
+          "label": "Guardrails",
+          "title": "A constitution for coding agents",
+          "paragraphs": [
+            "Like my other solo projects, Porter was built alongside coding agents. Ten written rules, nine ADRs, and a Python documentation validator keep canonical Markdown specs, task ledgers, and architecture decisions aligned across sessions — so agents don’t invent APIs, weaken status honesty, or cross product boundaries."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        }
+      ],
       "prototype": {
         "label": "View prototype",
         "url": "https://porter-website-ten.vercel.app/"
@@ -2073,7 +2363,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "0→1 product • 7 sources → 1 list • 3 panel states",
+          "text": "macOS app, Browser & editor connectors, Design & motion system, Local IPC, Specs & memory tooling",
           "provenance": {
             "kind": "author-provided"
           }
@@ -2120,7 +2410,10 @@ export const catalog={
       "challenge": "",
       "role": "Translated wireframes into clean, minimal visual interface designs and applied the visual branding guidelines. Joined creative reviews with the International eCommerce director and manager and the internal delivery team, presenting concepts and amends in InVision prototypes. Worked with web developers on technology parameters and the feasibility of rich UI layouts and touch interactions.",
       "keyWork": "Prioritised content mobile-first across the key journeys: home, product category, listing and detail (two types), ingredients, account, bag and a four-step checkout. Produced engaging creative content for core brand stories, with UX and UI solutions for a clean, linear user journey. Proposed the Enrich Not Exploit commitment pages and an interactive biodiversity map, showcasing the brand's transparent business practices and progress towards its targets.",
-      "impact": "Project live Q2 2016 • New responsive UX and brand identity on Hybris CMS • BOOST landing pages and Hybris templates delivered • Enrich Not Exploit commitment launched in 2016 with 14 targets to achieve by 2020",
+      "impact": "Web, Brand, Digital",
+      "factLabels": {
+        "impact": "Scope"
+      },
       "highlights": "Responsive eCommerce on Hybris · Live Q2 2016 · Enrich Not Exploit commitment",
       "featured": false,
       "blocks": [],
@@ -2139,7 +2432,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "Project live Q2 2016 • New responsive UX and brand identity on Hybris CMS • BOOST landing pages and Hybris templates delivered • Enrich Not Exploit commitment launched in 2016 with 14 targets to achieve by 2020",
+          "text": "Web, Brand, Digital",
           "provenance": {
             "kind": "author-provided"
           }
@@ -2179,10 +2472,13 @@ export const catalog={
         }
       ],
       "context": "Cross-platform planner combining daily planning, unscheduled Things, recurring Patterns and calendar import and sync.",
-      "role": "Sole product designer and builder. Owned product strategy, interaction model, IA, visual identity, motion and implementation across mobile and desktop.",
+      "role": "Sole product designer and builder",
       "highlights": "0 → 1 product · design · build",
       "keyWork": "Designed a spatial timeline with direct manipulation, readable overlaps and cascading schedule changes, supported by Zones, What Matters and a unified Things → Days → Patterns model.",
-      "impact": "0→1 product • Mobile + desktop • Unified product + brand system • New spatial planning model",
+      "impact": "Product, Brand, Build",
+      "factLabels": {
+        "impact": "Scope"
+      },
       "heroMediaId": "rios-cover",
       "blocks": [
         {
@@ -2240,7 +2536,7 @@ export const catalog={
         {
           "id": "impact",
           "kind": "statement",
-          "text": "0→1 product • Mobile + desktop • Unified product + brand system • New spatial planning model",
+          "text": "Product, Brand, Build",
           "provenance": {
             "kind": "author-provided"
           }
@@ -2398,7 +2694,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer & builder with 15+ years leading enterprise transformation, design systems, and high-trust platforms. Today, I focus on AI-native products and experiences.",
+      "title": "Product designer for data-rich platforms, enterprise transformation, design systems, and prototyping with AI.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2419,7 +2715,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "Recently built products and prototypes in code: Rios, Merlin, Porter & Bastion."
+            "Recently: Merlin, Bastion, Rios & Porter."
           ]
         },
         {
@@ -2575,9 +2871,9 @@ export const catalog={
         {
           "id": "footer-invitation",
           "type": "info-card",
-          "title": "Let's connect",
+          "title": "Let's talk",
           "paragraphs": [
-            "Request full cases, discuss a project or just say hi. I’m always happy to connect with other designers, engineers, and product people."
+            "Design, AI, philosophy, psychology, finance, and new opportunities."
           ]
         }
       ]
@@ -2885,7 +3181,7 @@ export const catalog={
         {
           "id": "quote-ellie",
           "type": "quote",
-          "text": "His leadership was also instrumental in driving the project forward, through difficult challenges. His great communication skills and quick decision-making were assets that ensured project success. ",
+          "text": "His leadership was also instrumental in driving the project forward, through difficult challenges. His great communication skills and quick decision-making were assets that ensured project success.",
           "attribution": "Elli Sissou",
           "label": "Product Designer at Vodafone",
           "evidenceIds": [
@@ -2933,7 +3229,7 @@ export const catalog={
         {
           "id": "quote-ellie",
           "kind": "quote",
-          "text": "His leadership was also instrumental in driving the project forward, through difficult challenges. His great communication skills and quick decision-making were assets that ensured project success. ",
+          "text": "His leadership was also instrumental in driving the project forward, through difficult challenges. His great communication skills and quick decision-making were assets that ensured project success.",
           "provenance": {
             "kind": "author-provided",
             "label": "Testimonial supplied by Prem"
@@ -3012,7 +3308,7 @@ export const catalog={
           "type": "info-card",
           "title": "Rios",
           "paragraphs": [
-            "A life-first planner turning your day into a canvas, so changing plans takes seconds."
+            "is a life-first planner turning your day into a canvas, so changing plans takes seconds. Mobile app, shipped."
           ],
           "link": {
             "id": "rios-page",
@@ -3025,7 +3321,7 @@ export const catalog={
           "type": "info-card",
           "title": "Porter",
           "paragraphs": [
-            "A native Mac switcher for your AI conversations and agents. It lists them, wherever they live, and takes you to the exact tab or window in one click."
+            "is a native Mac switcher for your AI conversations and agents helping multi-tool workflows. Personal tool."
           ],
           "link": {
             "id": "porter-page",
@@ -3038,7 +3334,7 @@ export const catalog={
           "type": "info-card",
           "title": "Merlin",
           "paragraphs": [
-            "A financial intelligence workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. Now in beta."
+            "is an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI. Now in beta."
           ],
           "link": {
             "id": "merlin-page",
@@ -3051,7 +3347,7 @@ export const catalog={
           "type": "info-card",
           "title": "Bastion",
           "paragraphs": [
-            "Agent-first mobile wallet with an AI assistant and generative UI. Working R&D prototype with voice mode."
+            "is an agentic mobile wallet with generative UI. Working R&D prototype."
           ],
           "link": {
             "id": "bastion-page",
@@ -3064,7 +3360,7 @@ export const catalog={
           "type": "info-card",
           "title": "products for technical users and creators",
           "paragraphs": [
-            "PlayStation - Content Pipeline Vodafone IoT connectivity, Tracr blockchain traceability, Gala Film, Gala Music, Gala DeFi - Web3 platforms"
+            "PlayStation — Content Pipeline, Vodafone IoT connectivity, Tracr blockchain traceability, Gala Film, Gala Music, Gala DeFi — Web3 platforms"
           ]
         },
         {
@@ -3119,7 +3415,7 @@ export const catalog={
           "type": "info-card",
           "title": "My interests",
           "paragraphs": [
-            "Bio-hacking, physical and cognitive health, psychology, philosophy, traveling, cooking, and some weird ones too!"
+            "Bio-hacking, physical and cognitive health, psychology, philosophy, travelling, cooking, and some weird ones too!"
           ]
         },
         {
@@ -3605,7 +3901,7 @@ export const catalog={
       "glance": [
         {
           "label": "Role",
-          "value": "Senior product designer leading the redesign in Gala’s cross-functional “A-team” squad."
+          "value": "Senior product designer leading the redesign. Owned the North Star vision, swap experience, liquidity pools, wallet onboarding and conversational UI explorations."
         },
         {
           "label": "Risk before commitment",
@@ -3644,13 +3940,28 @@ export const catalog={
       "client": "Gala",
       "pageTitle": "Designing for trust and ease of use in a DeFi ecosystem that launched without design",
       "intro": "GalaSwap launched fast: outsourced, inconsistent and with no shared system. I joined the CEO’s “A-team” squad for high-priority strategic projects when coherence, ease of use and brand began to define trust.",
-      "context": "Gala’s decentralised finance ecosystem — swap, liquidity pools and wallet onboarding — serving both first-time users and experienced traders in a live, shipping product.",
+      "context": "Gala’s decentralised finance ecosystem serving both first-time users and experienced traders.",
       "challenge": "Swap, wallet and pools had each been built by different teams with no shared design system. In DeFi, inconsistency costs trust quickly: people are committing real money to an ecosystem that feels stitched together. Novices and experienced traders needed opposite things, there was no clean-slate rebuild, the squad was small and organisational restructuring shrank the runway throughout.",
-      "role": "Senior product designer leading the redesign. Owned the North Star vision, swap experience, liquidity pools, wallet onboarding and conversational UI explorations. Defined the visual language and interaction model, introduced AI-assisted workflows and built directly into the production repo.",
-      "highlights": "$40M+ volume · 250,000+ swaps · ~200 liquidity pools · North Star · Easy mode",
+      "role": "Senior product designer",
       "keyWork": "Cleaned up the inherited platform incrementally alongside live delivery, anchored by a North Star vision. Redesigned liquidity range selection around a visual chart and named risk postures. Designed Easy mode and Ollie, a conversational helper for first-timers, alongside Advanced mode for traders, and explored intent-driven generative UI.",
-      "impact": "$40M+ trading volume • 250,000+ swaps in first 5 months • ~200 unique liquidity pools • North Star vision aligned product, design and engineering • AI-assisted workflows narrowed the design-to-delivery gap",
-      "aftermath": "Gala restructured through a difficult market and shifted toward AI-led operations, eliminating the design function. Ollie launched publicly, then was withdrawn as organisational capacity ran out — not because the pattern failed users. A structured design vision and pattern language were handed over to product and engineering, but with no designers left to hold the line during AI-assisted, PM-led delivery, the live product drifted from what was designed.",
+      "impact": "Product, Strategy, Interaction model, Conversational UI",
+      "factLabels": {
+        "impact": "Scope"
+      },
+      "impactMetrics": [
+        {
+          "value": "$40M+",
+          "label": "Trading volume"
+        },
+        {
+          "value": "250,000+",
+          "label": "Swaps in first 5 months"
+        },
+        {
+          "value": "~200",
+          "label": "Unique liquidity pools"
+        }
+      ],
       "lesson": "Fast AI-assisted delivery needs a boundary between exploration and production before scale, not after. Without that separation, speed and coherence trade directly against each other — you can no longer tell which artefacts were deliberate and which were simply whatever the model defaulted to.",
       "heroMediaId": "gala-defi-cover",
       "hoverVideoId": "gala-defi-walkthrough",
@@ -3670,17 +3981,96 @@ export const catalog={
           }
         },
         {
+          "id": "gala-defi-before-after",
+          "type": "before-after",
+          "title": "Before & after",
+          "description": "I was deployed as part of a cross-functional squad formed specifically for high-priority strategic projects referred to by Eric Schiermeyer, Gala's CEO, as the \"A-team.\" DeFi had become one of those priorities.",
+          "beforeMediaId": "gala-defi-before",
+          "afterMediaId": "gala-defi-after",
+          "ratio": 1.3333,
+          "layout": {
+            "width": "page"
+          }
+        },
+        {
           "id": "gala-defi-approach",
           "type": "text",
           "label": "Approach",
           "title": "Replacing the engine in flight",
           "paragraphs": [
             "There was no clean-slate rebuild. I was cleaning up an inherited, outsourced platform section by section while new features shipped alongside it, with no existing design system and a small cross-functional squad.",
-            "Alongside day-to-day requests, I built a North Star vision so every tactical decision converged toward one coherent platform — drawing on earlier alignment work from Tracr to keep design, product and engineering moving together. I also introduced AI-assisted workflows that measurably narrowed the gap between design and delivery, and built directly into the production repo."
+            "Legacy platform — outsourced, poorly delivered, unclear ownership, and real user friction.",
+            "Cleaned up — the platform converged section by section, with cleaner patterns, consistent interactions, and improvements landing alongside new features.",
+            "North Star — built to align the team so decisions could be informed and converge toward one coherent platform. Alongside this, I introduced AI-assisted workflows that narrowed the gap between design and delivery, and built directly into the production repo."
           ],
           "layout": {
             "columns": 2
           }
+        },
+        {
+          "id": "gala-defi-assets-progression",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "gala-defi-img-progression",
+              "type": "image",
+              "mediaId": "gala-defi-progression",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gala-defi-users",
+          "type": "text",
+          "label": "Research",
+          "title": "Understanding users",
+          "paragraphs": [
+            "Mapping personas and end-to-end journeys across swap, liquidity pools and wallet onboarding grounded the redesign in how both first-time users and experienced traders actually moved through the platform."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "gala-defi-assets-users",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "gala-defi-img-personas",
+              "type": "image",
+              "mediaId": "gala-defi-personas",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            },
+            {
+              "id": "gala-defi-img-journeys",
+              "type": "image",
+              "mediaId": "gala-defi-journeys",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
         },
         {
           "id": "gala-defi-risk",
@@ -3709,6 +4099,27 @@ export const catalog={
           }
         },
         {
+          "id": "gala-defi-assets-easymode",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "gala-defi-img-easymode",
+              "type": "image",
+              "mediaId": "gala-defi-easymode",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
           "id": "gala-defi-switch",
           "type": "text",
           "label": "Decision",
@@ -3720,6 +4131,27 @@ export const catalog={
           "layout": {
             "columns": 2
           }
+        },
+        {
+          "id": "gala-defi-assets-switch",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "gala-defi-img-switch",
+              "type": "image",
+              "mediaId": "gala-defi-switch",
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
         },
         {
           "id": "gala-defi-ollie",
@@ -3746,6 +4178,18 @@ export const catalog={
           "evidenceIds": [
             "gala-defi-testimonial"
           ]
+        },
+        {
+          "id": "gala-defi-aftermath",
+          "type": "text",
+          "label": "Outcome",
+          "title": "What happened after",
+          "paragraphs": [
+            "Gala restructured through a difficult market and shifted toward AI-led operations, eliminating the design function. Ollie launched publicly, then was withdrawn as organisational capacity ran out — not because the pattern failed users. A structured design vision and pattern language were handed over to product and engineering, but with no designers left to hold the line during AI-assisted, PM-led delivery, the live product drifted from what was designed."
+          ],
+          "layout": {
+            "columns": 2
+          }
         }
       ],
       "aliases": [
@@ -3778,17 +4222,9 @@ export const catalog={
       ],
       "evidence": [
         {
-          "id": "highlights",
-          "kind": "statement",
-          "text": "$40M+ volume · 250,000+ swaps · ~200 liquidity pools · North Star · Easy mode",
-          "provenance": {
-            "kind": "author-provided"
-          }
-        },
-        {
           "id": "impact",
           "kind": "statement",
-          "text": "$40M+ trading volume • 250,000+ swaps in first 5 months • ~200 unique liquidity pools • North Star vision aligned product, design and engineering • AI-assisted workflows narrowed the design-to-delivery gap",
+          "text": "Product, Strategy, Interaction model, Conversational UI",
           "provenance": {
             "kind": "author-provided"
           }
@@ -4328,7 +4764,7 @@ export const catalog={
       "url": "assets/bastion.mp4",
       "alt": "",
       "width": 1920,
-      "height": 1440
+      "height": 1200
     },
     {
       "id": "porter-cover",
@@ -4655,6 +5091,123 @@ export const catalog={
       "status": "published",
       "url": "assets/ui/playstation/playstation-asset-availability.png",
       "alt": "Availability date-range calendars showing overlapping Terms of Sale between countries, and the Price and Availability table",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "bastion-personas",
+      "type": "video",
+      "status": "published",
+      "url": "assets/ui/bastion/bastion-personas.mp4",
+      "alt": "Three synthetic personas for Bastion: Everyday Juggler, Steady Household Planner, and Cross-Border Operator",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "merlin-personas",
+      "type": "video",
+      "status": "published",
+      "url": "assets/ui/merlin/merlin-personas.mp4",
+      "alt": "Three synthetic personas for Merlin: Retail Growth Builder, Retired Wealth Preserver, and Cross-Asset Risk Analyst",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "gala-defi-before",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/old.jpg",
+      "alt": "Gala DeFi interface before redesign",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "id": "gala-defi-after",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/new.jpg",
+      "alt": "Gala DeFi interface after redesign",
+      "width": 1440,
+      "height": 1075
+    },
+    {
+      "id": "tracr-before",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/tracr/old.png",
+      "alt": "Tracr platform interface before redesign",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "id": "tracr-after",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/tracr/new.png",
+      "alt": "Tracr platform interface after redesign",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "id": "vodafone-iot-before",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/old.jpg",
+      "alt": "Vodafone IoT platform interface before redesign",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "id": "vodafone-iot-after",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/vodafoneiot/new.jpg",
+      "alt": "Vodafone IoT platform interface after redesign",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "id": "gala-defi-progression",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/gala-asset-progression.png",
+      "alt": "Gala DeFi platform progression from legacy platform to cleaned-up interface and North Star vision",
+      "width": 3200,
+      "height": 4931
+    },
+    {
+      "id": "gala-defi-personas",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/gala-asset-personas.png",
+      "alt": "Gala DeFi user personas spanning first-time crypto users and experienced traders",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "gala-defi-journeys",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/gala-asset-journeys.png",
+      "alt": "Gala DeFi user journeys across swap, liquidity pools and wallet onboarding",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "gala-defi-easymode",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/gala-asset-easymode.png",
+      "alt": "Gala DeFi Easy mode and Advanced mode interface comparison",
+      "width": 3200,
+      "height": 2400
+    },
+    {
+      "id": "gala-defi-switch",
+      "type": "image",
+      "status": "published",
+      "url": "assets/ui/galadefi/gala-asset-switch.png",
+      "alt": "Three iterations of the Gala DeFi Easy and Advanced mode switcher",
       "width": 3200,
       "height": 2400
     }

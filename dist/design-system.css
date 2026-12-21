@@ -150,6 +150,8 @@ header .discipline{--swap-in:1;--swap-out:3}
 /* Hide navigation (dev setting): the menu dock goes, except as the chat composer, and the logo centres in the header. */
 :root.nav-hidden #dock:not(.is-composer){display:none}
 :root.nav-hidden header{justify-content:center}
+:root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline){pointer-events:none;cursor:default}
+:root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline):active{scale:1}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 :root.brand-role-hidden header .discipline .brand-role{display:none}
@@ -183,12 +185,12 @@ main:not(.wide-project-hero):not(.home-canvas)>.detail{margin-top:0;padding-top:
 .home-view-split .home-hero{margin-top:var(--space-page-rhythm-lg)}
 .home-view-split .home-work{padding-top:var(--space-page-rhythm)}
 /* The footer fills the viewport and centres its content, so its inset ignores Section spacing; otherwise a large rhythm makes it taller than the screen and the heading rides up. The gap above it still follows the rhythm through main's bottom padding. */
-.site-footer{padding-block:var(--space-footer-inset)}
+.site-footer{min-height:auto;padding-block:var(--space-footer-inset) var(--space-6)}
 .site-footer[hidden]{display:none}
 
 /* Footer follows the same type ladder as the header and page heroes. */
 .site-footer h2{font-size:var(--heading-title-size);max-width:none;font-weight:var(--font-weight-heading);line-height:var(--heading-title-line);letter-spacing:var(--heading-title-tracking)}
-.footer-invitation{margin-top:var(--space-hero-heading-content);font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
+.footer-invitation{margin-top:var(--space-footer-heading-content);font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .footer-invitation[hidden]{display:none}
 .footer-link-label{display:none}
 /* Footer labels and icons share control materials; this option changes geometry and content only. */
@@ -196,7 +198,7 @@ main:not(.wide-project-hero):not(.home-canvas)>.detail{margin-top:0;padding-top:
 .site-footer[data-links="text"] .footer-links :is(a,button),.footer-links.contact-links :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:var(--nav-icon-size);padding:var(--space-2) var(--space-4);font-family:inherit;cursor:pointer;width:auto;height:auto;border-radius:var(--radius-pill);font-size:var(--font-size-body);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-body);text-decoration:none}
 .site-footer[data-links="text"] .footer-links svg{display:none}
 .site-footer[data-links="text"] .footer-link-label{display:inline}
-.footer-credit{font-size:var(--font-size-caption);font-weight:var(--font-weight-body);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
+.footer-credit{margin-top:var(--space-footer-inset);font-size:var(--font-size-caption);font-weight:var(--font-weight-body);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
 
 /* Project statements use sentence-case supporting text. Outcomes live in detail highlights. */
 /* A card's results line follows its title at regular line spacing; the detail page sets its own gap below. */

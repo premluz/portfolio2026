@@ -14,6 +14,14 @@ body>header,body.wide-project-hero-page>header{width:100%;max-width:var(--nav-sh
 :root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero{--hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--hero-section-width));width:var(--hero-box-width);max-width:none;margin-inline:calc((100% - var(--hero-box-width)) / 2)}
 :root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero .hero-about :is(h1,.hero-strapline){max-width:none}
 :root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero .hero-copy>[data-hero-description]{grid-column:1 / -1;width:100%;max-width:none}
+/* Independent width override for the Project details hero caption (when title is above the image); `page` keeps the page's own width. */
+:root[data-detail-hero-width="xsmall"]{--detail-hero-section-width:var(--content-width-xs)}
+:root[data-detail-hero-width="small"]{--detail-hero-section-width:var(--content-width-sm)}
+:root[data-detail-hero-width="medium"]{--detail-hero-section-width:var(--content-width-md)}
+:root[data-detail-hero-width="large"]{--detail-hero-section-width:var(--content-width-lg)}
+:root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{--detail-hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--detail-hero-section-width));width:var(--detail-hero-box-width);max-width:none;margin-inline:calc((100% - var(--detail-hero-box-width)) / 2)}
+:root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>:not(.detail-caption-intro,.exploded-view-impact){max-width:none}
+@media(min-width:751px){:root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{--detail-hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--detail-hero-section-width));margin-right:calc((100% - var(--detail-hero-box-width)) / 2)}}
 :is(#main,.retained-home)>.story,:is(#main,.retained-home)>.detail-footer{width:100%;max-width:100%}
 :is(#main,.retained-home):not(.home-view-split) .gallery-grid{max-width:none}
 /* Section breakouts share the app cap. App preserves gutters; edge reaches the canvas edges. */
@@ -76,6 +84,28 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 .surface.detail .description>.detail-story{max-width:var(--content-width-reading);margin-top:var(--space-detail-sections)}
 @media(max-width:750px){.surface.detail .description>.detail-facts{grid-template-columns:minmax(0,1fr);padding:var(--detail-facts-pad-narrow)}}
 .surface.detail .description>.detail-facts>.detail-fact{grid-column:auto}
-/* The actions row (View prototype) sits centred between the media and the facts panel: equal space above and below. */
-.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{margin-top:calc(var(--detail-actions-gap) - var(--detail-media-row-gap))}
-.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-media-actions)>.detail-layout>.description:has(>.detail-facts){margin-top:var(--detail-actions-gap)}
+/* The actions row sits beside the caption on desktop (project-media-focus.css); on phones it stays under the media. */
+@media(max-width:750px){
+ .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{order:-1;align-self:flex-start;margin:0}
+ .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-media-actions)>.detail-layout>.description:has(>.detail-facts){margin-top:var(--detail-actions-gap)}
+}
+/* Project details desktop layout: facts sit in a sticky left rail beside the caption, hero media and page blocks, keeping our own facts styling. */
+@media(min-width:1001px){
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--page-content-top));grid-template-columns:var(--detail-facts-rail-width) minmax(0,1fr);column-gap:var(--detail-facts-rail-gap)}
+ :root[data-detail-heading-space="roomy"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-roomy))}
+ :root[data-detail-heading-space="spacious"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-spacious))}
+ :root[data-detail-heading-space="grand"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-grand))}
+ :root[data-detail-heading-space="stage"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-stage))}
+ :root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-caption,
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-caption{grid-column:2;grid-row:1;width:100%;max-width:none;margin-inline:0;padding-top:var(--detail-rail-top)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-caption>.detail-caption-results:has(>span){display:none}
+ :root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions,
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{grid-column:2;grid-row:1;margin-right:0}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.visual{grid-column:2;grid-row:2}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-project-qr{grid-column:2;grid-row:3}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.page-blocks{grid-column:2;grid-row:7;margin-top:var(--space-page-rhythm-md)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description{grid-column:1;grid-row:1 / span 7;position:sticky;top:min(var(--detail-tall-sticky-top),calc(100svh - var(--detail-rail-height,0px) - var(--space-6)));align-self:start;width:100%;max-width:none;margin:var(--detail-rail-top) 0 0}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description>.detail-facts{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--space-base) * 8);padding:0;border-radius:0;background:transparent}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description .detail-fact dt{margin:0 0 var(--space-base)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description dd{font-size:var(--font-size-small);line-height:var(--line-height-label)}
+}

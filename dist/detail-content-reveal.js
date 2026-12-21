@@ -19,9 +19,9 @@ function revealTargets(root){
 }
 
 export class DetailContentReveal{
- constructor(targets,{reduced=false,duration=DURATION.detailReveal,stagger=44,titleStream=false,effects}={}){
+ constructor(targets,{reduced=false,duration=DURATION.detailReveal,stagger=44,maxDelay=240,parallelFacts=false,titleStream=false,effects}={}){
   this.targets=targets.map(node=>({node,opacity:node.style.opacity||''}));
-  this.reduced=reduced;this.duration=duration;this.stagger=stagger;this.animations=[];this.started=false;this.dead=false;this.reversing=false;
+  this.reduced=reduced;this.duration=duration;this.stagger=stagger;this.maxDelay=maxDelay;this.parallelFacts=parallelFacts;this.animations=[];this.started=false;this.dead=false;this.reversing=false;
   if(!reduced)for(const {node} of this.targets)node.style.opacity='0';
   // The streamed title leaves the opacity fade: the stream's moving edge is what reveals it.
   this.title=titleStream&&!reduced?targets.find(node=>node.classList?.contains('detail-caption-title')||node.hasAttribute?.('data-page-title'))||null:null;
@@ -46,8 +46,11 @@ export class DetailContentReveal{
  }
  start(){
   if(this.dead||this.started||this.reduced)return;this.started=true;
+  let factIndex=0,mainIndex=0;
   this.targets.forEach(({node},index)=>{
-   const delay=Math.min(index*this.stagger,240);
+   const isFact=this.parallelFacts&&node.hasAttribute?.('data-detail-fact');
+   const step=this.parallelFacts?(isFact?factIndex++:mainIndex++):index;
+   const delay=Math.min(step*this.stagger,this.maxDelay);
    if(node===this.title){this.titleWaiting=true;this.titleTimer=setTimeout(()=>this.streamTitle(),delay);return;}
    const animation=node.animate([{opacity:0},{opacity:1}],{duration:this.duration,delay,easing,fill:'both'});
    this.animations.push(animation);
@@ -81,8 +84,8 @@ export class DetailContentReveal{
  }
 }
 
-export function createDetailContentReveal(root,options={}){
- return new DetailContentReveal(revealTargets(root),options);
+export function createDetailContentReveal(root,{staggerFacts=false,...options}={}){
+ return new DetailContentReveal(revealTargets(root),{parallelFacts:staggerFacts,...options});
 }
 
 // About and Contact enter as a project does: the heading streams, then its paragraphs, links, photos and each

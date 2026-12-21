@@ -1,6 +1,7 @@
 import {extrusionFaces} from './gallery-extrusion.js';
 import {ImageDecodeGate} from './image-handoff.js';
-import {EXPLODED_FLAT_MEDIA,EXPLODED_FLAT_ALL_ATTRIBUTE,explodedFlat,sceneLayers,layerSource,clipSource,sceneTheme,visibleFaces,faceShade,explodedProgress,smooth,sceneTransform,flatSceneTransform,scenePose,sceneScale,layerTransform,flatLayerTransform,shadowTransform} from './exploded-view.js';
+import {EXPLODED_FLAT_MEDIA,EXPLODED_FLAT_ALL_ATTRIBUTE,HERO_PROJECT_LAYOUT_ATTRIBUTE,explodedFlat,sceneLayers,layerSource,clipSource,sceneTheme,visibleFaces,faceShade,explodedProgress,smooth,sceneTransform,flatSceneTransform,scenePose,sceneScale,editorialSceneScale,layerTransform,flatLayerTransform,shadowTransform} from './exploded-view.js';
+import {applyGhostSize} from './hero-project-shell.js';
 
 // The DOM half of the exploded view (the pure geometry is exploded-view.js). One stage can hold several layer sets, one per
 // scene, so a carousel (exploded-carousel.js) can swap them on one plane; a project with one scene has one set.
@@ -58,7 +59,7 @@ export class ExplodedView{
  // `onPaint(e)` hears the explode progress every frame, so a project's own extras can move with its layers.
  constructor(root,scene,{reduced=()=>false,flat,priority=false,environment=globalThis,onPaint=()=>{}}={}){
   this.root=root;this.scene=scene;this.reduced=reduced;this.priority=Boolean(priority);this.environment=environment;this.document=root.ownerDocument;this.onPaint=onPaint;
-  this.stage=root.querySelector('.exploded-view-stage');this.head=root.querySelector('.exploded-view-head');this.carousel=root.querySelector('.exploded-carousel');this.offset=0;this.plane=root.querySelector('[data-exploded-scene]');
+  this.stage=root.querySelector('.exploded-view-stage');this.canvas=root.querySelector('.exploded-view-visual')||this.stage;this.head=root.querySelector('.exploded-view-head');this.carousel=root.querySelector('.exploded-carousel');this.offset=0;this.plane=root.querySelector('[data-exploded-scene]');
   this.flatMedia=typeof flat==='function'?null:environment.matchMedia?.(EXPLODED_FLAT_MEDIA)||null;
   this.isFlat=typeof flat==='function'?flat:()=>explodedFlat(this.document,this.flatMedia);
   this.flat=Boolean(this.isFlat());this.root.dataset.explodedFlat=String(this.flat);
@@ -67,21 +68,55 @@ export class ExplodedView{
   this.flatMedia?.addEventListener?.('change',this.onFlatChange);
   this.flatSetting=typeof flat==='function'?null:new environment.MutationObserver(this.onFlatChange);
   this.flatSetting?.observe(this.document.documentElement,{attributes:true,attributeFilter:[EXPLODED_FLAT_ALL_ATTRIBUTE]});
+  this.layoutSetting=new environment.MutationObserver(()=>{if(!this.dead){this.measure();this.schedule();}});
+  this.layoutSetting.observe(this.document.documentElement,{attributes:true,attributeFilter:[HERO_PROJECT_LAYOUT_ATTRIBUTE]});
   this.readyPromise=new Promise(resolve=>{this.resolveReady=resolve;});
+  // Size every hero ghost immediately (even below-the-fold projects) so placeholders match expected dimensions.
+  this.measure();
   // The first hero project peeks into the initial viewport, so build its stills immediately at high priority.
   if(this.priority)this.build();
   this.observer=new environment.IntersectionObserver(([entry])=>this.setActive(entry.isIntersecting),{rootMargin:'50% 0px'});
   this.observer.observe(root);
  }
- // The head overlays the stage unless the Hero project lead setting puts it in the flow; then the scene gets the area below it.
- // There the scene's top sits right under the head's bottom padding (the gap), and the area below the scene is trimmed to
- // the same gap, so a width-bound scene leaves no empty band. Size and pose still come from the full area, so nothing loops.
+ layoutMode(){return this.document.documentElement.dataset.heroProjectLayout||'default';}
+ isSplit(){return this.layoutMode()==='split';}
+ isEditorial(){return this.layoutMode()==='editorial';}
+ clearStageVars(){
+  for(const name of ['--exploded-scene-center','--exploded-scene-fit','--exploded-carousel-room'])this.stage.style.removeProperty(name);
+  for(const name of ['--exploded-editorial-center','--exploded-editorial-height'])this.canvas.style.removeProperty(name);
+ }
+ // The head overlays the stage unless Hero project lead or editorial puts it in flow; split & editorial give the visual its own box.
  measure(){
+  if(this.isSplit()){
+   this.offset=0;this.clearStageVars();
+   const width=this.canvas.clientWidth||this.stage.clientWidth,height=this.canvas.clientHeight||this.stage.clientHeight;
+   if(width>0&&height>0)applyGhostSize(this.stage,this.scene,sceneScale(this.scene,{width,height},{flat:this.flat,split:true}),{y:0});
+   return;
+  }
+  if(this.isEditorial()){
+   this.offset=0;for(const name of ['--exploded-scene-center','--exploded-scene-fit','--exploded-carousel-room'])this.stage.style.removeProperty(name);
+   const {scene}=this,width=this.canvas.clientWidth||this.stage.clientWidth,viewportHeight=this.environment.innerHeight||900;
+   if(!(width>0))return;
+   const scale=editorialSceneScale(scene,{width,viewportHeight},{flat:this.flat}),height=scene.height*scale;
+   const layers=[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
+   const above=Math.max(0,...layers.map(layer=>-(layer.y+Math.min(0,layer.shift?.[1]??0))))*scale;
+   const below=Math.max(0,...layers.map(layer=>layer.y+layer.height+Math.max(0,layer.shift?.[1]??0)-scene.height))*scale;
+   const pickerGap=Number.parseFloat(this.environment.getComputedStyle(this.stage).getPropertyValue('--exploded-carousel-gap'))||48;
+   const pickerRoom=this.carousel?.offsetHeight?this.carousel.offsetHeight+pickerGap:0;
+   this.canvas.style.setProperty('--exploded-editorial-center',(above+height/2).toFixed(1)+'px');
+   this.canvas.style.setProperty('--exploded-editorial-height',(above+height+below+pickerRoom).toFixed(1)+'px');
+   applyGhostSize(this.stage,scene,scale,{y:0});
+   return;
+  }
+  for(const name of ['--exploded-editorial-center','--exploded-editorial-height'])this.canvas.style.removeProperty(name);
   const style=this.head&&this.environment.getComputedStyle(this.head),inFlow=Boolean(style)&&style.position!=='absolute';
   this.offset=inFlow?this.head.offsetTop+this.head.offsetHeight:0;
-  if(!inFlow){for(const name of ['--exploded-scene-center','--exploded-scene-fit'])this.stage.style.removeProperty(name);return;}
-  const {scene}=this,area=this.stage.clientHeight-this.offset,gap=Number.parseFloat(style.paddingBottom)||0;
+  const {scene}=this,area=this.stage.clientHeight-this.offset;
+  if(!(this.stage.clientWidth>0&&area>0))return;
   const scale=sceneScale(scene,{width:this.stage.clientWidth,height:area},{flat:this.flat}),height=scene.height*scale;
+  applyGhostSize(this.stage,scene,scale,{y:(scene.pose.to.y??0)*area});
+  if(!inFlow){for(const name of ['--exploded-scene-center','--exploded-scene-fit'])this.stage.style.removeProperty(name);return;}
+  const gap=Number.parseFloat(style.paddingBottom)||0;
   // Panels may run past the base (Vodafone's lower cards): every scene this stage has shown counts, at full lift.
   const layers=[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
   const above=Math.max(0,...layers.map(layer=>-(layer.y+Math.min(0,layer.shift?.[1]??0))))*scale;
@@ -100,7 +135,7 @@ export class ExplodedView{
   const {scene,document}=this;
   Object.assign(this.plane.style,{width:scene.width+'px',height:scene.height+'px'});
   this.sets=[];const set=this.addScene(scene,{priority:this.priority});this.setMix([{set,layers:scene.layers.map(()=>HOME)}]);
-  this.measure();this.resize=new this.environment.ResizeObserver(()=>{this.measure();this.schedule();});this.resize.observe(this.stage);if(this.head)this.resize.observe(this.head);if(this.carousel)this.resize.observe(this.carousel);
+  this.measure();this.resize=new this.environment.ResizeObserver(()=>{this.measure();this.schedule();});this.resize.observe(this.stage);if(this.canvas!==this.stage)this.resize.observe(this.canvas);if(this.head)this.resize.observe(this.head);if(this.carousel)this.resize.observe(this.carousel);
   // The site theme can change while the page is open (Settings, or the system scheme under `system`): swap each image.
   this.themes=new this.environment.MutationObserver(()=>this.applyTheme());this.themes.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   this.built=true;
@@ -168,16 +203,19 @@ export class ExplodedView{
  update(){
   // A repaint can be asked for before the section has come near the screen (a decor arriving); nothing is built yet.
   if(!this.built)return;
-  const still=this.reduced(),stage={width:this.stage.clientWidth,height:this.stage.clientHeight-this.offset};
+  const still=this.reduced(),split=this.isSplit(),editorial=this.isEditorial(),framed=split||editorial;
+  const box=framed&&this.canvas.clientWidth>0?this.canvas:this.stage;
+  const stage={width:box.clientWidth,height:framed?box.clientHeight:this.stage.clientHeight-this.offset};
+  const scale=editorial?editorialSceneScale(this.scene,{width:stage.width,viewportHeight:this.environment.innerHeight||900},{flat:this.flat}):sceneScale(this.scene,stage,{flat:this.flat,split});
   this.root.dataset.explodedReduced=String(still);
-  if(this.flat){this.paintFlat(stage);return;}
+  if(this.flat){this.paintFlat(stage,scale,framed);return;}
   const rect=this.root.getBoundingClientRect();
   // Reduced motion shows the finished composition and never animates.
-  this.paint(still?1:explodedProgress({top:rect.top+this.offset,viewport:this.environment.innerHeight}),stage);
+  this.paint(still?1:explodedProgress({top:rect.top+this.offset,viewport:this.environment.innerHeight}),stage,scale,framed);
  }
- paintFlat(stage){
+ paintFlat(stage,scale,framed=false){
   const {scene}=this;
-  this.plane.style.transform=flatSceneTransform(scene,sceneScale(scene,stage,{flat:true}),stage.height);
+  this.plane.style.transform=flatSceneTransform(scene,scale,stage.height,{split:framed});
   for(const {set,layers:slide} of this.mix){
    const base=slide[0],sliding=slide.some(item=>item.fade<1);
    set.ground.style.transform=flatLayerTransform(base.x);set.ground.style.opacity=fadeValue(base.fade);
@@ -191,9 +229,9 @@ export class ExplodedView{
   this.onPaint(0);
   if(!this.exploded){this.exploded=true;this.root.dispatchEvent(new this.environment.Event('exploded-view-settled'));}
  }
- paint(p,stage){
+ paint(p,stage,scale,framed=false){
   const {scene}=this,e=smooth(p,scene.timing.explode);
-  this.plane.style.transform=sceneTransform(scenePose(scene,p),sceneScale(scene,stage),stage.height);
+  this.plane.style.transform=sceneTransform(scenePose(scene,p),scale,stage.height,{split:framed});
   for(const {set,layers:slide} of this.mix){
    const base=slide[0],sliding=slide.some(item=>item.fade<1);
    // The ground and the shadow sheet travel with the base; each shadow follows its own card relative to it.
@@ -213,5 +251,5 @@ export class ExplodedView{
   // Announced once, so a carousel can fetch its other scenes after the first has finished exploding.
   if(e===1&&!this.exploded){this.exploded=true;this.root.dispatchEvent(new this.environment.Event('exploded-view-settled'));}
  }
- destroy(){this.dead=true;this.resolveReady();this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.flatSetting?.disconnect();this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
+ destroy(){this.dead=true;this.resolveReady();this.observer.disconnect();this.flatMedia?.removeEventListener?.('change',this.onFlatChange);this.flatSetting?.disconnect();this.layoutSetting?.disconnect();this.resize?.disconnect();this.themes?.disconnect();this.active=false;if(this.built)this.syncClips();this.environment.cancelAnimationFrame(this.frame);this.environment.removeEventListener('scroll',this.onScroll);}
 }

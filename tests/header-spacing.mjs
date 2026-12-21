@@ -63,4 +63,6 @@ assert(app.includes("document.documentElement.dataset.headingStyle=editorialHead
 assert(hp.includes('<input id="contactTitle" type="checkbox"> Show title')&&ap.includes(':root.contact-title-hidden [data-info-page="contact"]>h1{display:none}')&&df.includes("'prem-contact-title':'false'"),'Contact has a show-title switch that starts off');
 assert(!hp.includes('articleTitleBody')&&!tr.includes('article-title-body')&&!df.includes('article-title-body'),'The article-only title size switch is gone');}
 assert((await readFile(new URL('../dist/home-about.css',import.meta.url),'utf8')).includes('.home-about-copy{margin-top:0}'),'The About copy has no leftover heading gap after the intro title is removed');
+{const ds=await readFile(new URL('../dist/design-system.css',import.meta.url),'utf8'),app=await readFile(new URL('../dist/app.js',import.meta.url),'utf8');
+ assert(ds.includes(':root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline){pointer-events:none;cursor:default}')&&app.includes('function syncBrandLinks()'),'Header avatar and name become non-clickable when navigation is hidden or empty');}
 console.log('Header spacing passed: one offset token for header, nav and hero, role under the name, empty-hero centring scoped and header-aware.');

@@ -5,26 +5,40 @@
   "slug": "playstation",
   "title": "First designer on large-scale transformation, set scalable foundations",
   "name": "Publishing pipeline",
-  "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 ",
+  "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5",
   "category": "Publishing pipeline · PlayStation Network",
   "kind": "shipped",
   "year": "2018",
   "projectStatus": "Launched",
   "disciplines": [
-   "Visual language",
-    "Product",
-    "Interaction"
+    "Architecture",
+    "Interaction model",
+    "Vision and strategy",
+    "Visual language"
   ],
   "shortCategory": "Publishing pipeline",
   "heroTitle": "Publishing pipeline",
   "heroSentence": "Self-service content pipeline for developers and publishers managing product details, regional rules and publishing across PlayStation Network.",
   "glance": [
-    {"label": "Role", "value": "First designer. Led end-to-end design from discovery through launch, scaling the team from 1 to 5."},
-    {"label": "One workflow", "value": "Unified three regional systems into one publishing workflow."},
-    {"label": "Alignment", "value": "4 teams aligned • Hundreds of hours saved across partner and internal workflows"}
+    {
+      "label": "Role",
+      "value": "First designer. Led end-to-end design from discovery through launch, scaling the team from 1 to 5."
+    },
+    {
+      "label": "One workflow",
+      "value": "Unified three regional systems into one publishing workflow."
+    },
+    {
+      "label": "Alignment",
+      "value": "4 teams aligned • Hundreds of hours saved across partner and internal workflows"
+    }
   ],
   "outcomes": [
-    {"id": "workflow", "metric": "3 → 1", "claim": "Three regional systems unified into one publishing workflow."}
+    {
+      "id": "workflow",
+      "metric": "3 → 1",
+      "claim": "Three regional systems unified into one publishing workflow."
+    }
   ],
   "homeCards": [
     {
@@ -42,9 +56,22 @@
   ],
   "context": "Self-service content pipeline for developers and publishers managing product details, regional rules and publishing across PlayStation Network.",
   "role": "First designer. Led end-to-end design across discovery, research, prototyping, testing and implementation support through launch, while helping align four product teams.",
-  "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 • 4 teams aligned",
+  "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5 • 4 teams aligned",
   "keyWork": "Unified three regional systems into one publishing workflow and established design foundations across onboarding, international pricing, entitlements and issue management.",
-  "impact": "3 systems → 1 workflow • 4 teams aligned • Hundreds of hours saved across partner and internal workflows",
+  "impact": "Architecture, Interaction model, Vision and strategy, Visual language",
+  "factLabels": {
+    "impact": "Scope"
+  },
+  "impactMetrics": [
+    {
+      "value": "3 → 1",
+      "label": "Regional systems unified into one workflow"
+    },
+    {
+      "value": "4",
+      "label": "Teams aligned"
+    }
+  ],
   "heroMediaId": "playstation-cover",
   "hoverVideoId": "sony-content-pipeline",
   "blocks": [
@@ -212,14 +239,60 @@
       "id": "playstation-assets-row-1",
       "type": "section",
       "title": "",
-      "layout": {"columns": 2},
+      "layout": {
+        "columns": 2
+      },
       "items": [
-        {"id": "playstation-asset-1", "type": "image", "mediaId": "playstation-asset-00", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "playstation-asset-2", "type": "image", "mediaId": "playstation-asset-01", "title": "", "caption": ""},
-        {"id": "playstation-asset-3", "type": "image", "mediaId": "playstation-asset-02", "title": "", "caption": ""},
-        {"id": "playstation-asset-4", "type": "image", "mediaId": "playstation-asset-03", "title": "", "caption": "", "layout": {"span": 2, "width": "page"}},
-        {"id": "playstation-asset-5", "type": "image", "mediaId": "playstation-asset-04", "title": "", "caption": ""},
-        {"id": "playstation-asset-6", "type": "image", "mediaId": "playstation-asset-04-1", "title": "", "caption": ""}
+        {
+          "id": "playstation-asset-1",
+          "type": "image",
+          "mediaId": "playstation-asset-00",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "playstation-asset-2",
+          "type": "image",
+          "mediaId": "playstation-asset-01",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "playstation-asset-3",
+          "type": "image",
+          "mediaId": "playstation-asset-02",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "playstation-asset-4",
+          "type": "image",
+          "mediaId": "playstation-asset-03",
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        },
+        {
+          "id": "playstation-asset-5",
+          "type": "image",
+          "mediaId": "playstation-asset-04",
+          "title": "",
+          "caption": ""
+        },
+        {
+          "id": "playstation-asset-6",
+          "type": "image",
+          "mediaId": "playstation-asset-04-1",
+          "title": "",
+          "caption": ""
+        }
       ]
     }
   ],

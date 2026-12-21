@@ -9,10 +9,11 @@ export const GLANCE_TITLE='Project at a glance';
 
 const tags=(list,element='p')=>list?.length?`<${element} class="hero-project-tags text-eyebrow">${list.map(tag=>`<span>${escapeText(tag)}</span>`).join('')}</${element}>`:'';
 // `readMore:false` (the project's Click-through is off) drops the case-study link; the prototype button stays.
-function actions(doc,{readMore=true}={}){
+export function heroProjectActionsMarkup(doc,{readMore=true,className=''}={}){
  const prototype=doc.prototype?.url?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-section-cta data-media-focus="prototype" data-prototype-url="${escapeText(doc.prototype.url)}" data-prototype-title="${escapeText(doc.prototype.label||'View prototype')}"${doc.prototype.device?` data-prototype-device="${escapeText(doc.prototype.device)}"`:''}>${escapeText(doc.prototype.label||'View prototype')}</button>`:'';
  const read=readMore?`<a class="detail-media-action glass-surface hero-project-read"${prototype?'':' data-section-cta'} href="#${escapeText(doc.id)}">${READ_CASE_STUDY}</a>`:'';
- return prototype||read?`<div class="hero-project-actions">${prototype}${read}</div>`:'';
+ const classes=className?`hero-project-actions ${className}`:'hero-project-actions';
+ return prototype||read?`<div class="${classes}">${prototype}${read}</div>`:'';
 }
 // The panel leads with the project's first outcome that has a metric: the number large, its claim beneath, no label.
 function leadMetric(doc){
@@ -26,12 +27,25 @@ function glance(doc){
  // The title is for screen readers only: the panel reads as a quiet fact sheet without a visible label.
  return `<aside class="hero-project-glance" aria-label="${GLANCE_TITLE}">${metric}${rows?`<dl>${rows}</dl>`:''}</aside>`;
 }
-// The lead under the client name on the stage, shown only while the Hero project lead setting is on (exploded-view.css):
-// short title, one sentence, then the tags, which the brief then drops.
+export function heroProjectImpactMarkup(doc){
+ const items=(doc.impactMetrics||[]).filter(item=>item?.value&&item?.label).slice(0,4);
+ if(!items.length)return '';
+ const rows=items.map(item=>`<li class="exploded-view-impact-item"><strong class="exploded-view-impact-value">${escapeText(item.value)}</strong><span class="exploded-view-impact-label">${escapeText(item.label)}</span></li>`).join('');
+ return `<ul class="exploded-view-impact" data-count="${items.length}">${rows}</ul>`;
+}
+// The stage head bar: holds `doc.title` (editorial layout), optional impact metrics (1-4), and the prototype / Read more actions.
+export function heroProjectHeadBarMarkup(doc,{readMore=true}={}){
+ const subtitle=doc.title?`<p class="exploded-view-head-subtitle">${escapeText(doc.title)}</p>`:'';
+ const impact=heroProjectImpactMarkup(doc);
+ const buttons=heroProjectActionsMarkup(doc,{readMore,className:'exploded-view-head-actions'});
+ return subtitle||impact||buttons?`<div class="exploded-view-head-bar"${impact?' data-has-impact="true"':''}>${subtitle}${impact}${buttons}</div>`:'';
+}
+// The lead under the client name on the stage, shown only while the Hero project lead setting or split/editorial layout is on:
+// short title, one sentence, then the tags (`doc.disciplines`), which the brief then drops.
 export function heroProjectLeadMarkup(doc){
  return `<span class="exploded-view-lead">${doc.heroTitle?`<span class="exploded-view-lead-title">${escapeText(doc.heroTitle)}</span>`:''}${doc.heroSentence?`<span class="exploded-view-lead-sentence">${escapeText(doc.heroSentence)}</span>`:''}${tags(doc.disciplines,'span')}</span>`;
 }
 export function heroProjectBriefMarkup(doc,options={}){
  const headline=doc.pageTitle||doc.title;
- return `<div class="hero-project-brief"><div class="hero-project-copy">${doc.category?`<p class="hero-project-label text-eyebrow">${escapeText(doc.category)}</p>`:''}${headline?`<h3 class="hero-project-headline">${escapeText(headline)}</h3>`:''}${doc.intro?`<p class="hero-project-intro">${escapeText(doc.intro)}</p>`:''}${tags(doc.disciplines)}${actions(doc,options)}</div>${glance(doc)}</div>`;
+ return `<div class="hero-project-brief"><div class="hero-project-copy">${doc.category?`<p class="hero-project-label text-eyebrow">${escapeText(doc.category)}</p>`:''}${headline?`<h3 class="hero-project-headline">${escapeText(headline)}</h3>`:''}${doc.intro?`<p class="hero-project-intro">${escapeText(doc.intro)}</p>`:''}${tags(doc.disciplines)}${heroProjectActionsMarkup(doc,options)}</div>${glance(doc)}</div>`;
 }

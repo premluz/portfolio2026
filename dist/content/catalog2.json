@@ -14,10 +14,10 @@
       "year": "2025",
       "projectStatus": "Launched",
       "disciplines": [
-        "Digital",
         "Product",
-        "Brand",
-        ""
+        "Gamification",
+        "Creator tools",
+        "Front-end"
       ],
       "shortCategory": "Web3 film platform",
       "homeCards": [
@@ -34,11 +34,11 @@
           "mediaId": "gala-cover"
         }
       ],
-      "context": "Web3 ecosystems where creators monetise their work directly and reward participating fans.",
-      "role": "Product designer dedicated to Gala Film from 0→1, with supporting work across Gala Music and the broader ecosystem. Worked across UX, UI, web, digital, motion and front-end as priorities shifted.",
+      "context": "A decentralised entertainment platform where creators monetise directly and fans are rewarded for taking part. The platform has since reached its sunset phase.",
+      "role": "Product designer dedicated to Gala Film from zero to one, with supporting work on Gala Music and the wider ecosystem. Moved between UX, UI, motion and production front-end code as priorities shifted, and shaped what to build with engineering and leadership.",
       "highlights": "End-to-end design across 0 → 1 → Growth and continuous improvements",
-      "keyWork": "Designed retention mechanics and creator publishing, validated key concepts with users and maintained a live architecture spanning 15+ interconnected flows across design, product and engineering.",
-      "impact": "MVP launched across film and music • Blockchain mechanics surfaced without Web3 terminology • Reward concepts validated • Creator publishing moved toward self-service",
+      "keyWork": "Fan discovery, onboarding and gamified retention; the creator publishing pipeline from upload to storefront; user testing with the community; a live architecture map of 15+ interconnected flows shared across design, engineering and product.",
+      "impact": "MVP launched across film and music • Fans used blockchain features without meeting Web3 terminology • Collection and reward mechanics validated with the community • Creator publishing moved toward self-service",
       "heroMediaId": "gala-cover",
       "blocks": [
         {
@@ -52,6 +52,45 @@
           "layout": {
             "columns": 2,
             "mediaFit": "contain"
+          }
+        },
+        {
+          "id": "galachain-invisible",
+          "type": "text",
+          "label": "Decision",
+          "title": "Bury the blockchain",
+          "paragraphs": [
+            "Fans just watched, collected and earned. We deliberately kept Web3 terminology out of the interface: collectibles were never called NFTs, and rewards were never called tokens.",
+            "Complexity is progressive. Casual watchers never meet the mechanics; power users find them when they go looking. The infrastructure did its job by staying out of the way."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "galachain-gamification",
+          "type": "text",
+          "label": "Decision",
+          "title": "Retention is psychology",
+          "paragraphs": [
+            "Every mechanic was built around how people behave: the urge to complete a set, the thrill of something rare, the pull of what's next. Users level up through watching, collecting and referring, and each level unlocks perks. Badges are the visual memory of everything they've done.",
+            "Expansions turn viewing into a puzzle: shards collected across the platform piece together unlockable layers, and the closer you get the harder it is to stop. Scenes let fans own iconic film moments, and holding them earned a share of the film's reward pool, rewarding collection over speculation."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "galachain-mystery",
+          "type": "text",
+          "label": "Testing",
+          "title": "Seven in ten would open the box",
+          "paragraphs": [
+            "Mystery Boxes follow the gacha loop: open, reveal, react. I treated the anticipation as part of the reward, like opening a pack of trading cards.",
+            "I tested the flow with 10 users. They called it \"a slot machine\" and \"a mini-game\", and 7 of 10 said they'd use it for real. They also wanted clearer transitions between the reveal and their collection, which shaped the next round. The MVP shipped the core loop: receive, open, reveal, collect."
+          ],
+          "layout": {
+            "columns": 2
           }
         },
         {
@@ -135,18 +174,89 @@
               "caption": ""
             }
           ]
+        },
+        {
+          "id": "galachain-publishing",
+          "type": "text",
+          "label": "Decision",
+          "title": "Start manual, automate upward",
+          "paragraphs": [
+            "I mapped the full creator pipeline across creators, admins and fans: eight stages from sign-up to a film going live, with dashboards, community voting, Web3 setup and CMS integration.",
+            "Then we deliberately didn't build it all. The MVP ran on Typeform and manual steps, to learn what creators actually needed before committing to a custom build. Each layer was designed so the next could automate it without a rebuild."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "galachain-architecture",
+          "type": "text",
+          "label": "How it worked",
+          "title": "One map for the whole team",
+          "paragraphs": [
+            "I mapped all 15+ interconnected flows, from onboarding to collection management to creator tools, and kept the map live. It became the shared reference for design, engineering and product: what existed, what was shipping and what was next.",
+            "I also shipped production front-end code alongside the engineers."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "galachain-testimonial-paul",
+          "type": "quote",
+          "label": "Testimonial",
+          "text": "Przemek adapts easily as priorities change, moving fluidly between UX, UI, animation and even front-end work when needed [...] he’s especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance.",
+          "attribution": "Paul Wilsher, Product Owner at Gala",
+          "layout": {
+            "columns": 2
+          },
+          "evidenceIds": [
+            "galachain-testimonial-paul"
+          ]
+        },
+        {
+          "id": "galachain-testimonial-jonathan",
+          "type": "quote",
+          "label": "Testimonial",
+          "text": "He contributed directly to our repos, shipping production front-end code alongside the engineering team. He brought AI workflows into our design-to-dev process in ways that genuinely sped things up.",
+          "attribution": "Jonathan Burk, Lead Engineer at Gala",
+          "layout": {
+            "columns": 2
+          },
+          "evidenceIds": [
+            "galachain-testimonial-jonathan"
+          ]
         }
       ],
       "featured": false,
       "client": "Gala",
-      "pageTitle": "Designed Web3 film platform rewarding creators and fans",
-      "intro": "I designed a decentralised entertainment platform where fans could watch, collect and earn while creators could publish and monetise directly.",
-      "challenge": "",
+      "pageTitle": "Fans collected NFTs without knowing they were NFTs: designing a Web3 film platform from zero to one",
+      "intro": "I designed Gala Film end to end, a platform where fans watch, collect and earn, and creators publish and monetise without a middleman. The brief was to make Web3 invisible. Fans collected digital items without knowing they were NFTs and earned rewards without knowing they were tokens.",
+      "challenge": "Ownership, monetisation and distribution work differently in Web3 from anything fans and creators had used before. The question was how to make that technology invisible, so people felt at home on day one.",
       "hoverVideoId": "gala-walkthrough",
       "watchPrototype": {
         "label": "Launch reel",
         "url": "https://www.youtube.com/watch?v=SZioWD7iLxQ"
       },
+      "glance": [
+        {
+          "label": "Role",
+          "value": "Product designer dedicated to Gala Film, 0 → 1, with support across Gala Music"
+        },
+        {
+          "label": "Web3 without the jargon",
+          "value": "Blockchain mechanics power the experience but only surface when users are ready for them."
+        },
+        {
+          "label": "Gamified retention",
+          "value": "Levels, badges, expansions and mystery boxes turn passive viewers into returning collectors."
+        },
+        {
+          "label": "Self-service publishing",
+          "value": "From a manual Typeform pipeline to a self-service flow from upload through tokenisation to storefront."
+        }
+      ],
+      "lesson": "Designing for something that doesn't exist yet is humbling: every decision is a bet. The MVP taught us more in weeks than months of planning would have. Constraints beat roadmaps.",
       "aliases": [
         "Gala",
         "Gala Film",
@@ -184,9 +294,27 @@
         {
           "id": "impact",
           "kind": "statement",
-          "text": "MVP launched across film and music • Blockchain mechanics surfaced without Web3 terminology • Reward concepts validated • Creator publishing moved toward self-service",
+          "text": "MVP launched across film and music • Fans used blockchain features without meeting Web3 terminology • Collection and reward mechanics validated with the community • Creator publishing moved toward self-service",
           "provenance": {
             "kind": "author-provided"
+          }
+        },
+        {
+          "id": "galachain-testimonial-paul",
+          "kind": "quote",
+          "text": "Przemek adapts easily as priorities change, moving fluidly between UX, UI, animation and even front-end work when needed [...] he’s especially good at tackling complex, trust-sensitive problems with very little steer, input or guidance.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
+          }
+        },
+        {
+          "id": "galachain-testimonial-jonathan",
+          "kind": "quote",
+          "text": "He contributed directly to our repos, shipping production front-end code alongside the engineering team. He brought AI workflows into our design-to-dev process in ways that genuinely sped things up.",
+          "provenance": {
+            "kind": "author-provided",
+            "label": "Testimonial supplied by Prem"
           }
         }
       ]
@@ -210,6 +338,13 @@
         "Mobile",
         "Prototype in code"
       ],
+      "outcomes": [
+        {
+          "id": "themes",
+          "metric": "~0 drift",
+          "claim": "AI-native design system governing every screen, from agentic coding to generative UI."
+        }
+      ],
       "glance": [
         {
           "label": "Role",
@@ -224,8 +359,8 @@
           "value": "A written constitution and a decision ledger, enforced by the build, so coding agents can't drift from the system."
         }
       ],
-      "shortCategory": "AI wallet",
-      "heroTitle": "AI wallet",
+      "shortCategory": "Agentic wallet",
+      "heroTitle": "Agentic wallet",
       "heroSentence": "A mobile wallet where the AI assistant builds a screen around each question and moves money only once you confirm.",
       "homeCards": [
         {
@@ -247,6 +382,20 @@
       "role": "Sole designer and builder: interaction model, design system, motion, the 3D assistant, and the rules the coding agents work under.",
       "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Three.js, React Three Fiber, Capacitor, MCP, Storybook, Playwright, Vitest.",
       "impact": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
+      "impactMetrics": [
+        {
+          "value": "0",
+          "label": "Raw colours in 760 source files"
+        },
+        {
+          "value": "15",
+          "label": "Themes with 0 component changes"
+        },
+        {
+          "value": "277",
+          "label": "Visual baselines"
+        }
+      ],
       "heroMediaId": "bastion-cover",
       "hoverVideoId": "bastion-walkthrough",
       "hoverVideo": "on",
@@ -415,10 +564,8 @@
       "year": "2024",
       "projectStatus": "Launched",
       "disciplines": [
-        "End-to-end",
-        "Architecture",
         "Design system",
-        "Interaction model",
+        "Product",
         "Strategy"
       ],
       "glance": [
@@ -468,6 +615,24 @@
       "highlights": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
       "keyWork": "Used the design system as a vehicle for incremental redesign, reframed the architecture around the diamond, unified five workflows through one reusable drawer and action model, and set up governance and contribution so teams kept using it.",
       "impact": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
+      "impactMetrics": [
+        {
+          "value": "~2×",
+          "label": "Faster design, dev and QA"
+        },
+        {
+          "value": "3×",
+          "label": "Workflow efficiency"
+        },
+        {
+          "value": "10 → 3",
+          "label": "Platform sections simplified"
+        },
+        {
+          "value": "3×",
+          "label": "Faster handoff after token integration"
+        }
+      ],
       "heroMediaId": "tracr-hero",
       "hoverVideoId": "tracr-walkthrough",
       "blocks": [
@@ -618,7 +783,7 @@
       ],
       "featured": true,
       "client": "Tracr",
-      "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the architecture and interaction model",
+      "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the platform around the diamond",
       "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
       "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
       "prototype": {
@@ -679,8 +844,8 @@
     {
       "id": "merlin",
       "slug": "merlin",
-      "title": "R&D that got out of hand and became a live AI financial investigation workspace",
-      "pageTitle": "R&D that got out of hand and became a live AI financial investigation workspace",
+      "title": "R&D that became a live AI financial investigation workspace",
+      "pageTitle": "R&D that became a live AI financial investigation workspace",
       "name": "AI financial intelligence workspace",
       "client": "Merlin",
       "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
@@ -712,12 +877,12 @@
         {
           "id": "themes",
           "metric": "0 → MVP",
-          "claim": "Live market and portfolio data. Now in beta."
+          "claim": "Live market and portfolio data in beta—shipped via agentic coding on an AI-native design system with near-zero UI drift."
         }
       ],
       "shortCategory": "AI financial analysis",
       "heroTitle": "Financial intelligence",
-      "heroSentence": "A portfolio analytics workspace where users interrogate financial data, trace the agent’s reasoning, and work with interfaces generated around the analysis.",
+      "heroSentence": "AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI built around each query.",
       "homeCards": [
         {
           "id": "merlin-home-1",
@@ -741,6 +906,24 @@
         "keyWork": "Stack"
       },
       "impact": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
+      "impactMetrics": [
+        {
+          "value": "0 → 1",
+          "label": "Live workspace now in beta"
+        },
+        {
+          "value": "0",
+          "label": "Raw colour values in 730 source files"
+        },
+        {
+          "value": "576",
+          "label": "Visual baselines across 5 themes"
+        },
+        {
+          "value": "~40",
+          "label": "Generated component types with schema and story"
+        }
+      ],
       "lesson": "Agents follow what the build checks and drift from everything else. Writing the rules took a day; making the build enforce them is what kept 37 phases looking like one product. I still can't build everything I can imagine, so each phase had to leave Merlin useful on its own.",
       "heroMediaId": "merlin-cover",
       "hoverVideoId": "merlin-walkthrough",
@@ -1158,8 +1341,18 @@
       "context": "Enterprise self-service platform for managing IoT connectivity and SIM operations at scale. Used by different sectors, with very different goals, skills and how often they log in.",
       "role": "Senior product designer, one of three alongside a design manager. Owned research, IA, interaction design, UI, prototyping, testing and delivery support.",
       "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
-      "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, analytics, and alerts for failed operations.",
+      "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, and alerts for failed operations.",
       "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
+      "impactMetrics": [
+        {
+          "value": "−33 → +62",
+          "label": "NPS turnaround"
+        },
+        {
+          "value": "<10s",
+          "label": "Operations down from ~1 minute"
+        }
+      ],
       "heroMediaId": "vodafone-cover",
       "hoverVideoId": "vodafone-walkthrough",
       "blocks": [
@@ -1537,10 +1730,9 @@
       "year": "2018",
       "projectStatus": "Launched",
       "disciplines": [
-        "First designer",
-        "End-to-end",
-        "Design foundations",
-        "Scaled team"
+        "Visual language",
+        "Product",
+        "Interaction"
       ],
       "shortCategory": "Publishing pipeline",
       "heroTitle": "Publishing pipeline",
@@ -1585,6 +1777,16 @@
       "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 • 4 teams aligned",
       "keyWork": "Unified three regional systems into one publishing workflow and established design foundations across onboarding, international pricing, entitlements and issue management.",
       "impact": "3 systems → 1 workflow • 4 teams aligned • Hundreds of hours saved across partner and internal workflows",
+      "impactMetrics": [
+        {
+          "value": "3 → 1",
+          "label": "Regional systems unified into one workflow"
+        },
+        {
+          "value": "4",
+          "label": "Teams aligned"
+        }
+      ],
       "heroMediaId": "playstation-cover",
       "hoverVideoId": "sony-content-pipeline",
       "blocks": [
@@ -1811,7 +2013,7 @@
       ],
       "featured": true,
       "client": "PlayStation",
-      "pageTitle": "First designer on transformation saving hundreds of hours for developers and publishers",
+      "pageTitle": "Transformation saving hundreds of hours for developers and publishers",
       "intro": "I joined as the first designer on a programme that had already failed twice and was later described as the largest IT transformation in PlayStation history.",
       "challenge": "Three ageing regional systems created duplicated work, inconsistent workflows and operational overhead, while three organisations had to align around a programme with little inherited trust.",
       "aliases": [
@@ -2265,7 +2467,7 @@
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer & leader with 15+ years of experience shaping high-trust platforms, strategy and vision, and design systems. Today, I focus on AI-native products and experiences.",
+      "title": "Product designer & builder with 15+ years leading enterprise transformation, design systems, and high-trust platforms. Today, I focus on AI-native products and experiences.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2456,7 +2658,7 @@
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer & leader",
+      "role": "Product designer.",
       "blocks": []
     },
     {
@@ -2629,15 +2831,15 @@
           "type": "info-card",
           "title": "Product design",
           "paragraphs": [
-            "I lead redesign programmes and feature design end to end, working inside your team."
+            "I design features end to end, working inside your team."
           ]
         },
         {
           "id": "service-webdesign",
           "type": "info-card",
-          "title": "End-to-end UX/UI",
+          "title": "Web design",
           "paragraphs": [
-            "User research & journeys, information  architecture, interaction & interface, and visual design."
+            "Responsive websites, digital experiences and interfaces."
           ]
         },
         {
@@ -3472,7 +3674,7 @@
       "glance": [
         {
           "label": "Role",
-          "value": "Senior product designer leading the redesign in Gala’s cross-functional “A-team” squad."
+          "value": "Senior product designer leading the redesign. Owned the North Star vision, swap experience, liquidity pools, wallet onboarding and conversational UI explorations."
         },
         {
           "label": "Risk before commitment",
@@ -3517,6 +3719,20 @@
       "highlights": "$40M+ volume · 250,000+ swaps · ~200 liquidity pools · North Star · Easy mode",
       "keyWork": "Cleaned up the inherited platform incrementally alongside live delivery, anchored by a North Star vision. Redesigned liquidity range selection around a visual chart and named risk postures. Designed Easy mode and Ollie, a conversational helper for first-timers, alongside Advanced mode for traders, and explored intent-driven generative UI.",
       "impact": "$40M+ trading volume • 250,000+ swaps in first 5 months • ~200 unique liquidity pools • North Star vision aligned product, design and engineering • AI-assisted workflows narrowed the design-to-delivery gap",
+      "impactMetrics": [
+        {
+          "value": "$40M+",
+          "label": "Trading volume"
+        },
+        {
+          "value": "250,000+",
+          "label": "Swaps in first 5 months"
+        },
+        {
+          "value": "~200",
+          "label": "Unique liquidity pools"
+        }
+      ],
       "aftermath": "Gala restructured through a difficult market and shifted toward AI-led operations, eliminating the design function. Ollie launched publicly, then was withdrawn as organisational capacity ran out — not because the pattern failed users. A structured design vision and pattern language were handed over to product and engineering, but with no designers left to hold the line during AI-assisted, PM-led delivery, the live product drifted from what was designed.",
       "lesson": "Fast AI-assisted delivery needs a boundary between exploration and production before scale, not after. Without that separation, speed and coherence trade directly against each other — you can no longer tell which artefacts were deliberate and which were simply whatever the model defaulted to.",
       "heroMediaId": "gala-defi-cover",
@@ -4195,7 +4411,7 @@
       "url": "assets/bastion.mp4",
       "alt": "",
       "width": 1920,
-      "height": 1440
+      "height": 1200
     },
     {
       "id": "porter-cover",

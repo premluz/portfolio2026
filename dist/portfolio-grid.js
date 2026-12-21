@@ -58,6 +58,10 @@ export function arrangeGrid(documents,{hidden,gridOrder}){
  const projects=orderProjects(documents.filter(doc=>!doc.body),gridOrder);
  return [...projects,...documents.filter(doc=>doc.body)].filter(doc=>!hidden.includes(doc.id));
 }
+// Detail next/prev sequence: shown projects (including exploded hero) in the list's order, skipping hidden or click-locked ones.
+export function orderedProjects(documents,{gridProjects={},gridOrder={},clickThrough={}}={}){
+ return orderProjects(documents.filter(doc=>!doc.body),gridOrder).filter(doc=>gridProjects[doc.id]!==false&&clickThrough[doc.id]!==false);
+}
 
 // The projects the served content set puts on the home grid. A client can have several projects (Vodafone), so the
 // project name follows it. The handle drags the row and moves it with the arrow keys (portfolio-order.js).

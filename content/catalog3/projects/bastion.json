@@ -18,7 +18,11 @@
     "Prototype in code"
   ],
   "outcomes": [
-    {"id": "themes", "metric": "~0 drift", "claim": "AI-native design system governing every screen, from agentic coding to generative UI."}
+    {
+      "id": "themes",
+      "metric": "~0 drift",
+      "claim": "AI-native design system governing every screen, from agentic coding to generative UI."
+    }
   ],
   "glance": [
     {
@@ -57,6 +61,20 @@
   "role": "Sole designer and builder: interaction model, design system, motion, the 3D assistant, and the rules the coding agents work under.",
   "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Three.js, React Three Fiber, Capacitor, MCP, Storybook, Playwright, Vitest.",
   "impact": "0 raw colours in 760 source files • 15 themes, 0 component changes • 277 visual baselines • 79 design decisions on record",
+  "impactMetrics": [
+    {
+      "value": "0",
+      "label": "Raw colours in 760 source files"
+    },
+    {
+      "value": "15",
+      "label": "Themes with 0 component changes"
+    },
+    {
+      "value": "277",
+      "label": "Visual baselines"
+    }
+  ],
   "heroMediaId": "bastion-cover",
   "hoverVideoId": "bastion-walkthrough",
   "hoverVideo": "on",

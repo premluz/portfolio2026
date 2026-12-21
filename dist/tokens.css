@@ -273,6 +273,8 @@
   /* Heading style (Developer settings -> Design system). Every title and section heading reads these tokens, so one switch
      moves them all: body size (the default) or the editorial scale (large titles, small-caps section labels). */
   --heading-title-size: var(--font-size-body);
+  --detail-title-size: calc(var(--heading-title-size) * 1.25);
+  --detail-title-line: 1.04;
   --heading-title-line: var(--line-height-body);
   --heading-title-tracking: var(--letter-spacing-body);
   --heading-article-size: var(--font-size-reading);
@@ -333,8 +335,8 @@
   --space-detail-columns: clamp(var(--space-8), 4vw, calc(var(--space-unit) * 20));
   --space-hero-top: clamp(calc(var(--space-unit) * 24), 17vh, calc(var(--space-unit) * 48));
   --space-hero-bottom: clamp(var(--space-12), 11vh, calc(var(--space-unit) * 32));
-  --space-footer-inset: clamp(calc(var(--space-unit) * 20), 12vh, calc(var(--space-unit) * 40));
-  --space-footer-heading-content: var(--space-hero-heading-content);
+  --space-footer-inset: clamp(calc(var(--space-unit) * 14), 8vh, calc(var(--space-unit) * 24));
+  --space-footer-heading-content: var(--space-3);
   /* Major page gaps: 10 / 20 / 40 spacing units. Section spacing (--rhythm-scale) multiplies them on top of Spacing, so the gaps between sections can be set on their own. */
   --rhythm-scale: 1;
   --space-page-rhythm-sm: calc(var(--space-unit) * 10 * var(--rhythm-scale));
@@ -375,6 +377,7 @@
   --radius-qr: 4px;
   /* The close control that stands in for the top menu while a prototype or reel is open. */
   --media-close-size: 96px;
+  --media-close-ring: 6px;
   --media-close-bottom: 8px;
   /* Same recipe as the interaction guide's backdrop, so every full-screen layer dims the page alike. */
   --media-focus-scrim-tint: 82%;
@@ -503,6 +506,29 @@
   --exploded-lead-sentence-max: 46ch;
   /* Space between the lead copy and the top of the interface, and again under the interface. */
   --exploded-lead-scene-gap: var(--space-12);
+  /* Hero project split layout (data-hero-project-layout="split"): copy column beside the interface. */
+  --exploded-split-copy-min: 280px;
+  --exploded-split-copy-max: 480px;
+  --exploded-split-gap: clamp(var(--space-8), 5vw, 96px);
+  --exploded-split-pad-y: clamp(var(--space-10), 8vh, 96px);
+  --exploded-split-visual-height: clamp(420px, 68vh, 740px);
+  --exploded-split-name-size: var(--font-size-small);
+  --exploded-split-title-size: clamp(36px, 3.8vw, 60px);
+  --exploded-split-title-leading: 1.04;
+  --exploded-split-sentence-max: 38ch;
+  /* Hero project editorial layout (data-hero-project-layout="editorial"): stacked header + title/actions bar above a full-width visual. */
+  --exploded-editorial-pad-y: clamp(var(--space-10), 7vh, 88px);
+  --exploded-editorial-head-gap: clamp(var(--space-8), 5vh, 52px);
+  --exploded-editorial-scene-gap: var(--space-5);
+  --exploded-editorial-name-size: clamp(22px, 2vw, 30px);
+  --exploded-editorial-year-size: var(--font-size-small);
+  --exploded-editorial-subtitle-size: clamp(19px, 1.65vw, 25px);
+  --exploded-editorial-subtitle-leading: 1.3;
+  --exploded-editorial-subtitle-max: 40ch;
+  --exploded-editorial-impact-gap: clamp(var(--space-5), 2.8vh, 32px);
+  --exploded-editorial-impact-pad-x: clamp(var(--space-6), 3vw, 44px);
+  --exploded-editorial-impact-value-size: clamp(26px, 2.35vw, 36px);
+  --exploded-editorial-impact-label-max: 26ch;
   --exploded-edge-dark: oklch(.2 .012 299);
   --exploded-edge-dark-lit: oklch(.4 .014 299);
   --exploded-edge-light: oklch(.78 .004 106);
@@ -522,6 +548,7 @@
   --exploded-ghost-width-narrow: 90%;
   --exploded-ghost-width-tall: min(44%, 280px);
   --exploded-ghost-aspect: 16 / 9;
+  --exploded-ghost-aspect-screen: 16 / 10;
   --exploded-ghost-aspect-tall: 393 / 852;
   --exploded-ghost-radius: 22px;
   --exploded-ghost-radius-tall: 36px;
@@ -532,6 +559,7 @@
   /* Scene picker on a carousel stage (exploded-carousel.js): a quiet pill near the stage foot; the shown scene is a tint of ink,
      so dark mode follows without twins. */
   --exploded-carousel-bottom: var(--space-8);
+  --exploded-carousel-gap: var(--space-12);
   --exploded-carousel-pad: var(--space-1);
   --exploded-carousel-pressed: color-mix(in oklab, var(--ink) 12%, transparent);
   /* Hero project brief (hero-project-brief.js): copy beside a quiet "Project at a glance" panel. Fill and rules
@@ -555,6 +583,8 @@
   --detail-facts-pad-inline: var(--space-12);
   --detail-facts-pad-narrow: var(--space-8);
   --detail-facts-row-gap: var(--space-8);
+  --detail-facts-rail-width: clamp(200px, 17vw, 240px);
+  --detail-facts-rail-gap: clamp(var(--space-12), 7vw, calc(var(--space-base) * 32));
   /* Gap between the media and its actions row (View prototype), and between that row and the facts panel. */
   --detail-media-row-gap: 24px;
   --detail-actions-gap: calc(var(--card-gap) + var(--space-2));

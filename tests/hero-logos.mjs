@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {HERO_LOGOS,HERO_LOGO_COPIES,heroLogosMarkup,holdHeroLogoPhase,staggerHeroLogos} from '../dist/hero-logos.js';
+import {HERO_LOGOS,HERO_LOGO_COPIES,heroLogosMarkup,holdHeroLogoPhase,staggerHeroLogos,mountHeroLogoDrag} from '../dist/hero-logos.js';
 import {DURATION} from '../dist/motion-tokens.js';
 import {HOME_SECTION_DEFAULTS} from '../dist/home-sections.js';
 import {homeHero,heroCopyMarkup} from '../dist/home-content.js';
@@ -50,4 +50,26 @@ assert.deepEqual(timings.get('first').frames,[{opacity:0},{opacity:1}],'Logos fa
 const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8'),retained=fs.readFileSync(new URL('../dist/retained-home.js',import.meta.url),'utf8');
 assert(/fadeUpIn\(main\);if\(!reduce\.matches\)for\(const strip of main\.querySelectorAll\('\.hero-logos:not\(\[hidden\]\)'\)\)staggerHeroLogos\(/.test(app),'The first page load staggers the logos, except with reduced motion');
 assert(retained.includes('if(node===logos)promises.push(...staggerHeroLogos('),'Going back home staggers the logos too');
-console.log('Hero logos passed: off by default, reserved sizes, seamless copies, accessible names, placement outside the hero copy, reduced motion, loop phase kept across transitions, staggered arrival on load and return.');
+assert(css.includes('touch-action:pan-y')&&css.includes('cursor:grab')&&css.includes('.hero-logos[data-dragging="true"]{cursor:grabbing;user-select:none}'),'The strip allows vertical touch scroll and shows grab/grabbing cursors');
+assert(app.includes('mountHeroLogoDrag(main)'),'App wires logo strip dragging on main');
+{const listeners=new Map(),frames=[];let paused=0,played=0,t=0;
+ const anim={animationName:'hero-logos-scroll',currentTime:1000,effect:{getTiming:()=>({duration:30000})},pause(){paused++;},play(){played++;}};
+ const dragTrack={scrollWidth:3000,getAnimations:()=>[anim]};
+ const dragStrip={dataset:{},querySelector:sel=>sel==='.hero-logos-track'?dragTrack:null,setPointerCapture(){},releasePointerCapture(){},closest:sel=>sel==='.hero-logos'?dragStrip:null};
+ const root={addEventListener:(type,fn)=>listeners.set(type,fn),removeEventListener:type=>listeners.delete(type)};
+ const destroy=mountHeroLogoDrag(root,{requestFrame:fn=>{frames.push(fn);return frames.length;},cancelFrame:()=>{},now:()=>t});
+ listeners.get('pointerdown')({pointerType:'mouse',button:0,pointerId:1,clientX:200,timeStamp:0,target:dragStrip});
+ assert.equal(paused,1);assert.equal(dragStrip.dataset.dragging,'true');
+ // Dragging left by 100px advances currentTime by 100 * (30000 / 1000) = 3000ms.
+ listeners.get('pointermove')({pointerId:1,clientX:100,timeStamp:20,target:dragStrip});
+ assert.equal(anim.currentTime,4000,'Dragging left advances the marquee phase');
+ // Dragging right past 0 wraps cleanly within [0, duration).
+ listeners.get('pointermove')({pointerId:1,clientX:400,timeStamp:40,target:dragStrip});
+ assert.equal(anim.currentTime,25000,'Dragging right wraps seamlessly across the loop boundary');
+ listeners.get('pointerup')({pointerId:1,clientX:400,timeStamp:50,target:dragStrip});
+ assert.equal(played,1,'Releasing resumes the CSS marquee immediately');
+ assert.equal(dragStrip.dataset.dragging,undefined);
+ assert(frames.length>0,'A fast flick glides smoothly into the marquee');
+ t=16;frames.shift()(16);assert(anim.currentTime<25000,'Glide continues in the flick direction');
+ destroy();assert.equal(listeners.size,0,'Destroy removes all listeners');}
+console.log('Hero logos passed: off by default, reserved sizes, seamless copies, accessible names, placement outside the hero copy, reduced motion, loop phase kept across transitions, draggable without interrupting motion, staggered arrival on load and return.');

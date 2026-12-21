@@ -64,6 +64,16 @@
   "highlights": "NPS –33 → +62 · Operations time reduced to under 10 seconds · 240M+ devices",
   "keyWork": "Reframed users into two behavioural types, built the information architecture from research, designed one interaction model for contextual actions and help, a configurable dashboard, and alerts for failed operations.",
   "impact": "NPS −33 → +62 • Operations from ~1 minute to under 10 seconds • Complex tasks open to non-technical users, specialists keep their depth",
+  "impactMetrics": [
+    {
+      "value": "−33 → +62",
+      "label": "NPS turnaround"
+    },
+    {
+      "value": "<10s",
+      "label": "Operations down from ~1 minute"
+    }
+  ],
   "heroMediaId": "vodafone-cover",
   "hoverVideoId": "vodafone-walkthrough",
   "blocks": [

@@ -688,6 +688,28 @@
           "type": "string",
           "maxLength": 100000
         },
+        "impactMetrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 500
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4
+        },
         "factLabels": {
           "type": "object",
           "properties": {
@@ -905,7 +927,6 @@
         "name",
         "kind",
         "projectStatus",
-        "context",
         "role",
         "keyWork"
       ],
@@ -1850,6 +1871,9 @@
           "type": "string",
           "maxLength": 100000
         },
+        "autoplay": {
+          "type": "boolean"
+        },
         "type": {
           "const": "video"
         }
@@ -1858,6 +1882,150 @@
         "id",
         "type",
         "mediaId"
+      ],
+      "additionalProperties": false
+    },
+    "block-before-after": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "layout": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "enum": [
+                1,
+                2
+              ]
+            },
+            "mediaFit": {
+              "enum": [
+                "max-side",
+                "contain",
+                "full-bleed"
+              ]
+            },
+            "span": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "width": {
+              "enum": [
+                "content",
+                "960",
+                "1280",
+                "page"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "appearance": {
+          "type": "object",
+          "properties": {
+            "surface": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "beforeMediaId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        "afterMediaId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 120
+        },
+        "beforeAlt": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "afterAlt": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "beforeLabel": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "afterLabel": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.5
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "step": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "follow": {
+          "type": "boolean"
+        },
+        "hint": {
+          "type": "boolean"
+        },
+        "labels": {
+          "type": "boolean"
+        },
+        "type": {
+          "const": "before-after"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "beforeMediaId",
+        "afterMediaId"
       ],
       "additionalProperties": false
     },
@@ -2804,6 +2972,9 @@
         },
         {
           "$ref": "#/$defs/block-video"
+        },
+        {
+          "$ref": "#/$defs/block-before-after"
         },
         {
           "$ref": "#/$defs/block-info-card"

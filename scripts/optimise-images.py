@@ -23,7 +23,14 @@ def default_assets():
     raise SystemExit(f"No default content set: expected {folder} or {single}")
 
 
-for asset in default_assets():
+assets = default_assets()
+stem_counts = {}
+for asset in assets:
+    if asset["type"] == "image" and asset["url"].startswith("assets/") and not is_backdrop(asset):
+        stem_key = Path(asset["url"]).stem
+        stem_counts[stem_key] = stem_counts.get(stem_key, 0) + 1
+
+for asset in assets:
     if asset["type"] != "image" or not asset["url"].startswith("assets/"):
         continue
     # Project backdrops are ~16k px panoramas with their own pipeline (scripts/build-backgrounds.mjs).
@@ -35,6 +42,8 @@ for asset in default_assets():
     # Vectors scale without raster variants, and Pillow cannot decode them.
     if source.suffix.lower() == ".svg":
         continue
+    # Disambiguate files in different folders that share a basename (e.g. old.jpg, new.jpg) using the stable asset id.
+    stem = asset["id"] if stem_counts.get(source.stem, 0) > 1 else source.stem
     with Image.open(source) as raw:
         source_image = ImageOps.exif_transpose(raw)
         has_alpha = "A" in source_image.getbands() and source_image.getchannel("A").getextrema() != (255, 255)
@@ -43,7 +52,7 @@ for asset in default_assets():
         candidates = sorted(set([min(width, value) for value in (480, 960, 1440, 1920)]))
         variants = []
         for size in candidates:
-            target = output / f"{source.stem}-{size}.webp"
+            target = output / f"{stem}-{size}.webp"
             resized = image.resize((size, max(1, round(height * size / width))), Image.Resampling.LANCZOS)
             encoded = BytesIO()
             resized.save(encoded, "WEBP", quality=90, method=6)

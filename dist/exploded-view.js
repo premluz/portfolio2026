@@ -58,21 +58,29 @@ export function mergeCaptures(generated,manual){
 export const EXPLODED_FLAT_MEDIA='(max-width: 750px), (hover: none) and (pointer: coarse) and (max-width: 900px)';
 // The Flat hero projects setting (`data-exploded-flat-all="on"` on <html>) gives every width the phone's flat 2D stage.
 export const EXPLODED_FLAT_ALL_ATTRIBUTE='data-exploded-flat-all';
+export const HERO_PROJECT_LAYOUT_ATTRIBUTE='data-hero-project-layout';
+export const HERO_PROJECT_LAYOUTS=Object.freeze(['default','split','editorial']);
 export const explodedFlat=(document,media)=>document?.documentElement?.dataset?.explodedFlatAll==='on'||Boolean(media?.matches);
 export const sceneLayers=(scene,flat=false)=>flat?scene.layers.filter((layer,index)=>index===0||!layer.appears):scene.layers;
 export function explodedProgress({top,viewport}){return viewport>0?clamp((viewport-top)/viewport,0,1):0;}
 export function scenePose(scene,p){const t=smooth(p,scene.timing.pose);return Object.fromEntries(POSE_KEYS.map(key=>[key,mix(scene.pose.from[key]??0,scene.pose.to[key]??0,t)]));}
-export function sceneScale(scene,stage,{flat=false}={}){
- const share=flat&&scene.height>scene.width?.88:stage.width<scene.fit.narrowBelow?scene.fit.narrowWidth:scene.fit.width;
- return Math.min(stage.width*share/scene.width,stage.height*scene.fit.height/scene.height);
+export function sceneScale(scene,stage,{flat=false,split=false}={}){
+ const widthShare=split?(flat?.94:.86):flat&&scene.height>scene.width?.88:stage.width<scene.fit.narrowBelow?scene.fit.narrowWidth:scene.fit.width;
+ const heightShare=split?(flat?.9:.84):scene.fit.height;
+ return Math.min(stage.width*widthShare/scene.width,stage.height*heightShare/scene.height);
+}
+export function editorialSceneScale(scene,{width,viewportHeight},{flat=false}={}){
+ const widthShare=flat?1:.92,byWidth=width*widthShare/scene.width;
+ if(scene.width>=scene.height)return byWidth;
+ return Math.min(byWidth,viewportHeight*(flat?.82:.74)/scene.height);
 }
 // `pose.y` is a share of the stage height, so the rise reads the same on every screen.
-export function sceneTransform(pose,scale,stageHeight){
- const s=scale.toFixed(4);
- return `translate3d(-50%,calc(-50% + ${(pose.y*stageHeight).toFixed(1)}px),0) scale3d(${s},${s},${s}) rotateX(${pose.rx.toFixed(2)}deg) rotateY(${pose.ry.toFixed(2)}deg) rotateZ(${pose.rz.toFixed(2)}deg)`;
+export function sceneTransform(pose,scale,stageHeight,{split=false}={}){
+ const s=scale.toFixed(4),y=split?0:pose.y*stageHeight;
+ return `translate3d(-50%,calc(-50% + ${y.toFixed(1)}px),0) scale3d(${s},${s},${s}) rotateX(${pose.rx.toFixed(2)}deg) rotateY(${pose.ry.toFixed(2)}deg) rotateZ(${pose.rz.toFixed(2)}deg)`;
 }
-export function flatSceneTransform(scene,scale,stageHeight){
- const y=((scene.pose.to.y??0)*stageHeight).toFixed(1),s=scale.toFixed(4);
+export function flatSceneTransform(scene,scale,stageHeight,{split=false}={}){
+ const y=(split?0:(scene.pose.to.y??0)*stageHeight).toFixed(1),s=scale.toFixed(4);
  return `translate(-50%,calc(-50% + ${y}px)) scale(${s})`;
 }
 // `dx` slides a layer along the plane's own x axis (a carousel swap), so it travels with the slant.
@@ -112,8 +120,10 @@ export function faceShade(turn,scene){
 // `action` is an optional prototype: the button reuses the project page's full-screen prototype dialog (project-media-focus.js).
 // `controls` is markup placed on the stage, over the scene (a carousel's scene picker).
 // The scene is a second, pointer-only link to the same page as the title: the title stays the one link keyboards and screen readers meet.
-export const explodedGhostMarkup=({tall=false}={})=>`<div class="exploded-view-ghost"${tall?' data-exploded-shape="tall"':''} data-exploded-ghost aria-hidden="true"><span class="exploded-view-ghost-wash"></span><span class="exploded-view-ghost-bar"></span><span class="exploded-view-ghost-grid"><i></i><i></i><i></i></span></div>`;
-export function explodedViewMarkup(scene,{href,eyebrow='',title,summary='',lead='',action=null,controls='',after=''}){
- const id='exploded-'+escapeText(scene.id)+'-title',ghost=explodedGhostMarkup({tall:scene.height>scene.width});
- return `<section class="exploded-view" data-exploded-view="${escapeText(scene.id)}" data-exploded-mirrored="${scene.mirrored}" aria-labelledby="${id}"><div class="exploded-view-stage"><div class="exploded-view-head"><a class="exploded-view-copy" href="${escapeText(href)}">${eyebrow?`<span class="exploded-view-eyebrow text-eyebrow">${escapeText(eyebrow)}</span>`:''}<h2 class="exploded-view-title" id="${id}">${escapeText(title)}</h2>${summary?`<span class="exploded-view-summary">${escapeText(summary)}</span>`:''}${lead}</a>${action?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-media-focus="prototype" data-prototype-url="${escapeText(action.url)}" data-prototype-title="${escapeText(action.label)}"${action.device?` data-prototype-device="${escapeText(action.device)}"`:''}>${escapeText(action.label)}</button>`:''}</div>${ghost}<a class="exploded-view-scene" href="${escapeText(href)}" tabindex="-1" data-exploded-scene aria-hidden="true"></a>${controls}</div>${after}</section>`;
+export const explodedGhostShape=({width,height}={})=>height>width?'tall':width&&height&&width/height<=1.65?'screen':'';
+export const explodedGhostMarkup=({tall=false,shape=''}={})=>{const resolved=shape||(tall?'tall':'');return `<div class="exploded-view-ghost"${resolved?` data-exploded-shape="${resolved}"`:''} data-exploded-ghost aria-hidden="true"><span class="exploded-view-ghost-wash"></span><span class="exploded-view-ghost-bar"></span><span class="exploded-view-ghost-grid"><i></i><i></i><i></i></span></div>`;};
+export function explodedViewMarkup(scene,{href,eyebrow='',title,year='',summary='',lead='',action=null,stageActions='',controls='',after='',shell=false}){
+ const id='exploded-'+escapeText(scene.id)+'-title',ghost=explodedGhostMarkup({shape:explodedGhostShape(scene)});
+ const yearTag=year?`<span class="exploded-view-year">${escapeText(year)}</span>`:'';
+ return `<section class="exploded-view" data-exploded-view="${escapeText(scene.id)}" data-exploded-mirrored="${scene.mirrored}"${shell?' data-exploded-shell="true"':''} aria-labelledby="${id}"><div class="exploded-view-stage"><div class="exploded-view-head"><a class="exploded-view-copy" href="${escapeText(href)}">${eyebrow?`<span class="exploded-view-eyebrow text-eyebrow">${escapeText(eyebrow)}</span>`:''}<h2 class="exploded-view-title" id="${id}">${escapeText(title)}${yearTag}</h2>${summary?`<span class="exploded-view-summary">${escapeText(summary)}</span>`:''}${lead}</a>${action?`<button class="detail-media-action glass-surface exploded-view-action" type="button" data-media-focus="prototype" data-prototype-url="${escapeText(action.url)}" data-prototype-title="${escapeText(action.label)}"${action.device?` data-prototype-device="${escapeText(action.device)}"`:''}>${escapeText(action.label)}</button>`:''}${stageActions}</div><div class="exploded-view-visual">${ghost}<a class="exploded-view-scene" href="${escapeText(href)}" tabindex="-1" data-exploded-scene aria-hidden="true"></a>${controls}</div></div>${after}</section>`;
 }

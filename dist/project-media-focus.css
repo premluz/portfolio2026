@@ -83,11 +83,11 @@ main.wide-project-hero:has(>.surface.detail[data-card-orientation]:not(.heading-
  :root[data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-about :is(h1,.hero-strapline){max-width:var(--centred-heading-measure)}
  :root[data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-copy>[data-hero-description]{grid-column:2 / span 4;max-width:none}
  /* A centred project caption is as wide as the Home hero, its title and summary on the same middle four of six columns. */
- :root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{max-width:min(100%,var(--home-content-width,100%))}
- :root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>*{max-width:var(--centred-heading-measure);margin-inline:auto}
+ :root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{max-width:min(100%,var(--home-content-width,100%))}
+ :root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>*{max-width:var(--centred-heading-measure);margin-inline:auto}
 }
-:root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{margin-inline:auto;text-align:center}
-:root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption .detail-caption-title{margin-inline:auto}
+:root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{margin-inline:auto;text-align:center}
+:root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption .detail-caption-title{margin-inline:auto}
 :root[data-hero-heading-space="roomy"] .home-canvas:not(.home-view-split) .home-hero{padding:var(--space-detail-heading-roomy) 0 calc(var(--space-detail-heading-roomy) / 2)}
 :root[data-hero-heading-space="spacious"] .home-canvas:not(.home-view-split) .home-hero{padding:var(--space-detail-heading-spacious) 0 calc(var(--space-detail-heading-spacious) / 2)}
 :root[data-hero-heading-space="grand"] .home-canvas:not(.home-view-split) .home-hero{padding:var(--space-detail-heading-grand) 0 calc(var(--space-detail-heading-grand) / 2)}
@@ -100,25 +100,29 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 :root[data-hero-heading-space="spacious"] main.wide-project-hero>.info-detail{padding-top:var(--space-detail-heading-spacious)}
 :root[data-hero-heading-space="grand"] main.wide-project-hero>.info-detail{padding-top:var(--space-detail-heading-grand)}
 :root[data-hero-heading-space="stage"] main.wide-project-hero>.info-detail{padding-top:var(--space-detail-heading-stage)}
-:root[data-hero-heading-space="roomy"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-roomy) 0 calc(var(--space-detail-heading-roomy) / 2)}
-:root[data-hero-heading-space="spacious"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-spacious) 0 calc(var(--space-detail-heading-spacious) / 2)}
-:root[data-hero-heading-space="grand"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-grand) 0 calc(var(--space-detail-heading-grand) / 2)}
-:root[data-hero-heading-space="stage"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-stage) 0 calc(var(--space-detail-heading-stage) / 2)}
-/* Title above the image: the caption meets the hero image at the same tight hero exit gap as the home hero meets its cards (--space-hero-exit), instead of a full section gap plus half the heading space. Both data attributes are always set, so this matches and, coming later at equal specificity, outranks the heading-space presets above. */
-:root[data-detail-heading-space][data-hero-heading-space] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-bottom:0;margin-bottom:var(--space-hero-exit)}
+:root[data-detail-heading-space="roomy"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-roomy)}
+:root[data-detail-heading-space="spacious"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-spacious)}
+:root[data-detail-heading-space="grand"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-grand)}
+:root[data-detail-heading-space="stage"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-stage)}
+/* Title above the image: the caption meets the hero image at the same gap as h1 meets the intro paragraph (--space-5). */
+:root[data-detail-heading-space][data-hero-heading-space] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-bottom:0;margin-bottom:var(--space-5)}
 .detail-caption :is(p,h2){margin:0;font-size:var(--font-size-project-summary);font-weight:var(--font-weight-body);line-height:var(--line-height-reading);letter-spacing:var(--letter-spacing-body)}
 .detail-caption-title{color:var(--ink)}
-:root[data-heading-style="editorial"] .detail-caption .detail-caption-title{font-size:var(--heading-title-size);font-weight:var(--font-weight-heading);line-height:var(--heading-title-line);letter-spacing:var(--heading-title-tracking);text-transform:none;color:var(--ink);text-wrap:balance}
+:root[data-heading-style="editorial"] .detail-caption .detail-caption-title{font-size:var(--detail-title-size);font-weight:var(--font-weight-heading);line-height:var(--detail-title-line);letter-spacing:var(--heading-title-tracking);text-transform:none;color:var(--ink);text-wrap:balance}
 :root[data-detail-heading-size="body"] .detail-caption .detail-caption-title,:root[data-detail-heading-size="body"] .surface.detail>h1{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .detail-caption-lead{color:var(--eyebrow-ink)}
 .detail-caption-title + .detail-caption-lead{margin-top:var(--space-title-eyebrow)}
 .detail-caption .detail-caption-results{margin-top:var(--space-hero-heading-content);color:var(--body-ink)}
+.detail-caption .detail-caption-results:has(>span){margin-top:var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
 .detail-caption .detail-caption-intro{margin-top:var(--space-5);color:var(--ink)}
 /* The caption carries the company and the headline sentence, so the column below does not repeat them. The heading stays for screen readers. */
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.project-client{display:none}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The company above a project page title takes the hero project lead's name style (exploded-view.css), not an uppercase eyebrow. */
-.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading);color:var(--ink)}
+.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading);color:var(--ink);display:inline-flex;align-items:baseline;gap:var(--space-3)}
+.detail-caption .detail-caption-year{font-size:var(--exploded-editorial-year-size);font-weight:var(--font-weight-body);line-height:1;letter-spacing:normal;vertical-align:baseline;color:var(--body-ink)}
+:root[data-hero-project-layout="editorial"] .detail-caption .detail-caption-client{font-size:var(--exploded-editorial-name-size)}
+:root[data-hero-project-layout="split"] .detail-caption .detail-caption-client{font-size:var(--exploded-split-name-size)}
 .surface.detail[data-card-orientation]:not(.text-only-detail){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;column-gap:0;row-gap:0}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout{display:contents}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.detail-media-column{grid-column:1;grid-row:2;margin-top:0}
@@ -139,6 +143,14 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
    picture on the right with the buttons and QR code under it, and everything else (client line, title, summary, facts) below as a
    centred reading column. Off, and on phones, the stack above applies. */
 @media(min-width:751px){
+/* Title above the image: intro sits in a 1/2 column and View prototype aligns on the right of the caption row, above the image. */
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>.detail-caption-intro{max-width:min(100%,calc((var(--detail-hero-box-width,var(--content-width)) - var(--space-6)) / 2))}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column{display:contents}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.visual{grid-column:1;grid-row:2}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{grid-column:1;grid-row:1;justify-self:end;align-self:end;z-index:1;margin:0 0 var(--space-5)}
+:root[data-hero-project-impact="on"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.exploded-view-impact)>.detail-layout>.detail-media-column>.detail-media-actions{margin-bottom:calc(var(--space-5) + var(--space-3))}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-project-qr{grid-column:1;grid-row:3;margin-top:var(--space-5)}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.description{grid-row:4}
 .surface.detail.heading-beside-image[data-card-orientation]:not(.text-only-detail){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:none;column-gap:var(--space-detail-columns);align-items:start}
 .surface.detail.heading-beside-image[data-card-orientation]:not(.text-only-detail)>.detail-caption{grid-column:1;grid-row:1;align-self:end;margin:0}
 .surface.detail.heading-beside-image[data-card-orientation]:not(.text-only-detail)>.detail-layout>.detail-media-column{display:contents}

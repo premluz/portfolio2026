@@ -7,6 +7,7 @@ import {homeTestimonialsMarkup} from './home-testimonials.js';
 import {homeWritingMarkup} from './home-writing.js';
 import {fitHeroToViewport} from './hero-viewport.js';
 import {HeroTimeline} from './hero-timeline.js';
+import {mountHeroTechnicalGrid} from './hero-technical-grid.js';
 import {HeroCarousel,filmstripMarkup} from './hero-carousel.js';
 import {homeHero,heroCopyMarkup,normalizeHeroContent} from './home-content.js';
 import {card} from './card-renderer.js';
@@ -17,6 +18,7 @@ import {flipPose,masonryMinimumHeight,masonryPlan,clamp} from './placement.js';
 import {masonryRatioOn,measureRatioHeights} from './masonry-ratio.js';
 import {createStageReveal} from './feature-stage-reveal.js';
 import {homeOverviewMarkup} from './home-overview.js';
+import {heroProjectShellMarkup,sizeHeroShells} from './hero-project-shell.js';
 let heroProjectsModule=null;
 
 export function homeProductText(documents){
@@ -57,6 +59,7 @@ export class HomeLayout {
   for(const slot of this.slots.values())this.observer.observe(slot.querySelector('[data-card]'));
   for(const button of root.querySelectorAll('[data-spotlight]'))button.onclick=()=>this.focus(button.dataset.spotlight,'smooth');
   this.textListHover=mountTextListHover(root,documents,{reduced});
+  this.technicalGrid=mountHeroTechnicalGrid(root.querySelector('.home-hero'),{reduced});
   this.featureStage=false;this.featuredLarger=featuredLarger!==false;
   this.setProductDisplay(productDisplay);this.apply({mode,layout,columns,oneColumnPosition,multiColumnPosition,showCopyOnHover});this.resume();
  }
@@ -94,14 +97,18 @@ export class HomeLayout {
    element.dataset.cardCopyPosition=staged?'left':wide?oneColumn:this.multiColumnPosition;element.dataset.copyHover=String(!wide&&this.showCopyOnHover);
   });
  }
- // Hero projects start off (ADR-005): their code, scenes and images load only once a project is set to Exploded hero.
+ // Hero projects start off (ADR-005): their stage engine and captures load on demand, while project text and
+ // exact-sized hero-image ghosts render synchronously so copy is visible immediately without a single-slab loader.
  syncHeroProjects(){
-  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.map(id=>this.clickThrough(id)?id:id+':locked').join(' ');if(!node||key===this.heroProjectsKey)return;
-  this.heroProjectsKey=key;this.heroProjects?.destroy();this.heroProjects=null;node.hidden=!ids.length;if(!ids.length)return;
+  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.map(id=>this.clickThrough(id)?id:id+':locked').join(' ');if(!node)return;
+  if(key===this.heroProjectsKey){if(!this.heroProjects&&ids.length)sizeHeroShells(node,ids);return;}
+  this.heroProjectsKey=key;this.heroProjects?.destroy();this.heroProjects=null;node.hidden=!ids.length;if(!ids.length){node.replaceChildren();return;}
   const mount=module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced,clickThrough:this.clickThrough});this.schedule();return module;};
   // Once loaded, mount in the same frame: Back restores the home scroll and freezes the page for its return motion
   // straight after this flush, so views mounted a tick later are missing from that height and the scroll clamps.
   if(heroProjectsModule){mount(heroProjectsModule);return;}
+  node.innerHTML=heroProjectShellMarkup(ids,content,{clickThrough:this.clickThrough});
+  sizeHeroShells(node,ids);
   this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{heroProjectsModule=module;return mount(module);});
  }
  setCopyHover(enabled){this.showCopyOnHover=!!enabled;this.syncCardComposition();}
@@ -209,7 +216,7 @@ export class HomeLayout {
  setStageRevealOnce(enabled){enabled=!!enabled;if(enabled===!!this.stageRevealOnce)return;this.stageRevealOnce=enabled;this.mountStageReveal();}
  setFeaturedLarger(enabled){enabled=!!enabled;if(enabled===this.featuredLarger)return;this.featuredLarger=enabled;this.flush(true);}
  setHeroCarousel(enabled){this.heroCarousel=!!enabled;this.carousel.setEnabled(this.mode==='current'&&this.heroCarousel&&this.productDisplay==='cards');this.flush(true);}
- pause(){this.textListHover?.hide();this.timeline?.stop();this.carousel?.pause();this.paused=true;cancelAnimationFrame(this.raf);this.raf=0;}
+ pause(){this.textListHover?.hide();this.technicalGrid?.reset();this.timeline?.stop();this.carousel?.pause();this.paused=true;cancelAnimationFrame(this.raf);this.raf=0;}
  resume(){if(this.dead)return;this.paused=false;this.carousel.resume();this.schedule();}
- destroy(){this.heroProjects?.destroy();this.stageReveal?.destroy();this.textListHover?.destroy();this.timeline?.destroy();this.carousel.destroy();this.dead=true;this.pause();clearTimeout(this.motionTimer);this.observer.disconnect();removeEventListener('scroll',this.scroll);removeEventListener('resize',this.resize);}
+ destroy(){this.heroProjects?.destroy();this.stageReveal?.destroy();this.textListHover?.destroy();this.technicalGrid?.destroy();this.timeline?.destroy();this.carousel.destroy();this.dead=true;this.pause();clearTimeout(this.motionTimer);this.observer.disconnect();removeEventListener('scroll',this.scroll);removeEventListener('resize',this.resize);}
 }

@@ -674,5 +674,108 @@
     "status": "published",
     "url": "assets/ui/playstation/playstation-asset-availability.png",
     "alt": "Availability date-range calendars showing overlapping Terms of Sale between countries, and the Price and Availability table"
+  },
+  {
+    "id": "bastion-personas",
+    "type": "video",
+    "status": "published",
+    "url": "assets/ui/bastion/bastion-personas.mp4",
+    "alt": "Three synthetic personas for Bastion: Everyday Juggler, Steady Household Planner, and Cross-Border Operator"
+  },
+  {
+    "id": "merlin-personas",
+    "type": "video",
+    "status": "published",
+    "url": "assets/ui/merlin/merlin-personas.mp4",
+    "alt": "Three synthetic personas for Merlin: Retail Growth Builder, Retired Wealth Preserver, and Cross-Asset Risk Analyst"
+  },
+  {
+    "id": "gala-defi-before",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/old.jpg",
+    "alt": "Gala DeFi interface before redesign",
+    "width": 1440,
+    "height": 1080
+  },
+  {
+    "id": "gala-defi-after",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/new.jpg",
+    "alt": "Gala DeFi interface after redesign",
+    "width": 1440,
+    "height": 1075
+  },
+  {
+    "id": "tracr-before",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/tracr/old.png",
+    "alt": "Tracr platform interface before redesign",
+    "width": 1440,
+    "height": 1080
+  },
+  {
+    "id": "tracr-after",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/tracr/new.png",
+    "alt": "Tracr platform interface after redesign",
+    "width": 1440,
+    "height": 1080
+  },
+  {
+    "id": "vodafone-iot-before",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/old.jpg",
+    "alt": "Vodafone IoT platform interface before redesign",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "id": "vodafone-iot-after",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/vodafoneiot/new.jpg",
+    "alt": "Vodafone IoT platform interface after redesign",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "id": "gala-defi-progression",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/gala-asset-progression.png",
+    "alt": "Gala DeFi platform progression from legacy platform to cleaned-up interface and North Star vision"
+  },
+  {
+    "id": "gala-defi-personas",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/gala-asset-personas.png",
+    "alt": "Gala DeFi user personas spanning first-time crypto users and experienced traders"
+  },
+  {
+    "id": "gala-defi-journeys",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/gala-asset-journeys.png",
+    "alt": "Gala DeFi user journeys across swap, liquidity pools and wallet onboarding"
+  },
+  {
+    "id": "gala-defi-easymode",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/gala-asset-easymode.png",
+    "alt": "Gala DeFi Easy mode and Advanced mode interface comparison"
+  },
+  {
+    "id": "gala-defi-switch",
+    "type": "image",
+    "status": "published",
+    "url": "assets/ui/galadefi/gala-asset-switch.png",
+    "alt": "Three iterations of the Gala DeFi Easy and Advanced mode switcher"
   }
 ]

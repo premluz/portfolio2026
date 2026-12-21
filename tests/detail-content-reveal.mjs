@@ -45,3 +45,12 @@ assert.deepEqual(cloneFacts.map(node=>node.style.opacity),['0.8','0.5','0.2','0'
 phases.set(factRole,'0.3');phases.set(factHighlights,'0.1');phases.set(factKeyWork,'0');paint();
 assert.deepEqual(cloneFacts.map(node=>node.style.opacity),['0.3','0.1','0','0'],'Escape/reversal uses the current live phase without restarting the reveal');
 assert.equal(calls.length,before,'Binding reuses existing animations; it does not create competing ones');
+// With staggerFacts, side facts stagger in parallel from 0ms at the same 44ms step as the right column.
+{const beforeParallel=calls.length;
+ const capLine=element(),sideA={...element(),hasAttribute:name=>name==='data-detail-fact'},sideB={...element(),hasAttribute:name=>name==='data-detail-fact'};
+ const parallelDetail={classList:{contains:()=>false},querySelector:sel=>sel==='.description'?{querySelectorAll:()=>[sideA,sideB]}:sel===':scope > .detail-caption'?{children:[capLine]}:null};
+ const parallelRoot={ownerDocument:{documentElement:{dataset:{cardText:'stagger'}}},querySelector:sel=>sel==='.detail:not(.info-detail)'?parallelDetail:null,querySelectorAll:()=>[]};
+ const parallel=createDetailContentReveal(parallelRoot,{staggerFacts:true});
+ parallel.start();
+ assert.deepEqual(calls.slice(beforeParallel).map(({animation})=>animation.options.delay),[0,0,44],'Side facts stagger in parallel with the caption at the same 44ms pace');
+ parallel.cancel();}

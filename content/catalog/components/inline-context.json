@@ -69,7 +69,7 @@
       "type": "info-card",
       "title": "Rios",
       "paragraphs": [
-        "A life-first planner turning your day into a canvas, so changing plans takes seconds."
+        "is a life-first planner turning your day into a canvas, so changing plans takes seconds. Mobile app, shipped."
       ],
       "link": {
         "id": "rios-page",
@@ -82,7 +82,7 @@
       "type": "info-card",
       "title": "Porter",
       "paragraphs": [
-        "A native Mac switcher for your AI conversations and agents. It lists them, wherever they live, and takes you to the exact tab or window in one click."
+        "is a native Mac switcher for your AI conversations and agents helping multi-tool workflows. Personal tool."
       ],
       "link": {
         "id": "porter-page",
@@ -95,7 +95,7 @@
       "type": "info-card",
       "title": "Merlin",
       "paragraphs": [
-        "A financial intelligence workspace where analysts can follow the AI's reasoning and keep working in the interfaces it puts together. Now in beta."
+        "is an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI. Now in beta."
       ],
       "link": {
         "id": "merlin-page",
@@ -108,7 +108,7 @@
       "type": "info-card",
       "title": "Bastion",
       "paragraphs": [
-        "Agent-first mobile wallet with an AI assistant and generative UI. Working R&D prototype with voice mode."
+        "is an agentic mobile wallet with generative UI. Working R&D prototype."
       ],
       "link": {
         "id": "bastion-page",
@@ -121,7 +121,7 @@
       "type": "info-card",
       "title": "products for technical users and creators",
       "paragraphs": [
-        "PlayStation - Content Pipeline Vodafone IoT connectivity, Tracr blockchain traceability, Gala Film, Gala Music, Gala DeFi - Web3 platforms"
+        "PlayStation — Content Pipeline, Vodafone IoT connectivity, Tracr blockchain traceability, Gala Film, Gala Music, Gala DeFi — Web3 platforms"
       ]
     },
     {

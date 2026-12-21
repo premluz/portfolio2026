@@ -1,0 +1,79 @@
+/* Ported from PremLab's BeforeAfter (studio-ui/packages/premlab/src/components/before-after).
+   Every moving part is a transform driven by --before-after-position (0-100): the after layer is revealed by
+   sliding a clipping box and counter-sliding its content, so a drag is composited with no layout or repaint. */
+.before-after{
+ position:relative;
+ width:100%;
+ aspect-ratio:var(--before-after-ratio, 1.6);
+ overflow:hidden;
+ border-radius:var(--before-after-radius, var(--image-rounding));
+ touch-action:pan-y;
+ user-select:none;
+ cursor:ew-resize;
+ outline:none;
+ outline-offset:2px;
+ --before-after-position:50;
+}
+.before-after:focus-within{outline:2px solid var(--ink)}
+.before-after-layer{position:absolute;inset:0}
+.before-after-layer>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}
+.before-after-clip{overflow:hidden;transform:translateX(calc(var(--before-after-position) * 1%));will-change:transform}
+.before-after-counter{transform:translateX(calc(var(--before-after-position) * -1%));will-change:transform}
+.before-after-handle{
+ position:absolute;
+ inset-block:0;
+ inset-inline-start:0;
+ width:100%;
+ pointer-events:none;
+ transform:translateX(calc(var(--before-after-position) * 1%));
+ will-change:transform;
+}
+.before-after-line{
+ position:absolute;
+ inset-block:0;
+ inset-inline-start:-1px;
+ width:2px;
+ background-color:var(--before-after-line, var(--page));
+}
+.before-after-knob{
+ position:absolute;
+ inset-block-start:50%;
+ inset-inline-start:0;
+ width:36px;
+ height:36px;
+ transform:translate(-50%, -50%);
+ border-radius:var(--radius-pill);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background-color:var(--before-after-line, var(--page));
+ color:var(--before-after-knob-ink, var(--ink));
+ font-size:var(--font-size-small);
+ box-shadow:0 2px 12px var(--nav-shadow);
+}
+.before-after-label{
+ position:absolute;
+ inset-block-end:var(--space-3);
+ padding-block:var(--space-1);
+ padding-inline:var(--space-3);
+ border-radius:var(--radius-pill);
+ background-color:var(--page);
+ color:var(--ink);
+ font-size:var(--font-size-small);
+ line-height:var(--line-height-label);
+ pointer-events:none;
+}
+.before-after-label-before{inset-inline-start:var(--space-3)}
+.before-after-label-after{inset-inline-end:var(--space-3)}
+/* Focusable for keyboard and screen readers, invisible on screen; the frame shows its focus ring. */
+.before-after-range{
+ position:absolute;
+ width:1px;
+ height:1px;
+ margin:0;
+ overflow:hidden;
+ clip-path:inset(50%);
+ opacity:0;
+}
+/* Keep heading and intro copy aligned to the reading column even when the comparison frame sits wider. */
+.article-section[data-block-type="before-after"]>:is(.content-block-eyebrow,h2,p){max-width:var(--content-width-reading);margin-inline:auto}

@@ -36,8 +36,8 @@
     {
       "id": "bastion",
       "type": "portfolio-item",
-      "title": "A wallet that builds itself around your question, on a design system that can't drift",
-      "pageTitle": "A wallet that builds itself around your question, on a design system that can't drift",
+      "title": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
+      "pageTitle": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
       "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
       "domains": [
         "AI",
@@ -68,8 +68,8 @@
     {
       "id": "tracr",
       "type": "portfolio-item",
-      "title": "Strategic redesign of fragmented blockchain platform",
-      "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the platform around the diamond",
+      "title": "Hired for a design system; expanded the remit into a strategic platform redesign",
+      "pageTitle": "Hired for a design system; expanded the remit into a strategic platform redesign",
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
       "domains": [
         "Enterprise",
@@ -131,7 +131,7 @@
       "id": "vodafone-iot",
       "type": "portfolio-item",
       "title": "Research-informed revamp of IoT connectivity platform for technical users",
-      "pageTitle": "I led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
+      "pageTitle": "Led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "domains": [
         "Enterprise",
@@ -180,7 +180,7 @@
       "type": "portfolio-item",
       "title": "First designer on large-scale transformation, set scalable foundations",
       "pageTitle": "Transformation saving hundreds of hours for developers and publishers",
-      "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 ",
+      "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5",
       "domains": [
         "Enterprise",
         "Publishing platforms",
@@ -207,8 +207,8 @@
     {
       "id": "porter",
       "type": "portfolio-item",
-      "title": "Created a switchboard for AI agents",
-      "pageTitle": "I designed and built a Mac app that keeps track of your AI agents, so you never lose one or keep one waiting",
+      "title": "A native Mac switcher for every AI conversation",
+      "pageTitle": "A native Mac switcher for every AI conversation",
       "summary": "Everything solo",
       "domains": [
         "AI",
@@ -310,8 +310,8 @@
     {
       "id": "home",
       "type": "page",
-      "title": "Product designer & builder with 15+ years leading enterprise transformation, design systems, and high-trust platforms. Today, I focus on AI-native products and experiences.",
-      "pageTitle": "Product designer & builder with 15+ years leading enterprise transformation, design systems, and high-trust platforms. Today, I focus on AI-native products and experiences.",
+      "title": "Product designer for data-rich platforms, enterprise transformation, design systems, and prototyping with AI.",
+      "pageTitle": "Product designer for data-rich platforms, enterprise transformation, design systems, and prototyping with AI.",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "domains": [],
       "capabilities": [],
@@ -563,7 +563,6 @@
       "kind": "shipped",
       "client": "Gala",
       "evidenceIds": [
-        "highlights",
         "impact",
         "gala-defi-testimonial"
       ]

@@ -27,11 +27,11 @@ assert(detailHtml.includes('class="detail-media-column"')&&detailHtml.includes('
 assert(!detailHtml.includes('Project walkthrough')&&!detailHtml.includes('Product in motion')&&!detailHtml.includes('Walkthrough video'),'Project detail content blocks stay hidden below the hero');
 assert(!detailHtml.includes('detail-footer')&&!detailHtml.includes('id="back"')&&!detailHtml.includes('All projects'),'Project details do not append a secondary footer below the hero');
 assert.equal((detailHtml.match(/data-detail-fact/g)||[]).length,4,'Context, Role, Key work and Impact have independently staggerable groups');
-const labels=['Context','My role','Key work','Impact'].map(label=>detailHtml.indexOf(`<dt class="text-eyebrow">${label}</dt>`));
-assert(labels.every((position,index)=>position>=0&&(!index||position>labels[index-1])),'Project pages show Context, My role, Key work and Impact as one metadata row');
+const labels=['Context','My role','Key work','Scope'].map(label=>detailHtml.indexOf(`<dt class="text-eyebrow">${label}</dt>`));
+assert(labels.every((position,index)=>position>=0&&(!index||position>labels[index-1])),'Project pages show Context, My role, Key work and Scope as one metadata row');
 const relabelled=cardDetail({...p,factLabels:{keyWork:'Stack <b>'}});
 assert(relabelled.includes('<dt class="text-eyebrow">Stack &lt;b&gt;</dt>')&&!relabelled.includes('>Key work</dt>'),'factLabels retitles a detail fact, escaped');
-assert(relabelled.includes('<dt class="text-eyebrow">Context</dt>'),'Facts without a factLabels entry keep their default title');
+assert(relabelled.includes('<dt class="text-eyebrow">Context</dt>')&&relabelled.includes('<dt class="text-eyebrow">Impact</dt>'),'Facts without a factLabels entry keep their default title');
 assert(!detailHtml.includes('<dt class="text-eyebrow">Challenge</dt>')&&detailHtml.indexOf('<div class="page-blocks"><section class="article-section" data-block-type="text"><h2>Challenge</h2><p>')>labels[3],'Challenge is the first page section: a titled paragraph after the metadata row');
 const authoredDetail=cardDetail(createContentStore(catalog).getCard('playstation'));
 assert(authoredDetail.includes('<h1 tabindex="-1">I joined as the first designer on a programme that had already failed twice and was later described as the largest IT transformation in PlayStation history.</h1>'),'The detail intro is the page heading, separate from the outcome-led card headline');
@@ -53,7 +53,7 @@ const cardAnswer=contentAnswer({type:'cards',documentIds:['playstation']},{store
 const extended=createBlockRenderer({store,renderers:{callout:b=>`<p>${b.tone}</p>`}});assert(extended([{type:'callout',tone:'quiet'}]).includes('<p>quiet</p>'));
 assert(contentBlocks([{type:'constructor'}]).includes('Content type unavailable.'));
 {const merlin=cardDetail(store.getCard('merlin'));
-assert(/<div class="detail-caption" data-client="Merlin" data-title="[^"]+" data-category="AI financial analysis"[^>]*><h2 class="detail-caption-title">[^<]+<\/h2><p class="detail-caption-intro">[^<]+<\/p><p class="detail-caption-results">/.test(merlin),'A project page puts the authored intro and summary in the semantic caption');
+assert(/<div class="detail-caption" data-client="Merlin" data-title="[^"]+" data-category="AI financial analysis"[^>]*><h2 class="detail-caption-title">[^<]+<\/h2><p class="detail-caption-results"><span>[^<]+<\/span>.*<\/p><p class="detail-caption-intro">[^<]+<\/p>/.test(merlin),'A project page puts disciplines above the authored intro in the semantic caption');
 assert(merlin.indexOf('detail-caption')<merlin.indexOf('class="project-client"'),'The caption leads the page');
 const css=await (await import('node:fs/promises')).readFile(new URL('../dist/project-media-focus.css',import.meta.url),'utf8');
 assert(css.includes('.surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-caption{display:block;'),'The caption leads every project page that has a picture');

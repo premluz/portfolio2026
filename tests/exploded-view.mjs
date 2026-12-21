@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {EXPLODED_FLAT_MEDIA,explodedFlat,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS,mergeCaptures} from '../dist/exploded-view.js';
+import {EXPLODED_FLAT_MEDIA,explodedFlat,sceneLayers,flatSceneTransform,flatLayerTransform,explodedGhostShape,explodedGhostMarkup,clipSource,layerSource,sceneTheme,resolveScene,mirrorScene,explodedProgress,scenePose,sceneScale,editorialSceneScale,sceneTransform,layerTransform,shadowTransform,faceNormal,visibleFaces,faceShade,smooth,explodedViewMarkup,EXPLODED_DEFAULTS,mergeCaptures} from '../dist/exploded-view.js';
+import {HERO_SCENE_FRAMES,heroProjectShellScene,heroProjectShellMarkup,sizeHeroShell} from '../dist/hero-project-shell.js';
+import {content} from '../dist/content/local.js';
 import {extrusionFaces} from '../dist/gallery-extrusion.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from '../dist/exploded-scenes.js';
 import {CAROUSEL_START,carouselTarget,swapMix,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
@@ -157,7 +159,15 @@ assert(clientStyles.includes('exploded-view.css'));
  assert(index.includes('id="explodedCarousel"')&&defaults.includes("'prem-exploded-carousel':'false'")&&transfer.includes("explodedCarousel:'prem-exploded-carousel'"),'The carousel setting is off by default, persisted and exported');
  assert(app.includes("dataset.explodedCarousel=explodedCarousel?'on':'off'"));
  assert(index.includes('id="explodedFlat"')&&defaults.includes("'prem-exploded-flat':'false'")&&transfer.includes("explodedFlat:'prem-exploded-flat'"),'The flat hero setting is off by default, persisted and exported');
- assert(app.includes("dataset.explodedFlatAll=explodedFlatAll?'on':'off'"));}
+ assert(app.includes("dataset.explodedFlatAll=explodedFlatAll?'on':'off'"));
+ assert(index.includes('id="heroProjectLayout"')&&index.includes('value="editorial"')&&defaults.includes("'prem-hero-project-layout':'default'")&&transfer.includes("heroProjectLayout:'prem-hero-project-layout'"),'The hero project layout setting defaults to default, offers split and editorial, persisted and exported');
+ assert(app.includes('dataset.heroProjectLayout=heroProjectLayout'));
+ assert(index.includes('id="heroProjectBrief"')&&defaults.includes("'prem-hero-project-brief':'true'")&&transfer.includes("heroProjectBrief:'prem-hero-project-brief'"),'The hero project details setting defaults to shown, persisted and exported');
+ assert(app.includes("dataset.heroProjectBrief=heroProjectBrief?'on':'off'"));
+ assert(index.includes('id="heroProjectReadCursor"')&&defaults.includes("'prem-hero-project-read-cursor':'false'")&&transfer.includes("heroProjectReadCursor:'prem-hero-project-read-cursor'"),'The hero project Read more cursor setting is off by default, persisted and exported');
+ assert(app.includes("dataset.heroProjectReadCursor=heroProjectReadCursor?'on':'off'"));
+ assert(index.includes('id="heroProjectImpact"')&&defaults.includes("'prem-hero-project-impact':'false'")&&transfer.includes("heroProjectImpact:'prem-hero-project-impact'"),'The hero project impact setting is off by default, persisted and exported');
+ assert(app.includes("dataset.heroProjectImpact=heroProjectImpact?'on':'off'"));}
 {const page=value=>({documentElement:{dataset:value?{explodedFlatAll:value}:{}}});
  assert.equal(explodedFlat(page('on'),{matches:false}),true,'The setting flattens desktop stages');
  assert.equal(explodedFlat(page('off'),{matches:false}),false,'Desktop stays slanted while the setting is off');
@@ -179,10 +189,63 @@ assert.match(explodedGhostMarkup({tall:true}),/data-exploded-shape="tall"/,'Tall
  assert.equal(sceneLayers(bastion,true).length,1,'Bastion flat mode keeps its phone screen and drops side-floating perps cards');
  assert(sceneScale(bastion,{width:390,height:535},{flat:true})>sceneScale(bastion,{width:390,height:535}),'Tall phone captures use fuller width once side-floating cards are dropped');
  assert.equal(flatSceneTransform(merlin,.25,600),'translate(-50%,calc(-50% + 42.0px)) scale(0.2500)');
+ assert.equal(flatSceneTransform(merlin,.25,600,{split:true}),'translate(-50%,calc(-50% + 0.0px)) scale(0.2500)','Split layout centres the scene vertically in its column');
+ assert(sceneScale(merlin,{width:720,height:600},{flat:true,split:true})>sceneScale(merlin,{width:720,height:600},{flat:true}),'Split layout fills more of its dedicated visual column');
+ assert.equal(editorialSceneScale(merlin,{width:1340,viewportHeight:900},{flat:true}),1340/merlin.width,'Editorial flat layout fills the full page width for landscape scenes');
+ assert(editorialSceneScale(bastion,{width:1340,viewportHeight:900},{flat:true})<1340/bastion.width,'Editorial layout caps tall portrait scenes by viewport height');
  assert.equal(flatLayerTransform(0),'','Settled flat layers carry no per-layer transform');
  assert.equal(flatLayerTransform(-120),'translateX(-120.0px)','Carousel slides still move along X in flat mode');
  assert(EXPLODED_FLAT_MEDIA.includes('max-width: 750px'));}
-{const [stageCode,heroCode]=await Promise.all(['exploded-stage.js','hero-projects.js'].map(file=>readFile(new URL(file,dist),'utf8')));
+{const [stageCode,heroCode,cssCode]=await Promise.all(['exploded-stage.js','hero-projects.js','exploded-view.css'].map(file=>readFile(new URL(file,dist),'utf8')));
  assert(stageCode.includes('new ImageDecodeGate(image')&&!stageCode.includes("addEventListener('load'"),'A scene is ready once its stills are decoded, not merely downloaded (FACT-014)');
- assert(stageCode.includes('preload(){')&&heroCode.includes('await view.preload()')&&heroCode.includes('hero-projects-preloaded'),'Hero projects preload sequentially in page order and signal MediaLoader when done');}
+ assert(stageCode.includes('preload(){')&&heroCode.includes('await view.preload()')&&heroCode.includes('hero-projects-preloaded'),'Hero projects preload sequentially in page order and signal MediaLoader when done');
+ assert(!cssCode.includes('.hero-projects:not([hidden]):empty::before'),'No single-slab empty skeleton hides project text before hero-projects.js loads');
+ assert(heroCode.includes("node.dataset.explodedShell==='true'"),'Hero projects hydrate pre-rendered text shells in place');}
+
+// Synchronous hero project shells: text renders immediately before hero-projects.js loads, and ghost frames match exact scene geometry.
+for(const id of heroProjectScenes){
+ const resolved=resolveScene(explodedScenes[id],explodedCaptures),frame=HERO_SCENE_FRAMES[id];
+ assert(frame,`HERO_SCENE_FRAMES covers hero scene "${id}"`);
+ assert.deepEqual({width:frame.width,height:frame.height,fit:frame.fit,poseY:frame.poseY,radius:frame.radius},{width:resolved.width,height:resolved.height,fit:resolved.fit,poseY:resolved.pose.to.y??0,radius:resolved.layers[0].radius??0},`Shell frame for "${id}" matches its resolved capture and scene`);
+}
+assert.equal(explodedGhostShape({width:1760,height:990}),'');
+assert.equal(explodedGhostShape({width:1440,height:900}),'screen');
+assert.equal(explodedGhostShape({width:393,height:852}),'tall');
+{const shellHtml=heroProjectShellMarkup(['merlin','bastion','tracr'],content);
+ assert.match(shellHtml,/data-exploded-view="merlin"[^>]*data-exploded-shell="true"/);
+ assert.match(shellHtml,/data-exploded-view="bastion"[^>]*data-exploded-mirrored="true"[^>]*data-exploded-shell="true"/);
+ assert.match(shellHtml,/data-exploded-shape="tall"/);
+ assert.match(shellHtml,/data-exploded-shape="screen"/);
+ assert.match(shellHtml,/Merlin/,'Hero project copy is rendered synchronously in the shell');
+ assert(!/style=/.test(shellHtml),'No inline styles in shell markup');}
+{const vars=()=>({map:new Map(),setProperty(k,v){this.map.set(k,v);},get(k){return this.map.get(k);}});
+ const makeSection=({layout='editorial',flat='on',width=1200,height=900,headHeight=240,headPos='relative'})=>{
+  const stageStyle=vars(),canvasStyle=vars();
+  const stage={clientWidth:width,clientHeight:height,style:stageStyle};
+  const canvas={clientWidth:width,clientHeight:height,style:canvasStyle};
+  const head={offsetTop:0,offsetHeight:headHeight};
+  const section={
+   ownerDocument:{documentElement:{dataset:{heroProjectLayout:layout,explodedFlatAll:flat}}},
+   querySelector:sel=>sel==='.exploded-view-stage'?stage:sel==='.exploded-view-visual'?canvas:sel==='.exploded-view-head'?head:null
+  };
+  const environment={innerHeight:900,matchMedia:()=>({matches:false}),getComputedStyle:()=>({position:headPos,paddingBottom:'32px'})};
+  return {section,stageStyle,canvasStyle,environment};
+ };
+ // Editorial flat: landscape fills 100% of column width at its exact aspect ratio; portrait caps by 82% viewport height.
+ const edMerlin=makeSection({layout:'editorial',flat:'on',width:1200});
+ sizeHeroShell(edMerlin.section,heroProjectShellScene('merlin',0),{environment:edMerlin.environment});
+ assert.equal(edMerlin.stageStyle.get('--exploded-ghost-w'),'1200.0px');
+ assert.equal(edMerlin.stageStyle.get('--exploded-ghost-h'),'675.0px');
+ assert.equal(edMerlin.canvasStyle.get('--exploded-editorial-height'),'675.0px');
+ const edBastion=makeSection({layout:'editorial',flat:'on',width:1200});
+ sizeHeroShell(edBastion.section,heroProjectShellScene('bastion',1),{environment:edBastion.environment});
+ assert.equal(edBastion.stageStyle.get('--exploded-ghost-h'),'738.0px');
+ assert.equal(edBastion.stageStyle.get('--exploded-ghost-w'),(393*(738/852)).toFixed(1)+'px');
+ // Default + lead: ghost matches sceneScale and carries the scene's vertical pose offset.
+ const leadMerlin=makeSection({layout:'default',flat:'on',width:1200,height:1140,headHeight:240,headPos:'relative'});
+ sizeHeroShell(leadMerlin.section,heroProjectShellScene('merlin',0),{environment:leadMerlin.environment});
+ const leadScale=sceneScale(heroProjectShellScene('merlin',0),{width:1200,height:900},{flat:true});
+ assert.equal(leadMerlin.stageStyle.get('--exploded-ghost-w'),(1760*leadScale).toFixed(1)+'px');
+ assert.equal(leadMerlin.stageStyle.get('--exploded-ghost-h'),(990*leadScale).toFixed(1)+'px');
+ assert.equal(leadMerlin.stageStyle.get('--exploded-ghost-y'),(0.07*900).toFixed(1)+'px');}
 console.log('exploded-view: ok');

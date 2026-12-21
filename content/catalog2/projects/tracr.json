@@ -62,6 +62,24 @@
   "highlights": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
   "keyWork": "Used the design system as a vehicle for incremental redesign, reframed the architecture around the diamond, unified five workflows through one reusable drawer and action model, and set up governance and contribution so teams kept using it.",
   "impact": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
+  "impactMetrics": [
+    {
+      "value": "~2×",
+      "label": "Faster design, dev and QA"
+    },
+    {
+      "value": "3×",
+      "label": "Workflow efficiency"
+    },
+    {
+      "value": "10 → 3",
+      "label": "Platform sections simplified"
+    },
+    {
+      "value": "3×",
+      "label": "Faster handoff after token integration"
+    }
+  ],
   "heroMediaId": "tracr-hero",
   "hoverVideoId": "tracr-walkthrough",
   "blocks": [

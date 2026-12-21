@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {GRID_PROJECTS_KEY,PROJECT_DISPLAY_KEY,heroDocumentIds,gridHiddenIds,heroShownIds,portfolioListMarkup,readGridProjects,readProjectDisplay,readGridOrder,GRID_ORDER_KEY,orderProjects,arrangeGrid,rankFromIds,isProjectSettingKey,CLICK_THROUGH_KEY,readProjectClickThrough,clickLockedIds} from '../dist/portfolio-grid.js';
+import {GRID_PROJECTS_KEY,PROJECT_DISPLAY_KEY,heroDocumentIds,gridHiddenIds,heroShownIds,portfolioListMarkup,readGridProjects,readProjectDisplay,readGridOrder,GRID_ORDER_KEY,orderProjects,arrangeGrid,orderedProjects,rankFromIds,isProjectSettingKey,CLICK_THROUGH_KEY,readProjectClickThrough,clickLockedIds} from '../dist/portfolio-grid.js';
 import {settingsSchema,exportSettings,importSettings,parseSettings} from '../dist/settings-transfer.js';
 import {explodedScenes,heroProjectScenes} from '../dist/exploded-scenes.js';
 import {homeProjects} from '../dist/documents.js';
@@ -45,6 +45,8 @@ assert.deepEqual(ids(orderProjects([a,b,c],{[c.id]:0,[a.id]:1})),[c.id,a.id,b.id
 assert.deepEqual(ids(orderProjects([a,b,c],{})),[a.id,b.id,c.id],'No order keeps the catalog order');
 const info={id:'info',body:'x'};
 assert.deepEqual(ids(arrangeGrid([info,a,b,c],{hidden:[b.id],gridOrder:rankFromIds([c.id,b.id,a.id])})),[c.id,a.id,'info'],'Arranged grid is ordered, hidden ones removed, information last');
+assert.deepEqual(ids(orderedProjects([info,a,b,c],{gridProjects:{[b.id]:false},gridOrder:rankFromIds([c.id,b.id,a.id]),clickThrough:{[a.id]:false}})),[c.id],'Detail next/prev sequence follows list order and skips hidden and click-locked projects');
+assert.deepEqual(ids(orderedProjects([a,b,c],{projectDisplay:{[c.id]:'hero'},gridOrder:rankFromIds([c.id,a.id,b.id])})),[c.id,a.id,b.id],'Exploded-hero projects stay in the detail next/prev sequence');
 assert.deepEqual(readGridOrder(memory([[GRID_ORDER_KEY,'{"a":2,"b":-1,"c":1.5,"d":"1","e":1000}']])),{a:2},'Only whole ranks 0..999 are read');
 assert(isProjectSettingKey('portfolioOrder.x')&&isProjectSettingKey('portfolioProject.x')&&isProjectSettingKey('portfolioDisplay.x')&&isProjectSettingKey('portfolioClick.x')&&!isProjectSettingKey('hideHeroFromGrid'));
 

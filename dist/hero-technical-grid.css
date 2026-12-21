@@ -1,0 +1,34 @@
+/* Pointer-revealed technical drafting grid (Premlab frontend/plasmatic) full-bleed across the hero and footer. */
+:where(.home-hero,.site-footer){position:relative;isolation:isolate}
+.home-hero>.hero-about,
+.site-footer>:not(.hero-technical-grid){position:relative;z-index:1}
+.hero-technical-grid{
+ --hero-grid-fade-start:62%;
+ --hero-grid-fade-end:38%;
+ position:absolute;
+ top:calc(-1 * var(--hero-grid-offset, 0px));
+ left:calc(50% - 50vw);
+ width:100vw;
+ height:max(100svh, calc(100% + var(--hero-grid-offset, 0px)));
+ z-index:0;
+ pointer-events:none;
+ overflow:hidden;
+ opacity:0;
+ will-change:opacity;
+ -webkit-mask-image:linear-gradient(180deg,black 0%,black var(--hero-grid-fade-start),transparent 100%);
+ mask-image:linear-gradient(180deg,black 0%,black var(--hero-grid-fade-start),transparent 100%);
+}
+.hero-technical-grid[data-fade="top"]{
+ top:auto;
+ bottom:0;
+ height:max(100svh, 100%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,black var(--hero-grid-fade-end),black 100%);
+ mask-image:linear-gradient(180deg,transparent 0%,black var(--hero-grid-fade-end),black 100%);
+}
+.home-view-split .hero-technical-grid{top:0;left:0;width:100%;height:100%}
+.hero-technical-grid-svg{display:block;width:100%;height:100%}
+.hero-technical-grid-tone,
+.hero-technical-grid-ink{color:var(--muted)}
+.hero-technical-grid-accent{color:var(--text-effect-blue)}
+.hero-technical-grid-label{font-family:var(--font-family-mono);font-size:9px;letter-spacing:0.06em;user-select:none}
+:root:not([data-technical-drawing="on"]) .hero-technical-grid{display:none}

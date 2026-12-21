@@ -8,6 +8,7 @@ import {blockRenderers,captionText,header,media} from './content-blocks.js';
 import {imageMarkup,posterSource} from './media-loading.js';
 import {card} from './card-renderer.js';
 import {testimonialsMarkup} from './home-testimonials.js';
+import {beforeAfterMarkup} from './before-after.js';
 
 const caption=b=>captionText(b)?`<figcaption class="block-caption">${captionText(b)}</figcaption>`:'';
 // Plain figures, not the card-style .visual frames of the grid pages: a body image keeps its own proportions. The frame
@@ -23,7 +24,14 @@ const figure={
  },
  video:(b,store)=>{
   const asset=media(b,{store}),poster=store.getAsset(b.posterMediaId);
-  return header(b)+framed(`<video class="content-video" controls playsinline preload="none" data-media-src="${safeHref(asset?.url,{asset:true})}"${poster?` data-media-poster="${posterSource(poster.url)}"`:''} aria-label="${escapeText(b.title||b.caption||'Project video')}"></video>`,b);
+  const size=asset?.width&&asset?.height?` width="${asset.width}" height="${asset.height}"`:'';
+  const playback=b.autoplay?'muted loop playsinline autoplay preload="auto"':'controls playsinline preload="none"';
+  return header(b)+framed(`<video class="content-video" ${playback} data-media-src="${safeHref(asset?.url,{asset:true})}"${size}${poster?` data-media-poster="${posterSource(poster.url)}"`:''} aria-label="${escapeText(b.title||b.caption||'Project video')}"></video>`,b);
+ },
+ 'before-after':(b,store)=>{
+  const beforeAsset=store.getAsset(b.beforeMediaId),afterAsset=store.getAsset(b.afterMediaId);
+  const intro=b.description?`<p>${escapeText(b.description)}</p>`:'';
+  return header(b)+intro+(beforeAsset?.url&&afterAsset?.url?framed(beforeAfterMarkup(b,{beforeAsset,afterAsset}),b):'<p>Comparison unavailable.</p>');
  }
 };
 

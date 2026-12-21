@@ -274,6 +274,8 @@
   /* Heading style (Developer settings -> Design system). Every title and section heading reads these tokens, so one switch
      moves them all: body size (the default) or the editorial scale (large titles, small-caps section labels). */
   --heading-title-size: var(--font-size-body);
+  --detail-title-size: calc(var(--heading-title-size) * 1.25);
+  --detail-title-line: 1.04;
   --heading-title-line: var(--line-height-body);
   --heading-title-tracking: var(--letter-spacing-body);
   --heading-article-size: var(--font-size-reading);
@@ -334,8 +336,8 @@
   --space-detail-columns: clamp(var(--space-8), 4vw, calc(var(--space-unit) * 20));
   --space-hero-top: clamp(calc(var(--space-unit) * 24), 17vh, calc(var(--space-unit) * 48));
   --space-hero-bottom: clamp(var(--space-12), 11vh, calc(var(--space-unit) * 32));
-  --space-footer-inset: clamp(calc(var(--space-unit) * 20), 12vh, calc(var(--space-unit) * 40));
-  --space-footer-heading-content: var(--space-hero-heading-content);
+  --space-footer-inset: clamp(calc(var(--space-unit) * 14), 8vh, calc(var(--space-unit) * 24));
+  --space-footer-heading-content: var(--space-3);
   /* Major page gaps: 10 / 20 / 40 spacing units. Section spacing (--rhythm-scale) multiplies them on top of Spacing, so the gaps between sections can be set on their own. */
   --rhythm-scale: 1;
   --space-page-rhythm-sm: calc(var(--space-unit) * 10 * var(--rhythm-scale));
@@ -376,6 +378,7 @@
   --radius-qr: 4px;
   /* The close control that stands in for the top menu while a prototype or reel is open. */
   --media-close-size: 96px;
+  --media-close-ring: 6px;
   --media-close-bottom: 8px;
   /* Same recipe as the interaction guide's backdrop, so every full-screen layer dims the page alike. */
   --media-focus-scrim-tint: 82%;
@@ -504,6 +507,29 @@
   --exploded-lead-sentence-max: 46ch;
   /* Space between the lead copy and the top of the interface, and again under the interface. */
   --exploded-lead-scene-gap: var(--space-12);
+  /* Hero project split layout (data-hero-project-layout="split"): copy column beside the interface. */
+  --exploded-split-copy-min: 280px;
+  --exploded-split-copy-max: 480px;
+  --exploded-split-gap: clamp(var(--space-8), 5vw, 96px);
+  --exploded-split-pad-y: clamp(var(--space-10), 8vh, 96px);
+  --exploded-split-visual-height: clamp(420px, 68vh, 740px);
+  --exploded-split-name-size: var(--font-size-small);
+  --exploded-split-title-size: clamp(36px, 3.8vw, 60px);
+  --exploded-split-title-leading: 1.04;
+  --exploded-split-sentence-max: 38ch;
+  /* Hero project editorial layout (data-hero-project-layout="editorial"): stacked header + title/actions bar above a full-width visual. */
+  --exploded-editorial-pad-y: clamp(var(--space-10), 7vh, 88px);
+  --exploded-editorial-head-gap: clamp(var(--space-8), 5vh, 52px);
+  --exploded-editorial-scene-gap: var(--space-5);
+  --exploded-editorial-name-size: clamp(22px, 2vw, 30px);
+  --exploded-editorial-year-size: var(--font-size-small);
+  --exploded-editorial-subtitle-size: clamp(19px, 1.65vw, 25px);
+  --exploded-editorial-subtitle-leading: 1.3;
+  --exploded-editorial-subtitle-max: 40ch;
+  --exploded-editorial-impact-gap: clamp(var(--space-5), 2.8vh, 32px);
+  --exploded-editorial-impact-pad-x: clamp(var(--space-6), 3vw, 44px);
+  --exploded-editorial-impact-value-size: clamp(26px, 2.35vw, 36px);
+  --exploded-editorial-impact-label-max: 26ch;
   --exploded-edge-dark: oklch(.2 .012 299);
   --exploded-edge-dark-lit: oklch(.4 .014 299);
   --exploded-edge-light: oklch(.78 .004 106);
@@ -523,6 +549,7 @@
   --exploded-ghost-width-narrow: 90%;
   --exploded-ghost-width-tall: min(44%, 280px);
   --exploded-ghost-aspect: 16 / 9;
+  --exploded-ghost-aspect-screen: 16 / 10;
   --exploded-ghost-aspect-tall: 393 / 852;
   --exploded-ghost-radius: 22px;
   --exploded-ghost-radius-tall: 36px;
@@ -533,6 +560,7 @@
   /* Scene picker on a carousel stage (exploded-carousel.js): a quiet pill near the stage foot; the shown scene is a tint of ink,
      so dark mode follows without twins. */
   --exploded-carousel-bottom: var(--space-8);
+  --exploded-carousel-gap: var(--space-12);
   --exploded-carousel-pad: var(--space-1);
   --exploded-carousel-pressed: color-mix(in oklab, var(--ink) 12%, transparent);
   /* Hero project brief (hero-project-brief.js): copy beside a quiet "Project at a glance" panel. Fill and rules
@@ -556,6 +584,8 @@
   --detail-facts-pad-inline: var(--space-12);
   --detail-facts-pad-narrow: var(--space-8);
   --detail-facts-row-gap: var(--space-8);
+  --detail-facts-rail-width: clamp(200px, 17vw, 240px);
+  --detail-facts-rail-gap: clamp(var(--space-12), 7vw, calc(var(--space-base) * 32));
   /* Gap between the media and its actions row (View prototype), and between that row and the facts panel. */
   --detail-media-row-gap: 24px;
   --detail-actions-gap: calc(var(--card-gap) + var(--space-2));
@@ -1615,6 +1645,8 @@ header .discipline{--swap-in:1;--swap-out:3}
 /* Hide navigation (dev setting): the menu dock goes, except as the chat composer, and the logo centres in the header. */
 :root.nav-hidden #dock:not(.is-composer){display:none}
 :root.nav-hidden header{justify-content:center}
+:root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline){pointer-events:none;cursor:default}
+:root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline):active{scale:1}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 :root.brand-role-hidden header .discipline .brand-role{display:none}
@@ -1648,12 +1680,12 @@ main:not(.wide-project-hero):not(.home-canvas)>.detail{margin-top:0;padding-top:
 .home-view-split .home-hero{margin-top:var(--space-page-rhythm-lg)}
 .home-view-split .home-work{padding-top:var(--space-page-rhythm)}
 /* The footer fills the viewport and centres its content, so its inset ignores Section spacing; otherwise a large rhythm makes it taller than the screen and the heading rides up. The gap above it still follows the rhythm through main's bottom padding. */
-.site-footer{padding-block:var(--space-footer-inset)}
+.site-footer{min-height:auto;padding-block:var(--space-footer-inset) var(--space-6)}
 .site-footer[hidden]{display:none}
 
 /* Footer follows the same type ladder as the header and page heroes. */
 .site-footer h2{font-size:var(--heading-title-size);max-width:none;font-weight:var(--font-weight-heading);line-height:var(--heading-title-line);letter-spacing:var(--heading-title-tracking)}
-.footer-invitation{margin-top:var(--space-hero-heading-content);font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
+.footer-invitation{margin-top:var(--space-footer-heading-content);font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .footer-invitation[hidden]{display:none}
 .footer-link-label{display:none}
 /* Footer labels and icons share control materials; this option changes geometry and content only. */
@@ -1661,7 +1693,7 @@ main:not(.wide-project-hero):not(.home-canvas)>.detail{margin-top:0;padding-top:
 .site-footer[data-links="text"] .footer-links :is(a,button),.footer-links.contact-links :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:var(--nav-icon-size);padding:var(--space-2) var(--space-4);font-family:inherit;cursor:pointer;width:auto;height:auto;border-radius:var(--radius-pill);font-size:var(--font-size-body);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-body);text-decoration:none}
 .site-footer[data-links="text"] .footer-links svg{display:none}
 .site-footer[data-links="text"] .footer-link-label{display:inline}
-.footer-credit{font-size:var(--font-size-caption);font-weight:var(--font-weight-body);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
+.footer-credit{margin-top:var(--space-footer-inset);font-size:var(--font-size-caption);font-weight:var(--font-weight-body);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
 
 /* Project statements use sentence-case supporting text. Outcomes live in detail highlights. */
 /* A card's results line follows its title at regular line spacing; the detail page sets its own gap below. */
@@ -1967,7 +1999,7 @@ html[data-type-floor="on"] :is(.detail-caption-lead,.home-about-years,.content-m
  --logo-strip-blur:var(--space-1);
  --logo-strip-rest-opacity:.6;
  /* The strip belongs to the hero: it sits close under the description (the small rhythm), while the cards below follow at the hero exit gap (--space-hero-exit). */
- position:relative;overflow:hidden;margin-top:var(--space-page-rhythm-sm);padding-block:var(--space-2);
+ position:relative;overflow:hidden;margin-top:var(--space-page-rhythm-sm);padding-block:var(--space-2);touch-action:pan-y;
  -webkit-mask-image:linear-gradient(90deg,transparent,black var(--logo-strip-fade),black calc(100% - var(--logo-strip-fade)),transparent);
  mask-image:linear-gradient(90deg,transparent,black var(--logo-strip-fade),black calc(100% - var(--logo-strip-fade)),transparent);
  contain:layout paint;
@@ -1999,12 +2031,50 @@ html[data-type-floor="on"] :is(.detail-caption-lead,.home-about-years,.content-m
 }
 @media(prefers-reduced-motion:no-preference){
  .hero-logos-track{animation:hero-logos-scroll var(--duration-logo-strip-loop) linear infinite}
+ .hero-logos{cursor:grab}
+ .hero-logos[data-dragging="true"]{cursor:grabbing;user-select:none}
 }
 /* One copy out of three (HERO_LOGO_COPIES in hero-logos.js). */
 @keyframes hero-logos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% / 3),0,0)}}
 
 /* Under a project page the home layer is kept but invisible: no reason to keep the strip moving. */
 .retained-home .hero-logos-track{animation-play-state:paused}
+
+/* hero-technical-grid.css */
+/* Pointer-revealed technical drafting grid (Premlab frontend/plasmatic) full-bleed across the hero and footer. */
+:where(.home-hero,.site-footer){position:relative;isolation:isolate}
+.home-hero>.hero-about,
+.site-footer>:not(.hero-technical-grid){position:relative;z-index:1}
+.hero-technical-grid{
+ --hero-grid-fade-start:62%;
+ --hero-grid-fade-end:38%;
+ position:absolute;
+ top:calc(-1 * var(--hero-grid-offset, 0px));
+ left:calc(50% - 50vw);
+ width:100vw;
+ height:max(100svh, calc(100% + var(--hero-grid-offset, 0px)));
+ z-index:0;
+ pointer-events:none;
+ overflow:hidden;
+ opacity:0;
+ will-change:opacity;
+ -webkit-mask-image:linear-gradient(180deg,black 0%,black var(--hero-grid-fade-start),transparent 100%);
+ mask-image:linear-gradient(180deg,black 0%,black var(--hero-grid-fade-start),transparent 100%);
+}
+.hero-technical-grid[data-fade="top"]{
+ top:auto;
+ bottom:0;
+ height:max(100svh, 100%);
+ -webkit-mask-image:linear-gradient(180deg,transparent 0%,black var(--hero-grid-fade-end),black 100%);
+ mask-image:linear-gradient(180deg,transparent 0%,black var(--hero-grid-fade-end),black 100%);
+}
+.home-view-split .hero-technical-grid{top:0;left:0;width:100%;height:100%}
+.hero-technical-grid-svg{display:block;width:100%;height:100%}
+.hero-technical-grid-tone,
+.hero-technical-grid-ink{color:var(--muted)}
+.hero-technical-grid-accent{color:var(--text-effect-blue)}
+.hero-technical-grid-label{font-family:var(--font-family-mono);font-size:9px;letter-spacing:0.06em;user-select:none}
+:root:not([data-technical-drawing="on"]) .hero-technical-grid{display:none}
 
 /* home-about.css */
 .home-about{--home-about-years-column:5.375em;margin-top:var(--space-page-rhythm-md);width:100%;min-width:0;grid-column:1 / -1}
@@ -2463,11 +2533,11 @@ main.wide-project-hero:has(>.surface.detail[data-card-orientation]:not(.heading-
  :root[data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-about :is(h1,.hero-strapline){max-width:var(--centred-heading-measure)}
  :root[data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-copy>[data-hero-description]{grid-column:2 / span 4;max-width:none}
  /* A centred project caption is as wide as the Home hero, its title and summary on the same middle four of six columns. */
- :root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{max-width:min(100%,var(--home-content-width,100%))}
- :root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>*{max-width:var(--centred-heading-measure);margin-inline:auto}
+ :root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{max-width:min(100%,var(--home-content-width,100%))}
+ :root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>*{max-width:var(--centred-heading-measure);margin-inline:auto}
 }
-:root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{margin-inline:auto;text-align:center}
-:root:is([data-detail-heading-align="center"],[data-hero-heading-align="center"]) .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption .detail-caption-title{margin-inline:auto}
+:root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{margin-inline:auto;text-align:center}
+:root[data-detail-heading-align="center"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption .detail-caption-title{margin-inline:auto}
 :root[data-hero-heading-space="roomy"] .home-canvas:not(.home-view-split) .home-hero{padding:var(--space-detail-heading-roomy) 0 calc(var(--space-detail-heading-roomy) / 2)}
 :root[data-hero-heading-space="spacious"] .home-canvas:not(.home-view-split) .home-hero{padding:var(--space-detail-heading-spacious) 0 calc(var(--space-detail-heading-spacious) / 2)}
 :root[data-hero-heading-space="grand"] .home-canvas:not(.home-view-split) .home-hero{padding:var(--space-detail-heading-grand) 0 calc(var(--space-detail-heading-grand) / 2)}
@@ -2480,25 +2550,29 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 :root[data-hero-heading-space="spacious"] main.wide-project-hero>.info-detail{padding-top:var(--space-detail-heading-spacious)}
 :root[data-hero-heading-space="grand"] main.wide-project-hero>.info-detail{padding-top:var(--space-detail-heading-grand)}
 :root[data-hero-heading-space="stage"] main.wide-project-hero>.info-detail{padding-top:var(--space-detail-heading-stage)}
-:root[data-hero-heading-space="roomy"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-roomy) 0 calc(var(--space-detail-heading-roomy) / 2)}
-:root[data-hero-heading-space="spacious"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-spacious) 0 calc(var(--space-detail-heading-spacious) / 2)}
-:root[data-hero-heading-space="grand"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-grand) 0 calc(var(--space-detail-heading-grand) / 2)}
-:root[data-hero-heading-space="stage"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding:var(--space-detail-heading-stage) 0 calc(var(--space-detail-heading-stage) / 2)}
-/* Title above the image: the caption meets the hero image at the same tight hero exit gap as the home hero meets its cards (--space-hero-exit), instead of a full section gap plus half the heading space. Both data attributes are always set, so this matches and, coming later at equal specificity, outranks the heading-space presets above. */
-:root[data-detail-heading-space][data-hero-heading-space] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-bottom:0;margin-bottom:var(--space-hero-exit)}
+:root[data-detail-heading-space="roomy"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-roomy)}
+:root[data-detail-heading-space="spacious"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-spacious)}
+:root[data-detail-heading-space="grand"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-grand)}
+:root[data-detail-heading-space="stage"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-top:var(--space-detail-heading-stage)}
+/* Title above the image: the caption meets the hero image at the same gap as h1 meets the intro paragraph (--space-5). */
+:root[data-detail-heading-space][data-hero-heading-space] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{padding-bottom:0;margin-bottom:var(--space-5)}
 .detail-caption :is(p,h2){margin:0;font-size:var(--font-size-project-summary);font-weight:var(--font-weight-body);line-height:var(--line-height-reading);letter-spacing:var(--letter-spacing-body)}
 .detail-caption-title{color:var(--ink)}
-:root[data-heading-style="editorial"] .detail-caption .detail-caption-title{font-size:var(--heading-title-size);font-weight:var(--font-weight-heading);line-height:var(--heading-title-line);letter-spacing:var(--heading-title-tracking);text-transform:none;color:var(--ink);text-wrap:balance}
+:root[data-heading-style="editorial"] .detail-caption .detail-caption-title{font-size:var(--detail-title-size);font-weight:var(--font-weight-heading);line-height:var(--detail-title-line);letter-spacing:var(--heading-title-tracking);text-transform:none;color:var(--ink);text-wrap:balance}
 :root[data-detail-heading-size="body"] .detail-caption .detail-caption-title,:root[data-detail-heading-size="body"] .surface.detail>h1{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .detail-caption-lead{color:var(--eyebrow-ink)}
 .detail-caption-title + .detail-caption-lead{margin-top:var(--space-title-eyebrow)}
 .detail-caption .detail-caption-results{margin-top:var(--space-hero-heading-content);color:var(--body-ink)}
+.detail-caption .detail-caption-results:has(>span){margin-top:var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
 .detail-caption .detail-caption-intro{margin-top:var(--space-5);color:var(--ink)}
 /* The caption carries the company and the headline sentence, so the column below does not repeat them. The heading stays for screen readers. */
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.project-client{display:none}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The company above a project page title takes the hero project lead's name style (exploded-view.css), not an uppercase eyebrow. */
-.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading);color:var(--ink)}
+.detail-caption .detail-caption-client{margin-bottom:var(--space-4);font-size:var(--exploded-lead-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading);color:var(--ink);display:inline-flex;align-items:baseline;gap:var(--space-3)}
+.detail-caption .detail-caption-year{font-size:var(--exploded-editorial-year-size);font-weight:var(--font-weight-body);line-height:1;letter-spacing:normal;vertical-align:baseline;color:var(--body-ink)}
+:root[data-hero-project-layout="editorial"] .detail-caption .detail-caption-client{font-size:var(--exploded-editorial-name-size)}
+:root[data-hero-project-layout="split"] .detail-caption .detail-caption-client{font-size:var(--exploded-split-name-size)}
 .surface.detail[data-card-orientation]:not(.text-only-detail){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;column-gap:0;row-gap:0}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout{display:contents}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-layout>.detail-media-column{grid-column:1;grid-row:2;margin-top:0}
@@ -2519,6 +2593,14 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
    picture on the right with the buttons and QR code under it, and everything else (client line, title, summary, facts) below as a
    centred reading column. Off, and on phones, the stack above applies. */
 @media(min-width:751px){
+/* Title above the image: intro sits in a 1/2 column and View prototype aligns on the right of the caption row, above the image. */
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>.detail-caption-intro{max-width:min(100%,calc((var(--detail-hero-box-width,var(--content-width)) - var(--space-6)) / 2))}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column{display:contents}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.visual{grid-column:1;grid-row:2}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{grid-column:1;grid-row:1;justify-self:end;align-self:end;z-index:1;margin:0 0 var(--space-5)}
+:root[data-hero-project-impact="on"] .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.exploded-view-impact)>.detail-layout>.detail-media-column>.detail-media-actions{margin-bottom:calc(var(--space-5) + var(--space-3))}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-project-qr{grid-column:1;grid-row:3;margin-top:var(--space-5)}
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.description{grid-row:4}
 .surface.detail.heading-beside-image[data-card-orientation]:not(.text-only-detail){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:none;column-gap:var(--space-detail-columns);align-items:start}
 .surface.detail.heading-beside-image[data-card-orientation]:not(.text-only-detail)>.detail-caption{grid-column:1;grid-row:1;align-self:end;margin:0}
 .surface.detail.heading-beside-image[data-card-orientation]:not(.text-only-detail)>.detail-layout>.detail-media-column{display:contents}
@@ -2584,9 +2666,9 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
    (always within the page, so a narrower page caps them). */
 .article-detail .article{max-width:none}
 .article-section,.article-sources{max-width:var(--content-width-reading);margin-inline:auto}
-:root[data-article-images="960"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:var(--content-width-xs)}
-:root[data-article-images="1280"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:var(--content-width-media-wide)}
-:root[data-article-images="page"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:none}
+:root[data-article-images="960"] .article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]):not([data-block-width]){max-width:var(--content-width-xs)}
+:root[data-article-images="1280"] .article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]):not([data-block-width]){max-width:var(--content-width-media-wide)}
+:root[data-article-images="page"] .article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]):not([data-block-width]){max-width:none}
 /* A block's own layout.width wins over the setting. */
 .article-section[data-block-width="content"]{max-width:var(--content-width-reading)}
 .article-section[data-block-width="960"]{max-width:var(--content-width-xs)}
@@ -2606,13 +2688,13 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
 .page-block-group[data-block-columns="2"][data-block-width="content"]{max-width:var(--content-width-reading)}
 .page-block-group[data-block-columns="2"][data-block-width="960"]{max-width:var(--content-width-xs)}
 .page-block-group[data-block-columns="2"][data-block-width="1280"]{max-width:var(--content-width-media-wide)}
-.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"]){max-width:none}
+.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]){max-width:none}
 /* Items inside one section sit as close as the two columns do; the larger rhythm is kept for gaps between sections. */
 @media(max-width:750px){.page-block-group[data-block-columns="2"]>.article-section+.article-section{margin-top:var(--space-5)}}
 @media(min-width:751px){
 .page-block-group[data-block-columns="2"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-5);row-gap:var(--space-5);align-items:start}
 .page-block-group[data-block-columns="2"]>:is(.article-section,.page-block-group){grid-column:1 / -1;margin-top:0}
-.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"]){grid-column:auto;margin-inline:0}
+.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]){grid-column:auto;margin-inline:0}
 .page-block-group[data-block-columns="2"]>.article-section[data-block-span="2"]{grid-column:1 / -1}
 }
 .article-header{margin-bottom:var(--space-page-rhythm-md)}
@@ -2650,6 +2732,87 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
 .article-section[data-block-type="quote"] .home-testimonial blockquote p{quotes:"\201C" "\201D"}
 .article-section[data-block-type="quote"] .home-testimonial blockquote p::before{content:open-quote}
 .article-section[data-block-type="quote"] .home-testimonial blockquote p::after{content:close-quote}
+
+/* before-after.css */
+/* Ported from PremLab's BeforeAfter (studio-ui/packages/premlab/src/components/before-after).
+   Every moving part is a transform driven by --before-after-position (0-100): the after layer is revealed by
+   sliding a clipping box and counter-sliding its content, so a drag is composited with no layout or repaint. */
+.before-after{
+ position:relative;
+ width:100%;
+ aspect-ratio:var(--before-after-ratio, 1.6);
+ overflow:hidden;
+ border-radius:var(--before-after-radius, var(--image-rounding));
+ touch-action:pan-y;
+ user-select:none;
+ cursor:ew-resize;
+ outline:none;
+ outline-offset:2px;
+ --before-after-position:50;
+}
+.before-after:focus-within{outline:2px solid var(--ink)}
+.before-after-layer{position:absolute;inset:0}
+.before-after-layer>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}
+.before-after-clip{overflow:hidden;transform:translateX(calc(var(--before-after-position) * 1%));will-change:transform}
+.before-after-counter{transform:translateX(calc(var(--before-after-position) * -1%));will-change:transform}
+.before-after-handle{
+ position:absolute;
+ inset-block:0;
+ inset-inline-start:0;
+ width:100%;
+ pointer-events:none;
+ transform:translateX(calc(var(--before-after-position) * 1%));
+ will-change:transform;
+}
+.before-after-line{
+ position:absolute;
+ inset-block:0;
+ inset-inline-start:-1px;
+ width:2px;
+ background-color:var(--before-after-line, var(--page));
+}
+.before-after-knob{
+ position:absolute;
+ inset-block-start:50%;
+ inset-inline-start:0;
+ width:36px;
+ height:36px;
+ transform:translate(-50%, -50%);
+ border-radius:var(--radius-pill);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background-color:var(--before-after-line, var(--page));
+ color:var(--before-after-knob-ink, var(--ink));
+ font-size:var(--font-size-small);
+ box-shadow:0 2px 12px var(--nav-shadow);
+}
+.before-after-label{
+ position:absolute;
+ inset-block-end:var(--space-3);
+ padding-block:var(--space-1);
+ padding-inline:var(--space-3);
+ border-radius:var(--radius-pill);
+ background-color:var(--page);
+ color:var(--ink);
+ font-size:var(--font-size-small);
+ line-height:var(--line-height-label);
+ pointer-events:none;
+}
+.before-after-label-before{inset-inline-start:var(--space-3)}
+.before-after-label-after{inset-inline-end:var(--space-3)}
+/* Focusable for keyboard and screen readers, invisible on screen; the frame shows its focus ring. */
+.before-after-range{
+ position:absolute;
+ width:1px;
+ height:1px;
+ margin:0;
+ overflow:hidden;
+ clip-path:inset(50%);
+ opacity:0;
+}
+/* Keep heading and intro copy aligned to the reading column even when the comparison frame sits wider. */
+.article-section[data-block-type="before-after"]>:is(.content-block-eyebrow,h2,p){max-width:var(--content-width-reading);margin-inline:auto}
 
 /* badge.css */
 /* Status badge: the tone supplies the functional status colour; the fill fades it out to the right like the reference. */
@@ -2962,6 +3125,14 @@ body>header,body.wide-project-hero-page>header{width:100%;max-width:var(--nav-sh
 :root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero{--hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--hero-section-width));width:var(--hero-box-width);max-width:none;margin-inline:calc((100% - var(--hero-box-width)) / 2)}
 :root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero .hero-about :is(h1,.hero-strapline){max-width:none}
 :root[data-hero-width]:not([data-hero-width="page"]) :is(#main,.retained-home).home-canvas:not(.home-view-split) .home-hero .hero-copy>[data-hero-description]{grid-column:1 / -1;width:100%;max-width:none}
+/* Independent width override for the Project details hero caption (when title is above the image); `page` keeps the page's own width. */
+:root[data-detail-hero-width="xsmall"]{--detail-hero-section-width:var(--content-width-xs)}
+:root[data-detail-hero-width="small"]{--detail-hero-section-width:var(--content-width-sm)}
+:root[data-detail-hero-width="medium"]{--detail-hero-section-width:var(--content-width-md)}
+:root[data-detail-hero-width="large"]{--detail-hero-section-width:var(--content-width-lg)}
+:root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption{--detail-hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--detail-hero-section-width));width:var(--detail-hero-box-width);max-width:none;margin-inline:calc((100% - var(--detail-hero-box-width)) / 2)}
+:root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>:not(.detail-caption-intro,.exploded-view-impact){max-width:none}
+@media(min-width:751px){:root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{--detail-hero-box-width:min(calc(var(--app-canvas-width) - 2 * var(--content-gutter)),var(--detail-hero-section-width));margin-right:calc((100% - var(--detail-hero-box-width)) / 2)}}
 :is(#main,.retained-home)>.story,:is(#main,.retained-home)>.detail-footer{width:100%;max-width:100%}
 :is(#main,.retained-home):not(.home-view-split) .gallery-grid{max-width:none}
 /* Section breakouts share the app cap. App preserves gutters; edge reaches the canvas edges. */
@@ -3024,9 +3195,31 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 .surface.detail .description>.detail-story{max-width:var(--content-width-reading);margin-top:var(--space-detail-sections)}
 @media(max-width:750px){.surface.detail .description>.detail-facts{grid-template-columns:minmax(0,1fr);padding:var(--detail-facts-pad-narrow)}}
 .surface.detail .description>.detail-facts>.detail-fact{grid-column:auto}
-/* The actions row (View prototype) sits centred between the media and the facts panel: equal space above and below. */
-.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{margin-top:calc(var(--detail-actions-gap) - var(--detail-media-row-gap))}
-.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-media-actions)>.detail-layout>.description:has(>.detail-facts){margin-top:var(--detail-actions-gap)}
+/* The actions row sits beside the caption on desktop (project-media-focus.css); on phones it stays under the media. */
+@media(max-width:750px){
+ .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{order:-1;align-self:flex-start;margin:0}
+ .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(.detail-media-actions)>.detail-layout>.description:has(>.detail-facts){margin-top:var(--detail-actions-gap)}
+}
+/* Project details desktop layout: facts sit in a sticky left rail beside the caption, hero media and page blocks, keeping our own facts styling. */
+@media(min-width:1001px){
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--page-content-top));grid-template-columns:var(--detail-facts-rail-width) minmax(0,1fr);column-gap:var(--detail-facts-rail-gap)}
+ :root[data-detail-heading-space="roomy"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-roomy))}
+ :root[data-detail-heading-space="spacious"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-spacious))}
+ :root[data-detail-heading-space="grand"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-grand))}
+ :root[data-detail-heading-space="stage"] #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts){--detail-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-stage))}
+ :root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-caption,
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-caption{grid-column:2;grid-row:1;width:100%;max-width:none;margin-inline:0;padding-top:var(--detail-rail-top)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-caption>.detail-caption-results:has(>span){display:none}
+ :root[data-detail-hero-width]:not([data-detail-hero-width="page"]) #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions,
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{grid-column:2;grid-row:1;margin-right:0}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.visual{grid-column:2;grid-row:2}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-project-qr{grid-column:2;grid-row:3}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.page-blocks{grid-column:2;grid-row:7;margin-top:var(--space-page-rhythm-md)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description{grid-column:1;grid-row:1 / span 7;position:sticky;top:min(var(--detail-tall-sticky-top),calc(100svh - var(--detail-rail-height,0px) - var(--space-6)));align-self:start;width:100%;max-width:none;margin:var(--detail-rail-top) 0 0}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description>.detail-facts{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--space-base) * 8);padding:0;border-radius:0;background:transparent}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description .detail-fact dt{margin:0 0 var(--space-base)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description dd{font-size:var(--font-size-small);line-height:var(--line-height-label)}
+}
 
 /* media-reveal.css */
 /* Media reveal (Settings → Images → Fade images in). An image fades in when its bytes arrive; one below the fold
@@ -3399,12 +3592,14 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
    --exploded-* tokens. A mirrored scene (every second hero project) leans the other way, so its title moves right. */
 .hero-projects{display:grid}
 .hero-projects[hidden]{display:none}
-/* Reserve the first stage and show a ghost slab while hero-projects.js imports, so lower grid cards stay below the fold. */
-.hero-projects:not([hidden]):empty{position:relative;min-height:var(--exploded-stage-height);overflow:hidden}
-.hero-projects:not([hidden]):empty::before,.exploded-view-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:var(--exploded-ghost-width);aspect-ratio:var(--exploded-ghost-aspect);max-height:68%;border-radius:var(--exploded-ghost-radius);background:var(--exploded-ghost-surface);box-shadow:inset 0 0 0 1px var(--exploded-rim);overflow:hidden;pointer-events:none}
-.hero-projects:not([hidden]):empty::before{content:""}
+/* The ghost sits inside the visual slot only, sized to the expected hero image width and height (measured via --exploded-ghost-*). */
+.exploded-view-ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + var(--exploded-ghost-y,0px)));width:var(--exploded-ghost-w,var(--exploded-ghost-width));height:var(--exploded-ghost-h,auto);aspect-ratio:var(--exploded-ghost-aspect);max-height:var(--exploded-ghost-max-h,68%);border-radius:var(--exploded-ghost-r,var(--exploded-ghost-radius));background:var(--exploded-ghost-surface);box-shadow:inset 0 0 0 1px var(--exploded-rim);overflow:hidden;pointer-events:none}
 .exploded-view{position:relative}
 .exploded-view-stage{--exploded-scene-area:var(--exploded-stage-height);position:relative;height:var(--exploded-stage-height);perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+/* Default layout keeps the visual wrapper transparent so its children position directly against the stage. */
+.exploded-view-visual{display:contents}
+.exploded-view-year,.exploded-view-head-subtitle,.exploded-view-impact{display:none}
+.exploded-view-head-bar{display:contents}
 /* The title sits behind the interface, which rises over it; the prototype button alone stays above it. */
 .exploded-view-head{position:absolute;inset:var(--exploded-copy-top) 0 auto 0;display:grid;justify-items:start;gap:var(--exploded-action-gap)}
 .exploded-view[data-exploded-mirrored="true"] :is(.exploded-view-head,.exploded-view-copy){justify-items:end;text-align:end}
@@ -3430,9 +3625,59 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 /* The scene picker then sits one lead gap below the scene, and the stage keeps its height plus the same gap beneath it. */
 :root[data-hero-project-lead="on"] .exploded-carousel{top:calc(100% - var(--exploded-scene-area) + var(--exploded-scene-fit,var(--exploded-scene-area)));bottom:auto}
 :root[data-hero-project-lead="on"][data-exploded-carousel="on"] .exploded-view-stage{margin-bottom:calc(var(--exploded-scene-fit,var(--exploded-scene-area)) - var(--exploded-scene-area) + var(--exploded-carousel-room,0px) + var(--exploded-lead-scene-gap))}
+/* Split layout (data-hero-project-layout="split"): copy and actions in the left column, interface on the right. */
+:root[data-hero-project-layout="split"] .exploded-view-stage{display:grid;grid-template-columns:minmax(var(--exploded-split-copy-min),var(--exploded-split-copy-max)) minmax(0,1fr);align-items:center;gap:var(--exploded-split-gap);height:auto;padding-block:var(--exploded-split-pad-y);margin-bottom:0;perspective:none}
+:root[data-hero-project-layout="split"] .exploded-view-head{position:relative;inset:auto;padding-block:0;gap:var(--space-6);justify-items:start;text-align:start}
+:root[data-hero-project-layout="split"] .exploded-view-copy{justify-items:start;text-align:start;gap:var(--space-2)}
+:root[data-hero-project-layout="split"] .exploded-view-title{font-size:var(--exploded-split-name-size);font-weight:var(--font-weight-heading);letter-spacing:normal;line-height:var(--line-height-heading)}
+:root[data-hero-project-layout="split"] .exploded-view-lead{display:grid;justify-items:start;gap:var(--space-5)}
+:root[data-hero-project-layout="split"] .exploded-view-lead-title{order:-2;font-size:var(--exploded-split-title-size);line-height:var(--exploded-split-title-leading)}
+:root[data-hero-project-layout="split"] .exploded-view-lead .hero-project-tags{order:-1;justify-content:flex-start}
+:root[data-hero-project-layout="split"] .exploded-view-lead-sentence{order:0;max-width:var(--exploded-split-sentence-max)}
+:root[data-hero-project-layout="split"] .exploded-view-visual{position:relative;display:block;min-height:var(--exploded-split-visual-height);height:100%;perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+:root[data-hero-project-layout="split"] .exploded-view[data-exploded-flat="true"] .exploded-view-visual{perspective:none;overflow:visible}
+:root[data-hero-project-layout="split"] :is(.exploded-view-scene,.exploded-view-ghost){top:50%}
+:root[data-hero-project-layout="split"] .exploded-carousel{top:auto;bottom:0}
+:root[data-hero-project-layout="split"] .hero-project-brief .hero-project-tags{display:none}
+/* Editorial layout (data-hero-project-layout="editorial"): client + year, oversized heroTitle, disciplines tags,
+   then a horizontal bar with doc.title on the left and actions on the right, above a full-column interface. */
+:root[data-hero-project-layout="editorial"] .exploded-view-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--exploded-editorial-scene-gap);height:auto;padding-block:var(--exploded-copy-top) var(--exploded-editorial-pad-y);margin-bottom:0;perspective:none;overflow:visible}
+:root[data-hero-project-layout="editorial"] .exploded-view-head{position:relative;inset:auto;padding-block:0;gap:var(--exploded-editorial-head-gap);justify-items:stretch;text-align:start}
+:root[data-hero-project-layout="editorial"] .exploded-view-copy{justify-items:start;text-align:start;gap:var(--space-3)}
+:root[data-hero-project-layout="editorial"] .exploded-view-title{display:inline-flex;align-items:baseline;gap:var(--space-3);font-size:var(--exploded-editorial-name-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading)}
+:root[data-hero-project-layout="editorial"] .exploded-view-year{display:inline;font-size:var(--exploded-editorial-year-size);font-weight:var(--font-weight-body);line-height:1;letter-spacing:normal;color:var(--body-ink)}
+:root[data-hero-project-layout="editorial"] .exploded-view-lead{display:grid;justify-items:start;gap:var(--space-4)}
+:root[data-hero-project-layout="editorial"] .exploded-view-lead-sentence{display:none}
+:root[data-hero-project-layout="editorial"] .exploded-view-lead .hero-project-tags{justify-content:flex-start;gap:var(--space-2) var(--space-5)}
+:root[data-hero-project-layout="editorial"] .exploded-view-head-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-6);width:100%}
+:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-head-bar[data-has-impact="true"]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--exploded-editorial-impact-gap) var(--space-8)}
+:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-head-bar[data-has-impact="true"] .exploded-view-head-subtitle{grid-column:1 / -1;grid-row:1}
+:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-impact,:root[data-hero-project-impact="on"] .detail-caption .exploded-view-impact{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;list-style:none;margin:0;padding:0;max-width:60rem}
+:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-impact{grid-column:1;grid-row:2}
+:root[data-hero-project-impact="on"] .detail-caption .exploded-view-impact{margin-top:var(--exploded-editorial-head-gap);max-width:min(60rem,calc(100% - 14rem));text-align:start}
+:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-item{display:grid;gap:var(--space-2);align-content:start;padding-block:0}
+:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-item:not(:last-child){padding-right:var(--exploded-editorial-impact-pad-x)}
+:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-item+.exploded-view-impact-item{border-left:1px solid var(--hero-brief-rule);padding-left:var(--exploded-editorial-impact-pad-x)}
+:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-value{font-size:var(--exploded-editorial-impact-value-size);font-weight:var(--font-weight-heading);line-height:1.1;letter-spacing:var(--letter-spacing-heading);color:var(--ink)}
+:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-label{max-width:var(--exploded-editorial-impact-label-max);font-size:var(--font-size-small);line-height:var(--line-height-label);color:var(--body-ink)}
+:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-head-bar[data-has-impact="true"] .exploded-view-head-actions{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+:root[data-hero-project-layout="editorial"] .exploded-view-head-subtitle{display:block;margin:0;max-width:var(--exploded-editorial-subtitle-max);font-size:var(--exploded-editorial-subtitle-size);font-weight:var(--font-weight-heading);line-height:var(--exploded-editorial-subtitle-leading);letter-spacing:var(--letter-spacing-heading);color:var(--ink);text-wrap:pretty}
+:root[data-hero-project-layout="editorial"] .exploded-view-visual{position:relative;display:block;width:100%;height:var(--exploded-editorial-height,var(--exploded-split-visual-height));perspective:var(--exploded-perspective);perspective-origin:50% 40%}
+:root[data-hero-project-layout="editorial"] .exploded-view[data-exploded-flat="true"] .exploded-view-visual{perspective:none;overflow:visible}
+:root[data-hero-project-layout="editorial"] :is(.exploded-view-scene,.exploded-view-ghost){top:var(--exploded-editorial-center,50%)}
+:root[data-hero-project-layout="editorial"] .exploded-carousel{top:auto;bottom:0}
+:root[data-hero-project-layout="editorial"] .hero-project-brief .hero-project-tags{display:none}
+:root[data-hero-project-brief="off"] .hero-project-brief{display:none}
+/* Hero project Read more cursor (project-click-through.js): hides the Read more button and replaces the pointer with the circle cursor. */
+:root[data-hero-project-read-cursor="on"] .hero-project-read{display:none}
+:root[data-hero-project-read-cursor="on"] .hero-project-actions:not(:has(.exploded-view-action)){display:none}
+@media(hover:hover){:root[data-hero-project-read-cursor="on"] .homepage-layout [data-hero-read-cursor="on"]{cursor:none}}
 .exploded-view-ghost{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-4);padding:var(--space-6);transition:opacity var(--duration-prototype-reveal) var(--ease-settle),visibility var(--duration-prototype-reveal)}
-.exploded-view-ghost[data-exploded-shape="tall"]{width:var(--exploded-ghost-width-tall);aspect-ratio:var(--exploded-ghost-aspect-tall);border-radius:var(--exploded-ghost-radius-tall)}
-.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite;pointer-events:none}
+.exploded-view-ghost[data-exploded-shape="screen"]{aspect-ratio:var(--exploded-ghost-aspect-screen)}
+.exploded-view-ghost[data-exploded-shape="tall"]{width:var(--exploded-ghost-w,var(--exploded-ghost-width-tall));aspect-ratio:var(--exploded-ghost-aspect-tall);border-radius:var(--exploded-ghost-r,var(--exploded-ghost-radius-tall))}
+:root[data-hero-project-layout="editorial"] .exploded-view-ghost{max-height:none}
+:root[data-hero-project-layout="editorial"] .exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-w,100%)}
+.exploded-view-ghost-wash{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--prototype-loading-wash) 50%,transparent 70%);animation:prototype-wash var(--duration-prototype-wash) var(--ease-standard) infinite;pointer-events:none}
 .exploded-view-ghost-bar{display:block;width:32%;height:var(--space-4);border-radius:var(--radius-pill);background:var(--exploded-ghost-slot)}
 .exploded-view-ghost-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--space-4);min-height:0}
 .exploded-view-ghost-grid>i{display:block;border-radius:var(--exploded-ghost-slot-radius);background:var(--exploded-ghost-slot)}
@@ -3440,8 +3685,9 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .exploded-view-scene{position:absolute;left:50%;top:50%;transform-style:preserve-3d;cursor:pointer;opacity:0;pointer-events:none;transition:opacity var(--duration-media-reveal) var(--ease-gentle)}
 .exploded-view[data-exploded-ready="true"] .exploded-view-scene{opacity:1;pointer-events:auto}
 .exploded-view[data-exploded-ready="true"] .exploded-view-ghost{opacity:0;visibility:hidden}
-/* Flat 2D stage on phones: no 3D plane, edge extrusions or blurred panel shadows. */
-.exploded-view[data-exploded-flat="true"] .exploded-view-stage{perspective:none;overflow:hidden}
+/* Flat 2D stage on phones (or Flat hero projects): no 3D plane, edge extrusions or blurred panel shadows.
+   No overflow clip on the stage: sliding carousel scenes and ground shadows travel full-bleed to the viewport edge (html/body clip X). */
+.exploded-view[data-exploded-flat="true"] .exploded-view-stage{perspective:none}
 .exploded-view[data-exploded-flat="true"] :is(.exploded-view-scene,.exploded-view-set,.exploded-layer){transform-style:flat}
 .exploded-view[data-exploded-flat="true"] .exploded-view-ground{box-shadow:0 var(--exploded-ground-drop-flat) var(--exploded-ground-blur-flat) var(--exploded-ground-shadow)}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
@@ -3501,6 +3747,8 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-project-tags{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
 /* One half-step beyond the copy gap: the button is a solid edge, so a full extra step reads as detached from the tags. */
 .hero-project-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-2)}
+.exploded-view-head-actions{display:none}
+:root:is([data-hero-project-layout="split"],[data-hero-project-layout="editorial"]) .exploded-view-head-actions{display:flex;margin-top:0}
 .hero-project-glance{display:grid;padding:var(--space-8);border-radius:var(--hero-brief-panel-radius);background:var(--hero-brief-panel-fill)}
 .hero-project-glance dl{display:grid;margin:0}
 .hero-project-metric{display:grid;gap:var(--space-2);margin:0;padding-bottom:var(--space-4);border-bottom:1px solid var(--hero-brief-rule)}
@@ -3512,13 +3760,13 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
 .hero-project-fact:last-child{padding-bottom:0}
 .hero-project-glance>dl:first-child>.hero-project-fact:first-child{padding-top:0}
 .hero-project-fact dd{margin:0;font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--ink)}
-@media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 1000px){.hero-project-brief{grid-template-columns:minmax(0,1fr)}:root[data-hero-project-layout="split"] .exploded-view-stage{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}:root[data-hero-project-layout="split"] .exploded-view-visual{min-height:var(--exploded-stage-height-narrow)}:root[data-hero-project-layout="editorial"] .exploded-view-lead-title{text-wrap:balance}:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-head-bar[data-has-impact="true"]{grid-template-columns:minmax(0,1fr)}:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-item:not(:last-child){padding-right:var(--space-3)}:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-item+.exploded-view-impact-item{border-left:1px solid var(--hero-brief-rule);padding-left:var(--space-3)}:root[data-hero-project-layout="editorial"][data-hero-project-impact="on"] .exploded-view-head-bar[data-has-impact="true"] .exploded-view-head-actions{grid-column:1;grid-row:3;justify-self:start}}
 /* A phone-width scene is width-bound and far shorter than the viewport, so a full-height stage leaves empty bands around it. */
 /* Phone width: the options keep their height but take the medium inset, so a four-scene picker fits without scrolling. */
-@media (max-width: 750px){:root[data-button-size] .exploded-carousel-option{--button-padding-x:var(--button-padding-x-md)}}
-@media (max-width: 750px){.exploded-view-stage{--exploded-scene-area:var(--exploded-stage-height-narrow);height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty{min-height:var(--exploded-stage-height-narrow)}.hero-projects:not([hidden]):empty::before,.exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-width-narrow)}}
-@media (prefers-reduced-motion: reduce){.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after{animation:none;opacity:0}.exploded-view-ghost,.exploded-view-scene,.exploded-carousel-option,.exploded-carousel-option::before{transition:none}}
-:root[data-animation="off"] :is(.exploded-view-ghost-wash,.hero-projects:not([hidden]):empty::after){animation:none;opacity:0}
+@media (max-width: 750px){:root[data-button-size] .exploded-carousel-option{--button-padding-x:var(--button-padding-x-md)}:root[data-hero-project-impact="on"] .detail-caption .exploded-view-impact{max-width:none}:root[data-hero-project-impact="on"] :is(.exploded-view-head-bar,.detail-caption) .exploded-view-impact-value{font-size:clamp(var(--font-size-body),5vw,var(--exploded-editorial-impact-value-size))}}
+@media (max-width: 750px){.exploded-view-stage{--exploded-scene-area:var(--exploded-stage-height-narrow);height:var(--exploded-stage-height-narrow)}.exploded-view-ghost:not([data-exploded-shape="tall"]){width:var(--exploded-ghost-w,var(--exploded-ghost-width-narrow))}}
+@media (prefers-reduced-motion: reduce){.exploded-view-ghost-wash{animation:none;opacity:0}.exploded-view-ghost,.exploded-view-scene,.exploded-carousel-option,.exploded-carousel-option::before{transition:none}}
+:root[data-animation="off"] .exploded-view-ghost-wash{animation:none;opacity:0}
 :root[data-animation="off"] :is(.exploded-view-ghost,.exploded-view-scene,.exploded-carousel-option,.exploded-carousel-option::before){transition:none}
 
 /* bastion-card.css */
@@ -3670,6 +3918,8 @@ main:not(.home-view-split) .homepage-layout:has(.home-product-carousel:not([hidd
 /* Reverse: the one primary action in a section. It paints its own ink surface over whichever control variant the group uses; :not(.assistant-back) matches the variant rules' weight so this later rule wins. */
 :is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
 :is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}
+/* Page-colour ring separates the floating prototype close circle from dark or light prototype edges underneath it. */
+:root .project-media-focus-close.is-floating:not(.assistant-back),:root.section-cta-reverse .project-media-focus-close.is-floating:not(.assistant-back){border:var(--media-close-ring) solid var(--page)}
 
 /* mobile.css */
 /* Keep editable text large enough to avoid Safari's automatic input zoom.

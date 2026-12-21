@@ -12,7 +12,9 @@ const projectFacts={timeline:object({start:period,end:period},['start']),team:ob
 // Project at a glance: up to six short label/value facts for the hero project brief, each its own ruled row in the panel.
 // The cap keeps the panel a quick read rather than a spec sheet.
 export const GLANCE_MAX=6;
+export const IMPACT_METRICS_MAX=4;
 const glance={...list(object({label:short,value:short},['label','value'])),maxItems:GLANCE_MAX};
+const impactMetrics={...list(object({value:short,label:short},['value','label'])),maxItems:IMPACT_METRICS_MAX};
 // Optional per-project titles for the four detail facts; an omitted key keeps its default title.
 const factLabels=object({context:short,role:short,keyWork:short,impact:short});
 // A note card: a media asset in a roomy card, with an optional title and description. Used for a project's home and detail sets.
@@ -26,7 +28,7 @@ export const BLOCK_WIDTHS=Object.freeze(['content','960','1280','page']);
 const blockBase={id,title:short,label:short,layout:object({columns:{enum:[1,2]},mediaFit:{enum:['max-side','contain','full-bleed']},span:{type:'integer',minimum:1,maximum:4},width:{enum:[...BLOCK_WIDTHS]}}),appearance:object({surface}),evidenceIds:strings};
 const common={id,status:{enum:['published','draft','archived']},slug:id,title:{...short,minLength:1},summary:text,name:short,aliases:strings,domains:strings,capabilities:strings,tags:strings,category:short,revision:{type:'integer',minimum:1},updatedAt:{type:'string'},links:list(link),evidence:list(ref('evidence')),blocks:{...list(ref('block')),maxItems:CONTENT_LIMITS.blocks}};
 export const documentTypeDefinitions=Object.freeze({
- 'portfolio-item':{label:'Portfolio item',properties:{prototype:object({url:short,label:short,device:{enum:['desktop','mobile']}}),watchPrototype:object({url:short,label:short},['url','label']),qrCodeMediaId:id,qrCodeLabel:short,client:short,kind:{enum:['shipped','lab']},projectStatus:{enum:['Launched','Building','R&D']},disciplines:strings,shortCategory:short,heroTitle:short,heroSentence:text,year:short,homeCards:noteCards,detailCards:noteCards,featured:{type:'boolean'},listOnly:{type:'boolean'},pageTitle:short,intro:text,context:text,challenge:text,role:text,highlights:text,keyWork:text,impact:text,factLabels,aftermath:text,lesson:text,heroMediaId:id,hoverVideoId:id,hoverVideo:{enum:['on','off']},glance,...projectFacts},required:['slug','name','kind','projectStatus','context','role','keyWork']},
+ 'portfolio-item':{label:'Portfolio item',properties:{prototype:object({url:short,label:short,device:{enum:['desktop','mobile']}}),watchPrototype:object({url:short,label:short},['url','label']),qrCodeMediaId:id,qrCodeLabel:short,client:short,kind:{enum:['shipped','lab']},projectStatus:{enum:['Launched','Building','R&D']},disciplines:strings,shortCategory:short,heroTitle:short,heroSentence:text,year:short,homeCards:noteCards,detailCards:noteCards,featured:{type:'boolean'},listOnly:{type:'boolean'},pageTitle:short,intro:text,context:text,challenge:text,role:text,highlights:text,keyWork:text,impact:text,impactMetrics,factLabels,aftermath:text,lesson:text,heroMediaId:id,hoverVideoId:id,hoverVideo:{enum:['on','off']},glance,...projectFacts},required:['slug','name','kind','projectStatus','role','keyWork']},
  page:{label:'Page',properties:{template:{enum:['home','information']},badge:object({label:short,tone:{enum:['success','error']}},['label'])},required:['slug']},
  news:{label:'News',properties:{publishedAt:short},required:['slug']},
  article:{label:'Article',properties:{publishedAt:{type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'},author:short,series:object({id,title:short,part:{type:'integer',minimum:1},of:{type:'integer',minimum:1}},['id','part','of']),sources:list(object({label:short,publisher:short,date:short,url:short},['label']))},required:['slug','publishedAt','author']},
@@ -35,7 +37,8 @@ export const documentTypeDefinitions=Object.freeze({
 export const blockTypeDefinitions=Object.freeze({
  text:{label:'Text',properties:{paragraphs:list(text)},required:['paragraphs']},
  image:{label:'Image',properties:{mediaId:id,alt:text,caption:text},required:['mediaId']},
- video:{label:'Video',properties:{mediaId:id,posterMediaId:id,caption:text},required:['mediaId']},
+ video:{label:'Video',properties:{mediaId:id,posterMediaId:id,caption:text,autoplay:{type:'boolean'}},required:['mediaId']},
+ 'before-after':{label:'Before and after',properties:{beforeMediaId:id,afterMediaId:id,beforeAlt:text,afterAlt:text,beforeLabel:short,afterLabel:short,description:text,caption:text,ratio:{type:'number',minimum:0.5,maximum:2.5},start:{type:'number',minimum:0,maximum:100},step:{type:'number',minimum:1,maximum:10},follow:{type:'boolean'},hint:{type:'boolean'},labels:{type:'boolean'}},required:['beforeMediaId','afterMediaId']},
  'info-card':{label:'Info card',properties:{paragraphs:list(text),mediaId:id,link,hidden:{type:'boolean'}},required:['title']},
  // A section groups blocks under an optional heading (title, label); its blocks are any other blocks, in order.
  section:{label:'Section',properties:{items:{...list(ref('block')),minItems:1,maxItems:100}},required:['items']},
@@ -122,7 +125,7 @@ function validateCatalog(catalog,model){
   try{walkBlocks(d.blocks,b=>{
    count++;if(blockIds.has(b.id))issues.push(d.id+' has duplicate block ID '+b.id);blockIds.add(b.id);
    for(const eid of b.evidenceIds||[])if(!evidence.has(eid))issues.push(d.id+'.'+b.id+' references missing evidence '+eid);
-   for(const field of ['mediaId','posterMediaId'])if(b[field]){const a=assets.get(b[field]);related(d,a,'asset',d.id+'.'+b.id);const type=field==='posterMediaId'||b.type==='image'||b.type==='info-card'?'image':b.type==='video'?'video':null;if(a&&type&&a.type!==type)issues.push(d.id+'.'+b.id+' requires '+type);}
+   for(const field of ['mediaId','posterMediaId','beforeMediaId','afterMediaId'])if(b[field]){const a=assets.get(b[field]);related(d,a,'asset',d.id+'.'+b.id);const type=field==='posterMediaId'||field==='beforeMediaId'||field==='afterMediaId'||b.type==='image'||b.type==='info-card'?'image':b.type==='video'?'video':null;if(a&&type&&a.type!==type)issues.push(d.id+'.'+b.id+' requires '+type);}
    if(b.link)visitLink(b.link,d.id+'.'+b.id);
    if(b.documentId){related(d,documents.get(b.documentId),'document',d.id+'.'+b.id);if(b.presentation==='inline')edges.push(b.documentId);}
    model.blockTypes[b.type]?.validate?.(b,catalog,issues);

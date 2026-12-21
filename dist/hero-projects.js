@@ -2,10 +2,10 @@ import {content} from './content/local.js';
 import {explodedCaptures as capturedRecords} from './exploded-captures.js';
 import {explodedManualCaptures} from './exploded-manual.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from './exploded-scenes.js';
-import {resolveScene,mirrorScene,explodedViewMarkup,mergeCaptures} from './exploded-view.js';
+import {resolveScene,mirrorScene,mergeCaptures} from './exploded-view.js';
 import {ExplodedView} from './exploded-stage.js';
 import {ExplodedCarousel,carouselMarkup} from './exploded-carousel.js';
-import {heroProjectBriefMarkup,heroProjectLeadMarkup} from './hero-project-brief.js';
+import {heroProjectSectionMarkup} from './hero-project-shell.js';
 
 // Hero projects: the projects set to Exploded hero in Content › Portfolio, in the list's order, under the home hero,
 // each a full-viewport exploded view of its interface.
@@ -32,7 +32,7 @@ export function heroProjectsMarkup(views,store=content,{clickThrough=()=>true}={
  return views.map(({scene,carousel})=>{
   const doc=store.get(scene.documentId);if(!doc)throw new Error(`Hero project scene "${scene.id}" references missing document ${scene.documentId}`);
   const title=doc.client||doc.name;
-  return explodedViewMarkup(scene,{href:'#'+doc.id,title,lead:heroProjectLeadMarkup(doc),controls:carousel?carouselMarkup(carousel,title):'',after:heroProjectBriefMarkup(doc,{readMore:clickThrough(doc.id)})});
+  return heroProjectSectionMarkup(scene,doc,{clickThrough,controls:carousel?carouselMarkup(carousel,title):''});
  }).join('');
 }
 function mountDecor(view,name,options,decors){
@@ -51,7 +51,21 @@ function preloadHeroViews(views,{environment=globalThis}={}){
 }
 export function mountHeroProjects(root,documentIds,options){
  const shown=heroViews(documentIds),byScene=new Map(shown.map(entry=>[entry.scene.id,entry]));
- root.innerHTML=heroProjectsMarkup(shown,content,options);const decors=[],pickers=[];
+ const existing=[...root.querySelectorAll(':scope > [data-exploded-view]')];
+ const reuse=existing.length===shown.length&&existing.every((node,index)=>node.dataset.explodedView===shown[index].scene.id&&node.dataset.explodedShell==='true');
+ if(reuse){
+  for(const node of existing){
+   delete node.dataset.explodedShell;
+   const {scene,carousel}=byScene.get(node.dataset.explodedView);
+   if(carousel&&!node.querySelector('.exploded-carousel')){
+    const doc=content.get(scene.documentId);
+    node.querySelector('.exploded-view-visual')?.insertAdjacentHTML('beforeend',carouselMarkup(carousel,doc?.client||doc?.name||''));
+   }
+  }
+ }else{
+  root.innerHTML=heroProjectsMarkup(shown,content,options);
+ }
+ const decors=[],pickers=[];
  const views=[...root.querySelectorAll('[data-exploded-view]')].map((node,index)=>{
   const {scene,carousel}=byScene.get(node.dataset.explodedView),view=new ExplodedView(node,scene,{...options,priority:index===0});
   if(scene.decor)mountDecor(view,scene.decor,options,decors);

@@ -7,7 +7,7 @@
  --logo-strip-blur:var(--space-1);
  --logo-strip-rest-opacity:.6;
  /* The strip belongs to the hero: it sits close under the description (the small rhythm), while the cards below follow at the hero exit gap (--space-hero-exit). */
- position:relative;overflow:hidden;margin-top:var(--space-page-rhythm-sm);padding-block:var(--space-2);
+ position:relative;overflow:hidden;margin-top:var(--space-page-rhythm-sm);padding-block:var(--space-2);touch-action:pan-y;
  -webkit-mask-image:linear-gradient(90deg,transparent,black var(--logo-strip-fade),black calc(100% - var(--logo-strip-fade)),transparent);
  mask-image:linear-gradient(90deg,transparent,black var(--logo-strip-fade),black calc(100% - var(--logo-strip-fade)),transparent);
  contain:layout paint;
@@ -39,6 +39,8 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .hero-logos-track{animation:hero-logos-scroll var(--duration-logo-strip-loop) linear infinite}
+ .hero-logos{cursor:grab}
+ .hero-logos[data-dragging="true"]{cursor:grabbing;user-select:none}
 }
 /* One copy out of three (HERO_LOGO_COPIES in hero-logos.js). */
 @keyframes hero-logos-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-100% / 3),0,0)}}

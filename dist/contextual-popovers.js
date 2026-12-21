@@ -12,8 +12,8 @@ export function contextualText(text,entries=contextualEntries()){
   for(const entry of entries){if(!entry.title)continue;const at=source.indexOf(entry.title,cursor);if(at<0)continue;const after=source[at+entry.title.length];if(entry.id==='rios'&&after&&/[a-z]/i.test(after))continue;if(!next||at<next.at||at===next.at&&entry.title.length>next.entry.title.length)next={at,entry};}
   if(!next){html+=headingText(source.slice(cursor));break;}
   html+=headingText(source.slice(cursor,next.at));const {entry}=next,label=escapeText(entry.title),attrs=`data-context-id="${escapeText(entry.id)}" aria-haspopup="dialog" aria-expanded="false"`;
-  const highlighted=`<span class="context-marker-text">${label}</span>`;
-  html+=`<span class="context-marker" role="button" tabindex="0" ${attrs}>${highlighted}</span>`;
+  const highlighted=`<span class="context-marker-text">${label}</span>`,href=safeHref(entry.link?.url);
+  html+=href?`<a class="context-marker" href="${href}"${/^https?:/.test(entry.link.url)?' target="_blank" rel="noopener"':''} ${attrs}>${highlighted}</a>`:`<span class="context-marker" role="button" tabindex="0" ${attrs}>${highlighted}</span>`;
   cursor=next.at+entry.title.length;
  }
  return html;
@@ -55,7 +55,7 @@ export function mountContextualPopovers({root=document,reduced=()=>false,onRoute
  const over=e=>{const node=e.target.closest?.('[data-context-id]');if(node&&!node.contains(e.relatedTarget))open(node);};
  const out=e=>{const node=e.target.closest?.('[data-context-id]');if(node&&!node.contains(e.relatedTarget)&&!panel.contains(e.relatedTarget))deferClose();};
  const focus=e=>{const node=e.target.closest?.('[data-context-id]');if(node===focusReturn){focusReturn=null;return;}if(node)open(node);};
- const click=e=>{const node=e.target.closest?.('[data-context-id]');if(node){const repeated=trigger===node&&pinned;if(node.tagName==='A'&&(e.pointerType!=='touch'||repeated))return;e.preventDefault();repeated?close():open(node,{pin:true});}};
+ const click=e=>{const node=e.target.closest?.('[data-context-id]');if(node){const repeated=trigger===node&&pinned;if(node.tagName==='A'&&(e.pointerType!=='touch'||repeated)){const href=node.getAttribute('href');if(href?.startsWith('#')){e.preventDefault();close();onRoute(href.slice(1));return;}close();return;}e.preventDefault();repeated?close():open(node,{pin:true});}};
  const outside=e=>{if(trigger&&!trigger.contains(e.target)&&!panel.contains(e.target))close();};
  const key=e=>{if(!trigger)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const previous=trigger;close();focusReturn=previous;previous.focus({preventScroll:true});}else if(e.target===trigger&&(e.key==='ArrowDown'||trigger.tagName!=='A'&&['Enter',' '].includes(e.key))){e.preventDefault();e.stopImmediatePropagation();open(trigger,{pin:true,focus:true});}};
  const scroll=e=>{if(e?.target?.nodeType&&panel.contains(e.target))return;close();};

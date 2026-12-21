@@ -20,6 +20,10 @@ assert(app.includes("footer.hidden=!showFooter||current==='contact';"),'Route ch
 assert(!app.includes("if(footer)footer.hidden=false;"),'Nothing forces the footer visible');
 // The footer is a flex container, which would override the hidden attribute without a rule.
 assert(design.includes('.site-footer[hidden]{display:none}'),'A hidden footer is removed from layout');
+assert(design.includes('.site-footer{min-height:auto;padding-block:var(--space-footer-inset) var(--space-6)}'),'Footer trims vertical height with no top hairline and sits the credit near the bottom edge');
+assert(design.includes('.footer-invitation{margin-top:var(--space-footer-heading-content);'),'Footer subline locks closer to the title using the footer heading gap token');
+assert(/<button type="button" data-copy-email data-section-cta\b/.test(index),'Footer Email button carries data-section-cta to match View prototype');
+assert(index.includes('<p class="footer-credit">© 2026 Prem Luczak</p>'),'Footer pins the quiet copyright credit at the bottom');
 console.log('Footer switch passed: default on, saved and exported, both pages, route changes respect it, hidden rule.');
 {const style=await (await import('node:fs/promises')).readFile(new URL('../dist/style.css',import.meta.url),'utf8');
  assert(style.includes('.site-footer{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;'),'The footer fills the screen and centres its content, so at the end of the page the text sits in the middle');

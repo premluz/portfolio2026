@@ -4,9 +4,9 @@
    (always within the page, so a narrower page caps them). */
 .article-detail .article{max-width:none}
 .article-section,.article-sources{max-width:var(--content-width-reading);margin-inline:auto}
-:root[data-article-images="960"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:var(--content-width-xs)}
-:root[data-article-images="1280"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:var(--content-width-media-wide)}
-:root[data-article-images="page"] .article-section:is([data-block-type="image"],[data-block-type="video"]):not([data-block-width]){max-width:none}
+:root[data-article-images="960"] .article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]):not([data-block-width]){max-width:var(--content-width-xs)}
+:root[data-article-images="1280"] .article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]):not([data-block-width]){max-width:var(--content-width-media-wide)}
+:root[data-article-images="page"] .article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]):not([data-block-width]){max-width:none}
 /* A block's own layout.width wins over the setting. */
 .article-section[data-block-width="content"]{max-width:var(--content-width-reading)}
 .article-section[data-block-width="960"]{max-width:var(--content-width-xs)}
@@ -26,13 +26,13 @@
 .page-block-group[data-block-columns="2"][data-block-width="content"]{max-width:var(--content-width-reading)}
 .page-block-group[data-block-columns="2"][data-block-width="960"]{max-width:var(--content-width-xs)}
 .page-block-group[data-block-columns="2"][data-block-width="1280"]{max-width:var(--content-width-media-wide)}
-.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"]){max-width:none}
+.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]){max-width:none}
 /* Items inside one section sit as close as the two columns do; the larger rhythm is kept for gaps between sections. */
 @media(max-width:750px){.page-block-group[data-block-columns="2"]>.article-section+.article-section{margin-top:var(--space-5)}}
 @media(min-width:751px){
 .page-block-group[data-block-columns="2"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-5);row-gap:var(--space-5);align-items:start}
 .page-block-group[data-block-columns="2"]>:is(.article-section,.page-block-group){grid-column:1 / -1;margin-top:0}
-.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"]){grid-column:auto;margin-inline:0}
+.page-block-group[data-block-columns="2"]>.article-section:is([data-block-type="image"],[data-block-type="video"],[data-block-type="before-after"]){grid-column:auto;margin-inline:0}
 .page-block-group[data-block-columns="2"]>.article-section[data-block-span="2"]{grid-column:1 / -1}
 }
 .article-header{margin-bottom:var(--space-page-rhythm-md)}

@@ -67,6 +67,20 @@
   "highlights": "$40M+ volume · 250,000+ swaps · ~200 liquidity pools · North Star · Easy mode",
   "keyWork": "Cleaned up the inherited platform incrementally alongside live delivery, anchored by a North Star vision. Redesigned liquidity range selection around a visual chart and named risk postures. Designed Easy mode and Ollie, a conversational helper for first-timers, alongside Advanced mode for traders, and explored intent-driven generative UI.",
   "impact": "$40M+ trading volume • 250,000+ swaps in first 5 months • ~200 unique liquidity pools • North Star vision aligned product, design and engineering • AI-assisted workflows narrowed the design-to-delivery gap",
+  "impactMetrics": [
+    {
+      "value": "$40M+",
+      "label": "Trading volume"
+    },
+    {
+      "value": "250,000+",
+      "label": "Swaps in first 5 months"
+    },
+    {
+      "value": "~200",
+      "label": "Unique liquidity pools"
+    }
+  ],
   "aftermath": "Gala restructured through a difficult market and shifted toward AI-led operations, eliminating the design function. Ollie launched publicly, then was withdrawn as organisational capacity ran out — not because the pattern failed users. A structured design vision and pattern language were handed over to product and engineering, but with no designers left to hold the line during AI-assisted, PM-led delivery, the live product drifted from what was designed.",
   "lesson": "Fast AI-assisted delivery needs a boundary between exploration and production before scale, not after. Without that separation, speed and coherence trade directly against each other — you can no longer tell which artefacts were deliberate and which were simply whatever the model defaulted to.",
   "heroMediaId": "gala-defi-cover",

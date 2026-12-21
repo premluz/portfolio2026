@@ -50,3 +50,5 @@
 /* Reverse: the one primary action in a section. It paints its own ink surface over whichever control variant the group uses; :not(.assistant-back) matches the variant rules' weight so this later rule wins. */
 :is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):not(.assistant-back){border:1px solid transparent;background:var(--button-reverse-fill);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--button-reverse-ink)}
 :is(:root .button-reverse,:root.section-cta-reverse [data-section-cta],:root.section-cta-reverse .project-media-focus-close.is-floating):is(:hover,:focus-visible):not(.assistant-back,:disabled){background:var(--button-reverse-hover-fill);box-shadow:none;color:var(--button-reverse-ink)}
+/* Page-colour ring separates the floating prototype close circle from dark or light prototype edges underneath it. */
+:root .project-media-focus-close.is-floating:not(.assistant-back),:root.section-cta-reverse .project-media-focus-close.is-floating:not(.assistant-back){border:var(--media-close-ring) solid var(--page)}
