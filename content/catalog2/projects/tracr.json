@@ -3,17 +3,18 @@
   "type": "portfolio-item",
   "status": "published",
   "slug": "tracr",
-  "title": "Strategic redesign of fragmented blockchain platform",
+  "title": "Hired for a design system; expanded the remit into a strategic platform redesign",
   "name": "Blockchain traceability",
   "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
   "category": "Blockchain traceability",
   "kind": "shipped",
-  "year": "2024",
+  "year": "2023",
   "projectStatus": "Launched",
   "disciplines": [
     "Design system",
-    "Product",
-    "Strategy"
+    "Architecture",
+    "Interaction model",
+    "Vision and strategy"
   ],
   "glance": [
     {
@@ -61,23 +62,22 @@
   "role": "IC lead product designer, one of three senior product designers. Owned the design system, its governance and adoption, product architecture and the North Star, with design ops, leadership and mentoring.",
   "highlights": "Design System 0→1 + platform redesign • ~2× faster dev & QA • Architecture 10→3",
   "keyWork": "Used the design system as a vehicle for incremental redesign, reframed the architecture around the diamond, unified five workflows through one reusable drawer and action model, and set up governance and contribution so teams kept using it.",
-  "impact": "~2× faster design, dev and QA • 3× workflow efficiency • Architecture 10 → 3 • 3× faster handoff after token integration",
+  "impact": "Design system, Architecture, Interaction model, Vision and strategy",
+  "factLabels": {
+    "impact": "Scope"
+  },
   "impactMetrics": [
     {
       "value": "~2×",
       "label": "Faster design, dev and QA"
     },
     {
-      "value": "3×",
-      "label": "Workflow efficiency"
+      "value": "5 → 1",
+      "label": "Operations unified through interaction model"
     },
     {
       "value": "10 → 3",
-      "label": "Platform sections simplified"
-    },
-    {
-      "value": "3×",
-      "label": "Faster handoff after token integration"
+      "label": "Architecture simplified"
     }
   ],
   "heroMediaId": "tracr-hero",
@@ -97,26 +97,25 @@
       }
     },
     {
-      "id": "tracr-reframe",
-      "type": "text",
-      "label": "Decision",
-      "title": "The brief wasn't the problem",
-      "paragraphs": [
-        "I was brought in for a design system. An audit and user research showed it wouldn't be enough: a visual restyle wouldn't deliver business value, and a component library alone wouldn't fix usability or engineering pain.",
-        "So I proposed using the design system as a delivery vehicle. Redesign the platform incrementally instead of risking a rewrite, and start with changes that unlock both user and engineering value, so each release earned trust for the next."
-      ],
+      "id": "tracr-before-after",
+      "type": "before-after",
+      "title": "Before & after",
+      "beforeMediaId": "tracr-before",
+      "afterMediaId": "tracr-after",
+      "ratio": 1.3333,
       "layout": {
-        "columns": 2
+        "width": "page"
       }
     },
     {
-      "id": "tracr-diamond",
+      "id": "tracr-reframe",
       "type": "text",
       "label": "Decision",
-      "title": "The diamond is the only object that matters",
+      "title": "Reframing the problem",
       "paragraphs": [
-        "The platform had grown by adding a section per feature: Shipments here, Integration there, Monitoring somewhere else. The navigation reflected the order things were requested in, not how anyone thought.",
-        "But every action on the platform relates to a diamond. Making the diamond the centre collapsed the architecture from ten sections to three, and the new platform does more than the old one."
+        "I was brought in for the design system. Reframing the problem was where the real value landed.",
+        "Early on, it became clear that a pure visual restyle would not deliver meaningful business value, and a design system alone wouldn’t fix usability or dev pain. Every change needed clear functional and usability improvements, with value visible immediately to maintain stakeholder support.",
+        "I proposed using the design system as a delivery vehicle — redesigning the platform incrementally instead of risking a rewrite, and starting with changes that delivered both UX and engineering value."
       ],
       "layout": {
         "columns": 2
@@ -140,7 +139,30 @@
             "span": 2,
             "width": "page"
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "tracr-diamond",
+      "type": "text",
+      "label": "Decision",
+      "title": "Simplifying what was never complex",
+      "paragraphs": [
+        "The platform had grown by bolting on sections as features arrived: Shipments here, Integration there, Monitoring somewhere else. But every action on the platform relates to a diamond.",
+        "I stepped back and asked: what if the diamond is the only object that matters? That reframe collapsed the entire architecture — three nav items instead of ten, with more features than the original ever had."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "tracr-assets-architecture",
+      "type": "section",
+      "title": "",
+      "layout": {
+        "columns": 2
+      },
+      "items": [
         {
           "id": "tracr-asset-2",
           "type": "image",
@@ -227,7 +249,7 @@
   ],
   "featured": true,
   "client": "Tracr",
-  "pageTitle": "Hired for a design system, I found the real problem underneath and redesigned the platform around the diamond",
+  "pageTitle": "Hired for a design system; expanded the remit into a strategic platform redesign",
   "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
   "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
   "prototype": {

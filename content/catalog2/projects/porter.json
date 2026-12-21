@@ -3,8 +3,8 @@
   "type": "portfolio-item",
   "status": "published",
   "slug": "porter",
-  "title": "Created a switchboard for AI agents",
-  "pageTitle": "I designed and built a Mac app that keeps track of your AI agents, so you never lose one or keep one waiting",
+  "title": "A native Mac switcher for every AI conversation",
+  "pageTitle": "A native Mac switcher for every AI conversation",
   "name": "AI agent switchboard",
   "client": "Porter",
   "summary": "Everything solo",
@@ -13,9 +13,11 @@
   "year": "2026",
   "projectStatus": "Building",
   "disciplines": [
-    "Product",
-    "Brand",
-    "Build"
+    "macOS app",
+    "Browser & editor connectors",
+    "Design & motion system",
+    "Local IPC",
+    "Specs & memory tooling"
   ],
   "homeCards": [
     {
@@ -35,14 +37,117 @@
   "heroMediaId": "porter-cover",
   "hoverVideoId": "porter-walkthrough",
   "hoverVideo": "on",
-  "intro": "People now work with several AI agents at once, and the real bottleneck is knowing which one needs attention and switching between multiple windows they operate in.",
-  "context": "A native Mac utility that lists conversations from Claude, ChatGPT, Codex and Claude Code, wherever they live, and takes you to the exact tab or window in one click.",
-  "challenge": "Agents are scattered across browser tabs, editor windows, desktop apps and terminals, and none of them can see the others. You can't tell which one is working, which has finished, or which is waiting for you, so an agent sits idle while you look in the wrong place. The tool also had to earn trust: it could not read conversations, send anything off the Mac, or claim a status it couldn't know.",
-  "role": "Sole product designer and builder. I defined the interaction model, information architecture, status language, character, motion and the native implementation.",
-  "keyWork": "• Designed a panel that lives at the screen edge in three states: a black docked tab, a capsule of status dots on hover, and an expanded pane. The shape morphs between them as one liquid form.\n• Built the status model around honesty. Waiting questions outrank working agents, and when Porter can't see a state it shows nothing, never a guess.\n• Replaced a dashboard of badges with one small face that carries the state of every agent at once. It follows your pointer, blinks, and turns amber when something needs you.\n• Treated privacy as a design constraint: only titles and status signals are read, and nothing leaves the Mac.",
-  "impact": "0→1 product • 7 sources → 1 list • 3 panel states",
+  "intro": "I designed and built Porter, a macOS edge pane that gathers open, recent, and pinned AI conversations across browsers, desktop apps, and editors, and returns you to the exact original destination.",
+  "challenge": "AI work doesn’t live in one place. Conversations scatter across Chrome profiles, Safari, desktop apps, VS Code tabs, and editor side panels. It’s easy to lose track of what’s still running, what needs a reply, and which account owns it. I didn’t want another chat wrapper or replacement runtime — I wanted a calm, native way back to the work.",
+  "role": "Sole designer and builder",
+  "keyWork": "Swift, SwiftUI, AppKit, Liquid Glass, SQLite, TypeScript, Chrome MV3, VS Code Extension API, JSON Schema, Apple Events, Accessibility API, same-user Unix domain sockets, Claude Code hooks, Python tooling.",
+  "impact": "macOS app, Browser & editor connectors, Design & motion system, Local IPC, Specs & memory tooling",
+  "factLabels": {
+    "keyWork": "Stack",
+    "impact": "Scope"
+  },
+  "impactMetrics": [
+    {
+      "value": "Local-first",
+      "label": "Native macOS app, iPhone sample companion in progress"
+    },
+    {
+      "value": "13",
+      "label": "JSON Schemas shared between Swift and TypeScript"
+    },
+    {
+      "value": "10",
+      "label": "Constitution rules enforced across agent sessions"
+    }
+  ],
+  "lesson": "Simulating integrations is easy; keeping identity and status honest against real browsers, editors, and desktop apps is the hard part. Making unknown a first-class state and defining strict contracts early kept a multi-host tool coherent before polishing the glass.",
   "featured": false,
-  "blocks": [],
+  "blocks": [
+    {
+      "id": "porter-why",
+      "type": "text",
+      "label": "Why I built it",
+      "title": "Return people to their work",
+      "paragraphs": [
+        "Porter is a switcher, not a new home for your chats. The original tool keeps ownership of the conversation, login, execution, and permissions. Porter’s job is finding the right thread, showing its state only when it actually has evidence, and opening it where it lives."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "porter-status",
+      "type": "text",
+      "label": "Decision",
+      "title": "Honest status, never a guessed “done”",
+      "paragraphs": [
+        "Working, needs-you, new-response, idle, and unknown are distinct states. Freshness and reachability are tracked separately. If Porter loses observation — a closed tab, an expired claim, a crashed process — status stays unknown rather than pretending a task finished. Pinned links stay useful even with zero live status."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "porter-identity",
+      "type": "text",
+      "label": "Decision",
+      "title": "Exact destination identity",
+      "paragraphs": [
+        "A click targets a conversation and its destination: browser profile, window, tab, desktop app, or editor window. Tab IDs are treated as temporary locators, and when account identity is unknown, Porter refuses to merge conversations automatically or silently substitute a different account."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "porter-states",
+      "type": "text",
+      "label": "Decision",
+      "title": "One shape, three states",
+      "paragraphs": [
+        "Porter sits quietly on the screen edge as a docked tab with a live animated mascot driven by a shared character spec. Drag it off the edge and it becomes a floating capsule; open it and it fuses with the edge as a black pane (with a detached glass option). One geometry spec powers all three states, respecting Reduce Motion and Reduce Transparency."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "porter-approvals",
+      "type": "text",
+      "label": "Where it stops",
+      "title": "One opt-in exception for approvals",
+      "paragraphs": [
+        "Approval controls stay in the source app — with one narrow, opt-in exception for Claude Code shell commands (ADR-009). Through Claude Code’s own PermissionRequest hook, Porter shows the full, untruncated command in memory only, with Deny as the default and Allow once armed after a short delay. Return never allows, and closing or timing out falls straight back to Claude Code."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "porter-architecture",
+      "type": "text",
+      "label": "How it’s built",
+      "title": "Local bridges, strict contracts",
+      "paragraphs": [
+        "A same-user Unix domain socket relay connects a Chrome MV3 extension, a VS Code companion (also installable in Cursor and Windsurf), native Apple Events and Accessibility connectors, and the Mac app’s embedded registry. Thirteen JSON Schemas validate the boundary between Swift and TypeScript. A local-first setup works without a cloud account or network, and permissions are asked for by capability."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "porter-guardrails",
+      "type": "text",
+      "label": "Guardrails",
+      "title": "A constitution for coding agents",
+      "paragraphs": [
+        "Like my other solo projects, Porter was built alongside coding agents. Ten written rules, nine ADRs, and a Python documentation validator keep canonical Markdown specs, task ledgers, and architecture decisions aligned across sessions — so agents don’t invent APIs, weaken status honesty, or cross product boundaries."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    }
+  ],
   "prototype": {
     "label": "View prototype",
     "url": "https://porter-website-ten.vercel.app/"

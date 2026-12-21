@@ -34,7 +34,7 @@
     {
       "id": "themes",
       "metric": "0 → MVP",
-      "claim": "Live market and portfolio data in beta—shipped via agentic coding on an AI-native design system with near-zero UI drift."
+      "claim": "Live market and portfolio data in beta — shipped via agentic coding on an AI-native design system with near-zero UI drift."
     }
   ],
   "shortCategory": "AI financial analysis",
@@ -54,27 +54,23 @@
       "mediaId": "merlin-cover"
     }
   ],
-  "intro": "I designed and built a tool where analysts follow the AI's reasoning and keep working in the interfaces it assembles. The model plans each answer, pulls live data, checks its plan and builds the screen. It started as an experiment, got out of hand, and became the foundation of a real product, now in beta.",
-  "context": "Financial intelligence for analysts: ask a question, check the reasoning, keep working in the interface built around the answer. Built solo from July to December 2026, now in beta.",
+  "intro": "I designed an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI built around each query. It started as an experiment, and became the foundation of a real product, now in beta.",
   "challenge": "Most AI finance tools answer in a chat bubble with a chart attached. The answer scrolls away, and its numbers are hard to trace. I wanted answers an analyst could check, keep and build on, in a tool calm and premium enough to spend a working day in.",
-  "role": "Sole designer and builder: product direction, interaction model, design system, motion, and the constitution the coding agents work under.",
+  "role": "Sole designer and builder",
+  "impact": "Agentic AI, Generative UI, Design system, Prototype in code",
   "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Recharts, D3, Lightweight Charts, pdf.js, MCP, a Node data gateway, OpenAI, Anthropic or Ollama, Storybook, Playwright, Vitest.",
   "factLabels": {
-    "keyWork": "Stack"
+    "keyWork": "Stack",
+    "impact": "Scope"
   },
-  "impact": "0→1, now in beta • 0 raw colour values in 730 source files • 576 visual baselines across 5 themes • About 40 generated component types, each with a schema and a story",
   "impactMetrics": [
     {
-      "value": "0 → 1",
+      "value": "0 → MVP",
       "label": "Live workspace now in beta"
     },
     {
       "value": "0",
       "label": "Raw colour values in 730 source files"
-    },
-    {
-      "value": "576",
-      "label": "Visual baselines across 5 themes"
     },
     {
       "value": "~40",
@@ -109,12 +105,47 @@
       "title": "Interfaces that assemble themselves",
       "paragraphs": [
         "I follow financial markets closely, and the tools I used were either dense terminals or chat apps. I wanted something calm and premium that still gets to an answer fast.",
-        "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artifact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
+        "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artefact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
         "The limit was always time. I'm one person and could imagine far more than I could build, so I treated Merlin as a test of how far one designer, a strict system and coding agents can push a real product, and kept it useful at every step."
       ],
       "layout": {
         "columns": 2
       }
+    },
+    {
+      "id": "merlin-personas",
+      "type": "text",
+      "label": "Personas",
+      "title": "Three synthetic personas shaping the workspace",
+      "paragraphs": [
+        "To keep the workspace grounded across experience levels, I used three synthetic personas: the Retail Growth Builder, a novice looking for high-conviction entries and catalysts through visual breakdowns rather than dense 10-K tables; and the Retired Wealth Preserver, a seasoned investor focused on capital protection, steady yield, and low drawdown risk.",
+        "At the institutional end, the Cross-Asset Risk Analyst tracks intraday anomalies, filings, and FX volatility and expects zero-wait, source-linked evidence."
+      ],
+      "layout": {
+        "columns": 2
+      }
+    },
+    {
+      "id": "merlin-assets-personas",
+      "type": "section",
+      "title": "",
+      "layout": {
+        "columns": 2
+      },
+      "items": [
+        {
+          "id": "merlin-personas-video",
+          "type": "video",
+          "mediaId": "merlin-personas",
+          "autoplay": true,
+          "title": "",
+          "caption": "",
+          "layout": {
+            "span": 2,
+            "width": "page"
+          }
+        }
+      ]
     },
     {
       "id": "merlin-ask",

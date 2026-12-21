@@ -5,15 +5,16 @@
   "slug": "playstation",
   "title": "First designer on large-scale transformation, set scalable foundations",
   "name": "Publishing pipeline",
-  "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 ",
+  "summary": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5",
   "category": "Publishing pipeline · PlayStation Network",
   "kind": "shipped",
   "year": "2018",
   "projectStatus": "Launched",
   "disciplines": [
-    "Visual language",
-    "Product",
-    "Interaction"
+    "Architecture",
+    "Interaction model",
+    "Vision and strategy",
+    "Visual language"
   ],
   "shortCategory": "Publishing pipeline",
   "heroTitle": "Publishing pipeline",
@@ -55,9 +56,12 @@
   ],
   "context": "Self-service content pipeline for developers and publishers managing product details, regional rules and publishing across PlayStation Network.",
   "role": "First designer. Led end-to-end design across discovery, research, prototyping, testing and implementation support through launch, while helping align four product teams.",
-  "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1  → 5 • 4 teams aligned",
+  "highlights": "3 systems → 1 workflow • 1st designer • Scaled team 1 → 5 • 4 teams aligned",
   "keyWork": "Unified three regional systems into one publishing workflow and established design foundations across onboarding, international pricing, entitlements and issue management.",
-  "impact": "3 systems → 1 workflow • 4 teams aligned • Hundreds of hours saved across partner and internal workflows",
+  "impact": "Architecture, Interaction model, Vision and strategy, Visual language",
+  "factLabels": {
+    "impact": "Scope"
+  },
   "impactMetrics": [
     {
       "value": "3 → 1",

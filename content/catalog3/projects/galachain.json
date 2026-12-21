@@ -35,7 +35,10 @@
   "role": "Product designer dedicated to Gala Film from zero to one, with supporting work on Gala Music and the wider ecosystem. Moved between UX, UI, motion and production front-end code as priorities shifted, and shaped what to build with engineering and leadership.",
   "highlights": "End-to-end design across 0 → 1 → Growth and continuous improvements",
   "keyWork": "Fan discovery, onboarding and gamified retention; the creator publishing pipeline from upload to storefront; user testing with the community; a live architecture map of 15+ interconnected flows shared across design, engineering and product.",
-  "impact": "MVP launched across film and music • Fans used blockchain features without meeting Web3 terminology • Collection and reward mechanics validated with the community • Creator publishing moved toward self-service",
+  "impact": "Product, Gamification, Creator tools, Front-end",
+  "factLabels": {
+    "impact": "Scope"
+  },
   "heroMediaId": "gala-cover",
   "blocks": [
     {
