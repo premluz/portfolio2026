@@ -5146,7 +5146,7 @@ export const catalog={
       "url": "assets/ui/tracr/new.png",
       "alt": "Tracr platform interface after redesign",
       "width": 1440,
-      "height": 1080
+      "height": 900
     },
     {
       "id": "vodafone-iot-before",
@@ -5163,8 +5163,8 @@ export const catalog={
       "status": "published",
       "url": "assets/ui/vodafoneiot/new.jpg",
       "alt": "Vodafone IoT platform interface after redesign",
-      "width": 1440,
-      "height": 900
+      "width": 2880,
+      "height": 1800
     },
     {
       "id": "gala-defi-progression",
