@@ -5136,8 +5136,8 @@ export const catalog={
       "status": "published",
       "url": "assets/ui/tracr/old.png",
       "alt": "Tracr platform interface before redesign",
-      "width": 1440,
-      "height": 1080
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "tracr-after",
@@ -5145,8 +5145,8 @@ export const catalog={
       "status": "published",
       "url": "assets/ui/tracr/new.png",
       "alt": "Tracr platform interface after redesign",
-      "width": 1440,
-      "height": 900
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "vodafone-iot-before",
