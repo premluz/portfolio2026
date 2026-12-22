@@ -9,7 +9,7 @@ export const explodedCaptures={
     "x": 88,
     "y": 499,
     "width": 572,
-    "height": 310,
+    "height": 278,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/overview.dark.webp"
    },
@@ -18,14 +18,14 @@ export const explodedCaptures={
     "x": 676,
     "y": 499,
     "width": 572,
-    "height": 310,
+    "height": 278,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/risk.dark.webp"
    },
    "value": {
     "src": "assets/exploded/merlin/value.webp",
     "x": 558,
-    "y": 825,
+    "y": 793,
     "width": 690,
     "height": 370,
     "radius": 12,
@@ -34,7 +34,7 @@ export const explodedCaptures={
    "allocation": {
     "src": "assets/exploded/merlin/allocation.webp",
     "x": 88,
-    "y": 825,
+    "y": 793,
     "width": 454,
     "height": 370,
     "radius": 12,
@@ -343,25 +343,25 @@ export const explodedCaptures={
    "exposure": {
     "src": "assets/exploded/merlin-risk/exposure.webp",
     "x": 136,
-    "y": 219,
+    "y": 227,
     "width": 376,
-    "height": 331,
+    "height": 326,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-risk/exposure.dark.webp"
    },
    "limits": {
     "src": "assets/exploded/merlin-risk/limits.webp",
     "x": 920,
-    "y": 219,
+    "y": 227,
     "width": 376,
-    "height": 331,
+    "height": 326,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-risk/limits.dark.webp"
    },
    "drivers": {
     "src": "assets/exploded/merlin-risk/drivers.webp",
     "x": 136,
-    "y": 566,
+    "y": 569,
     "width": 925,
     "height": 385,
     "radius": 12,
@@ -370,7 +370,7 @@ export const explodedCaptures={
    "sectors": {
     "src": "assets/exploded/merlin-risk/sectors.webp",
     "x": 1077,
-    "y": 566,
+    "y": 569,
     "width": 611,
     "height": 385,
     "radius": 12,

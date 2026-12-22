@@ -23,9 +23,10 @@ function clipNode(layer,theme,document){
  video.addEventListener('playing',()=>{video.dataset.playing='true';});
  return video;
 }
-function layerNode(layer,scene,document,theme,{clips,flat,priority,isBase}){
+function layerNode(layer,scene,document,theme,{clips,flat,priority,isBase,base}){
  const node=document.createElement('div'),image=document.createElement('img');
- node.className='exploded-layer';node.dataset.explodedLayer=layer.id;node.dataset.edge=layer.edge;place(node,layer);
+ node.className='exploded-layer';node.dataset.explodedLayer=layer.id;node.dataset.edge=layer.edge;
+ place(node,flat?{...layer,x:layer.x-base.x,y:layer.y-base.y}:layer);
  Object.assign(image,{alt:'',decoding:'async',loading:'eager',fetchPriority:priority?(isBase?'high':'auto'):'low',width:layer.width,height:layer.height});
  image.src=layerSource(layer,theme);
  if(!flat)node.append(edgeNode(layer,scene,document));
@@ -36,12 +37,15 @@ function layerSet(scene,document,theme,{clips,flat,priority}){
  const base=scene.layers[0],node=document.createElement('div');node.className='exploded-view-set';node.hidden=true;
  const ground=document.createElement('div');ground.className='exploded-view-ground';place(ground,base);
  if(!flat)ground.style.transform=`translateZ(${-base.thickness-1}px)`;
+ const frame=flat?document.createElement('div'):null;
+ if(frame){frame.className='exploded-view-frame';place(frame,base);}
  const shadowBox=flat?null:document.createElement('div');if(shadowBox){shadowBox.className='exploded-view-shadows';place(shadowBox,base);}
  const kept=new Set(sceneLayers(scene,flat)),layers=[];
- scene.layers.forEach((layer,sceneIndex)=>{if(kept.has(layer))layers.push({layer,sceneIndex,...layerNode(layer,scene,document,theme,{clips,flat,priority,isBase:sceneIndex===0})});});
+ scene.layers.forEach((layer,sceneIndex)=>{if(kept.has(layer))layers.push({layer,sceneIndex,...layerNode(layer,scene,document,theme,{clips,flat,priority,isBase:sceneIndex===0,base})});});
  const shadows=flat?[]:layers.slice(1).map(({layer,sceneIndex})=>{const shadow=document.createElement('i');place(shadow,{...layer,x:layer.x-base.x,y:layer.y-base.y});shadowBox.append(shadow);return {layer,sceneIndex,node:shadow};});
- node.append(ground,layers[0].node,...(shadowBox?[shadowBox]:[]),...layers.slice(1).map(item=>item.node));
- return {scene,theme,node,ground,shadowBox,layers,shadows,ready:false};
+ if(frame){frame.append(...layers.map(item=>item.node));node.append(ground,frame);}
+ else node.append(ground,layers[0].node,...(shadowBox?[shadowBox]:[]),...layers.slice(1).map(item=>item.node));
+ return {scene,theme,node,ground,frame,shadowBox,layers,shadows,ready:false};
 }
 // Ready means decoded, not just downloaded: Chromium decodes a still only when its pane first rasters, so a section reached
 // by a fast scroll showed empty panes for 50-300 ms (FACT-014). A still that fails to load still counts, as before.
@@ -98,7 +102,7 @@ export class ExplodedView{
    const {scene}=this,width=this.canvas.clientWidth||this.stage.clientWidth,viewportHeight=this.environment.innerHeight||900;
    if(!(width>0))return;
    const scale=editorialSceneScale(scene,{width,viewportHeight},{flat:this.flat}),height=scene.height*scale;
-   const layers=[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
+   const layers=this.flat?[]:[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
    const above=Math.max(0,...layers.map(layer=>-(layer.y+Math.min(0,layer.shift?.[1]??0))))*scale;
    const below=Math.max(0,...layers.map(layer=>layer.y+layer.height+Math.max(0,layer.shift?.[1]??0)-scene.height))*scale;
    const pickerGap=Number.parseFloat(this.environment.getComputedStyle(this.stage).getPropertyValue('--exploded-carousel-gap'))||48;
@@ -118,7 +122,7 @@ export class ExplodedView{
   if(!inFlow){for(const name of ['--exploded-scene-center','--exploded-scene-fit'])this.stage.style.removeProperty(name);return;}
   const gap=Number.parseFloat(style.paddingBottom)||0;
   // Panels may run past the base (Vodafone's lower cards): every scene this stage has shown counts, at full lift.
-  const layers=[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
+  const layers=this.flat?[]:[scene,...(this.sets||[]).map(set=>set.scene)].flatMap(item=>sceneLayers(item,this.flat));
   const above=Math.max(0,...layers.map(layer=>-(layer.y+Math.min(0,layer.shift?.[1]??0))))*scale;
   const below=Math.max(0,...layers.map(layer=>layer.y+layer.height+Math.max(0,layer.shift?.[1]??0)-scene.height))*scale;
   const ys=this.flat?[scene.pose.to.y??0]:[scene.pose.from.y??0,scene.pose.to.y??0],center=above+height/2-Math.min(...ys)*area;
@@ -219,10 +223,11 @@ export class ExplodedView{
   for(const {set,layers:slide} of this.mix){
    const base=slide[0],sliding=slide.some(item=>item.fade<1);
    set.ground.style.transform=flatLayerTransform(base.x);set.ground.style.opacity=fadeValue(base.fade);
+   if(set.frame)set.frame.style.transform=flatLayerTransform(base.x);
    set.node.toggleAttribute('data-sliding',sliding);
    for(const {sceneIndex,node} of set.layers){
     const {x,fade}=slide[sceneIndex]??HOME;
-    node.style.transform=flatLayerTransform(x);
+    node.style.transform=flatLayerTransform(set.frame?x-base.x:x);
     if(fade<1)node.style.setProperty('--exploded-fade',fade.toFixed(3));else node.style.removeProperty('--exploded-fade');
    }
   }

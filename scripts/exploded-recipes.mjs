@@ -62,7 +62,7 @@ const CAPTURES={
     {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'Identify best performing assets this quarter',into:'Message input'},{wait:'Brightlane DAO'}
    ],lift:[
     {id:'overview',selector:'.astryx-card',heading:'What changed'},
-    {id:'risk',selector:'.astryx-card',heading:'Risk (excl. cash)'},
+    {id:'risk',selector:'.astryx-card',heading:'Risk'},
     {id:'value',selector:'.astryx-card',heading:'Where this value came from'},
     {id:'allocation',selector:'.astryx-card',heading:'Allocation'},
     {id:'ask',selector:'[data-pane="transcript"]'}

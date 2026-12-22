@@ -100,7 +100,8 @@
    No overflow clip on the stage: sliding carousel scenes and ground shadows travel full-bleed to the viewport edge (html/body clip X). */
 .exploded-view[data-exploded-flat="true"] .exploded-view-stage{perspective:none}
 .exploded-view[data-exploded-flat="true"] :is(.exploded-view-scene,.exploded-view-set,.exploded-layer){transform-style:flat}
-.exploded-view[data-exploded-flat="true"] .exploded-view-ground{box-shadow:0 var(--exploded-ground-drop-flat) var(--exploded-ground-blur-flat) var(--exploded-ground-shadow)}
+.exploded-view[data-exploded-flat="true"] .exploded-view-ground{box-shadow:0 var(--exploded-ground-drop-flat) var(--exploded-ground-blur-flat) var(--exploded-ground-shadow),0 0 0 1px var(--exploded-rim)}
+.exploded-view-frame{position:absolute;overflow:hidden}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
 .exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}

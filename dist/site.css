@@ -2589,7 +2589,7 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.description{max-width:var(--page-intro-width);margin:var(--card-gap) 0 0;width:100%}
 /* Blocks authored under the facts (text, captioned images and videos, sections) follow them across the page, each in the
    reading column unless an image or video sets a wider layout.width (article.css). Row 7 is below every row above. */
-.surface.detail>.page-blocks{grid-column:1 / -1;margin-top:var(--space-page-rhythm-md)}
+.surface.detail>.page-blocks{grid-column:1 / -1;margin-top:var(--space-page-rhythm-sm)}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.page-blocks{grid-row:7}
 /* "Details title beside image" on, wide screens: the caption sits at the bottom left of the picture (level with its bottom edge), the
    picture on the right with the buttons and QR code under it, and everything else (client line, title, summary, facts) below as a
@@ -3216,7 +3216,7 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
  #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-media-actions{grid-column:2;grid-row:1;margin-right:0}
  #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.visual{grid-column:2;grid-row:2}
  #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.detail-media-column>.detail-project-qr{grid-column:2;grid-row:3}
- #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.page-blocks{grid-column:2;grid-row:7;margin-top:var(--space-page-rhythm-md)}
+ #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.page-blocks{grid-column:2;grid-row:7;margin-top:var(--space-page-rhythm-sm)}
  #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description{grid-column:1;grid-row:1 / span 7;position:sticky;top:min(var(--detail-tall-sticky-top),calc(100svh - var(--detail-rail-height,0px) - var(--space-6)));align-self:start;width:100%;max-width:none;margin:var(--detail-rail-top) 0 0}
  #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description>.detail-facts{grid-template-columns:minmax(0,1fr);row-gap:calc(var(--space-base) * 8);padding:0;border-radius:0;background:transparent}
  #main .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail):has(>.detail-layout>.description>.detail-facts)>.detail-layout>.description .detail-fact dt{margin:0 0 var(--space-base)}
@@ -3691,7 +3691,8 @@ main.lab-canvas .homepage-layout>:not(.lab-heading,.home-work){display:none}
    No overflow clip on the stage: sliding carousel scenes and ground shadows travel full-bleed to the viewport edge (html/body clip X). */
 .exploded-view[data-exploded-flat="true"] .exploded-view-stage{perspective:none}
 .exploded-view[data-exploded-flat="true"] :is(.exploded-view-scene,.exploded-view-set,.exploded-layer){transform-style:flat}
-.exploded-view[data-exploded-flat="true"] .exploded-view-ground{box-shadow:0 var(--exploded-ground-drop-flat) var(--exploded-ground-blur-flat) var(--exploded-ground-shadow)}
+.exploded-view[data-exploded-flat="true"] .exploded-view-ground{box-shadow:0 var(--exploded-ground-drop-flat) var(--exploded-ground-blur-flat) var(--exploded-ground-shadow),0 0 0 1px var(--exploded-rim)}
+.exploded-view-frame{position:absolute;overflow:hidden}
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
 .exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
