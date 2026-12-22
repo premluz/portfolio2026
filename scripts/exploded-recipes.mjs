@@ -59,11 +59,11 @@ const CAPTURES={
   origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#portfolio',ready:'.astryx-card',base:'base',steps:[
-    {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
+    {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'Identify best performing assets this quarter',into:'Message input'},{wait:'Brightlane DAO'}
    ],lift:[
-    {id:'overview',selector:'.astryx-card',heading:'Overview'},
-    {id:'risk',selector:'.astryx-card',heading:'Risk'},
-    {id:'value',selector:'.astryx-card',heading:'Where today’s value came from'},
+    {id:'overview',selector:'.astryx-card',heading:'What changed'},
+    {id:'risk',selector:'.astryx-card',heading:'Risk (excl. cash)'},
+    {id:'value',selector:'.astryx-card',heading:'Where this value came from'},
     {id:'allocation',selector:'.astryx-card',heading:'Allocation'},
     {id:'ask',selector:'[data-pane="transcript"]'}
    ]},
@@ -74,7 +74,7 @@ const CAPTURES={
   // The Ask pane as a loop: the question sent, the reasoning, then the answer and its charts. `from` is the index of the step
   // where the clip starts (3 = typing the question); the layout is the same as the still's because the same steps ran first.
   clips:[{route:'#portfolio',ready:'.astryx-card',steps:[
-   {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'hottest crypto this week',into:'Message input'},{wait:'Brightlane DAO'}
+   {press:'Collapse sidebar'},{press:'Ask'},MERLIN_POINTER_AWAY,{type:'Identify best performing assets this quarter',into:'Message input'},{wait:'Brightlane DAO'}
   ],from:3,seconds:8,speed:2,hold:1.2,layers:['ask']}]
  },
  // Merlin's Risk tab, same size and sidebar state as the portfolio so the carousel keeps one footprint. The two tables run past
@@ -83,8 +83,8 @@ const CAPTURES={
   origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#portfolio',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},{press:'Risk'},MERLIN_POINTER_AWAY],lift:[
-    {id:'exposure',selector:'.astryx-card',heading:'Exposure'},
-    {id:'limits',selector:'.astryx-card',heading:'Against limits'},
+    {id:'exposure',selector:'.astryx-card:has-text("Concentration (HHI)")'},
+    {id:'limits',selector:'.astryx-card:has-text("Largest stock sector")'},
     {id:'drivers',selector:'.astryx-card',heading:'What drives it'},
     {id:'sectors',selector:'.astryx-card',heading:'Sector exposure'}
    ]}
@@ -96,11 +96,38 @@ const CAPTURES={
   origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
   screens:[
    {route:'#entities',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},MERLIN_POINTER_AWAY],lift:[
-    {id:'alderney',selector:'.astryx-card',heading:'Alderney Finance 2029'},
-    {id:'rosmoor',selector:'.astryx-card',heading:'Rosmoor Credit Union 2031'},
-    {id:'cresthaven',selector:'.astryx-card',heading:'Cresthaven Bank Note'},
-    {id:'ostrand',selector:'.astryx-card',heading:'Ostrand Kreditbank 2030'},
-    {id:'kesteren',selector:'.astryx-card',heading:'Kesteren Hypotheek Note'}
+    {id:'alderney',selector:'.astryx-card',heading:'NordBond 2029'},
+    {id:'rosmoor',selector:'.astryx-card',heading:'Aldergate Estates'},
+    {id:'cresthaven',selector:'.astryx-card',heading:'Helios Yield Fund'},
+    {id:'ostrand',selector:'.astryx-card',heading:'Ondo US Dollar Yield'},
+    {id:'kesteren',selector:'.astryx-card',heading:'Circle USYC'}
+   ]}
+  ]
+ },
+ // Merlin's Screener page (`#screener`), same size and sidebar state as the portfolio. Popular screens and five asset cards lift.
+ 'merlin-screener':{
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  screens:[
+   {route:'#screener',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},MERLIN_POINTER_AWAY],lift:[
+    {id:'popular',selector:'.astryx-card',heading:'Popular screens'},
+    {id:'nordbond',selector:'.astryx-card',heading:'NordBond 2029'},
+    {id:'aldergate',selector:'.astryx-card',heading:'Aldergate Estates'},
+    {id:'helios',selector:'.astryx-card',heading:'Helios Yield Fund'},
+    {id:'ondo',selector:'.astryx-card',heading:'Ondo US Dollar Yield'},
+    {id:'circle',selector:'.astryx-card',heading:'Circle USYC'}
+   ]}
+  ]
+ },
+ // Merlin's Market Pulse page (`#market-pulse`), same size and sidebar state as the portfolio. Signal cards, summary and market map lift.
+ 'merlin-market-pulse':{
+  origin:'http://localhost:5175/',identity:{selector:'html[data-astryx-theme]'},hide:[],schemes:['light','dark'],forceScheme:true,viewport:{width:1760,height:990},scale:2,settleMs:2500,
+  screens:[
+   {route:'#market-pulse',ready:'.astryx-card',base:'base',steps:[{press:'Collapse sidebar'},MERLIN_POINTER_AWAY],lift:[
+    {id:'outlier',selector:'.astryx-card',heading:'Outlier move'},
+    {id:'sector-split',selector:'.astryx-card',heading:'Sector split'},
+    {id:'breadth',selector:'.astryx-card',heading:'Breadth skew'},
+    {id:'summary',selector:'.astryx-card',heading:'Market summary'},
+    {id:'map',selector:'.astryx-card',heading:'Market map'}
    ]}
   ]
  },

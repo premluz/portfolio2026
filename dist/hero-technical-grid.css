@@ -31,4 +31,5 @@
 .hero-technical-grid-ink{color:var(--muted)}
 .hero-technical-grid-accent{color:var(--text-effect-blue)}
 .hero-technical-grid-label{font-family:var(--font-family-mono);font-size:9px;letter-spacing:0.06em;user-select:none}
-:root:not([data-technical-drawing="on"]) .hero-technical-grid{display:none}
+:root:not([data-technical-drawing-hero="on"]) .home-hero>.hero-technical-grid{display:none}
+:root:not([data-technical-drawing-footer="on"]) .site-footer>.hero-technical-grid{display:none}

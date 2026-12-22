@@ -5116,19 +5116,19 @@ export const catalog={
       "id": "gala-defi-before",
       "type": "image",
       "status": "published",
-      "url": "assets/ui/galadefi/old.jpg",
+      "url": "assets/ui/galadefi/old.png",
       "alt": "Gala DeFi interface before redesign",
-      "width": 1440,
-      "height": 1080
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "gala-defi-after",
       "type": "image",
       "status": "published",
-      "url": "assets/ui/galadefi/new.jpg",
+      "url": "assets/ui/galadefi/new.png",
       "alt": "Gala DeFi interface after redesign",
-      "width": 1440,
-      "height": 1075
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "tracr-before",
@@ -5154,8 +5154,8 @@ export const catalog={
       "status": "published",
       "url": "assets/ui/vodafoneiot/old.jpg",
       "alt": "Vodafone IoT platform interface before redesign",
-      "width": 1440,
-      "height": 900
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "vodafone-iot-after",
@@ -5163,8 +5163,8 @@ export const catalog={
       "status": "published",
       "url": "assets/ui/vodafoneiot/new.jpg",
       "alt": "Vodafone IoT platform interface after redesign",
-      "width": 2880,
-      "height": 1800
+      "width": 3200,
+      "height": 2400
     },
     {
       "id": "gala-defi-progression",

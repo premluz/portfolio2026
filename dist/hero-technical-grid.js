@@ -1,9 +1,10 @@
 // Pointer-revealed technical drafting grid for .home-hero (Premlab frontend variant + plasmatic mask).
 import {buildPlasmaLobes,hasMovedEnough,revealScale,smootherstep,stepRevealFrame} from './hero-technical-grid-geometry.js';
 import {buildFrontendLayer,buildPlasmaticDefs,svgEl,updatePlasmaLobes} from './hero-technical-grid-svg.js';
+import {buildWireframeLayer} from './hero-technical-grid-wireframe.js';
 
 export const HERO_TECHNICAL_GRID_DEFAULTS = Object.freeze({
- variant: 'frontend',
+ variant: 'wireframe',
  mask: 'plasmatic',
  radius: 480,
  cellSize: 80,
@@ -83,7 +84,8 @@ function renderSvgGeometry(state, nextW, nextH) {
  const { defs, lobes } = buildPlasmaticDefs(state.doc, state.maskId, w, h, state.config.radius);
  state.lobeNodes = lobes;
  const masked = svgEl(state.doc, 'g', { mask: `url(#${state.maskId})` });
- masked.append(buildFrontendLayer(state.doc, state.baseId, w, h, state.config.cellSize));
+ const buildLayer = state.config.variant === 'frontend' ? buildFrontendLayer : buildWireframeLayer;
+ masked.append(buildLayer(state.doc, state.baseId, w, h, state.config.cellSize));
  state.svg.replaceChildren(defs, masked);
  paintState(state);
 }
@@ -103,7 +105,8 @@ function measureOverlay(hero, state, win) {
 
 function handlePointerMove(hero, state, event) {
  if (event.pointerType === 'touch') return;
- if (state.doc.documentElement?.dataset?.technicalDrawing === 'off') return;
+ const gateKey = state.config.fade === 'top' ? 'technicalDrawingFooter' : 'technicalDrawingHero';
+ if (state.doc.documentElement?.dataset?.[gateKey] === 'off') return;
  const rect = state.overlay.getBoundingClientRect?.() || hero.getBoundingClientRect?.();
  if (!rect || rect.width <= 0 || rect.height <= 0) return;
  const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;

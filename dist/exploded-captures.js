@@ -7,45 +7,45 @@ export const explodedCaptures={
    "overview": {
     "src": "assets/exploded/merlin/overview.webp",
     "x": 88,
-    "y": 127,
-    "width": 768,
-    "height": 250,
+    "y": 499,
+    "width": 572,
+    "height": 310,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/overview.dark.webp"
    },
    "risk": {
     "src": "assets/exploded/merlin/risk.webp",
-    "x": 872,
-    "y": 127,
-    "width": 376,
-    "height": 250,
+    "x": 676,
+    "y": 499,
+    "width": 572,
+    "height": 310,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/risk.dark.webp"
    },
    "value": {
     "src": "assets/exploded/merlin/value.webp",
     "x": 558,
-    "y": 393,
+    "y": 825,
     "width": 690,
-    "height": 422,
+    "height": 370,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/value.dark.webp"
    },
    "allocation": {
     "src": "assets/exploded/merlin/allocation.webp",
     "x": 88,
-    "y": 393,
+    "y": 825,
     "width": 454,
-    "height": 422,
+    "height": 370,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin/allocation.dark.webp"
    },
    "ask": {
     "src": "assets/exploded/merlin/ask.webp",
     "x": 1280,
-    "y": 53,
+    "y": 55,
     "width": 480,
-    "height": 937,
+    "height": 935,
     "radius": 0,
     "darkSrc": "assets/exploded/merlin/ask.dark.webp",
     "clip": {
@@ -209,46 +209,46 @@ export const explodedCaptures={
   "layers": {
    "chart": {
     "src": "assets/exploded/merlin-asset/chart.webp",
-    "x": 112,
+    "x": 136,
     "y": 123,
-    "width": 1056,
+    "width": 1024,
     "height": 397,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-asset/chart.dark.webp"
    },
    "stats": {
     "src": "assets/exploded/merlin-asset/stats.webp",
-    "x": 112,
+    "x": 136,
     "y": 536,
-    "width": 1056,
+    "width": 1024,
     "height": 170,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-asset/stats.dark.webp"
    },
    "consensus": {
     "src": "assets/exploded/merlin-asset/consensus.webp",
-    "x": 1184,
+    "x": 1176,
     "y": 123,
-    "width": 528,
+    "width": 512,
     "height": 190,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-asset/consensus.dark.webp"
    },
    "moving": {
     "src": "assets/exploded/merlin-asset/moving.webp",
-    "x": 1184,
+    "x": 1176,
     "y": 329,
-    "width": 528,
-    "height": 302,
+    "width": 512,
+    "height": 322,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-asset/moving.dark.webp"
    },
    "stories": {
     "src": "assets/exploded/merlin-asset/stories.webp",
-    "x": 112,
-    "y": 1152,
-    "width": 520,
-    "height": 278,
+    "x": 136,
+    "y": 1160,
+    "width": 504,
+    "height": 290,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-asset/stories.dark.webp"
    },
@@ -342,37 +342,37 @@ export const explodedCaptures={
   "layers": {
    "exposure": {
     "src": "assets/exploded/merlin-risk/exposure.webp",
-    "x": 112,
-    "y": 127,
-    "width": 1600,
-    "height": 134,
+    "x": 136,
+    "y": 219,
+    "width": 376,
+    "height": 331,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-risk/exposure.dark.webp"
    },
    "limits": {
     "src": "assets/exploded/merlin-risk/limits.webp",
-    "x": 112,
-    "y": 277,
-    "width": 1600,
-    "height": 355,
+    "x": 920,
+    "y": 219,
+    "width": 376,
+    "height": 331,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-risk/limits.dark.webp"
    },
    "drivers": {
     "src": "assets/exploded/merlin-risk/drivers.webp",
-    "x": 112,
-    "y": 648,
-    "width": 954,
-    "height": 343,
+    "x": 136,
+    "y": 566,
+    "width": 925,
+    "height": 385,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-risk/drivers.dark.webp"
    },
    "sectors": {
     "src": "assets/exploded/merlin-risk/sectors.webp",
-    "x": 1082,
-    "y": 648,
-    "width": 630,
-    "height": 343,
+    "x": 1077,
+    "y": 566,
+    "width": 611,
+    "height": 385,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-risk/sectors.dark.webp"
    },
@@ -412,45 +412,45 @@ export const explodedCaptures={
   "layers": {
    "alderney": {
     "src": "assets/exploded/merlin-discover/alderney.webp",
-    "x": 112,
-    "y": 389,
-    "width": 388,
+    "x": 136,
+    "y": 127,
+    "width": 376,
     "height": 246,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-discover/alderney.dark.webp"
    },
    "rosmoor": {
     "src": "assets/exploded/merlin-discover/rosmoor.webp",
-    "x": 920,
-    "y": 389,
-    "width": 388,
+    "x": 528,
+    "y": 127,
+    "width": 376,
     "height": 246,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-discover/rosmoor.dark.webp"
    },
    "cresthaven": {
     "src": "assets/exploded/merlin-discover/cresthaven.webp",
-    "x": 516,
-    "y": 651,
-    "width": 388,
+    "x": 920,
+    "y": 127,
+    "width": 376,
     "height": 246,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-discover/cresthaven.dark.webp"
    },
    "ostrand": {
     "src": "assets/exploded/merlin-discover/ostrand.webp",
-    "x": 516,
-    "y": 127,
-    "width": 388,
+    "x": 136,
+    "y": 389,
+    "width": 376,
     "height": 246,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-discover/ostrand.dark.webp"
    },
    "kesteren": {
     "src": "assets/exploded/merlin-discover/kesteren.webp",
-    "x": 1324,
-    "y": 127,
-    "width": 388,
+    "x": 528,
+    "y": 389,
+    "width": 376,
     "height": 246,
     "radius": 12,
     "darkSrc": "assets/exploded/merlin-discover/kesteren.dark.webp"
@@ -540,6 +540,135 @@ export const explodedCaptures={
     "clip": {
      "src": "assets/exploded/bastion-mortgage/base.mp4"
     }
+   }
+  }
+ },
+ "merlin-screener": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "popular": {
+    "src": "assets/exploded/merlin-screener/popular.webp",
+    "x": 136,
+    "y": 127,
+    "width": 1552,
+    "height": 206,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-screener/popular.dark.webp"
+   },
+   "nordbond": {
+    "src": "assets/exploded/merlin-screener/nordbond.webp",
+    "x": 136,
+    "y": 393,
+    "width": 376,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-screener/nordbond.dark.webp"
+   },
+   "aldergate": {
+    "src": "assets/exploded/merlin-screener/aldergate.webp",
+    "x": 528,
+    "y": 393,
+    "width": 376,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-screener/aldergate.dark.webp"
+   },
+   "helios": {
+    "src": "assets/exploded/merlin-screener/helios.webp",
+    "x": 920,
+    "y": 393,
+    "width": 376,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-screener/helios.dark.webp"
+   },
+   "ondo": {
+    "src": "assets/exploded/merlin-screener/ondo.webp",
+    "x": 136,
+    "y": 655,
+    "width": 376,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-screener/ondo.dark.webp"
+   },
+   "circle": {
+    "src": "assets/exploded/merlin-screener/circle.webp",
+    "x": 528,
+    "y": 655,
+    "width": 376,
+    "height": 246,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-screener/circle.dark.webp"
+   },
+   "base": {
+    "src": "assets/exploded/merlin-screener/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/merlin-screener/base.dark.webp"
+   }
+  }
+ },
+ "merlin-market-pulse": {
+  "width": 1760,
+  "height": 990,
+  "layers": {
+   "outlier": {
+    "src": "assets/exploded/merlin-market-pulse/outlier.webp",
+    "x": 136,
+    "y": 300,
+    "width": 400,
+    "height": 84,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-market-pulse/outlier.dark.webp"
+   },
+   "sector-split": {
+    "src": "assets/exploded/merlin-market-pulse/sector-split.webp",
+    "x": 544,
+    "y": 300,
+    "width": 400,
+    "height": 84,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-market-pulse/sector-split.dark.webp"
+   },
+   "breadth": {
+    "src": "assets/exploded/merlin-market-pulse/breadth.webp",
+    "x": 952,
+    "y": 300,
+    "width": 400,
+    "height": 84,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-market-pulse/breadth.dark.webp"
+   },
+   "summary": {
+    "src": "assets/exploded/merlin-market-pulse/summary.webp",
+    "x": 136,
+    "y": 400,
+    "width": 1216,
+    "height": 438,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-market-pulse/summary.dark.webp"
+   },
+   "map": {
+    "src": "assets/exploded/merlin-market-pulse/map.webp",
+    "x": 136,
+    "y": 854,
+    "width": 1216,
+    "height": 406,
+    "radius": 12,
+    "darkSrc": "assets/exploded/merlin-market-pulse/map.dark.webp"
+   },
+   "base": {
+    "src": "assets/exploded/merlin-market-pulse/base.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1760,
+    "height": 990,
+    "radius": 0,
+    "darkSrc": "assets/exploded/merlin-market-pulse/base.dark.webp"
    }
   }
  }

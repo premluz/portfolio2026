@@ -56,6 +56,37 @@ export const explodedScenes=Object.freeze({
    {id:'kesteren',depth:190,shift:[34,6],edge:'dark'}
   ]
  },
+ // Merlin's Screener page (heroProjectCarousels), same plane, pose and fit as the portfolio.
+ 'merlin-screener':{
+  id:'merlin-screener',documentId:'merlin',capture:'merlin-screener',label:'Screener',
+  scheme:'dark',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'dark'},
+   {id:'popular',depth:46,edge:'dark'},
+   {id:'nordbond',depth:74,edge:'dark'},
+   {id:'aldergate',depth:96,edge:'dark'},
+   {id:'helios',depth:120,edge:'dark'},
+   {id:'ondo',depth:156,shift:[18,-10],edge:'dark'},
+   {id:'circle',depth:190,shift:[34,6],edge:'dark'}
+  ]
+ },
+ // Merlin's Market Pulse page (heroProjectCarousels), same plane, pose and fit as the portfolio.
+ 'merlin-market-pulse':{
+  id:'merlin-market-pulse',documentId:'merlin',capture:'merlin-market-pulse',label:'Market Pulse',
+  scheme:'dark',
+  fit:{width:.76,height:.7,narrowBelow:700,narrowWidth:.9},
+  pose:{to:{rx:20,ry:-24,rz:5,y:.07}},
+  layers:[
+   {id:'base',thickness:40,radius:22,edge:'dark'},
+   {id:'outlier',depth:52,edge:'dark'},
+   {id:'sector-split',depth:78,edge:'dark'},
+   {id:'breadth',depth:104,edge:'dark'},
+   {id:'summary',depth:148,shift:[18,-10],edge:'dark'},
+   {id:'map',depth:190,shift:[34,6],edge:'dark'}
+  ]
+ },
  // Merlin's fourth carousel scene (heroProjectCarousels): Zenith's asset page, same plane, pose and fit as the portfolio so the
  // swap keeps one footprint. Stories & Analysis comes from lower down the page (no hole on the base), so it floats in.
  'merlin-asset':{
@@ -195,4 +226,4 @@ export const explodedScenes=Object.freeze({
 export const heroProjectScenes=Object.freeze(['merlin','vodafone-iot','bastion','tracr','playstation','gala-defi']);
 // Hero projects with more than one scene, keyed by their first: a picker on the stage swaps them (exploded-carousel.js), behind
 // the Hero projects carousel setting. Every scene listed must share the first one's capture size, pose and fit.
-export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-discover','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-mortgage','bastion-explore','bastion-btc'])});
+export const heroProjectCarousels=Object.freeze({merlin:Object.freeze(['merlin','merlin-risk','merlin-screener','merlin-market-pulse','merlin-asset']),'vodafone-iot':Object.freeze(['vodafone-iot','vodafone-iot-analytics','vodafone-iot-change-state']),bastion:Object.freeze(['bastion','bastion-mortgage','bastion-explore','bastion-btc'])});

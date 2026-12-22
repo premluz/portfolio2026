@@ -104,6 +104,8 @@
 .exploded-layer{position:absolute;transform-style:preserve-3d;--exploded-edge:var(--exploded-edge-light);--exploded-edge-lit:var(--exploded-edge-light-lit)}
 .exploded-layer[data-edge="dark"]{--exploded-edge:var(--exploded-edge-dark);--exploded-edge-lit:var(--exploded-edge-dark-lit)}
 .exploded-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:inherit;box-shadow:0 0 0 1px var(--exploded-rim);opacity:var(--exploded-fade,1)}
+/* Merlin's Ask pane owns the vertical hairline separating it from the main portfolio pane, which was clipped on capture. */
+.exploded-layer[data-exploded-layer="ask"]::after{content:"";position:absolute;inset:0 auto 0 0;width:1px;z-index:1;pointer-events:none;background:var(--exploded-divider-dark);opacity:var(--exploded-fade,1)}
 /* Side walls: each face is tinted by how squarely it meets the light (--exploded-shade, set per face). */
 .exploded-layer-clip{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;border-radius:inherit;opacity:0;transition:opacity var(--duration-media-reveal)}
 .exploded-layer-clip[data-playing="true"]{opacity:var(--exploded-fade,1)}

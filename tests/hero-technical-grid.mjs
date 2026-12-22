@@ -6,7 +6,7 @@ import {clientStyles} from '../scripts/client-styles.mjs';
 import {DEFAULT_STORAGE_VALUES} from '../dist/default-settings.js';
 
 assert.deepEqual(HERO_TECHNICAL_GRID_DEFAULTS, {
- variant: 'frontend',
+ variant: 'wireframe',
  mask: 'plasmatic',
  radius: 480,
  cellSize: 80,
@@ -24,12 +24,14 @@ assert(css.includes('width:100vw') && css.includes('left:calc(50% - 50vw)'), 'Ov
 assert(css.includes('mask-image:linear-gradient(180deg,black 0%,black var(--hero-grid-fade-start),transparent 100%)'), 'Overlay fades out at the bottom');
 assert(css.includes('mask-image:linear-gradient(180deg,transparent 0%,black var(--hero-grid-fade-end),black 100%)'), 'Footer overlay fades out at the top');
 assert(css.includes('bottom:0;') && css.includes('height:max(100svh, 100%)'), 'Footer overlay spans full viewport height from the bottom');
-assert(css.includes(':root:not([data-technical-drawing="on"]) .hero-technical-grid{display:none}'), 'Overlay is gated by data-technical-drawing');
-assert.equal(DEFAULT_STORAGE_VALUES['prem-technical-drawing'], 'false', 'Technical drawing defaults off per ADR-005');
+assert(css.includes(':root:not([data-technical-drawing-hero="on"]) .home-hero>.hero-technical-grid{display:none}'), 'Hero overlay is gated by data-technical-drawing-hero');
+assert(css.includes(':root:not([data-technical-drawing-footer="on"]) .site-footer>.hero-technical-grid{display:none}'), 'Footer overlay is gated by data-technical-drawing-footer');
+assert.equal(DEFAULT_STORAGE_VALUES['prem-technical-drawing-hero'], 'false', 'Hero technical drawing defaults off per ADR-005');
+assert.equal(DEFAULT_STORAGE_VALUES['prem-technical-drawing-footer'], 'false', 'Footer technical drawing defaults off per ADR-005');
 const transfer = await fs.readFile(new URL('../dist/settings-transfer.js', import.meta.url), 'utf8');
-assert(transfer.includes("technicalDrawing:'prem-technical-drawing'"), 'Setting is exported in settings-transfer.js');
+assert(transfer.includes("technicalDrawingHero:'prem-technical-drawing-hero'") && transfer.includes("technicalDrawingFooter:'prem-technical-drawing-footer'"), 'Both switches are exported in settings-transfer.js');
 const html = await fs.readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
-assert(html.includes('id="technicalDrawing"'), 'Toggle exists in Design settings');
+assert(html.includes('id="technicalDrawingHero"') && html.includes('id="technicalDrawingFooter"'), 'Both Hero and Footer toggles exist in Design settings');
 
 const full = buildFrontendData(1200, 600, 80);
 assert(full.tracks.length >= 10, 'Full hero generates 1fr track strips');
@@ -82,7 +84,7 @@ const hero = makeNode('section');
 hero.ownerDocument = fakeDoc;
 const instance = mountHeroTechnicalGrid(hero, { reduced: () => true });
 assert(instance && hero.children[0] === instance.overlay, 'Overlay is prepended inside .home-hero');
-assert.equal(instance.overlay.dataset.variant, 'frontend');
+assert.equal(instance.overlay.dataset.variant, 'wireframe');
 assert.equal(instance.overlay.dataset.mask, 'plasmatic');
 assert.equal(instance.overlay.dataset.state, 'idle');
 assert.equal(instance.overlay.style.opacity, '0');

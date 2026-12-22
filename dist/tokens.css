@@ -534,6 +534,7 @@
   --exploded-edge-light: oklch(.78 .004 106);
   --exploded-edge-light-lit: oklch(.95 .003 106);
   --exploded-rim: oklch(0 0 0 / .1);
+  --exploded-divider-dark: oklch(1 0 0 / .08);
   --exploded-shadow: oklch(0 0 0 / .10);
   /* Gaussian blur of the shadow rectangle, in capture pixels: it feathers both sides of the edge, so a lifted panel's
      shadow reads as a soft pool, not a hard strip. */

@@ -133,11 +133,12 @@ main.addEventListener('click',e=>{const button=e.target.closest('[data-media-foc
 main.addEventListener('click',event=>{const link=event.ctrlKey||event.metaKey||event.shiftKey||event.altKey?null:event.target.closest('.exploded-view-copy,.exploded-view-scene,.hero-project-read');plainTransitionRoute=link?link.hash.slice(1):null;});
 let animationsEnabled=true;try{animationsEnabled=localStorage.getItem('prem-animations')!=='false';}catch{}
 const reduce={get matches(){return systemReduce.matches||!animationsEnabled;}};
-let technicalDrawing=false;try{technicalDrawing=localStorage.getItem('prem-technical-drawing')==='true';}catch{}
+let technicalDrawingHero=false,technicalDrawingFooter=false;try{technicalDrawingHero=localStorage.getItem('prem-technical-drawing-hero')==='true';technicalDrawingFooter=localStorage.getItem('prem-technical-drawing-footer')==='true';}catch{}
 const footerTechnicalGrid=mountHeroTechnicalGrid($('.site-footer'),{reduced:()=>reduce.matches,fade:'top'});
-function applyTechnicalDrawing(resetHero=false){document.documentElement.dataset.technicalDrawing=technicalDrawing?'on':'off';$('#technicalDrawing').checked=technicalDrawing;if(!technicalDrawing){footerTechnicalGrid?.reset();if(resetHero)homeLayout?.technicalGrid?.reset();}}
+function applyTechnicalDrawing(resetHero=false){document.documentElement.dataset.technicalDrawingHero=technicalDrawingHero?'on':'off';document.documentElement.dataset.technicalDrawingFooter=technicalDrawingFooter?'on':'off';$('#technicalDrawingHero').checked=technicalDrawingHero;$('#technicalDrawingFooter').checked=technicalDrawingFooter;if(!technicalDrawingFooter)footerTechnicalGrid?.reset();if(!technicalDrawingHero&&resetHero)homeLayout?.technicalGrid?.reset();}
 applyTechnicalDrawing();
-$('#technicalDrawing').onchange=e=>{technicalDrawing=e.target.checked;applyTechnicalDrawing(true);try{localStorage.setItem('prem-technical-drawing',String(technicalDrawing));}catch{}};
+$('#technicalDrawingHero').onchange=e=>{technicalDrawingHero=e.target.checked;applyTechnicalDrawing(true);try{localStorage.setItem('prem-technical-drawing-hero',String(technicalDrawingHero));}catch{}};
+$('#technicalDrawingFooter').onchange=e=>{technicalDrawingFooter=e.target.checked;applyTechnicalDrawing(true);try{localStorage.setItem('prem-technical-drawing-footer',String(technicalDrawingFooter));}catch{}};
 document.documentElement.dataset.animation=animationsEnabled?'on':'off';
 function refreshImageEffectPreferences(){let storage;try{storage=localStorage;}catch{}configureImageEffects(readImageEffectPreferences(storage));}
 refreshImageEffectPreferences();
