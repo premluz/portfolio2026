@@ -65,6 +65,8 @@ checks the two agree and that stylesheets use roles, not literal curves.
 | `press` | `cubic-bezier(.2,.8,.2,1)` | Direct manipulation: button press and release, the pointer-tracking hover pill. |
 | `standard` | `cubic-bezier(.4,0,.2,1)` | Something already on screen changing in place (a preview showing or hiding, About page details). |
 | `overshoot` | `cubic-bezier(.34,1.56,.64,1)` | A small control arriving with one slight bounce past rest (the full-screen close rising in). Never on large surfaces or exits. |
+| `swoop` | `cubic-bezier(.6,0,.1,1)` | Name intro vertical leg and scale: leaves early and lands long, so the rise leads the flight. |
+| `glide` | `cubic-bezier(.8,0,.2,1)` | Name intro horizontal leg: holds, then sweeps; against `swoop` it bends the path into an arc. |
 
 In stylesheets use `var(--ease-settle)` and so on. The About illustrations keep
 one deliberate overshoot curve; nothing else uses a literal.
@@ -181,6 +183,10 @@ Assistant text effects; defaults keep the original look (Classic, no glimmer).
 | Feather / scramble stream | `speed` 1–220 units/s, catch-up +3.5 units/s per unit waiting (cap 220), edge 1–24 units | Settled text, a moving edge and the pending rest, all laid out before the first frame so the paragraph never reflows. Feather fades the edge to nothing through one colour or the four-stop prism; scramble shows stand-in glyphs (code, letters, digits, binary) swapped every `swap` ms. Moves by character or word. Caret: step blink, `--duration-text-caret`. |
 | Thinking glimmer | cycle 0.4–5s, band 10–45%, either direction, linear | A band swept across the label over 250%-wide resting ink. The gradient tiles (`background-repeat: repeat`); without it the ink vanishes for part of each cycle. |
 | Page heading glimmer | the same look, 1–6 sweeps (default 2), 600ms after the heading lands | Each page's main heading (`PAGE_HEADINGS`: home hero, a project's visible title, About, Lab, articles, info pages), on by default. Every landing, including a route change and a return home, plays it; `animationend` then marks the heading done and it rests on its own ink. Not in the Flip/Flat home views. |
+
+### Name intro
+
+Once per first load of home when enabled (`prem-name-intro`, off by default, tokens in `NAME_INTRO` and `dist/name-intro.js`): the name streams in large and centred through the Heading reveal letter stream, holds briefly, winds up with a small dip (`anticipation`), then flies along an arc (`swoop` vertical/scale, `glide` horizontal) into the header where the real `.brand-name` takes over. Upon landing, the avatar, role, dock, hero (with the `h1` streaming via `revealHomeHero`), and following sections stagger in. Any pointer, key, wheel or route input settles everything at once; reduced motion and Animation off skip it.
 
 Tints are the `--text-effect-*` tokens. Reduced motion, and Animation off, show
 the text at once and the label as plain ink. Pacing, edge maths and scramble

@@ -6,7 +6,7 @@
 .spatial-card-gallery{--gallery-card-scale:var(--carousel-card-scale,1);--gallery-landscape-width:clamp(calc(340px * var(--gallery-card-scale)),calc(46vw * var(--gallery-card-scale)),calc(700px * var(--gallery-card-scale)));--gallery-portrait-width:clamp(calc(210px * var(--gallery-card-scale)),calc(26vw * var(--gallery-card-scale)),calc(360px * var(--gallery-card-scale)));--gallery-card-width:var(--gallery-landscape-width);--gallery-card-height:clamp(calc(340px * var(--gallery-card-scale)),calc(40vw * var(--gallery-card-scale)),calc(500px * var(--gallery-card-scale)));min-width:0}
 .spatial-gallery-viewport{position:relative;display:flex;align-items:center;gap:var(--space-6);height:calc(var(--gallery-card-height) + 64px);width:var(--app-canvas-width);margin-inline:calc((100% - var(--app-canvas-width))/2);padding:32px calc((var(--app-canvas-width) - var(--gallery-last-width,var(--gallery-card-width)))/2) 32px calc((var(--app-canvas-width) - var(--gallery-first-width,var(--gallery-card-width)))/2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .spatial-gallery-viewport::-webkit-scrollbar{display:none}
-.spatial-gallery-viewport{cursor:grab;user-select:none}.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport{scroll-snap-type:none;cursor:grabbing}
+.spatial-gallery-viewport{cursor:grab;user-select:none}.spatial-gallery-viewport :is(a,button){cursor:pointer}.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport{scroll-snap-type:none;cursor:grabbing}.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport *{cursor:grabbing}
 .spatial-gallery-item{position:relative;flex:0 0 var(--gallery-card-width);width:var(--gallery-card-width);height:var(--gallery-card-height);scroll-snap-align:center}
 /* Scroll: a plain strip that starts on the content edge and scrolls freely; no snap, no tilt, no shared caption. */
 .spatial-card-gallery[data-gallery-variant="scroll"] .spatial-gallery-viewport{scroll-snap-type:none}
@@ -108,7 +108,7 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 /* Card rounding reaches the carousel as it does the grid: each card's --radius-card is fitted to its size. */
 .spatial-gallery-pose .project-card{--gallery-card-radius:var(--radius-card)}
 .spatial-gallery-pose :is(.project-card,.content-media-frame){border-radius:var(--gallery-card-radius)}
-/* Dragging presses every card back a little (carousel-drag.js marks the viewport); hover devices see the Drag cursor instead of the arrow. */
+/* Dragging presses every card back a little (carousel-drag.js marks the viewport); when the Drag cursor setting is on, hover devices see it instead of the native cursor. */
 .spatial-gallery-viewport.is-dragging .spatial-gallery-pose{scale:.93}
-@media(hover:hover){.spatial-gallery-viewport,.spatial-gallery-viewport :is(a,button),.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport{cursor:none}}
+@media(hover:hover){:root[data-carousel-drag-cursor="on"] .spatial-gallery-viewport,:root[data-carousel-drag-cursor="on"] .spatial-gallery-viewport :is(a,button),:root[data-carousel-drag-cursor="on"] .spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport,:root[data-carousel-drag-cursor="on"] .spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport *{cursor:none}}
 @media(prefers-reduced-motion:reduce){.spatial-gallery-viewport.is-dragging .spatial-gallery-pose{scale:none}}

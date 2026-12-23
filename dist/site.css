@@ -76,6 +76,7 @@
   --eyebrow-tracking: calc(var(--letter-spacing-label) * .625);
   --eyebrow-case: uppercase;
   --eyebrow-size: var(--font-size-caption);
+  --detail-label-size: var(--font-size-caption);
   --panel: oklch(0.99999999 0.00000004 0.00000 / 0.95);
   --chrome: oklch(0.99999999 0.00000004 0.00000 / 0.78);
   --image-edge: oklch(0.25543328 0.01903326 298.77205 / 0.06);
@@ -159,6 +160,12 @@
   --ease-standard: cubic-bezier(.4,0,.2,1);
   /* easeOutBack: one small overshoot past the rest position, then settle. */
   --ease-overshoot: cubic-bezier(.34,1.56,.64,1);
+  /* Name intro legs (name-intro.js): vertical and scale on swoop, horizontal on glide, so the flight arcs. */
+  --ease-swoop: cubic-bezier(.6,0,.1,1);
+  --ease-glide: cubic-bezier(.8,0,.2,1);
+  /* Name intro: the name's size while it streams in the middle of the screen, and its layer (under the boot cover). */
+  --name-intro-size: clamp(48px, 9vw, 168px);
+  --z-name-intro: 900;
   /* Glass button: lit top/bottom rims, darker side rims and an inner glow instead of a drop shadow. */
   --glass-button-sheen: oklch(1 0 0 / .2);
   --glass-button-body-top: rgba(var(--card-surface-rgb), .88);
@@ -233,6 +240,8 @@
   /* Text size (Small / Medium / Large) sets these two; the defaults here are Medium. Body text and headings
      scale separately so headings can be much smaller than body proportions alone would make them. */
   --type-scale: .9;
+  /* Reading prose scales independently of compact UI chrome: Medium matches the old 16px Large, Large steps up for editorial project copy. */
+  --reading-scale: calc(1 / .9);
   /* The visitor's Text size (site preferences) scales body text only; headings and labels keep the design scale. */
   --reader-text-scale: 1;
   --heading-scale: .68;
@@ -257,7 +266,8 @@
   --font-size-body: max(13px, calc(16px * var(--type-scale) * var(--reader-text-scale)));
   /* Monospace reads larger than sans at the same size (wider glyphs), so the mono role sits below body. */
   --font-size-mono: max(11px, calc(var(--font-size-body) * .85));
-  --font-size-reading: var(--font-size-body);
+  --font-size-reading: calc(var(--font-size-body) * var(--reading-scale));
+  --font-size-detail-intro: calc(var(--font-size-reading) * .91);
   /* Type floor setting (type-floor.css). --type-scale-medium twins the default --type-scale; tests/type-floor.mjs keeps them equal. */
   --type-scale-medium: .9;
   --type-floor-min: 12px;
@@ -1496,8 +1506,8 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 /* design-system.css */
 /* Five independent three-step presets. Tokens remain the source of truth;
    the existing image/card geometry controls are separate fine adjustments. */
-:root[data-type-size="small"]{--type-scale:.82;--heading-scale:.6}
-:root[data-type-size="large"]{--type-scale:1;--heading-scale:.78}
+:root[data-type-size="small"]{--type-scale:.82;--heading-scale:.6;--reading-scale:1.1}
+:root[data-type-size="large"]{--type-scale:1;--heading-scale:.78;--reading-scale:1.375}
 /* Visitor Text size: the same step ratios as the Text size presets above (.82/.9 and 1/.9), applied to body text only. */
 :root[data-reader-text-size="small"]{--reader-text-scale:.91}
 :root[data-reader-text-size="large"]{--reader-text-scale:1.11}
@@ -1533,12 +1543,14 @@ body.card-background-hidden [data-hover-effect~="glow"][data-image-mode="bleed"]
 :root[data-rhythm-size="xxlarge"]{--rhythm-scale:2.25}
 :root[data-heading-weight="thin"]{--font-weight-heading:300}
 :root[data-heading-weight="regular"]{--font-weight-heading:400}
-:root[data-heading-weight="bold"]{--font-weight-heading:500}
+:root[data-heading-weight="medium"]{--font-weight-heading:500}
+:root[data-heading-weight="bold"]{--font-weight-heading:600}
 :root[data-heading-weight="display"]{--font-weight-heading:var(--exploded-title-weight)}
 :root[data-body-weight="thin"]{--font-weight-body:300}
 :root[data-body-weight="regular"]{--font-weight-body:400}
-:root[data-body-weight="bold"]{--font-weight-body:500}
-:root[data-eyebrow-style="normal"]{--eyebrow-case:none;--eyebrow-size:var(--font-size-body);--eyebrow-weight:calc(var(--font-weight-body) + 100);--eyebrow-tracking:var(--letter-spacing-body)}
+:root[data-body-weight="medium"]{--font-weight-body:500}
+:root[data-body-weight="bold"]{--font-weight-body:600}
+:root[data-eyebrow-style="normal"]{--eyebrow-case:none;--eyebrow-size:var(--font-size-body);--detail-label-size:var(--font-size-small);--eyebrow-weight:var(--font-weight-label);--eyebrow-tracking:var(--letter-spacing-body)}
 :root[data-type-tracking="small"]{--letter-spacing-heading:-.035em;--letter-spacing-card:-.03em;--letter-spacing-body:-.01em;--letter-spacing-label:.055em}
 :root[data-type-tracking="large"]{--letter-spacing-heading:-.01em;--letter-spacing-card:-.005em;--letter-spacing-body:.005em;--letter-spacing-label:.11em}
 :root[data-type-leading="small"]{--line-height-heading:1.08;--line-height-card:1.14;--line-height-body:1.45;--line-height-label:1.25}
@@ -1651,9 +1663,9 @@ header .discipline{--swap-in:1;--swap-out:3}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 :root.brand-role-hidden header .discipline .brand-role{display:none}
-/* The role sits one step quieter than the name, on the same tone as eyebrows. */
-/* Name and role read at body-text contrast (AA on the page); hover still lifts the name to full ink. */
-.brand-name,.brand-role{color:var(--body-ink)}
+/* The name reads in full ink at the strong weight, so it leads the header; the role stays at body-text contrast. */
+.brand-role{color:var(--body-ink)}
+.brand-name{color:var(--ink);font-weight:var(--font-weight-strong)}
 .brand-avatar{display:block;width:var(--brand-avatar-size);height:var(--brand-avatar-size);border:1px solid color-mix(in oklch,var(--ink) 8%,transparent);border-radius:50%;object-fit:cover;object-position:50% 30%}
 .discipline:is(:hover,:focus-visible) .brand-name{color:var(--ink)}
 .discipline{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-body)}
@@ -1754,11 +1766,13 @@ html[data-animation="off"] .image-card[data-copy-hover="true"]:is(:hover,:focus-
 .surface.detail .description .detail-fact dt,.wide-hero-card .description .detail-fact dt{margin:0 0 var(--space-2)}
 
 /* Hero support and detail prose share one theme-responsive reading colour. */
-.hero-copy,.surface.detail>.project-summary,.surface.detail .description dd,.surface.detail .info-body p,main .lab-heading .info-body p,.story p{color:var(--body-ink)}
+.hero-copy,.surface.detail>.project-summary,.surface.detail .info-body p,main .lab-heading .info-body p,.story p{color:var(--body-ink)}
+.surface.detail .description dd{color:var(--ink)}
 .has-room{--body-ink:var(--ink)}
 
 /* Quiet metadata supports the reading hierarchy without competing with prose. */
-.surface.detail .eyebrow,.surface.detail .description dt,.story .eyebrow{color:var(--eyebrow-ink);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking)}
+.surface.detail .eyebrow,.surface.detail .description dt,.story .eyebrow{color:var(--eyebrow-ink);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case)}
+.surface.detail .description dt{font-size:var(--detail-label-size)}
 
 /* Navigation shares the eyebrow scale and colour hierarchy. Resting labels
    are quiet; hover adds a very small wash, while selected/open states use the
@@ -1876,6 +1890,16 @@ body.page-card-background-hidden .info-detail>.liquid-skin{display:none!importan
 :root.brand-hero #main.home-canvas:not(.home-view-split) .home-hero{margin-top:calc(var(--brand-avatar-hero-size) / 2 + var(--brand-hero-gap) + var(--brand-hero-text) - var(--nav-height) / 2 - var(--brand-hero-heading-pull))}
 /* The strip sits closer under the description here, which also lifts the cards below it into the first screen. */
 :root.brand-hero #main.home-canvas:not(.home-view-split) .hero-about>.hero-logos{margin-top:var(--brand-hero-logos-gap)}
+
+/* name-intro.css */
+/* Name intro (name-intro.js): while it plays the page waits unpainted with transition:none so header .brand never flashes
+   through its delayed header-swap transition. flightClass holds the header name hidden until touchdown while the page begins entering. */
+:root.name-intro :is(header .brand,header .brand-name,header .brand-role,#main,#dock,.site-footer){opacity:0;transition:none}
+:root.name-intro-flight :is(header .brand,header .discipline){transition:none}
+:root.name-intro-flight header .brand-name{opacity:0;transition:none}
+.name-intro-stage{position:fixed;inset:0;z-index:var(--z-name-intro);display:grid;place-items:center;pointer-events:none}
+/* Origin at the corner, so the flight's translate and scale map one text box onto the other. */
+.name-intro-word{display:inline-block;font-size:var(--name-intro-size);font-weight:var(--font-weight-strong);line-height:var(--line-height-heading);letter-spacing:var(--name-intro-tracking,var(--letter-spacing-heading));color:var(--ink);white-space:pre;transform-origin:0 0;will-change:transform}
 
 /* type-floor.css */
 /* "Type floors" setting (prem-type-floor, off by default): captions and notes never go below 12px, reading text is 16px at
@@ -2218,7 +2242,7 @@ html[data-type-floor="on"] :is(.detail-caption-lead,.home-about-years,.content-m
 .spatial-card-gallery{--gallery-card-scale:var(--carousel-card-scale,1);--gallery-landscape-width:clamp(calc(340px * var(--gallery-card-scale)),calc(46vw * var(--gallery-card-scale)),calc(700px * var(--gallery-card-scale)));--gallery-portrait-width:clamp(calc(210px * var(--gallery-card-scale)),calc(26vw * var(--gallery-card-scale)),calc(360px * var(--gallery-card-scale)));--gallery-card-width:var(--gallery-landscape-width);--gallery-card-height:clamp(calc(340px * var(--gallery-card-scale)),calc(40vw * var(--gallery-card-scale)),calc(500px * var(--gallery-card-scale)));min-width:0}
 .spatial-gallery-viewport{position:relative;display:flex;align-items:center;gap:var(--space-6);height:calc(var(--gallery-card-height) + 64px);width:var(--app-canvas-width);margin-inline:calc((100% - var(--app-canvas-width))/2);padding:32px calc((var(--app-canvas-width) - var(--gallery-last-width,var(--gallery-card-width)))/2) 32px calc((var(--app-canvas-width) - var(--gallery-first-width,var(--gallery-card-width)))/2);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .spatial-gallery-viewport::-webkit-scrollbar{display:none}
-.spatial-gallery-viewport{cursor:grab;user-select:none}.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport{scroll-snap-type:none;cursor:grabbing}
+.spatial-gallery-viewport{cursor:grab;user-select:none}.spatial-gallery-viewport :is(a,button){cursor:pointer}.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport{scroll-snap-type:none;cursor:grabbing}.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport *{cursor:grabbing}
 .spatial-gallery-item{position:relative;flex:0 0 var(--gallery-card-width);width:var(--gallery-card-width);height:var(--gallery-card-height);scroll-snap-align:center}
 /* Scroll: a plain strip that starts on the content edge and scrolls freely; no snap, no tilt, no shared caption. */
 .spatial-card-gallery[data-gallery-variant="scroll"] .spatial-gallery-viewport{scroll-snap-type:none}
@@ -2320,9 +2344,9 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 /* Card rounding reaches the carousel as it does the grid: each card's --radius-card is fitted to its size. */
 .spatial-gallery-pose .project-card{--gallery-card-radius:var(--radius-card)}
 .spatial-gallery-pose :is(.project-card,.content-media-frame){border-radius:var(--gallery-card-radius)}
-/* Dragging presses every card back a little (carousel-drag.js marks the viewport); hover devices see the Drag cursor instead of the arrow. */
+/* Dragging presses every card back a little (carousel-drag.js marks the viewport); when the Drag cursor setting is on, hover devices see it instead of the native cursor. */
 .spatial-gallery-viewport.is-dragging .spatial-gallery-pose{scale:.93}
-@media(hover:hover){.spatial-gallery-viewport,.spatial-gallery-viewport :is(a,button),.spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport{cursor:none}}
+@media(hover:hover){:root[data-carousel-drag-cursor="on"] .spatial-gallery-viewport,:root[data-carousel-drag-cursor="on"] .spatial-gallery-viewport :is(a,button),:root[data-carousel-drag-cursor="on"] .spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport,:root[data-carousel-drag-cursor="on"] .spatial-card-gallery[data-gallery-dragging="true"] .spatial-gallery-viewport *{cursor:none}}
 @media(prefers-reduced-motion:reduce){.spatial-gallery-viewport.is-dragging .spatial-gallery-pose{scale:none}}
 
 /* card-world.css */
@@ -2419,11 +2443,12 @@ body.card-client-hidden .spatial-gallery-copy .spatial-gallery-client,body.card-
 .home-services[data-services-layout="carousel"] .card-rail-controls{grid-row:1;grid-column:1;align-self:end;justify-self:end;align-items:center;margin-top:0;margin-bottom:var(--space-3)}
 /* A mouse can drag the cards; snapping is held off while it does (card-rail.js). */
 .home-services[data-services-layout="carousel"] .home-services-grid{cursor:grab}
-.home-services[data-services-layout="carousel"] .home-services-grid[data-card-rail-dragging]{cursor:grabbing;user-select:none}
-/* Dragging presses the cards back a little; hover devices see the shared Drag cursor instead of the arrow. */
+.home-services[data-services-layout="carousel"] .home-services-grid :is(a,button){cursor:pointer}
+.home-services[data-services-layout="carousel"] .home-services-grid[data-card-rail-dragging],.home-services[data-services-layout="carousel"] .home-services-grid[data-card-rail-dragging] *{cursor:grabbing;user-select:none}
+/* Dragging presses the cards back a little; when the Drag cursor setting is on, hover devices see it instead of the native cursor. */
 .home-services[data-services-layout="carousel"] .home-service-card{transition:scale var(--duration-drag-press) var(--ease-settle)}
 .home-services[data-services-layout="carousel"] .home-services-grid.is-dragging .home-service-card{scale:.93}
-@media(hover:hover){.home-services[data-services-layout="carousel"] .home-services-grid,.home-services[data-services-layout="carousel"] .home-services-grid[data-card-rail-dragging],.home-services[data-services-layout="carousel"] .home-services-grid :is(a,button){cursor:none}}
+@media(hover:hover){:root[data-carousel-drag-cursor="on"] .home-services[data-services-layout="carousel"] .home-services-grid,:root[data-carousel-drag-cursor="on"] .home-services[data-services-layout="carousel"] .home-services-grid[data-card-rail-dragging],:root[data-carousel-drag-cursor="on"] .home-services[data-services-layout="carousel"] .home-services-grid[data-card-rail-dragging] *,:root[data-carousel-drag-cursor="on"] .home-services[data-services-layout="carousel"] .home-services-grid :is(a,button){cursor:none}}
 @media(prefers-reduced-motion:reduce){.home-services[data-services-layout="carousel"] .home-services-grid.is-dragging .home-service-card{scale:none}}
 /* Same geometry as the project page's Previous and Next (.header-detail-nav button), so the chevron sits centred in its circle. */
 .card-rail-controls button{display:inline-flex;align-items:center;justify-content:center;width:var(--nav-icon-size);height:var(--nav-icon-size);padding:0;border-radius:var(--radius-icon-control);color:var(--body-ink);cursor:pointer}
@@ -2566,7 +2591,7 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 .detail-caption-title + .detail-caption-lead{margin-top:var(--space-title-eyebrow)}
 .detail-caption .detail-caption-results{margin-top:var(--space-hero-heading-content);color:var(--body-ink)}
 .detail-caption .detail-caption-results:has(>span){margin-top:var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
-.detail-caption .detail-caption-intro{margin-top:var(--space-5);color:var(--ink)}
+.detail-caption .detail-caption-intro{margin-top:var(--space-5);font-size:var(--font-size-detail-intro);line-height:var(--line-height-label);color:var(--ink)}
 /* The caption carries the company and the headline sentence, so the column below does not repeat them. The heading stays for screen readers. */
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.project-client{display:none}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -2710,7 +2735,7 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
 /* A section heading is its own block; a text block with no heading of its own sits under it like the paragraph of a headed text block. */
 .article-section:has(>h2:last-child)+.article-section[data-block-type="text"]:not(:has(h2)){margin-top:var(--space-4)}
 .article-section h2{margin:var(--space-page-rhythm-sm) 0 var(--space-4);font-size:var(--heading-article-size);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink)}
-.article-section p{margin:0 0 var(--space-4);color:var(--body-ink);font-size:var(--font-size-reading);line-height:var(--line-height-reading)}
+.article-section p{margin:0 0 var(--space-4);color:var(--ink);font-size:var(--font-size-reading);line-height:var(--line-height-reading)}
 .content-table-scroll{overflow-x:auto}
 .content-table{width:100%;border-collapse:collapse;font-size:var(--font-size-body);line-height:var(--line-height-body)}
 .content-table th{padding:0 var(--space-4) var(--space-3) 0;text-align:left;font-weight:var(--font-weight-heading);color:var(--ink)}
@@ -2867,13 +2892,15 @@ body:has(.hero-carousel-stage:not([hidden])){overflow-x:clip}
 .hero-filmstrip-card[data-filmstrip-shape="narrow"]{width:calc(var(--filmstrip-narrow) * var(--hero-carousel-size,1))}
 .hero-filmstrip-card[data-filmstrip-shape="wide"]{width:calc(var(--filmstrip-wide) * var(--hero-carousel-size,1))}
 .hero-filmstrip-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--filmstrip-image-radius);pointer-events:none;-webkit-user-drag:none}
+.hero-carousel-stage.is-dragging,.hero-carousel-stage.is-dragging *{cursor:grabbing}
 .hero-carousel-stage.is-dragging .hero-filmstrip-card{scale:var(--filmstrip-drag-scale)}
 .hero-carousel-stage:not([hidden]){animation:hero-filmstrip-in var(--duration-filmstrip-reveal) var(--ease-gentle) var(--duration-filmstrip-reveal-delay) both}
 @keyframes hero-filmstrip-in{from{opacity:0;translate:0 var(--filmstrip-reveal-lift)}}
 @keyframes hero-filmstrip-in-blur{from{opacity:0;translate:0 var(--filmstrip-reveal-lift);filter:blur(var(--filmstrip-reveal-blur))}}
-/* Blur is costly on phones' GPUs, so only hover devices get it; the same devices get the Drag cursor. */
+/* Blur is costly on phones' GPUs, so only hover devices get it; the Drag cursor follows its Design › Cursor setting. */
 @media(hover:hover){
-  .hero-carousel-stage:not([hidden]){animation-name:hero-filmstrip-in-blur;cursor:none}
+  .hero-carousel-stage:not([hidden]){animation-name:hero-filmstrip-in-blur}
+  :root[data-carousel-drag-cursor="on"] .hero-carousel-stage:not([hidden]),:root[data-carousel-drag-cursor="on"] .hero-carousel-stage.is-dragging,:root[data-carousel-drag-cursor="on"] .hero-carousel-stage.is-dragging *{cursor:none}
 }
 @media(max-width:1200px){.hero-carousel-stage{--filmstrip-height:380px;--filmstrip-standard:500px;--filmstrip-narrow:180px;--filmstrip-wide:500px}}
 @media(max-width:767px){.hero-carousel-stage{--filmstrip-height:340px;--filmstrip-standard:494px;--filmstrip-narrow:159px;--filmstrip-wide:483px;cursor:auto}}

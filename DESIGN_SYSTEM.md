@@ -13,7 +13,7 @@ related: [FRAMEWORK.md, MOTION.md]
 `dist/tokens.css` owns the foundation tokens. `dist/design-system.css` maps them
 to the interface. Text size, spacing, letter spacing and line spacing offer
 Small / Medium / Large presets. Header and body weight are independent and each
-offers Thin (300), Regular (400) and Bold (500). Defaults are Medium size and
+offers Thin (300), Regular (400), Medium (500) and Bold (600). Defaults are Medium size and
 spacing, with Regular weight. Settings persist locally through
 `dist/design-system.js`; existing shared text-weight settings migrate to both
 new weight controls.
@@ -150,13 +150,13 @@ keep the still image. Only one hover preview plays at a time.
 
 **Type floors (setting `prem-type-floor`, off by default).** With it on, `dist/type-floor.css` sets caption and note sizes to at least 12px, makes `--font-size-reading` 16px at the Medium text size (it still follows the Text size and visitor text-size steps: 14.6px at Small, 17.8px at Large), uses tabular figures on years, metrics and times, and leads the sans stack with `system-ui`. The values are tokens (`--type-floor-min`, `--type-floor-reading`, `--type-floor-reading-min`, and `--type-scale-medium`, which twins the default `--type-scale`); `tests/type-floor.mjs` checks them. No literal font size was replaced with a role token: the role tokens scale with the Text size, so no literal equals one at every step.
 
-**Text size** (Small / Medium / Large in Type and spacing) sets two root variables. `--type-scale` scales body and small text; `--heading-scale` scales hero, section and footer headings, so headings can be much smaller than body proportions alone would make them. Medium is the default.
+**Text size** (Small / Medium / Large in Type and spacing) sets three root variables. `--type-scale` scales UI body and small text; `--reading-scale` scales project-detail and article reading prose (`--font-size-reading`, with `--font-size-detail-intro` at 0.91× reading for the description under the project title); `--heading-scale` scales hero, section and footer headings. Medium is the default.
 
-| Text size | `--type-scale` | `--heading-scale` | Body | Hero heading at 1440px |
-| --- | --- | --- | --- | --- |
-| Small | .82 | .6 | 13.1px | 24.7px |
-| Medium | .9 | .68 | 14.4px | 28px |
-| Large | 1 | .78 | 16px | 32.1px |
+| Text size | `--type-scale` | `--reading-scale` | `--heading-scale` | UI body | Reading prose | Detail intro | Hero heading at 1440px |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Small | .82 | 1.1 | .6 | 13.1px | 14.4px | 13.1px | 24.7px |
+| Medium | .9 | 1/.9 | .68 | 14.4px | 16px | 14.6px | 28px |
+| Large | 1 | 1.375 | .78 | 16px | 22px | 20px | 32.1px |
 
 The body floor is 13px. The project detail and footer headings share the hero size.
 

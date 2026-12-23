@@ -51,7 +51,9 @@ assert.match(track.style.transform,/^translate3d\(-/);
 const before=carousel.position;
 stage.fire('pointerdown',{pointerId:1,pointerType:'mouse',clientX:500,clientY:300,timeStamp:2000});
 assert(stage.classList.has('is-dragging'),'Mouse drag starts at once');
+assert.equal(stage.capture,undefined,'Pointer capture waits for drag travel so clicks still land on the clicked card');
 stage.fire('pointermove',{pointerId:1,pointerType:'mouse',clientX:540,clientY:300,timeStamp:2016});
+assert.equal(stage.capture,1,'Dragging past slop captures the pointer');
 const dragged=wrapFilmstrip(before+40,carousel.width);assert.equal(carousel.position,dragged);
 tick(2020);assert.equal(carousel.position,dragged,'Drift waits while dragging');
 stage.fire('pointerup',{pointerId:1,pointerType:'mouse',clientX:540,timeStamp:2020});
@@ -61,6 +63,12 @@ let suppressed=false;stage.fire('click',{stopPropagation(){suppressed=true;}});a
 tick(2036);assert(carousel.position>dragged,'Momentum carries on after release');
 for(let t=2052;carousel.momentum;t+=16)tick(t);
 const drifting=carousel.position;tick(5000);tick(5016);assert(carousel.position<drifting,'Drift resumes after momentum ends');
+// A plain mouse click (no travel past slop) never captures or suppresses the click.
+stage.capture=null;
+stage.fire('pointerdown',{pointerId:9,pointerType:'mouse',clientX:500,clientY:300,timeStamp:5025});
+stage.fire('pointerup',{pointerId:9,pointerType:'mouse',clientX:500,clientY:300,timeStamp:5030});
+assert.equal(stage.capture,null,'A click never captures the pointer');
+let clickSuppressed=false;stage.fire('click',{stopPropagation(){clickSuppressed=true;}});assert(!clickSuppressed,'A click is not suppressed');
 
 // Touch: vertical swipes belong to the page; horizontal ones lock after the slop.
 stage.fire('pointerdown',{pointerId:2,pointerType:'touch',clientX:100,clientY:100,timeStamp:6000});
@@ -97,4 +105,23 @@ assert(!new CarouselDrag(new Node(),{canStart:()=>false}).active);
 
 const css=await readFile(new URL('../dist/hero-carousel.css',import.meta.url),'utf8');
 for(const rule of ['--filmstrip-height:508px','--filmstrip-standard:739px','--filmstrip-height:380px','--filmstrip-standard:494px','--filmstrip-gap:24px','--filmstrip-drag-scale:.93','touch-action:pan-y'])assert(css.includes(rule),rule);
+// DragCursor stays off until data-carousel-drag-cursor="on" is set, and Design › Cursor groups all three cursor controls.
+const {DragCursor}=await import('../dist/drag-cursor.js');
+const cursorClasses=new Set(),cursorEl={id:'',className:'',textContent:'',style:{},isConnected:true,setAttribute(){},classList:{add:(...c)=>c.forEach(n=>cursorClasses.add(n)),remove:(...c)=>c.forEach(n=>cursorClasses.delete(n)),toggle:(c,on)=>on?cursorClasses.add(c):cursorClasses.delete(c)}};
+const cursorDoc={documentElement:{dataset:{carouselDragCursor:'off'}},createElement:()=>cursorEl,body:{append(){}}};
+const cursorWin=Object.assign(new Node(),{matchMedia:()=>({matches:true}),requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
+const cursorHost=new Node(),dragCursor=new DragCursor(cursorHost,{doc:cursorDoc,win:cursorWin});
+cursorHost.fire('pointerenter',{pointerType:'mouse',clientX:10,clientY:20});
+assert(!cursorClasses.has('is-visible'),'Drag cursor stays hidden while the setting is off');
+cursorDoc.documentElement.dataset.carouselDragCursor='on';
+cursorHost.fire('pointerenter',{pointerType:'mouse',clientX:10,clientY:20});
+assert(cursorClasses.has('is-visible')&&cursorEl.textContent==='Drag','Drag cursor appears once enabled');
+cursorDoc.documentElement.dataset.carouselDragCursor='off';
+cursorHost.fire('pointermove',{pointerType:'mouse',clientX:12,clientY:20});
+assert(!cursorClasses.has('is-visible'),'Turning the setting off hides the drag cursor');
+dragCursor.destroy();
+const indexHtml=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+const designPanel=indexHtml.slice(indexHtml.indexOf('id="settingsPanelDesign"'),indexHtml.indexOf('id="settingsPanelMotion"'));
+const cursorGroup=designPanel.slice(designPanel.indexOf('<summary>Cursor</summary>'),designPanel.indexOf('</details>',designPanel.indexOf('<summary>Cursor</summary>')));
+for(const id of ['heroProjectReadCursor','detailEdgeCursor','carouselDragCursor'])assert(cursorGroup.includes(`id="${id}"`),`Design › Cursor contains #${id}`);
 console.log('Hero filmstrip passed: drag physics, cloned loop, 150 s drift, 1:1 drag, fling and click suppression, touch axis lock, reduced motion and cleanup.');

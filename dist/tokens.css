@@ -75,6 +75,7 @@
   --eyebrow-tracking: calc(var(--letter-spacing-label) * .625);
   --eyebrow-case: uppercase;
   --eyebrow-size: var(--font-size-caption);
+  --detail-label-size: var(--font-size-caption);
   --panel: oklch(0.99999999 0.00000004 0.00000 / 0.95);
   --chrome: oklch(0.99999999 0.00000004 0.00000 / 0.78);
   --image-edge: oklch(0.25543328 0.01903326 298.77205 / 0.06);
@@ -158,6 +159,12 @@
   --ease-standard: cubic-bezier(.4,0,.2,1);
   /* easeOutBack: one small overshoot past the rest position, then settle. */
   --ease-overshoot: cubic-bezier(.34,1.56,.64,1);
+  /* Name intro legs (name-intro.js): vertical and scale on swoop, horizontal on glide, so the flight arcs. */
+  --ease-swoop: cubic-bezier(.6,0,.1,1);
+  --ease-glide: cubic-bezier(.8,0,.2,1);
+  /* Name intro: the name's size while it streams in the middle of the screen, and its layer (under the boot cover). */
+  --name-intro-size: clamp(48px, 9vw, 168px);
+  --z-name-intro: 900;
   /* Glass button: lit top/bottom rims, darker side rims and an inner glow instead of a drop shadow. */
   --glass-button-sheen: oklch(1 0 0 / .2);
   --glass-button-body-top: rgba(var(--card-surface-rgb), .88);
@@ -232,6 +239,8 @@
   /* Text size (Small / Medium / Large) sets these two; the defaults here are Medium. Body text and headings
      scale separately so headings can be much smaller than body proportions alone would make them. */
   --type-scale: .9;
+  /* Reading prose scales independently of compact UI chrome: Medium matches the old 16px Large, Large steps up for editorial project copy. */
+  --reading-scale: calc(1 / .9);
   /* The visitor's Text size (site preferences) scales body text only; headings and labels keep the design scale. */
   --reader-text-scale: 1;
   --heading-scale: .68;
@@ -256,7 +265,8 @@
   --font-size-body: max(13px, calc(16px * var(--type-scale) * var(--reader-text-scale)));
   /* Monospace reads larger than sans at the same size (wider glyphs), so the mono role sits below body. */
   --font-size-mono: max(11px, calc(var(--font-size-body) * .85));
-  --font-size-reading: var(--font-size-body);
+  --font-size-reading: calc(var(--font-size-body) * var(--reading-scale));
+  --font-size-detail-intro: calc(var(--font-size-reading) * .91);
   /* Type floor setting (type-floor.css). --type-scale-medium twins the default --type-scale; tests/type-floor.mjs keeps them equal. */
   --type-scale-medium: .9;
   --type-floor-min: 12px;

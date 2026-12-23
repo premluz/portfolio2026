@@ -46,7 +46,7 @@
 /* A section heading is its own block; a text block with no heading of its own sits under it like the paragraph of a headed text block. */
 .article-section:has(>h2:last-child)+.article-section[data-block-type="text"]:not(:has(h2)){margin-top:var(--space-4)}
 .article-section h2{margin:var(--space-page-rhythm-sm) 0 var(--space-4);font-size:var(--heading-article-size);font-weight:var(--font-weight-heading);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);color:var(--ink)}
-.article-section p{margin:0 0 var(--space-4);color:var(--body-ink);font-size:var(--font-size-reading);line-height:var(--line-height-reading)}
+.article-section p{margin:0 0 var(--space-4);color:var(--ink);font-size:var(--font-size-reading);line-height:var(--line-height-reading)}
 .content-table-scroll{overflow-x:auto}
 .content-table{width:100%;border-collapse:collapse;font-size:var(--font-size-body);line-height:var(--line-height-body)}
 .content-table th{padding:0 var(--space-4) var(--space-3) 0;text-align:left;font-weight:var(--font-weight-heading);color:var(--ink)}

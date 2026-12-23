@@ -11,7 +11,11 @@ export const EASE=Object.freeze({
  // Standard: something already on screen changing in place (a preview showing or hiding).
  standard:'cubic-bezier(.4,0,.2,1)',
  // Overshoot (easeOutBack): a small control arriving with one slight bounce past rest, e.g. the full-screen close.
- overshoot:'cubic-bezier(.34,1.56,.64,1)'
+ overshoot:'cubic-bezier(.34,1.56,.64,1)',
+ // Swoop: the name intro's vertical leg and scale. Leaves early and lands long, so the rise leads the move.
+ swoop:'cubic-bezier(.6,0,.1,1)',
+ // Glide: the name intro's horizontal leg. Holds, then sweeps; against swoop it bends the path into an arc.
+ glide:'cubic-bezier(.8,0,.2,1)'
 });
 export const DURATION=Object.freeze({
  // Exits are always shorter than entrances: the user has already decided to go.
@@ -28,6 +32,16 @@ export const DURATION=Object.freeze({
  // A hero project's scene swap (exploded-carousel.js): the cards slide out along the plane as the next scene slides in.
  // Long enough to follow the cards' staggered paths, short enough that a second click does not feel blocked.
  explodedSwap:850
+});
+// Name intro (MOTION.md → Name intro): once per load of home, so it may be richer and travel across the screen.
+// The name streams in large (stream is reveal timing in text-stream-engine.js terms), holds, dips (anticipation, as a
+// share of the travel), then flies into the header; the page follows in landStep steps, capped at landMaxDelay.
+export const NAME_INTRO=Object.freeze({
+ rootClass:'name-intro',flightClass:'name-intro-flight',startMs:40,
+ stream:Object.freeze({spreadMin:180,spreadMax:280,maxStagger:26,fade:220}),
+ riseEm:.12,riseScale:.985,holdMs:110,
+ travelMs:640,anticipation:.12,anticipationPx:7,anticipationScale:1.02,revealAt:.45,
+ landStep:45,landDuration:420,landMaxDelay:240,avatarScale:.84,logoStep:55,logoScale:.96
 });
 export const DISTANCE=Object.freeze({
  // Small, consistent travel: motion suggests direction, it never carries content across the screen.

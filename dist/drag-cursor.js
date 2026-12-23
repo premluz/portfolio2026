@@ -40,15 +40,16 @@ export class FollowCursor{
 }
 export class DragCursor{
  constructor(node,{doc=globalThis.document,win=globalThis.window,enabled=()=>true}={}){
-  this.node=node;this.enabled=enabled;this.cleanups=[];
+  this.node=node;this.doc=doc;this.enabled=enabled;this.cleanups=[];
   this.follower=new FollowCursor({doc,win});if(!this.follower.available)return;
+  const active=()=>this.doc?.documentElement?.dataset?.carouselDragCursor==='on'&&this.enabled();
   const listen=(type,fn)=>{node.addEventListener(type,fn);this.cleanups.push(()=>node.removeEventListener(type,fn));};
-  listen('pointerenter',e=>{if(e.pointerType!=='mouse'||!this.enabled())return;this.follower.show(e.clientX,e.clientY,'Drag');});
-  listen('pointermove',e=>{if(e.pointerType!=='mouse')return;this.follower.move(e.clientX,e.clientY);});
+  listen('pointerenter',e=>{if(e.pointerType!=='mouse'||!active())return;this.follower.show(e.clientX,e.clientY,'Drag');});
+  listen('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!active()){this.hide();return;}if(!this.follower.visible)this.follower.show(e.clientX,e.clientY,'Drag');this.follower.move(e.clientX,e.clientY);});
   listen('pointerleave',e=>{if(e.pointerType!=='mouse')return;this.hide();});
   // A drag can end outside the carousel, so the release is heard on the window.
   const release=()=>this.follower.press(false);
-  listen('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;this.follower.press(true);});
+  listen('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!active())return;this.follower.press(true);});
   for(const type of ['pointerup','pointercancel']){win.addEventListener(type,release);this.cleanups.push(()=>win.removeEventListener(type,release));}
  }
  hide(){this.follower.hide();}

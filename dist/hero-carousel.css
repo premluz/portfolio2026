@@ -18,13 +18,15 @@ body:has(.hero-carousel-stage:not([hidden])){overflow-x:clip}
 .hero-filmstrip-card[data-filmstrip-shape="narrow"]{width:calc(var(--filmstrip-narrow) * var(--hero-carousel-size,1))}
 .hero-filmstrip-card[data-filmstrip-shape="wide"]{width:calc(var(--filmstrip-wide) * var(--hero-carousel-size,1))}
 .hero-filmstrip-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--filmstrip-image-radius);pointer-events:none;-webkit-user-drag:none}
+.hero-carousel-stage.is-dragging,.hero-carousel-stage.is-dragging *{cursor:grabbing}
 .hero-carousel-stage.is-dragging .hero-filmstrip-card{scale:var(--filmstrip-drag-scale)}
 .hero-carousel-stage:not([hidden]){animation:hero-filmstrip-in var(--duration-filmstrip-reveal) var(--ease-gentle) var(--duration-filmstrip-reveal-delay) both}
 @keyframes hero-filmstrip-in{from{opacity:0;translate:0 var(--filmstrip-reveal-lift)}}
 @keyframes hero-filmstrip-in-blur{from{opacity:0;translate:0 var(--filmstrip-reveal-lift);filter:blur(var(--filmstrip-reveal-blur))}}
-/* Blur is costly on phones' GPUs, so only hover devices get it; the same devices get the Drag cursor. */
+/* Blur is costly on phones' GPUs, so only hover devices get it; the Drag cursor follows its Design › Cursor setting. */
 @media(hover:hover){
-  .hero-carousel-stage:not([hidden]){animation-name:hero-filmstrip-in-blur;cursor:none}
+  .hero-carousel-stage:not([hidden]){animation-name:hero-filmstrip-in-blur}
+  :root[data-carousel-drag-cursor="on"] .hero-carousel-stage:not([hidden]),:root[data-carousel-drag-cursor="on"] .hero-carousel-stage.is-dragging,:root[data-carousel-drag-cursor="on"] .hero-carousel-stage.is-dragging *{cursor:none}
 }
 @media(max-width:1200px){.hero-carousel-stage{--filmstrip-height:380px;--filmstrip-standard:500px;--filmstrip-narrow:180px;--filmstrip-wide:500px}}
 @media(max-width:767px){.hero-carousel-stage{--filmstrip-height:340px;--filmstrip-standard:494px;--filmstrip-narrow:159px;--filmstrip-wide:483px;cursor:auto}}

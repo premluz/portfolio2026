@@ -22,8 +22,9 @@ export class CarouselDrag{
   for(const [type,fn] of Object.entries(this.handlers))node.addEventListener(type,fn);
   this.onClick=e=>{if(!this.suppress)return;this.suppress=false;e.preventDefault();e.stopImmediatePropagation?.();e.stopPropagation();};
   node.addEventListener('click',this.onClick,true);
-  // A release the node never hears (context menu, window switch) must still end the drag.
-  this.onBlur=()=>this.cancel();globalThis.addEventListener?.('blur',this.onBlur);
+  // A release the node never hears (context menu, window switch, or release outside before pointer capture) must still end the drag.
+  this.windowHandlers={blur:()=>this.cancel(),pointerup:e=>this.up(e,false),pointercancel:e=>this.up(e,true)};
+  for(const [type,fn] of Object.entries(this.windowHandlers))globalThis.addEventListener?.(type,fn);
  }
  get active(){return !!this.drag?.locked;}
  point(e){return (typeof this.axis==='function'?this.axis():this.axis)==='vertical'?{main:e.clientY,cross:e.clientX}:{main:e.clientX,cross:e.clientY};}
@@ -33,10 +34,12 @@ export class CarouselDrag{
   const {main,cross}=this.point(e),mouse=e.pointerType==='mouse';
   if(mouse)e.preventDefault();
   this.velocity=0;this.suppress=false;
-  this.drag={id:e.pointerId,mouse,start:main,cross,last:main,time:now(e),locked:false,caught:!!this.onPress(e)};
-  if(mouse)this.lock(e);
+  this.drag={id:e.pointerId,mouse,start:main,cross,last:main,time:now(e),locked:false,captured:false,caught:!!this.onPress(e)};
+  // Defer mouse pointer capture until travel reaches slop: capturing on pointerdown retargets click to this.node instead of the clicked card.
+  if(mouse)this.lock(e,false);
  }
- lock(e){this.drag.locked=true;this.node.setPointerCapture?.(this.drag.id);this.node.classList.add('is-dragging');this.onStart(e);}
+ lock(e,capture=true){this.drag.locked=true;if(capture)this.capture(this.drag.id);this.node.classList.add('is-dragging');this.onStart(e);}
+ capture(id){if(this.drag?.captured)return;this.node.setPointerCapture?.(id);if(this.drag)this.drag.captured=true;}
  move(e){
   const drag=this.drag;if(!drag||e.pointerId!==drag.id)return;
   // The button is already up, so the pointerup was lost: release here, keeping the throw.
@@ -47,6 +50,8 @@ export class CarouselDrag{
    if(Math.hypot(dx,dy)<dragMotion.touchSlop)return;
    if(Math.abs(dy)>=Math.abs(dx)){this.drag=null;return;}
    this.lock(e);
+  }else if(drag.mouse&&!drag.captured&&Math.hypot(main-drag.start,cross-drag.cross)>=dragMotion.touchSlop){
+   this.capture(drag.id);
   }
   e.preventDefault();
   const time=now(e);this.velocity=sampleVelocity(main-drag.last,time-drag.time);drag.last=main;drag.time=time;
@@ -64,5 +69,5 @@ export class CarouselDrag{
   this.onRelease(Math.abs(this.velocity)>dragMotion.flingSpeed?this.velocity:0,cancelled);
  }
  cancel(){if(this.drag)this.up({pointerId:this.drag.id,timeStamp:now({})},true);}
- destroy(){this.cancel();for(const [type,fn] of Object.entries(this.handlers))this.node.removeEventListener(type,fn);this.node.removeEventListener('click',this.onClick,true);globalThis.removeEventListener?.('blur',this.onBlur);}
+ destroy(){this.cancel();for(const [type,fn] of Object.entries(this.handlers))this.node.removeEventListener(type,fn);this.node.removeEventListener('click',this.onClick,true);for(const [type,fn] of Object.entries(this.windowHandlers))globalThis.removeEventListener?.(type,fn);}
 }

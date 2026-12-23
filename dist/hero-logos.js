@@ -77,11 +77,13 @@ export function mountHeroLogoDrag(root,{requestFrame=globalThis.requestAnimation
 }
 // The logos arrive one after another, left to right, like the hero lines above them. Steps shrink to fit the phase so
 // none is dropped; logos still behind the strip's edge arrive with the last visible one.
-export function staggerHeroLogos(strip,{delay=0,duration,track=animation=>animation}){
+export function staggerHeroLogos(strip,{delay=0,duration,step:explicitStep=null,lift=0,scale=1,track=animation=>animation}){
  const bounds=strip.getBoundingClientRect();
  const items=[...strip.querySelectorAll('.hero-logos-set li')].map(item=>({item,rect:item.getBoundingClientRect()}));
  const shown=items.filter(({rect})=>rect.right>bounds.left&&rect.left<bounds.right).sort((a,b)=>a.rect.left-b.rect.left).map(({item})=>item);
- const step=shown.length>1?Math.min(DURATION.staggerStep,duration*DURATION.staggerSpan/(shown.length-1)):0;
+ const step=explicitStep??(shown.length>1?Math.min(DURATION.staggerStep,duration*DURATION.staggerSpan/(shown.length-1)):0);
  const last=delay+Math.max(0,shown.length-1)*step;
- return items.map(({item})=>{const index=shown.indexOf(item);return track(item.animate([{opacity:0},{opacity:1}],{duration,delay:index<0?last:delay+index*step,easing:EASE.settle,fill:'backwards'})).finished;});
+ const from=[lift?`translateY(${lift}px)`:'',scale!==1?`scale(${scale})`:''].filter(Boolean).join(' ');
+ const frames=from?[{opacity:0,transform:from},{opacity:1,transform:'none'}]:[{opacity:0},{opacity:1}];
+ return items.map(({item})=>{const index=shown.indexOf(item);return track(item.animate(frames,{duration,delay:index<0?last:delay+index*step,easing:EASE.settle,fill:'backwards'})).finished;});
 }

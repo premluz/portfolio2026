@@ -114,7 +114,7 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
 .detail-caption-title + .detail-caption-lead{margin-top:var(--space-title-eyebrow)}
 .detail-caption .detail-caption-results{margin-top:var(--space-hero-heading-content);color:var(--body-ink)}
 .detail-caption .detail-caption-results:has(>span){margin-top:var(--space-3);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:var(--line-height-label);letter-spacing:var(--eyebrow-tracking);color:var(--eyebrow-ink)}
-.detail-caption .detail-caption-intro{margin-top:var(--space-5);color:var(--ink)}
+.detail-caption .detail-caption-intro{margin-top:var(--space-5);font-size:var(--font-size-detail-intro);line-height:var(--line-height-label);color:var(--ink)}
 /* The caption carries the company and the headline sentence, so the column below does not repeat them. The heading stays for screen readers. */
 .surface.detail[data-card-orientation]:not(.text-only-detail)>.project-client{display:none}
 .surface.detail[data-card-orientation]:not(.text-only-detail)>h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

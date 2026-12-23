@@ -50,4 +50,5 @@ assert(explodedCss.includes(':root[data-hero-project-impact="on"] :is(.exploded-
 assert(contentWidthsCss.includes('>.detail-layout>.detail-media-column>.detail-media-actions{order:-1;align-self:flex-start;margin:0}'),'View prototype sits underneath the metrics above the hero image on mobile');
 const appJs=await readFile(new URL('../dist/app.js',import.meta.url),'utf8');
 assert(appJs.includes("if((current==='work'||current==='about'||projectIds.includes(current))&&!busy)")&&appJs.includes('detailContentReveal=createDetailContentReveal(main,{reduced:false,staggerFacts:true,titleStream:projectTitleStream});detailContentReveal.start();'),'Project detail pages run the landing page reveal including side facts on direct load');
+assert(detailStyles.includes('.detail-caption .detail-caption-intro{margin-top:var(--space-5);font-size:var(--font-size-detail-intro);line-height:var(--line-height-label);color:var(--ink)}'),'The detail description under the title scales via --font-size-detail-intro');
 console.log('Detail caption passed: company position, title or category, results or company and year, hidden parts, fallbacks and escaping.');

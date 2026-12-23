@@ -1,7 +1,7 @@
 /* Five independent three-step presets. Tokens remain the source of truth;
    the existing image/card geometry controls are separate fine adjustments. */
-:root[data-type-size="small"]{--type-scale:.82;--heading-scale:.6}
-:root[data-type-size="large"]{--type-scale:1;--heading-scale:.78}
+:root[data-type-size="small"]{--type-scale:.82;--heading-scale:.6;--reading-scale:1.1}
+:root[data-type-size="large"]{--type-scale:1;--heading-scale:.78;--reading-scale:1.375}
 /* Visitor Text size: the same step ratios as the Text size presets above (.82/.9 and 1/.9), applied to body text only. */
 :root[data-reader-text-size="small"]{--reader-text-scale:.91}
 :root[data-reader-text-size="large"]{--reader-text-scale:1.11}
@@ -37,12 +37,14 @@
 :root[data-rhythm-size="xxlarge"]{--rhythm-scale:2.25}
 :root[data-heading-weight="thin"]{--font-weight-heading:300}
 :root[data-heading-weight="regular"]{--font-weight-heading:400}
-:root[data-heading-weight="bold"]{--font-weight-heading:500}
+:root[data-heading-weight="medium"]{--font-weight-heading:500}
+:root[data-heading-weight="bold"]{--font-weight-heading:600}
 :root[data-heading-weight="display"]{--font-weight-heading:var(--exploded-title-weight)}
 :root[data-body-weight="thin"]{--font-weight-body:300}
 :root[data-body-weight="regular"]{--font-weight-body:400}
-:root[data-body-weight="bold"]{--font-weight-body:500}
-:root[data-eyebrow-style="normal"]{--eyebrow-case:none;--eyebrow-size:var(--font-size-body);--eyebrow-weight:calc(var(--font-weight-body) + 100);--eyebrow-tracking:var(--letter-spacing-body)}
+:root[data-body-weight="medium"]{--font-weight-body:500}
+:root[data-body-weight="bold"]{--font-weight-body:600}
+:root[data-eyebrow-style="normal"]{--eyebrow-case:none;--eyebrow-size:var(--font-size-body);--detail-label-size:var(--font-size-small);--eyebrow-weight:var(--font-weight-label);--eyebrow-tracking:var(--letter-spacing-body)}
 :root[data-type-tracking="small"]{--letter-spacing-heading:-.035em;--letter-spacing-card:-.03em;--letter-spacing-body:-.01em;--letter-spacing-label:.055em}
 :root[data-type-tracking="large"]{--letter-spacing-heading:-.01em;--letter-spacing-card:-.005em;--letter-spacing-body:.005em;--letter-spacing-label:.11em}
 :root[data-type-leading="small"]{--line-height-heading:1.08;--line-height-card:1.14;--line-height-body:1.45;--line-height-label:1.25}
@@ -155,9 +157,9 @@ header .discipline{--swap-in:1;--swap-out:3}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
 :root.brand-one-line :is(.brand-name,.brand-role){display:inline}
 :root.brand-role-hidden header .discipline .brand-role{display:none}
-/* The role sits one step quieter than the name, on the same tone as eyebrows. */
-/* Name and role read at body-text contrast (AA on the page); hover still lifts the name to full ink. */
-.brand-name,.brand-role{color:var(--body-ink)}
+/* The name reads in full ink at the strong weight, so it leads the header; the role stays at body-text contrast. */
+.brand-role{color:var(--body-ink)}
+.brand-name{color:var(--ink);font-weight:var(--font-weight-strong)}
 .brand-avatar{display:block;width:var(--brand-avatar-size);height:var(--brand-avatar-size);border:1px solid color-mix(in oklch,var(--ink) 8%,transparent);border-radius:50%;object-fit:cover;object-position:50% 30%}
 .discipline:is(:hover,:focus-visible) .brand-name{color:var(--ink)}
 .discipline{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-body)}
@@ -258,11 +260,13 @@ html[data-animation="off"] .image-card[data-copy-hover="true"]:is(:hover,:focus-
 .surface.detail .description .detail-fact dt,.wide-hero-card .description .detail-fact dt{margin:0 0 var(--space-2)}
 
 /* Hero support and detail prose share one theme-responsive reading colour. */
-.hero-copy,.surface.detail>.project-summary,.surface.detail .description dd,.surface.detail .info-body p,main .lab-heading .info-body p,.story p{color:var(--body-ink)}
+.hero-copy,.surface.detail>.project-summary,.surface.detail .info-body p,main .lab-heading .info-body p,.story p{color:var(--body-ink)}
+.surface.detail .description dd{color:var(--ink)}
 .has-room{--body-ink:var(--ink)}
 
 /* Quiet metadata supports the reading hierarchy without competing with prose. */
-.surface.detail .eyebrow,.surface.detail .description dt,.story .eyebrow{color:var(--eyebrow-ink);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking)}
+.surface.detail .eyebrow,.surface.detail .description dt,.story .eyebrow{color:var(--eyebrow-ink);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-tracking);text-transform:var(--eyebrow-case)}
+.surface.detail .description dt{font-size:var(--detail-label-size)}
 
 /* Navigation shares the eyebrow scale and colour hierarchy. Resting labels
    are quiet; hover adds a very small wash, while selected/open states use the

@@ -1,0 +1,8 @@
+/* Name intro (name-intro.js): while it plays the page waits unpainted with transition:none so header .brand never flashes
+   through its delayed header-swap transition. flightClass holds the header name hidden until touchdown while the page begins entering. */
+:root.name-intro :is(header .brand,header .brand-name,header .brand-role,#main,#dock,.site-footer){opacity:0;transition:none}
+:root.name-intro-flight :is(header .brand,header .discipline){transition:none}
+:root.name-intro-flight header .brand-name{opacity:0;transition:none}
+.name-intro-stage{position:fixed;inset:0;z-index:var(--z-name-intro);display:grid;place-items:center;pointer-events:none}
+/* Origin at the corner, so the flight's translate and scale map one text box onto the other. */
+.name-intro-word{display:inline-block;font-size:var(--name-intro-size);font-weight:var(--font-weight-strong);line-height:var(--line-height-heading);letter-spacing:var(--name-intro-tracking,var(--letter-spacing-heading));color:var(--ink);white-space:pre;transform-origin:0 0;will-change:transform}

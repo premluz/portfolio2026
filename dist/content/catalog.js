@@ -2694,7 +2694,7 @@ export const catalog={
       "template": "home",
       "status": "published",
       "slug": "work",
-      "title": "Product designer for data-rich platforms, enterprise transformation, design systems, and prototyping with AI.",
+      "title": "Product designer for data-rich systems & enterprise transformation",
       "summary": "I started out building for the web and running a solo studio. For the last 10+ years, I’ve designed products for technical and expert users. Recently I built Rios and Porter. Today, my focus is AI conversational and generative UI experiences.",
       "blocks": [
         {
@@ -2715,7 +2715,7 @@ export const catalog={
           "id": "home-description",
           "type": "text",
           "paragraphs": [
-            "Recently: Merlin, Bastion, Rios & Porter."
+            "Shipping and prototyping in code: Merlin, Bastion, Rios & Porter."
           ]
         },
         {

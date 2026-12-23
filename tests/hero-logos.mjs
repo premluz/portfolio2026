@@ -47,6 +47,10 @@ const step=DURATION.staggerStep;
 assert.deepEqual(['first','second','third','hidden'].map(name=>timings.get(name).timing.delay),[100,100+step,100+step*2,100+step*2],'Left to right, off-strip logos with the last');
 assert.equal(timings.get('first').timing.fill,'backwards','Each logo stays hidden until its step begins');
 assert.deepEqual(timings.get('first').frames,[{opacity:0},{opacity:1}],'Logos fade in');
+{const cItems=[item('b',150),item('a',10)];const cStrip={getBoundingClientRect:()=>({left:0,right:1000}),querySelectorAll:()=>cItems};
+ staggerHeroLogos(cStrip,{delay:100,duration:400,step:55,lift:8,scale:.96,track:a=>a});
+ assert.deepEqual(['a','b'].map(name=>timings.get(name).timing.delay),[100,155],'Explicit step spaces visible logos evenly');
+ assert.deepEqual(timings.get('a').frames,[{opacity:0,transform:'translateY(8px) scale(0.96)'},{opacity:1,transform:'none'}],'Lift and scale apply when requested');}
 const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8'),retained=fs.readFileSync(new URL('../dist/retained-home.js',import.meta.url),'utf8');
 assert(/fadeUpIn\(main\);if\(!reduce\.matches\)for\(const strip of main\.querySelectorAll\('\.hero-logos:not\(\[hidden\]\)'\)\)staggerHeroLogos\(/.test(app),'The first page load staggers the logos, except with reduced motion');
 assert(retained.includes('if(node===logos)promises.push(...staggerHeroLogos('),'Going back home staggers the logos too');
