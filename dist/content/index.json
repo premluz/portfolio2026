@@ -36,9 +36,9 @@
     {
       "id": "bastion",
       "type": "portfolio-item",
-      "title": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
-      "pageTitle": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
-      "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
+      "title": "Conversational finance with an assistant as the main entry point and human-in-the-loop approvals.",
+      "pageTitle": "Conversational finance with an assistant as the main entry point and human-in-the-loop approvals.",
+      "summary": "AI-native • Generative UI • Design system • Mobile • Prototype in code",
       "domains": [
         "AI",
         "Wallet",
@@ -99,9 +99,9 @@
     {
       "id": "merlin",
       "type": "portfolio-item",
-      "title": "R&D that became a live AI financial investigation workspace",
-      "pageTitle": "R&D that became a live AI financial investigation workspace",
-      "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
+      "title": "R&D that became an AI investigation workspace for asset discovery, risk analysis, and portfolio review",
+      "pageTitle": "R&D that became an AI investigation workspace",
+      "summary": "AI native • Generative UI • Design system • Prototype in code",
       "domains": [
         "AI",
         "Financial intelligence",
@@ -130,8 +130,8 @@
     {
       "id": "vodafone-iot",
       "type": "portfolio-item",
-      "title": "Research-informed revamp of IoT connectivity platform for technical users",
-      "pageTitle": "Led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
+      "title": "Research-informed transformation of an IoT connectivity platform around how users actually work",
+      "pageTitle": "Research-informed transformation of an IoT connectivity platform around how users actually work",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "domains": [
         "Enterprise",
@@ -527,6 +527,19 @@
       "title": "At a glance",
       "pageTitle": "At a glance",
       "summary": "Recent products, experience in brief and recent writing.",
+      "domains": [],
+      "capabilities": [],
+      "tags": [],
+      "kind": null,
+      "client": null,
+      "evidenceIds": []
+    },
+    {
+      "id": "home-overview-2",
+      "type": "component",
+      "title": "At a glance 2",
+      "pageTitle": "At a glance 2",
+      "summary": "Enterprise background with client logos, independent products and current AI focus.",
       "domains": [],
       "capabilities": [],
       "tags": [],

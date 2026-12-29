@@ -54,6 +54,10 @@ const extended=createBlockRenderer({store,renderers:{callout:b=>`<p>${b.tone}</p
 assert(contentBlocks([{type:'constructor'}]).includes('Content type unavailable.'));
 {const merlin=cardDetail(store.getCard('merlin'));
 assert(/<div class="detail-caption" data-client="Merlin" data-title="[^"]+" data-category="AI financial analysis"[^>]*><h2 class="detail-caption-title">[^<]+<\/h2><p class="detail-caption-results"><span>[^<]+<\/span>.*<\/p><p class="detail-caption-intro">[^<]+<\/p>/.test(merlin),'A project page puts disciplines above the authored intro in the semantic caption');
+const withPageTitle=cardDetail({...p,title:'Card headline',pageTitle:'Detail page headline'});
+assert(withPageTitle.includes('<h2 class="detail-caption-title">Detail page headline</h2>')&&withPageTitle.includes('data-title="Detail page headline"'),'Detail page caption uses pageTitle over title');
+const withoutPageTitle=cardDetail({...p,title:'Card headline',pageTitle:''});
+assert(withoutPageTitle.includes('<h2 class="detail-caption-title">Card headline</h2>'),'Detail page caption falls back to title when pageTitle is omitted');
 assert(merlin.indexOf('detail-caption')<merlin.indexOf('class="project-client"'),'The caption leads the page');
 const css=await (await import('node:fs/promises')).readFile(new URL('../dist/project-media-focus.css',import.meta.url),'utf8');
 assert(css.includes('.surface.detail[data-card-orientation]:not(.text-only-detail)>.detail-caption{display:block;'),'The caption leads every project page that has a picture');

@@ -3,9 +3,9 @@ import {EASE} from './motion-tokens.js';
 // The close control sits centred at the top or bottom edge (where the menu is), so the window leaves a band for it on
 // both sides instead of running underneath it.
 export const FOCUS_MAX_WIDTH=1200,FOCUS_EDGE_BAND=136;
-// A live prototype is used, not looked at, so it takes the whole screen but for the same margin on every side; Close floats
-// over the window's bottom edge rather than keeping a band of its own.
-export const PROTOTYPE_MARGIN=24;
+// A live prototype is used, not looked at, so it takes the viewport up to 1600×900 (leaving at least PROTOTYPE_MARGIN
+// on every side, centred on larger screens); Close floats over the window's bottom edge rather than keeping a band of its own.
+export const PROTOTYPE_MARGIN=24,PROTOTYPE_DESKTOP_MAX_WIDTH=1600,PROTOTYPE_DESKTOP_MAX_HEIGHT=900;
 // Mobile prototypes sit in a centred iPhone 15 shell (393×852 screen + 12px bezel, twin --prototype-phone-bezel) above Close;
 // on narrow phone viewports the mocked bezel steps aside for the full-screen window.
 export const PROTOTYPE_PHONE_WIDTH=393,PROTOTYPE_PHONE_HEIGHT=852,PROTOTYPE_PHONE_BEZEL=12;
@@ -21,7 +21,9 @@ export function prototypeArea({width:vw,height:vh},device='desktop'){
   const height=Math.min(PROTOTYPE_PHONE_HEIGHT+PROTOTYPE_PHONE_BEZEL*2,availH);
   return {left:Math.round((vw-width)/2),top:Math.round(PROTOTYPE_PHONE_TOP+(availH-height)/2),width,height};
  }
- return {left:PROTOTYPE_MARGIN,top:PROTOTYPE_MARGIN,width:Math.max(1,vw-PROTOTYPE_MARGIN*2),height:Math.max(1,vh-PROTOTYPE_MARGIN*2)};
+ const width=Math.min(PROTOTYPE_DESKTOP_MAX_WIDTH,Math.max(1,vw-PROTOTYPE_MARGIN*2));
+ const height=Math.min(PROTOTYPE_DESKTOP_MAX_HEIGHT,Math.max(1,vh-PROTOTYPE_MARGIN*2));
+ return {left:Math.round((vw-width)/2),top:Math.round((vh-height)/2),width,height};
 }
 export function focusedImageRect({width,height},{width:vw,height:vh},portrait=false){
  const band=Math.min(FOCUS_EDGE_BAND,vh*.18);

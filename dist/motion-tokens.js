@@ -43,6 +43,11 @@ export const NAME_INTRO=Object.freeze({
  travelMs:640,anticipation:.12,anticipationPx:7,anticipationScale:1.02,revealAt:.45,
  landStep:45,landDuration:420,landMaxDelay:240,avatarScale:.84,logoStep:55,logoScale:.96
 });
+// Animated home hero h1 (hero-heading-rotate.js, setting prem-animated-hero-heading): one static lead line above a
+// clipped vertical slot. Exits accelerate out faster than entrances settle in; a 2px blur softens the crossfade.
+export const HERO_ROTATE=Object.freeze({
+ dwellMs:1400,firstDwellMs:2800,dwellMinS:.5,dwellMaxS:5,dwellStepS:.1,firstDwellMinS:.5,firstDwellMaxS:10,firstDwellStepS:.1,exitMs:280,enterMs:460,overlapMs:60,travelPct:105,blurPx:2
+});
 export const DISTANCE=Object.freeze({
  // Small, consistent travel: motion suggests direction, it never carries content across the screen.
  lift:14,exitDrop:8,exitScale:.965,

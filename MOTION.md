@@ -188,6 +188,10 @@ Assistant text effects; defaults keep the original look (Classic, no glimmer).
 
 Once per first load of home when enabled (`prem-name-intro`, off by default, tokens in `NAME_INTRO` and `dist/name-intro.js`): the name streams in large and centred through the Heading reveal letter stream, holds briefly, winds up with a small dip (`anticipation`), then flies along an arc (`swoop` vertical/scale, `glide` horizontal) into the header where the real `.brand-name` takes over. Upon landing, the avatar, role, dock, hero (with the `h1` streaming via `revealHomeHero`), and following sections stagger in. Any pointer, key, wheel or route input settles everything at once; reduced motion and Animation off skip it.
 
+### Hero heading rotation
+
+Opt-in behind `prem-animated-hero-heading` (off by default, tokens in `HERO_ROTATE` and `dist/hero-heading-rotate.js`): splits the home `h1` into a static lead line (`Product designer for`) above a vertically clipped slot cycling five focus phrases every 1400ms by default (configurable via `prem-animated-hero-heading-dwell`, 0.5–5s). The first phrase holds longer (2800ms by default, configurable via `prem-animated-hero-heading-first-dwell`, 0.5–10s) after landing or after the name intro finishes so the visitor's eyes can settle before the first swap. Animates only `transform`, `opacity` and a 2px blur crossfade mask; the outgoing phrase accelerates out in 280ms on `leave` while the incoming phrase settles in over 460ms on `settle` after a 60ms overlap. Pauses in background tabs, off-screen, while the name intro runs, and under reduced motion or Animation off.
+
 Tints are the `--text-effect-*` tokens. Reduced motion, and Animation off, show
 the text at once and the label as plain ink. Pacing, edge maths and scramble
 live in `dist/text-stream-engine.js`.

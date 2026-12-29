@@ -1,5 +1,6 @@
 /* Five independent three-step presets. Tokens remain the source of truth;
    the existing image/card geometry controls are separate fine adjustments. */
+:root[data-font-family="roboto"],html[data-type-floor="on"][data-font-family="roboto"]{--font-family-sans:var(--font-family-roboto)}
 :root[data-type-size="small"]{--type-scale:.82;--heading-scale:.6;--reading-scale:1.1}
 :root[data-type-size="large"]{--type-scale:1;--heading-scale:.78;--reading-scale:1.375}
 /* Visitor Text size: the same step ratios as the Text size presets above (.82/.9 and 1/.9), applied to body text only. */
@@ -152,6 +153,7 @@ header .discipline{--swap-in:1;--swap-out:3}
 /* Hide navigation (dev setting): the menu dock goes, except as the chat composer, and the logo centres in the header. */
 :root.nav-hidden #dock:not(.is-composer){display:none}
 :root.nav-hidden header{justify-content:center}
+:root.nav-hidden[data-nav-hidden-brand-align="left"] header{justify-content:flex-start}
 :root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline){pointer-events:none;cursor:default}
 :root:is(.nav-hidden,.brand-static) header :is(.brand,.discipline):active{scale:1}
 :root.brand-one-line .discipline{display:flex;align-items:baseline;gap:var(--space-4)}
@@ -162,7 +164,7 @@ header .discipline{--swap-in:1;--swap-out:3}
 .brand-name{color:var(--ink);font-weight:var(--font-weight-strong)}
 .brand-avatar{display:block;width:var(--brand-avatar-size);height:var(--brand-avatar-size);border:1px solid color-mix(in oklch,var(--ink) 8%,transparent);border-radius:50%;object-fit:cover;object-position:50% 30%}
 .discipline:is(:hover,:focus-visible) .brand-name{color:var(--ink)}
-.discipline{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-body)}
+.discipline{font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .design-system-controls{border:0;padding:0;margin:0 0 24px;min-width:0}
 .design-system-controls legend{padding:0;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 #settings .design-system-controls select{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--nav-rim);border-radius:12px;background:var(--chrome);color:var(--ink);font:inherit}

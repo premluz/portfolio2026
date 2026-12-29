@@ -3,7 +3,7 @@
   "type": "portfolio-item",
   "status": "published",
   "slug": "tracr",
-  "title": "Hired for a design system; expanded the remit into a strategic platform redesign",
+  "title": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign  ",
   "name": "Blockchain traceability",
   "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
   "category": "Blockchain traceability",
@@ -249,7 +249,7 @@
   ],
   "featured": true,
   "client": "Tracr",
-  "pageTitle": "Hired for a design system; expanded the remit into a strategic platform redesign",
+  "pageTitle": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign",
   "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
   "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
   "prototype": {

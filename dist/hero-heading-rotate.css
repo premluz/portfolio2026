@@ -1,0 +1,9 @@
+/* Animated home hero h1 (hero-heading-rotate.js): static lead line above a vertically clipped rotating slot.
+   Padding inside the clip protects descenders (g, p, y) while negative margin keeps the line rhythm unchanged. */
+.hero-about h1.hero-heading-rotate{text-wrap:wrap}
+.hero-rotate-lead{display:block}
+.hero-rotate-window{display:grid;justify-items:start;overflow:hidden;padding-block:var(--hero-rotate-pad);margin-block:calc(-1 * var(--hero-rotate-pad))}
+:root[data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-rotate-window{justify-items:center}
+.hero-rotate-item{grid-area:1 / 1;display:inline-block;white-space:nowrap;will-change:transform,opacity}
+.hero-rotate-item.is-exiting{pointer-events:none}
+@media(max-width:420px){.hero-rotate-item{white-space:normal}}

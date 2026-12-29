@@ -44,8 +44,8 @@ export const HOME_LAYOUTS=Object.freeze(['masonry','regular','alternating']);
 export const readHomeLayout=value=>HOME_LAYOUTS.includes(value)?value:'masonry';
 export function alternatingSpan(index,count){return index%3===0||index===count-1&&index%3===1?'full':'half';}
 export class HomeLayout {
- constructor(root,documents,{mode='current',layout='masonry',columns=2,oneColumnPosition='top',multiColumnPosition='top',showCopyOnHover=false,productDisplay='cards',heroContent='timeline',timelineMode='cursor',heroCarousel=false,featuredLarger=true,reduced=()=>false,onMotion=()=>{},arrange=documents=>documents,heroProjects=()=>[],clickThrough=()=>true}={}){
-  this.root=root;this.heroProjectIds=heroProjects;this.clickThrough=clickThrough;this.heroContent=normalizeHeroContent(heroContent);this.timelineMode=timelineMode;this.documents=documents;this.reduced=reduced;this.onMotion=onMotion;this.arrange=arrange;
+ constructor(root,documents,{mode='current',layout='masonry',columns=2,oneColumnPosition='top',multiColumnPosition='top',showCopyOnHover=false,productDisplay='cards',heroContent='timeline',timelineMode='cursor',heroCarousel=false,featuredLarger=true,reduced=()=>false,onMotion=()=>{},arrange=documents=>documents,heroProjects=()=>[],clickThrough=()=>true,showStats=()=>true}={}){
+  this.root=root;this.heroProjectIds=heroProjects;this.clickThrough=clickThrough;this.showStats=showStats;this.heroContent=normalizeHeroContent(heroContent);this.timelineMode=timelineMode;this.documents=documents;this.reduced=reduced;this.onMotion=onMotion;this.arrange=arrange;
   this.gallery=root.querySelector('[data-gallery]');this.information=root.querySelector('[data-information]');
   this.slots=new Map([...root.querySelectorAll('[data-slot]')].map(slot=>[slot.dataset.slot,slot]));
   this.heroCarousel=!!heroCarousel;this.carousel=new HeroCarousel(root,{reduced});
@@ -100,14 +100,14 @@ export class HomeLayout {
  // Hero projects start off (ADR-005): their stage engine and captures load on demand, while project text and
  // exact-sized hero-image ghosts render synchronously so copy is visible immediately without a single-slab loader.
  syncHeroProjects(){
-  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.map(id=>this.clickThrough(id)?id:id+':locked').join(' ');if(!node)return;
+  const node=this.root.querySelector('[data-home-section="hero-projects"]'),ids=this.heroProjectIds(),key=ids.map(id=>`${id}${this.clickThrough(id)?'':':locked'}${this.showStats(id)?'':':nostats'}`).join(' ');if(!node)return;
   if(key===this.heroProjectsKey){if(!this.heroProjects&&ids.length)sizeHeroShells(node,ids);return;}
   this.heroProjectsKey=key;this.heroProjects?.destroy();this.heroProjects=null;node.hidden=!ids.length;if(!ids.length){node.replaceChildren();return;}
-  const mount=module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced,clickThrough:this.clickThrough});this.schedule();return module;};
+  const mount=module=>{if(this.dead||this.heroProjectsKey!==key)return module;this.heroProjects=module.mountHeroProjects(node,ids,{reduced:this.reduced,clickThrough:this.clickThrough,showStats:this.showStats});this.schedule();return module;};
   // Once loaded, mount in the same frame: Back restores the home scroll and freezes the page for its return motion
   // straight after this flush, so views mounted a tick later are missing from that height and the scroll clamps.
   if(heroProjectsModule){mount(heroProjectsModule);return;}
-  node.innerHTML=heroProjectShellMarkup(ids,content,{clickThrough:this.clickThrough});
+  node.innerHTML=heroProjectShellMarkup(ids,content,{clickThrough:this.clickThrough,showStats:this.showStats});
   sizeHeroShells(node,ids);
   this.heroProjectsLoading=(this.heroProjectsLoading||import('./hero-projects.js')).then(module=>{heroProjectsModule=module;return mount(module);});
  }

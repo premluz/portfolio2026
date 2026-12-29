@@ -19,15 +19,15 @@ export function heroProjectShellScene(id,index){
  return {id,documentId:id,mirrored:Boolean(index%2),width:frame.width,height:frame.height,fit:frame.fit,pose:{from:{rx:0,ry:0,rz:0,y:frame.poseY},to:{rx:0,ry:0,rz:0,y:frame.poseY}},layers:[{id:'base',x:0,y:0,width:frame.width,height:frame.height,radius:frame.radius,shift:[0,0]}]};
 }
 
-export function heroProjectSectionMarkup(scene,doc,{clickThrough=()=>true,controls='',shell=false}={}){
+export function heroProjectSectionMarkup(scene,doc,{clickThrough=()=>true,showStats=()=>true,controls='',shell=false}={}){
  const title=doc.client||doc.name;
- return explodedViewMarkup(scene,{href:'#'+doc.id,title,year:doc.year||'',lead:heroProjectLeadMarkup(doc),stageActions:heroProjectHeadBarMarkup(doc,{readMore:clickThrough(doc.id)}),controls,after:heroProjectBriefMarkup(doc,{readMore:clickThrough(doc.id)}),shell});
+ return explodedViewMarkup(scene,{href:'#'+doc.id,title,year:doc.year||'',lead:heroProjectLeadMarkup(doc),stageActions:heroProjectHeadBarMarkup(doc,{readMore:clickThrough(doc.id),showStats:showStats(doc.id)}),controls,after:heroProjectBriefMarkup(doc,{readMore:clickThrough(doc.id)}),shell});
 }
 
-export function heroProjectShellMarkup(documentIds,store,{clickThrough=()=>true}={}){
+export function heroProjectShellMarkup(documentIds,store,{clickThrough=()=>true,showStats=()=>true}={}){
  return documentIds.map((id,index)=>{
   const doc=store.get(id);if(!doc)return '';
-  return heroProjectSectionMarkup(heroProjectShellScene(id,index),doc,{clickThrough,shell:true});
+  return heroProjectSectionMarkup(heroProjectShellScene(id,index),doc,{clickThrough,showStats,shell:true});
  }).join('');
 }
 

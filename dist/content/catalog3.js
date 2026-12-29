@@ -3878,6 +3878,36 @@ export const catalog={
       ]
     },
     {
+      "id": "home-overview-2",
+      "type": "component",
+      "status": "published",
+      "title": "At a glance 2",
+      "summary": "Enterprise background with client logos, independent products and current AI focus.",
+      "blocks": [
+        {
+          "id": "overview-2-enterprise",
+          "type": "text",
+          "paragraphs": [
+            "10+ years leading design on complex enterprise platforms across IoT, blockchain and DeFi."
+          ]
+        },
+        {
+          "id": "overview-2-products",
+          "type": "text",
+          "paragraphs": [
+            "I have technical background and build my own products, from prototype to release."
+          ]
+        },
+        {
+          "id": "overview-2-ai",
+          "type": "text",
+          "paragraphs": [
+            "Today I design conversational interfaces, generative UI and AI workflows"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gala-defi",
       "type": "portfolio-item",
       "status": "published",
@@ -4764,7 +4794,7 @@ export const catalog={
       "url": "assets/bastion.mp4",
       "alt": "",
       "width": 1920,
-      "height": 1200
+      "height": 1440
     },
     {
       "id": "porter-cover",

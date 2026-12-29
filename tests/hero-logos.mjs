@@ -55,6 +55,10 @@ const app=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8'),reta
 assert(/fadeUpIn\(main\);if\(!reduce\.matches\)for\(const strip of main\.querySelectorAll\('\.hero-logos:not\(\[hidden\]\)'\)\)staggerHeroLogos\(/.test(app),'The first page load staggers the logos, except with reduced motion');
 assert(retained.includes('if(node===logos)promises.push(...staggerHeroLogos('),'Going back home staggers the logos too');
 assert(css.includes('touch-action:pan-y')&&css.includes('cursor:grab')&&css.includes('.hero-logos[data-dragging="true"]{cursor:grabbing;user-select:none}'),'The strip allows vertical touch scroll and shows grab/grabbing cursors');
+assert(css.includes(':root[data-logo-grid="on"] .hero-logos-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));')&&css.includes(':root[data-logo-grid="on"] .hero-logos-set[aria-hidden="true"]{display:none}'),'Logo grid mode switches the strip into a static 3-column grid without duplicate sets');
+const indexHtml=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+assert(indexHtml.includes('id="logoGrid"'),'Dev settings panel exposes the Logo grid switch');
+assert(app.includes("readFlag('prem-logo-grid')")&&app.includes('dataset.logoGrid'),'App wires and persists the Logo grid switch');
 assert(app.includes('mountHeroLogoDrag(main)'),'App wires logo strip dragging on main');
 {const listeners=new Map(),frames=[];let paused=0,played=0,t=0;
  const anim={animationName:'hero-logos-scroll',currentTime:1000,effect:{getTiming:()=>({duration:30000})},pause(){paused++;},play(){played++;}};

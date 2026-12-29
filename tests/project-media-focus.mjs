@@ -23,7 +23,8 @@ for(const [size,portrait] of [[{width:1920,height:1080},false],[{width:600,heigh
 {const pane=Object.create(ProjectMediaFocus.prototype);globalThis.innerWidth=1440;globalThis.innerHeight=900;
  Object.assign(pane,{prototypeUrl:'https://example.com/prototype',source:{naturalWidth:1920,naturalHeight:1080},sourceRect:{width:1920,height:1080,left:20,top:100},portrait:false,image:{style:{}},settled:false});pane.layout();
  assert.deepEqual(pane.image.style,{left:'24px',top:'24px',width:'1392px',height:'852px'},'A prototype window fills the screen but for the same margin on every side; Close floats over it');}
-{assert.deepEqual(prototypeArea({width:1440,height:1080},'mobile'),{left:512,top:52,width:PROTOTYPE_PHONE_WIDTH+PROTOTYPE_PHONE_BEZEL*2,height:PROTOTYPE_PHONE_HEIGHT+PROTOTYPE_PHONE_BEZEL*2},'A mobile prototype uses the iPhone 15 393×852 screen plus its 12px bezel, centred above Close');
+{assert.deepEqual(prototypeArea({width:1920,height:1080},'desktop'),{left:160,top:90,width:1600,height:900},'A desktop prototype caps at 1600×900 and centres in larger viewports');
+ assert.deepEqual(prototypeArea({width:1440,height:1080},'mobile'),{left:512,top:52,width:PROTOTYPE_PHONE_WIDTH+PROTOTYPE_PHONE_BEZEL*2,height:PROTOTYPE_PHONE_HEIGHT+PROTOTYPE_PHONE_BEZEL*2},'A mobile prototype uses the iPhone 15 393×852 screen plus its 12px bezel, centred above Close');
  assert.deepEqual(prototypeArea({width:1440,height:900},'mobile'),{left:512,top:16,width:417,height:768},'Shorter laptop viewports clamp height 12px above the Close control while keeping iPhone 15 width');
  assert.deepEqual(prototypeArea({width:390,height:844},'mobile'),{left:24,top:24,width:342,height:796},'On an actual mobile viewport the mocked phone bezel steps aside');
  const pane=Object.create(ProjectMediaFocus.prototype);globalThis.innerWidth=1440;globalThis.innerHeight=1080;

@@ -1,0 +1,30 @@
+{
+  "id": "home-overview-2",
+  "type": "component",
+  "status": "published",
+  "title": "At a glance 2",
+  "summary": "Enterprise background with client logos, independent products and current AI focus.",
+  "blocks": [
+    {
+      "id": "overview-2-enterprise",
+      "type": "text",
+      "paragraphs": [
+        "Leading design on data-rich systems and enterprise transformation across regulated sectors for startups and global companies."
+      ]
+    },
+    {
+      "id": "overview-2-products",
+      "type": "text",
+      "paragraphs": [
+        "Today I design and build AI-native products, with conversational and generative UI."
+      ]
+    },
+      {
+      "id": "overview-3-built",
+      "type": "text",
+      "paragraphs": [
+        "Shipping and prototyping in code: Merlin, Bastion, Rios and Porter."
+      ]
+    }
+  ]
+}

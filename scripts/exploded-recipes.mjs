@@ -216,13 +216,14 @@ const CAPTURES={
    {route:'/',ready:'.astryx-card',steps:[{press:'Explore'},{wait:'Perps'}],lift:BASTION_PERPS.map(id=>({id,selector:`[data-explore-link="#explore/asset/${id}"] > .astryx-card`}))}
   ],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:'internal:role=button[name="Open assistant"s]',glide:380,dwell:150},{press:'Open assistant'},
+   {pause:300},
+   {hover:'internal:role=button[name="Open assistant"s]',glide:380,dwell:350},{press:'Open assistant'},
    {type:'Send $50 to Daniel for coffee',into:'Message input',delay:BASTION_TYPE_MS},{wait:'Which Daniel did you mean?'},
    // In the chat a pick only selects; Continue moves on.
    {hover:':text-is("Daniel Jones")',glide:380,dwell:140},{choose:'Daniel Jones'},...BASTION_CONTINUE,{wait:BASTION_SEND_FUNDS},
    {hover:`:text-is("${BASTION_SEND_STABLE}")`,glide:380,dwell:140},{choose:BASTION_SEND_STABLE},...BASTION_CONTINUE,{wait:'Review payment'},
    ...bastionConfirmAndDone,{gone:BASTION_REVIEW}
-  ],from:0,after:.6,speed:2,layers:['base']}]
+  ],from:0,after:.6,layers:['base']}]
  },
  // Bastion's mortgage banner resolving in place, same phone and scale: tap Home's "Mortgage Friday" banner, it grows into its
  // question, pick Move $216 from Saving, Confirm, the full-screen review, Slide to confirm, Transfer complete, Done, then the banner
@@ -232,12 +233,13 @@ const CAPTURES={
   ...BASTION,
   screens:[{route:'/',ready:'.astryx-card',base:'base',lift:[]}],
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
-   {hover:`:text-is("${BASTION_MORTGAGE_BANNER}")`,glide:380,dwell:200},{choose:BASTION_MORTGAGE_BANNER},{wait:'How should I cover it?'},
+   {pause:300},
+   {hover:`:text-is("${BASTION_MORTGAGE_BANNER}")`,glide:380,dwell:400},{choose:BASTION_MORTGAGE_BANNER},{wait:'How should I cover it?'},
    {hover:`:text-is("${BASTION_MORTGAGE_SOURCE}")`,glide:380,dwell:150},{choose:BASTION_MORTGAGE_SOURCE},
    {hover:'[role="dialog"][aria-label="Spending will be $215.89 short on Friday"] >> internal:role=button[name="Confirm"s]',glide:340,dwell:140},
    {press:'Confirm'},{wait:'Review payment'},
    ...bastionConfirmAndDone,{wait:BASTION_MORTGAGE_COVERED},{gone:`:text-is("${BASTION_MORTGAGE_COVERED}")`}
-  ],from:0,after:.5,speed:1.8,layers:['base']}]
+  ],from:0,after:.5,layers:['base']}]
  },
  // Bastion's Explore tab (its Discover), same phone and scale as Home so the carousel keeps one footprint. The top Trending row
  // and the BTC and ETH perps cards lift from their slots; Home floats those same cards beside the phone.

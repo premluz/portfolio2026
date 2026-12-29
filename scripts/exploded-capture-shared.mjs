@@ -85,6 +85,8 @@ export async function runSteps(page,steps=[],{before=()=>{}}={}){
   else if(step.wait)await page.getByText(step.wait,{exact:true}).filter({visible:true}).first().waitFor();
   // `gone` waits until nothing visible matches a selector: a dialog closing, a banner dissolving.
   else if(step.gone)await page.locator(step.gone).filter({visible:true}).first().waitFor({state:'hidden'});
+  // `pause` waits a fixed number of ms so a clip can hold its opening frame before the pointer moves.
+  else if(step.pause)await page.waitForTimeout(step.pause);
   else throw new Error(`Unknown step ${JSON.stringify(step)}`);
  }
 }

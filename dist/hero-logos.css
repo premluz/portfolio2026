@@ -1,7 +1,7 @@
 /* Logo strip under the hero description: an endless, linear marquee with softly blurred edges. */
 .hero-logos{
  /* Sized from the fixed grid and the Logo size setting, not --space-unit, so Spacing density leaves the strip alone. */
- --logo-strip-height:calc(var(--space-base) * 4.8 * var(--logo-scale,1));
+ --logo-strip-height:calc(var(--space-base) * 4 * var(--logo-scale,1));
  --logo-strip-gap:calc(var(--space-base) * 16 * var(--logo-scale,1));
  --logo-strip-fade:calc(var(--space-base) * 24 * var(--logo-scale,1));
  --logo-strip-blur:var(--space-1);
@@ -47,3 +47,18 @@
 
 /* Under a project page the home layer is kept but invisible: no reason to keep the strip moving. */
 .retained-home .hero-logos-track{animation-play-state:paused}
+
+/* Static 3-column grid option (dev setting, off by default): hides marquee duplicates and edge fades. */
+:root[data-logo-grid="on"] .hero-logos{
+ --logo-grid-col-gap:var(--space-6);
+ --logo-grid-row-gap:var(--space-5);
+ overflow:visible;cursor:auto;-webkit-mask-image:none;mask-image:none
+}
+:root[data-logo-grid="on"] .hero-logos::before,:root[data-logo-grid="on"] .hero-logos::after{display:none}
+:root[data-logo-grid="on"] .hero-logos-track{display:block;width:100%;animation:none;transform:none;will-change:auto}
+:root[data-logo-grid="on"] .hero-logos-set[aria-hidden="true"]{display:none}
+:root[data-logo-grid="on"] .hero-logos-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:start;column-gap:var(--logo-grid-col-gap);row-gap:var(--logo-grid-row-gap);padding:0}
+:root[data-logo-grid="on"] .hero-logos-set li{min-width:0;max-width:100%}
+:root[data-logo-grid="on"] .hero-logos-set img{max-width:100%;object-fit:contain;object-position:left center}
+:root[data-logo-grid="on"][data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-about>.hero-logos .hero-logos-set{justify-items:center}
+:root[data-logo-grid="on"][data-hero-heading-align="center"] .home-canvas:not(.home-view-split) .hero-about>.hero-logos .hero-logos-set img{object-position:center}

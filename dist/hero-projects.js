@@ -28,11 +28,11 @@ function heroViews(documentIds){
  });
 }
 
-export function heroProjectsMarkup(views,store=content,{clickThrough=()=>true}={}){
+export function heroProjectsMarkup(views,store=content,{clickThrough=()=>true,showStats=()=>true}={}){
  return views.map(({scene,carousel})=>{
   const doc=store.get(scene.documentId);if(!doc)throw new Error(`Hero project scene "${scene.id}" references missing document ${scene.documentId}`);
   const title=doc.client||doc.name;
-  return heroProjectSectionMarkup(scene,doc,{clickThrough,controls:carousel?carouselMarkup(carousel,title):''});
+  return heroProjectSectionMarkup(scene,doc,{clickThrough,showStats,controls:carousel?carouselMarkup(carousel,title):''});
  }).join('');
 }
 function mountDecor(view,name,options,decors){

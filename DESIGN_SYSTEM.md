@@ -155,7 +155,7 @@ keep the still image. Only one hover preview plays at a time.
 | Text size | `--type-scale` | `--reading-scale` | `--heading-scale` | UI body | Reading prose | Detail intro | Hero heading at 1440px |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Small | .82 | 1.1 | .6 | 13.1px | 14.4px | 13.1px | 24.7px |
-| Medium | .9 | 1/.9 | .68 | 14.4px | 16px | 14.6px | 28px |
+| Medium | .9 | 1.32 | .68 | 14.4px | 19px | 17.3px | 28px |
 | Large | 1 | 1.375 | .78 | 16px | 22px | 20px | 32.1px |
 
 The body floor is 13px. The project detail and footer headings share the hero size.

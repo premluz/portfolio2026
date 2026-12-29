@@ -34,9 +34,9 @@ export function heroProjectImpactMarkup(doc){
  return `<ul class="exploded-view-impact" data-count="${items.length}">${rows}</ul>`;
 }
 // The stage head bar: holds `doc.title` (editorial layout), optional impact metrics (1-4), and the prototype / Read more actions.
-export function heroProjectHeadBarMarkup(doc,{readMore=true}={}){
+export function heroProjectHeadBarMarkup(doc,{readMore=true,showStats=true}={}){
  const subtitle=doc.title?`<p class="exploded-view-head-subtitle">${escapeText(doc.title)}</p>`:'';
- const impact=heroProjectImpactMarkup(doc);
+ const impact=showStats?heroProjectImpactMarkup(doc):'';
  const buttons=heroProjectActionsMarkup(doc,{readMore,className:'exploded-view-head-actions'});
  return subtitle||impact||buttons?`<div class="exploded-view-head-bar"${impact?' data-has-impact="true"':''}>${subtitle}${impact}${buttons}</div>`:'';
 }

@@ -1,13 +1,20 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {buildFrontendData,buildPlasmaLobes,hasMovedEnough,revealScale,smootherstep,stepRevealFrame} from '../dist/hero-technical-grid-geometry.js';
+import {boxDistanceToPoint,buildDashboardFlowTracks,computePulseOffsets,computeTargetDraw,drawEaseRates,stepDrawProgress} from '../dist/hero-technical-grid-effects.js';
+import {donutSectorPath,radarPolygonPath} from '../dist/hero-technical-grid-radial.js';
 import {HERO_TECHNICAL_GRID_DEFAULTS,mountHeroTechnicalGrid} from '../dist/hero-technical-grid.js';
 import {clientStyles} from '../scripts/client-styles.mjs';
 import {DEFAULT_STORAGE_VALUES} from '../dist/default-settings.js';
 
 assert.deepEqual(HERO_TECHNICAL_GRID_DEFAULTS, {
- variant: 'wireframe',
+ variant: 'wireframe-radial',
+ reveal: 'draw',
+ drawSpeed: 45,
  mask: 'plasmatic',
+ flow: false,
+ flowSpeed: 10,
+ flowStrength: 75,
  radius: 480,
  cellSize: 80,
  intensity: 60,
@@ -19,7 +26,7 @@ assert.deepEqual(HERO_TECHNICAL_GRID_DEFAULTS, {
 
 assert(clientStyles.includes('hero-technical-grid.css'), 'hero-technical-grid.css is bundled in site.css');
 const css = await fs.readFile(new URL('../dist/hero-technical-grid.css', import.meta.url), 'utf8');
-assert(css.includes('var(--muted)') && css.includes('var(--text-effect-blue)') && css.includes('var(--font-family-mono)'), 'Styles use design tokens');
+assert(css.includes('var(--muted)') && css.includes('var(--text-effect-blue)') && css.includes('var(--ink)') && css.includes('var(--font-family-mono)'), 'Styles use design tokens');
 assert(css.includes('width:100vw') && css.includes('left:calc(50% - 50vw)'), 'Overlay bleeds across full viewport width');
 assert(css.includes('mask-image:linear-gradient(180deg,black 0%,black var(--hero-grid-fade-start),transparent 100%)'), 'Overlay fades out at the bottom');
 assert(css.includes('mask-image:linear-gradient(180deg,transparent 0%,black var(--hero-grid-fade-end),black 100%)'), 'Footer overlay fades out at the top');
@@ -62,6 +69,18 @@ for (let i = 0; i < 120; i += 1) {
 }
 assert.equal(snap.progress, 0, 'Idle frames dissolve progress cleanly back to 0');
 
+assert.equal(boxDistanceToPoint({ x: 10, y: 10, width: 20, height: 20 }, 15, 15), 0);
+assert.equal(boxDistanceToPoint({ x: 10, y: 10, width: 20, height: 20 }, 40, 15), 10);
+assert(computeTargetDraw(0, 480, 1, 0) === 1 && computeTargetDraw(999, 480, 1, 0) === 0, 'Draw target peaks at cursor and drops outside radius');
+const rates = drawEaseRates(45);
+assert(rates.inEase > rates.outEase && rates.inEase > 0.035, 'Draw-in eases faster than retract');
+assert.equal(stepDrawProgress(0, 1, rates.inEase, true), 1, 'Reduced motion snaps draw progress');
+assert(donutSectorPath(50, 50, 12, 24, 2, 146).startsWith('M ') && radarPolygonPath(50, 50, 30, [0.8, 0.6, 0.9]).endsWith('Z'));
+const flowTracks = buildDashboardFlowTracks(1440, 900, 80);
+assert(flowTracks.length > 0 && flowTracks.length <= 14, 'Flow tracks derive from dashboard wireframe geometry');
+const pulseA = computePulseOffsets(0, 10, 0, 1), pulseB = computePulseOffsets(2, 10, 0, 1);
+assert.notEqual(pulseA.headOffset, pulseB.headOffset, 'Flow pulse advances with phase');
+
 function makeNode(tag) {
  const attrs = new Map(), children = [], listeners = new Map();
  const node = {
@@ -84,8 +103,10 @@ const hero = makeNode('section');
 hero.ownerDocument = fakeDoc;
 const instance = mountHeroTechnicalGrid(hero, { reduced: () => true });
 assert(instance && hero.children[0] === instance.overlay, 'Overlay is prepended inside .home-hero');
-assert.equal(instance.overlay.dataset.variant, 'wireframe');
+assert.equal(instance.overlay.dataset.variant, 'wireframe-radial');
+assert.equal(instance.overlay.dataset.reveal, 'draw');
 assert.equal(instance.overlay.dataset.mask, 'plasmatic');
+assert.equal(instance.overlay.dataset.flow, 'off');
 assert.equal(instance.overlay.dataset.state, 'idle');
 assert.equal(instance.overlay.style.opacity, '0');
 

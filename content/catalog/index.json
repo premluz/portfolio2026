@@ -33,6 +33,7 @@
     "articles/design-after-the-screen.md",
     "components/home-writing.json",
     "components/home-overview.json",
+    "components/home-overview-2.json",
     "projects/gala-defi.json"
   ]
 }

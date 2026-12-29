@@ -1,18 +1,15 @@
-// Pointer-revealed technical drafting grid for .home-hero (Premlab frontend variant + plasmatic mask).
+// Pointer-revealed technical drafting grid for .home-hero and .site-footer (Premlab wireframe-radial + draw + flow).
 import {buildPlasmaLobes,hasMovedEnough,revealScale,smootherstep,stepRevealFrame} from './hero-technical-grid-geometry.js';
 import {buildFrontendLayer,buildPlasmaticDefs,svgEl,updatePlasmaLobes} from './hero-technical-grid-svg.js';
 import {buildWireframeLayer} from './hero-technical-grid-wireframe.js';
+import {buildWireframeRadialLayer} from './hero-technical-grid-radial.js';
+import {buildFlowOverlay,collectDrawItems,updateDrawItems,updateFlowOverlay} from './hero-technical-grid-effects.js';
 
 export const HERO_TECHNICAL_GRID_DEFAULTS = Object.freeze({
- variant: 'wireframe',
- mask: 'plasmatic',
- radius: 480,
- cellSize: 80,
- intensity: 60,
- fadeIn: 550,
- holdDelay: 280,
- fadeOut: 1400,
- fade: 'bottom',
+ variant: 'wireframe-radial', reveal: 'draw', drawSpeed: 45, mask: 'plasmatic',
+ flow: false, flowSpeed: 10, flowStrength: 75,
+ radius: 480, cellSize: 80, intensity: 60,
+ fadeIn: 550, holdDelay: 280, fadeOut: 1400, fade: 'bottom',
 });
 
 const PERCENT_SCALE = 100;
@@ -25,7 +22,9 @@ function createOverlayNode(doc, config) {
  overlay.dataset.technicalGridOverlay = '';
  overlay.dataset.state = 'idle';
  overlay.dataset.variant = config.variant;
+ overlay.dataset.reveal = config.reveal;
  overlay.dataset.mask = config.mask;
+ overlay.dataset.flow = config.flow ? 'on' : 'off';
  overlay.dataset.fade = config.fade;
  const svg = svgEl(doc, 'svg', { class: 'hero-technical-grid-svg' });
  overlay.append(svg);
@@ -34,9 +33,16 @@ function createOverlayNode(doc, config) {
 
 function paintState(state) {
  const alpha = smootherstep(state.snap.progress);
- const opacity = Number((alpha * (state.config.intensity / PERCENT_SCALE)).toFixed(4));
+ const alphaCurve = state.config.reveal === 'draw' ? Math.pow(alpha, 0.45) : alpha;
+ const opacity = Number((alphaCurve * (state.config.intensity / PERCENT_SCALE)).toFixed(4));
  state.overlay.dataset.state = state.active ? 'active' : 'idle';
  state.overlay.style.opacity = String(opacity);
+ if (state.config.reveal === 'draw' && state.drawItems.length > 0) {
+  updateDrawItems(state.drawItems, state.config.radius, state.config.drawSpeed, { x: state.snap.x, y: state.snap.y, alpha, active: state.active, hasPosition: state.hasPosition }, state.reduced());
+ }
+ if (state.flowBindings.length > 0 && alpha > 0) {
+  updateFlowOverlay(state.flowBindings, state.snap.phase, state.config.flowSpeed);
+ }
  if (!state.hasPosition || alpha <= 0) {
   for (const node of state.lobeNodes) node.setAttribute('fill-opacity', '0');
   return;
@@ -84,9 +90,22 @@ function renderSvgGeometry(state, nextW, nextH) {
  const { defs, lobes } = buildPlasmaticDefs(state.doc, state.maskId, w, h, state.config.radius);
  state.lobeNodes = lobes;
  const masked = svgEl(state.doc, 'g', { mask: `url(#${state.maskId})` });
- const buildLayer = state.config.variant === 'frontend' ? buildFrontendLayer : buildWireframeLayer;
- masked.append(buildLayer(state.doc, state.baseId, w, h, state.config.cellSize));
+ const buildLayer = state.config.variant === 'frontend'
+  ? buildFrontendLayer
+  : state.config.variant === 'wireframe'
+   ? buildWireframeLayer
+   : buildWireframeRadialLayer;
+ const layerWrap = svgEl(state.doc, 'g');
+ layerWrap.append(buildLayer(state.doc, state.baseId, w, h, state.config.cellSize));
+ masked.append(layerWrap);
+ state.flowBindings = [];
+ if (state.config.flow) {
+  const { group, bindings } = buildFlowOverlay(state.doc, state.baseId, w, h, state.config.cellSize, state.config.flowStrength);
+  state.flowBindings = bindings;
+  masked.append(group);
+ }
  state.svg.replaceChildren(defs, masked);
+ state.drawItems = state.config.reveal === 'draw' ? collectDrawItems(layerWrap) : [];
  paintState(state);
 }
 
@@ -139,7 +158,7 @@ export function mountHeroTechnicalGrid(hero, options = {}) {
  const state = {
   doc, baseId, maskId: `${baseId}-mask`, overlay, svg, config,
   reduced: options.reduced || (() => false),
-  width: 0, height: 0, lobeNodes: [], lastRaw: null, target: { x: 0, y: 0 },
+  width: 0, height: 0, lobeNodes: [], drawItems: [], flowBindings: [], lastRaw: null, target: { x: 0, y: 0 },
   snap: { x: 0, y: 0, vx: 0, vy: 0, progress: 0, phase: 0 },
   active: false, hasPosition: false, lastTime: null, frameId: null, timerId: null, dead: false,
  };

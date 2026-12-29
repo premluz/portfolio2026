@@ -165,6 +165,8 @@
   /* Name intro: the name's size while it streams in the middle of the screen, and its layer (under the boot cover). */
   --name-intro-size: clamp(48px, 9vw, 168px);
   --z-name-intro: 900;
+  /* Animated home h1 (hero-heading-rotate.css): vertical breathing room inside the clip so descenders never slice. */
+  --hero-rotate-pad: .16em;
   /* Glass button: lit top/bottom rims, darker side rims and an inner glow instead of a drop shadow. */
   --glass-button-sheen: oklch(1 0 0 / .2);
   --glass-button-body-top: rgba(var(--card-surface-rgb), .88);
@@ -235,12 +237,13 @@
 
   /* Type */
   --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-family-roboto: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   /* Text size (Small / Medium / Large) sets these two; the defaults here are Medium. Body text and headings
      scale separately so headings can be much smaller than body proportions alone would make them. */
   --type-scale: .9;
-  /* Reading prose scales independently of compact UI chrome: Medium matches the old 16px Large, Large steps up for editorial project copy. */
-  --reading-scale: calc(1 / .9);
+  /* Reading prose scales independently of compact UI chrome: Small 14.4px, Medium 19px, Large 22px. */
+  --reading-scale: 1.32;
   /* The visitor's Text size (site preferences) scales body text only; headings and labels keep the design scale. */
   --reader-text-scale: 1;
   --heading-scale: .68;
@@ -301,6 +304,8 @@
   --heading-label-color: var(--ink);
   /* Every page's title and its text sit in a block this wide (half the content width); full width on small screens. */
   --page-intro-width: 50%;
+  /* Project detail intro under the title spans two-thirds of the caption column on wide screens, leaving room for actions on the right. */
+  --detail-intro-width: calc(200% / 3);
   --space-detail-heading: var(--space-2);
   --space-detail-context: var(--space-4);
   --space-detail-sections: var(--space-8);
@@ -448,7 +453,7 @@
   --stage-reveal-card-duration: 490ms;
   /* The stage photo settles slower than the card: it is the larger, calmer surface. */
   --stage-reveal-backdrop-duration: 1400ms;
-  --brand-avatar-size: 40px;
+  --brand-avatar-size: 48px;
   /* Hero avatar setting: the avatar's size when it leads the home hero. */
   --brand-avatar-hero-size: 96px;
   --brand-hero-gap: 24px;
@@ -499,6 +504,22 @@
   --content-column-start: 2;
   --overview-list-gap: 18px;
   --overview-label-width: 14ch;
+  /* At a glance 2: three equal columns with client logos and placeholder product icons. */
+  --overview-2-media-gap: var(--space-8);
+  --overview-2-logo-height: calc(var(--space-base) * 4);
+  --overview-2-logo-gap: calc(var(--space-base) * 9);
+  --overview-2-logo-fade: calc(var(--space-base) * 8);
+  --overview-2-rail-logo-height: calc(var(--space-base) * 3.5);
+  --overview-2-rail-logo-gap: calc(var(--space-base) * 5);
+  --overview-2-rail-logo-fade: calc(var(--space-base) * 5);
+  --overview-2-icon-size: 44px;
+  --overview-2-icon-radius: 12px;
+  --overview-2-icon-gap: var(--space-2);
+  --overview-2-icon-merlin: linear-gradient(145deg, oklch(.32 .11 268), oklch(.52 .16 210));
+  --overview-2-icon-bastion: linear-gradient(145deg, oklch(.30 .08 195), oklch(.56 .14 168));
+  --overview-2-icon-rios: linear-gradient(145deg, oklch(.74 .16 55), oklch(.64 .18 330));
+  --overview-2-icon-porter: linear-gradient(145deg, oklch(.36 .02 260), oklch(.78 .01 260));
+  --overview-2-icon-ink: oklch(.98 .005 260);
   /* Exploded view (exploded-view.css): camera, the oversized title, slab edges and shadows. */
   --exploded-perspective: 2400px;
   --exploded-copy-top: calc(var(--header-height) + var(--space-4));
@@ -512,7 +533,11 @@
   /* Hero project lead (setting, off by default): the client name drops to a small label and a short title takes the
      oversized slot, sized for two words rather than one. */
   --exploded-lead-name-size: var(--font-size-section-heading);
-  --exploded-lead-title-size: clamp(44px, 8vw, 150px);
+  --exploded-lead-title-size-xsmall: clamp(24px, 3vw, 56px);
+  --exploded-lead-title-size-small: clamp(30px, 4.4vw, 82px);
+  --exploded-lead-title-size-medium: clamp(36px, 6vw, 112px);
+  --exploded-lead-title-size-large: clamp(44px, 8vw, 150px);
+  --exploded-lead-title-size: var(--exploded-lead-title-size-large);
   --exploded-lead-sentence-max: 46ch;
   /* Space between the lead copy and the top of the interface, and again under the interface. */
   --exploded-lead-scene-gap: var(--space-12);
@@ -594,7 +619,7 @@
   --detail-facts-pad-inline: var(--space-12);
   --detail-facts-pad-narrow: var(--space-8);
   --detail-facts-row-gap: var(--space-8);
-  --detail-facts-rail-width: clamp(200px, 17vw, 240px);
+  --detail-facts-rail-width: clamp(280px, 17vw, 320px);
   --detail-facts-rail-gap: clamp(var(--space-12), 7vw, calc(var(--space-base) * 32));
   /* Gap between the media and its actions row (View prototype), and between that row and the facts panel. */
   --detail-media-row-gap: 24px;

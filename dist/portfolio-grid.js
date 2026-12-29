@@ -15,13 +15,16 @@ export const PROJECT_DISPLAYS=Object.freeze(['grid','hero']);
 // {id: false} keeps a project's cards and exploded hero on Home (NDA work): no link through, an NDA cursor instead.
 // A project missing from it opens as usual.
 export const CLICK_THROUGH_KEY='prem-project-click-through';
+// {id: false} hides the impact metrics bar on a project's exploded hero view; missing shows stats as usual.
+export const HERO_STATS_KEY='prem-project-hero-stats';
 export const MAX_GRID_RANK=999;
 export const PROJECT_CONTROL_PREFIX='portfolioProject.';
 export const ORDER_CONTROL_PREFIX='portfolioOrder.';
 export const DISPLAY_CONTROL_PREFIX='portfolioDisplay.';
 export const CLICK_CONTROL_PREFIX='portfolioClick.';
+export const STATS_CONTROL_PREFIX='portfolioStats.';
 // Both follow the served content set, so a profile made on another set may name projects this one lacks.
-export const isProjectSettingKey=key=>key.startsWith(PROJECT_CONTROL_PREFIX)||key.startsWith(ORDER_CONTROL_PREFIX)||key.startsWith(DISPLAY_CONTROL_PREFIX)||key.startsWith(CLICK_CONTROL_PREFIX);
+export const isProjectSettingKey=key=>key.startsWith(PROJECT_CONTROL_PREFIX)||key.startsWith(ORDER_CONTROL_PREFIX)||key.startsWith(DISPLAY_CONTROL_PREFIX)||key.startsWith(CLICK_CONTROL_PREFIX)||key.startsWith(STATS_CONTROL_PREFIX);
 export const heroDocumentIds=Object.freeze([...new Set(heroProjectScenes.map(id=>{
  const scene=explodedScenes[id];if(!scene)throw new Error(`Hero project scene "${id}" has no entry in explodedScenes`);
  return scene.documentId;
@@ -37,6 +40,7 @@ export const readGridProjects=storage=>readProjectMap(GRID_PROJECTS_KEY,value=>t
 export const readGridOrder=storage=>readProjectMap(GRID_ORDER_KEY,value=>Number.isInteger(value)&&value>=0&&value<=MAX_GRID_RANK,storage);
 export const readProjectDisplay=storage=>readProjectMap(PROJECT_DISPLAY_KEY,value=>PROJECT_DISPLAYS.includes(value),storage);
 export const readProjectClickThrough=storage=>readProjectMap(CLICK_THROUGH_KEY,value=>typeof value==='boolean',storage);
+export const readProjectHeroStats=storage=>readProjectMap(HERO_STATS_KEY,value=>typeof value==='boolean',storage);
 export const clickLockedIds=clickThrough=>Object.keys(clickThrough).filter(id=>clickThrough[id]===false);
 export const rankFromIds=ids=>Object.fromEntries(ids.map((id,index)=>[id,index]));
 
@@ -68,8 +72,10 @@ export function orderedProjects(documents,{gridProjects={},gridOrder={},clickThr
 export function portfolioListMarkup(documents){
  return documents.map(doc=>{
   const id=escapeText(doc.id),label=escapeText([doc.client,doc.name].filter(Boolean).join(' · ')||doc.id);
-  const display=heroDocumentIds.includes(doc.id)?`<select data-portfolio-display-control="${id}" aria-label="Where ${label} shows">${PROJECT_DISPLAYS.map(value=>`<option value="${value}">${value==='hero'?'Exploded hero':'Grid'}</option>`).join('')}</select>`:'';
-  return `<li data-portfolio-project="${id}"><button class="portfolio-project-handle" type="button" data-portfolio-handle aria-label="Move ${label}" aria-describedby="portfolioOrderHint"></button><label class="check"><input type="checkbox" data-portfolio-project-control="${id}" checked> ${label}</label><label class="check portfolio-project-click"><input type="checkbox" data-portfolio-click-control="${id}" checked> Click-through</label>${display}</li>`;
+  const hasHero=heroDocumentIds.includes(doc.id);
+  const display=hasHero?`<select data-portfolio-display-control="${id}" aria-label="Where ${label} shows">${PROJECT_DISPLAYS.map(value=>`<option value="${value}">${value==='hero'?'Exploded hero':'Grid'}</option>`).join('')}</select>`:'';
+  const stats=hasHero?`<label class="check portfolio-project-stats" data-portfolio-stats-wrap hidden><input type="checkbox" data-portfolio-stats-control="${id}" checked> Show stats</label>`:'';
+  return `<li data-portfolio-project="${id}"><button class="portfolio-project-handle" type="button" data-portfolio-handle aria-label="Move ${label}" aria-describedby="portfolioOrderHint"></button><label class="check"><input type="checkbox" data-portfolio-project-control="${id}" checked> ${label}</label><label class="check portfolio-project-click"><input type="checkbox" data-portfolio-click-control="${id}" checked> Click-through</label>${display}${stats}</li>`;
  }).join('');
 }
 export function syncPortfolioList(list,state){
@@ -80,5 +86,8 @@ export function syncPortfolioList(list,state){
   const id=row.dataset.portfolioProject;row.querySelector('[data-portfolio-project-control]').checked=state.gridProjects[id]!==false;
   row.querySelector('[data-portfolio-click-control]').checked=state.clickThrough?.[id]!==false;
   const display=row.querySelector('[data-portfolio-display-control]');if(display)display.value=state.projectDisplay[id]||'grid';
+  const statsWrap=row.querySelector('[data-portfolio-stats-wrap]'),statsInput=row.querySelector('[data-portfolio-stats-control]');
+  if(statsWrap)statsWrap.hidden=state.projectDisplay[id]!=='hero';
+  if(statsInput)statsInput.checked=state.heroStats?.[id]!==false;
  }
 }

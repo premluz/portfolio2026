@@ -1,17 +1,17 @@
 {
   "id": "bastion",
   "slug": "bastion",
-  "title": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
-  "pageTitle": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
+  "title": "Conversational finance with an assistant as the main entry point and human-in-the-loop approvals.",
+  "pageTitle": "Conversational finance with an assistant as the main entry point and human-in-the-loop approvals.",
   "name": "Digital wallet with AI assistant",
   "client": "Bastion",
-  "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
+  "summary": "AI-native • Generative UI • Design system • Mobile • Prototype in code",
   "category": "AI wallet · R&D prototype",
   "kind": "lab",
   "year": "2026",
   "projectStatus": "R&D",
   "disciplines": [
-    "Agentic AI",
+    "Conversational UI",
     "Generative UI",
     "Design system",
     "Prototype in code"

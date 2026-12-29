@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {HOME_SECTION_DEFAULTS,readHomeSections,initHomeSectionSettings} from '../dist/home-sections.js';
+import {homeOverview2Markup} from '../dist/home-overview.js';
 import {homeApproachMarkup} from '../dist/home-approach.js';
 import {homeServicesMarkup,servicesMarkup} from '../dist/home-services.js';
 import {homeTestimonialsMarkup,testimonialsMarkup} from '../dist/home-testimonials.js';
@@ -12,7 +13,7 @@ const storage={getItem:()=>saved,setItem:(key,value)=>{assert.equal(key,'prem-ho
 assert.deepEqual(readHomeSections(storage),HOME_SECTION_DEFAULTS);
 saved='{broken';assert.deepEqual(readHomeSections(storage),HOME_SECTION_DEFAULTS);
 saved=JSON.stringify({about:false,experience:'false',services:0,unknown:false});
-assert.deepEqual(readHomeSections(storage),{heading:true,available:true,strapline:false,logos:false,overview:false,approach:true,services:true,about:false,'about-timeline':true,experience:true,'side-projects':true,testimonials:true,writing:true});
+assert.deepEqual(readHomeSections(storage),{heading:true,available:true,strapline:false,logos:false,overview:false,'overview-2':false,approach:true,services:true,about:false,'about-timeline':true,experience:true,'side-projects':true,testimonials:true,writing:true});
 assert.deepEqual(readHomeSections({getItem(){throw new Error('Unavailable storage');}}),HOME_SECTION_DEFAULTS);
 saved=null;
 
@@ -87,3 +88,9 @@ assert(!testimonialsMarkup(quotes,{id:'reused-quotes'}).includes('data-home-sect
  assert(css.includes('--home-content-card-min-height:calc('),'The service card height is a token');
  assert(css.includes('grid-auto-columns:var(--service-card-width)'),'The carousel uses the width the token is built from');
  assert(css.includes('min-height:var(--home-content-card-min-height)}'),'Testimonial cards take that minimum, content at the top'); assert(css.includes('[data-card-background="false"][data-headings="true"] .home-testimonial blockquote p{max-width:var(--measure-heading);font-size:var(--heading-article-size)'),'The headings style sets the quote at the section heading size'); assert(css.includes('.home-testimonials[data-card-background="true"][data-featured="false"] .home-testimonial.is-featured{background:var(--card-surface)'),'The all-grey override only applies to cards, so it cannot paint a card behind plain quotes'); assert(css.includes('.home-testimonials[data-heading="false"]>h2{display:none}'),'The Testimonials heading can be hidden'); assert(css.includes('[data-headings="true"] .home-testimonials-grid{grid-template-columns:minmax(0,1fr);--testimonial-gap:var(--space-page-rhythm-sm)}'),'Headings-style quotes sit closer together than the card layouts');}
+
+{const html=homeOverview2Markup();
+ assert(html.includes('data-home-section="overview-2"'),'At a glance 2 exposes its own home section toggle');
+ assert.equal((html.match(/class="home-overview-2-column"/g)||[]).length,3,'At a glance 2 renders three columns');
+ for(const logo of ['Vodafone.svg','Kingfisher.svg','TheBodyShop.svg','GalaChain.svg'])assert(html.includes(`assets/logos/${logo}`),`Column 1 includes ${logo}`);
+ for(const id of ['merlin','bastion','rios','porter'])assert(html.includes(`data-context-id="${id}"`),`Column 2 placeholder icon triggers ${id} contextual popover`);}

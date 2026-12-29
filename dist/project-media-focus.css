@@ -143,8 +143,8 @@ main.wide-project-hero>.info-detail{padding-top:var(--page-content-top)}
    picture on the right with the buttons and QR code under it, and everything else (client line, title, summary, facts) below as a
    centred reading column. Off, and on phones, the stack above applies. */
 @media(min-width:751px){
-/* Title above the image: intro sits in a 1/2 column and View prototype aligns on the right of the caption row, above the image. */
-.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>.detail-caption-intro{max-width:min(100%,calc((var(--detail-hero-box-width,var(--content-width)) - var(--space-6)) / 2))}
+/* Title above the image: intro sits in a 2/3 column and View prototype aligns on the right of the caption row, above the image. */
+.surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-caption>.detail-caption-intro{max-width:var(--detail-intro-width)}
 .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column{display:contents}
 .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.visual{grid-column:1;grid-row:2}
 .surface.detail[data-card-orientation]:not(.heading-beside-image,.text-only-detail)>.detail-layout>.detail-media-column>.detail-media-actions{grid-column:1;grid-row:1;justify-self:end;align-self:end;z-index:1;margin:0 0 var(--space-5)}

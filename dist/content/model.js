@@ -34,8 +34,9 @@ export const documentTypeDefinitions=Object.freeze({
  article:{label:'Article',properties:{publishedAt:{type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'},author:short,series:object({id,title:short,part:{type:'integer',minimum:1},of:{type:'integer',minimum:1}},['id','part','of']),sources:list(object({label:short,publisher:short,date:short,url:short},['label']))},required:['slug','publishedAt','author']},
  component:{label:'Reusable component',properties:{role:short}}
 });
+const bullet=object({lead:short,text},['text']);
 export const blockTypeDefinitions=Object.freeze({
- text:{label:'Text',properties:{paragraphs:list(text)},required:['paragraphs']},
+ text:{label:'Text',properties:{paragraphs:list(text),bullets:list(bullet)},required:['paragraphs']},
  image:{label:'Image',properties:{mediaId:id,alt:text,caption:text},required:['mediaId']},
  video:{label:'Video',properties:{mediaId:id,posterMediaId:id,caption:text,autoplay:{type:'boolean'}},required:['mediaId']},
  'before-after':{label:'Before and after',properties:{beforeMediaId:id,afterMediaId:id,beforeAlt:text,afterAlt:text,beforeLabel:short,afterLabel:short,description:text,caption:text,ratio:{type:'number',minimum:0.5,maximum:2.5},start:{type:'number',minimum:0,maximum:100},step:{type:'number',minimum:1,maximum:10},follow:{type:'boolean'},hint:{type:'boolean'},labels:{type:'boolean'}},required:['beforeMediaId','afterMediaId']},

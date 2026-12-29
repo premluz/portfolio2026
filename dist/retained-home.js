@@ -38,15 +38,25 @@ export function revealHomeHero(root,control,duration,{stream=false,start=duratio
 // The stream rewrites the heading as plain text, so its own markup (the greeting span) comes back when it settles.
 const streams=new Set();
 function streamHeading(heading,delay){
- const markup=heading.innerHTML,text=heading.textContent.replace(/\s+/g,' ').trim(),opacity=heading.style.opacity;
+ const markup=heading.innerHTML,rotating=heading.classList.contains('hero-heading-rotate');
+ const leadNode=rotating?heading.querySelector('.hero-rotate-lead'):null,itemNode=rotating?heading.querySelector('.hero-rotate-item'):null;
+ const leadText=leadNode?.textContent.replace(/\s+/g,' ').trim()||'',itemText=itemNode?.textContent.replace(/\s+/g,' ').trim()||'';
+ const text=heading.textContent.replace(/\s+/g,' ').trim(),opacity=heading.style.opacity;
  heading.style.opacity='0';
+ if(rotating)heading.dataset.heroRotateStreaming='true';
  return new Promise(resolve=>{
   const entry={finish:null,timer:0};
-  const settle=()=>{streams.delete(entry);heading.innerHTML=markup;heading.removeAttribute('aria-busy');resolve();};
+  const settle=()=>{streams.delete(entry);heading.innerHTML=markup;heading.removeAttribute('aria-busy');delete heading.dataset.heroRotateStreaming;resolve();};
   entry.timer=setTimeout(()=>{
    heading.style.opacity=opacity;
    const {style,timing}=headingRevealOptions(readTextEffects());
-   entry.finish=streamEdgeText(heading,text,{style,timing,onComplete:settle});
+   if(leadNode&&itemNode){
+    let pending=2;
+    const done=()=>{if(--pending===0)settle();};
+    const finishLead=streamEdgeText(leadNode,leadText,{style,timing,onComplete:done});
+    const finishItem=streamEdgeText(itemNode,itemText,{style,timing,onComplete:done});
+    entry.finish=()=>{finishLead();finishItem();};
+   }else entry.finish=streamEdgeText(heading,text,{style,timing,onComplete:settle});
   },delay);
   entry.settleEarly=()=>{clearTimeout(entry.timer);heading.style.opacity=opacity;if(entry.finish)entry.finish();else settle();};
   streams.add(entry);

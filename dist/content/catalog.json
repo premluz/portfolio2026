@@ -325,17 +325,17 @@
     {
       "id": "bastion",
       "slug": "bastion",
-      "title": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
-      "pageTitle": "An agentic wallet with human-in-the-loop approvals built on a zero-drift design system",
+      "title": "Conversational finance with an assistant as the main entry point and human-in-the-loop approvals.",
+      "pageTitle": "Conversational finance with an assistant as the main entry point and human-in-the-loop approvals.",
       "name": "Digital wallet with AI assistant",
       "client": "Bastion",
-      "summary": "Agentic AI • Generative UI • Design system • Mobile • Prototype in code",
+      "summary": "AI-native • Generative UI • Design system • Mobile • Prototype in code",
       "category": "AI wallet · R&D prototype",
       "kind": "lab",
       "year": "2026",
       "projectStatus": "R&D",
       "disciplines": [
-        "Agentic AI",
+        "Conversational UI",
         "Generative UI",
         "Design system",
         "Prototype in code"
@@ -903,17 +903,17 @@
     {
       "id": "merlin",
       "slug": "merlin",
-      "title": "R&D that became a live AI financial investigation workspace",
-      "pageTitle": "R&D that became a live AI financial investigation workspace",
+      "title": "R&D that became an AI investigation workspace for asset discovery, risk analysis, and portfolio review",
+      "pageTitle": "R&D that became an AI investigation workspace",
       "name": "AI financial intelligence workspace",
       "client": "Merlin",
-      "summary": "Agentic AI • Generative UI • Design system • Prototype in code",
+      "summary": "AI native • Generative UI • Design system • Prototype in code",
       "category": "AI financial intelligence · MVP",
       "kind": "lab",
       "year": "2026",
       "projectStatus": "R&D",
       "disciplines": [
-        "Agentic AI",
+        "AI-native",
         "Generative UI",
         "Design system",
         "Prototype in code"
@@ -924,7 +924,7 @@
           "value": "Sole designer and builder"
         },
         {
-          "label": "Agentic AI assistant",
+          "label": "AI-native AI assistant",
           "value": "The model plans the answer, retrieves live data, analyses it and composes the interface, checking its plan against what's available and retrying when it fails. Every step shows in a reasoning trail with sources and confidence."
         },
         {
@@ -959,7 +959,7 @@
       "intro": "I designed an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI built around each query. It started as an experiment, and became the foundation of a real product, now in beta.",
       "challenge": "Most AI finance tools answer in a chat bubble with a chart attached. The answer scrolls away, and its numbers are hard to trace. I wanted answers an analyst could check, keep and build on, in a tool calm and premium enough to spend a working day in.",
       "role": "Sole designer and builder",
-      "impact": "Agentic AI, Generative UI, Design system, Prototype in code",
+      "impact": "AI-native, Generative UI, Design system, Prototype in code",
       "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Recharts, D3, Lightweight Charts, pdf.js, MCP, a Node data gateway, OpenAI, Anthropic or Ollama, Storybook, Playwright, Vitest.",
       "factLabels": {
         "keyWork": "Stack",
@@ -1001,14 +1001,40 @@
           }
         },
         {
+          "id": "merlin-overview",
+          "type": "text",
+          "label": "Overview",
+          "title": "Overview",
+          "paragraphs": [
+            "Merlin is a generative intelligence workspace for analysts and portfolio managers. Instead of loading static dashboards or dumping text into a chat window, you ask a question in natural language, watch the agent’s reasoning stream step by step, and see the interface assemble itself from live components.",
+            "It’s built around Solent Markets, a fictional EU-regulated venue for tokenized real-world assets, bringing research, market activity, compliance, and risk into a single workspace."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
           "id": "merlin-why",
           "type": "text",
           "label": "Why I built it",
-          "title": "Interfaces that assemble themselves",
+          "title": "Merlin started as an experiment",
           "paragraphs": [
             "I follow financial markets closely, and the tools I used were either dense terminals or chat apps. I wanted something calm and premium that still gets to an answer fast.",
             "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artefact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
             "The limit was always time. I'm one person and could imagine far more than I could build, so I treated Merlin as a test of how far one designer, a strict system and coding agents can push a real product, and kept it useful at every step."
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-role",
+          "type": "text",
+          "label": "My role",
+          "title": "My role",
+          "paragraphs": [
+            "I architected, designed, and directed Merlin from scratch: the scene contract, component registry, visual system, theme architecture, MCP server, and the fictional Solent Markets universe (seven source systems and recurring entities across 11 scenes so the numbers always agree).",
+            "I worked with AI coding agents as the executor across gated phases, each closed with automated checks and visual review before moving on. The product direction, what to cut, and how the interface should feel were my calls."
           ],
           "layout": {
             "columns": 2
@@ -1050,46 +1076,31 @@
           ]
         },
         {
-          "id": "merlin-ask",
+          "id": "merlin-decisions",
           "type": "text",
-          "label": "Decision",
-          "title": "One calm starting point",
-          "paragraphs": [
-            "The first screen asks one question and offers three starting investigations. I kept it nearly empty on purpose. Markets are noisy, and the first thing an analyst sees should be an invitation to ask. The cost is discoverability, so everything else sits one click away in the side rail."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
-          "id": "merlin-assets-ask",
-          "type": "section",
-          "title": "",
-          "layout": {
-            "columns": 2
-          },
-          "items": [
+          "title": "Decisions and trade-offs",
+          "paragraphs": [],
+          "bullets": [
             {
-              "id": "merlin-asset-1",
-              "type": "image",
-              "mediaId": "merlin-asset-01",
-              "title": "",
-              "caption": "",
-              "layout": {
-                "span": 2,
-                "width": "page"
-              }
+              "lead": "Stream the reasoning, then get out of the way.",
+              "text": "Every step streams into a visible trail with its timing and sources, then folds into one line once the view mounts. Live replay is capped at 300ms per step so it doesn't double the wait time, and a generation counter ensures new queries always supersede stale runs."
+            },
+            {
+              "lead": "Consistent visual language across every surface.",
+              "text": "Assets share the same UI primitives everywhere: table rows, mover strips, Discover cards, chat answers, and detail pages. Generated views reuse the exact same cards as the rest of the workspace rather than introducing a separate \"AI look.\""
+            },
+            {
+              "lead": "Clear boundaries between data and AI.",
+              "text": "Merlin is advisory only, with no order tickets or execution buttons. Short AI notes explain what moved a number alongside its source and confidence, set in a dedicated typeface so the agent's voice is always distinct from raw data."
+            },
+            {
+              "lead": "Privacy-first portfolio analysis.",
+              "text": "Broker statement PDFs are parsed entirely in the browser and never leave your machine. Merlin prices positions locally, maps allocation, and plots risk limits on dials scaled to twice the threshold so breaches read at a glance."
+            },
+            {
+              "lead": "Public data feeds, never personal queries.",
+              "text": "Prices, fundamentals, FX, filings, and news flow through one gateway into a shared cache, pulling from CoinGecko, Finnhub, Twelve Data, SEC EDGAR, ECB rates, and Yahoo Finance RSS. The browser only ever requests public universe-wide lists, never a specific holding. If an upstream feed or API key drops out, Merlin disables the source openly or falls back to mock data so the prototype stays usable without hiding the gap."
             }
-          ]
-        },
-        {
-          "id": "merlin-reasoning",
-          "type": "text",
-          "label": "Decision",
-          "title": "Show the work, then get out of the way",
-          "paragraphs": [
-            "An answer is only useful if you can check it. The model plans, pulls data, checks its plan against what it found and builds the screen, and every step lands in a trail with its timing and sources. Once the screen is ready, the trail folds into one line so the result gets the space.",
-            "I had to tune the pace. Live answers replay each recorded step for at most 300 ms, because the analyst already waited while the model worked, and replaying it in full doubled the time to an answer."
           ],
           "layout": {
             "columns": 2
@@ -1117,19 +1128,6 @@
           ]
         },
         {
-          "id": "merlin-cards",
-          "type": "text",
-          "label": "Design system",
-          "title": "One card, everywhere an asset appears",
-          "paragraphs": [
-            "An asset looks the same wherever it shows up: a table row, a strip of movers, a card in Discover, a card in a chat answer and the header of its own page. The logo, name and type line come from one component and the trend line from another, so a reader learns the pattern once.",
-            "When the model answers a browsing question, it reuses Discover's own card. I could have given generated answers a look of their own. I chose familiarity, because analysts trust what they already recognise."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
           "id": "merlin-assets-cards",
           "type": "section",
           "title": "",
@@ -1149,19 +1147,6 @@
               }
             }
           ]
-        },
-        {
-          "id": "merlin-asset",
-          "type": "text",
-          "label": "Where the AI stops",
-          "title": "Explain the number, leave the decision",
-          "paragraphs": [
-            "Each asset page pairs an interactive price chart with analyst consensus, key issues and a short AI note on why the price is moving. The note follows written rules: one or two sentences, only where a number needs interpreting, describing what happened and never recommending.",
-            "The agent's prose is set in its own typeface, used for nothing else, so you can always tell the AI's voice from the data."
-          ],
-          "layout": {
-            "columns": 2
-          }
         },
         {
           "id": "merlin-assets-asset",
@@ -1185,18 +1170,6 @@
           ]
         },
         {
-          "id": "merlin-portfolio",
-          "type": "text",
-          "label": "Decision",
-          "title": "Your portfolio stays in your browser",
-          "paragraphs": [
-            "Upload a broker statement PDF and Merlin reads the holdings in the browser; the file is never sent anywhere. It prices them and shows allocation, where the day's value came from and how close each risk limit is. Each limit sits on a dial that runs to twice its value, so a breach reads at a glance."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
           "id": "merlin-assets-portfolio",
           "type": "section",
           "title": "",
@@ -1218,46 +1191,12 @@
           ]
         },
         {
-          "id": "merlin-screener",
-          "type": "text",
-          "label": "Decision",
-          "title": "Filters that say what they do",
-          "paragraphs": [
-            "Popular screens set every filter in one click. Each filter is one pill that shows its current value and opens its control in a popover, and the popover says what the filter can't catch, such as assets with no yield on record."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
-          "id": "merlin-assets-screener",
-          "type": "section",
-          "title": "",
-          "layout": {
-            "columns": 2
-          },
-          "items": [
-            {
-              "id": "merlin-asset-6",
-              "type": "image",
-              "mediaId": "merlin-asset-06",
-              "title": "",
-              "caption": "",
-              "layout": {
-                "span": 2,
-                "width": "page"
-              }
-            }
-          ]
-        },
-        {
           "id": "merlin-system",
           "type": "text",
           "label": "How it’s built",
-          "title": "A contract the model has to follow",
+          "title": "A strict JSON contract for the UI",
           "paragraphs": [
-            "The model never writes interface code. It writes a scene, a JSON description checked against a schema, and a registry of about 40 component types renders it. A part the registry doesn't know becomes an error card, and the rest of the screen still renders.",
-            "Other agents can push scenes in over MCP, and they appear without a reload."
+            "The model never writes UI code. It outputs a JSON scene validated by Zod and rendered through a 36-component registry of pure, stateless components. Malformed or unknown nodes degrade into fallback cards without crashing the screen, and external agents can push new scenes live over MCP."
           ],
           "layout": {
             "columns": 2
@@ -1288,11 +1227,9 @@
           "id": "merlin-themes",
           "type": "text",
           "label": "Design system",
-          "title": "A constitution against drift",
+          "title": "A constitution against agent drift",
           "paragraphs": [
-            "Merlin was built with coding agents, and agents drift. Left alone they inline a colour, copy a component or quietly refactor a neighbouring layer. So the project runs on a written constitution: fifteen rules, a closed dependency list and a fixed architecture, read at the start of every session.",
-            "The build enforces it. Components only read semantic tokens, and a lint fails on any raw colour; there are none in 730 source files. Every generated component ships with a schema, a story and visual baselines, 576 across five themes. Files stay under 200 lines, and the list of exceptions can only shrink. Lessons from each session become rules only after I review them at a phase gate.",
-            "The payoff shows in themes. A theme is one mapping file, and switching it restyles every screen live, generated ones included, with no component changes."
+            "To stop coding agents from inlining colours or refactoring across layers, Merlin runs on a strict rulebook (CLAUDE.md) enforcing one-way dependencies, a 200-line file cap, and zero raw hex values. Five themes cascade through semantic tokens across 576 Playwright visual baselines, and the engine was clean enough to be forked directly for Bastion, a later mobile crypto wallet prototype."
           ],
           "layout": {
             "columns": 2
@@ -1360,7 +1297,7 @@
         {
           "id": "impact",
           "kind": "statement",
-          "text": "Agentic AI, Generative UI, Design system, Prototype in code",
+          "text": "AI-native, Generative UI, Design system, Prototype in code",
           "provenance": {
             "kind": "author-provided"
           }
@@ -1372,7 +1309,7 @@
       "type": "portfolio-item",
       "status": "published",
       "slug": "vodafone-iot",
-      "title": "Research-informed revamp of IoT connectivity platform for technical users",
+      "title": "Research-informed transformation of an IoT connectivity platform around how users actually work",
       "name": "IoT connectivity",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "category": "Enterprise IoT platform",
@@ -1383,7 +1320,6 @@
         "Research",
         "Information architecture",
         "Interaction model",
-        "Anomaly alerts",
         "Prototype"
       ],
       "glance": [
@@ -1646,7 +1582,7 @@
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "Led platform redesign, information architecture and interaction models, informed by research and built around how users actually work.",
+      "pageTitle": "Research-informed transformation of an IoT connectivity platform around how users actually work",
       "intro": "Led a workstream on an enterprise transformation programme to revamp an IoT connectivity platform supporting 240M+ devices. Owned the dashboard, analytics, and operational workflows.",
       "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
       "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier.",
@@ -2884,7 +2820,7 @@
       "title": "Site header",
       "summary": "Your name and the line under it in the header; the browser tab title is built from the same two.",
       "name": "Prem Luczak",
-      "role": "Product designer.",
+      "role": "Product designer and builder",
       "blocks": []
     },
     {
@@ -3333,7 +3269,7 @@
           "type": "info-card",
           "title": "Merlin",
           "paragraphs": [
-            "is an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI. Now in beta."
+            "is an AI-native investment workspace for asset discovery, risk analysis, and portfolio review.s"
           ],
           "link": {
             "id": "merlin-page",
@@ -3872,6 +3808,36 @@
               "documentId": "design-after-the-screen",
               "presentation": "inline"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-overview-2",
+      "type": "component",
+      "status": "published",
+      "title": "At a glance 2",
+      "summary": "Enterprise background with client logos, independent products and current AI focus.",
+      "blocks": [
+        {
+          "id": "overview-2-enterprise",
+          "type": "text",
+          "paragraphs": [
+            "10+ years designing complex, data-rich products across IoT, blockchain and DeFi, for startups, agencies and global companies."
+          ]
+        },
+        {
+          "id": "overview-2-products",
+          "type": "text",
+          "paragraphs": [
+            "Today I design and build AI-native products, with conversational and generative UI."
+          ]
+        },
+        {
+          "id": "overview-3-built",
+          "type": "text",
+          "paragraphs": [
+            "Shipping and prototyping in code: Merlin, Bastion, Rios and Porter."
           ]
         }
       ]
@@ -4763,7 +4729,7 @@
       "url": "assets/bastion.mp4",
       "alt": "",
       "width": 1920,
-      "height": 1200
+      "height": 1440
     },
     {
       "id": "porter-cover",

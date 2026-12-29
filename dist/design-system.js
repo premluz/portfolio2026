@@ -10,13 +10,15 @@ const spaceSizes=['xsmall','small','medium','large','xlarge','xxlarge'];
 // Eyebrow style: the small labels above values and sections, in tracked capitals or in sentence case a step bolder than body.
 const eyebrowStyles=['uppercase','normal'];
 const eyebrowStyleLabels={uppercase:'Uppercase',normal:'Normal (sentence case, bolder)'};
+const fontFamilies=['system','roboto'];
+const fontFamilyLabels={system:'System',roboto:'Roboto'};
 const spaceSizeLabels={xsmall:'Extra small',small:'Small',medium:'Medium',large:'Large',xlarge:'Extra large',xxlarge:'Extra extra large'};
-const optionLabel=(key,option)=>key==='headingWeight'||key==='bodyWeight'?({thin:'Thin (300)',regular:'Regular (400)',medium:'Medium (500)',bold:'Bold (600)',display:'Display (700, as hero project titles)'}[option]):key==='headingSize'?headingSizeLabels[option]:key==='spaceSize'||key==='rhythmSize'?spaceSizeLabels[option]:key==='eyebrowStyle'?eyebrowStyleLabels[option]:option[0].toUpperCase()+option.slice(1);
-const controls=[['typeSize','Text size',sizes],['headingSize','Heading size',headingSizes],['spaceSize','Spacing',spaceSizes],['rhythmSize','Section spacing',spaceSizes],['logoSize','Logo size',sizes],['headingWeight','Header weight',headingWeights],['bodyWeight','Body weight',weights],['typeTracking','Letter spacing',sizes],['typeLeading','Line spacing',sizes],['eyebrowStyle','Label style',eyebrowStyles]];
+const optionLabel=(key,option)=>key==='headingWeight'||key==='bodyWeight'?({thin:'Thin (300)',regular:'Regular (400)',medium:'Medium (500)',bold:'Bold (600)',display:'Display (700, as hero project titles)'}[option]):key==='headingSize'?headingSizeLabels[option]:key==='spaceSize'||key==='rhythmSize'?spaceSizeLabels[option]:key==='eyebrowStyle'?eyebrowStyleLabels[option]:key==='fontFamily'?fontFamilyLabels[option]:option[0].toUpperCase()+option.slice(1);
+const controls=[['fontFamily','Font',fontFamilies],['typeSize','Text size',sizes],['headingSize','Heading size',headingSizes],['spaceSize','Spacing',spaceSizes],['rhythmSize','Section spacing',spaceSizes],['logoSize','Logo size',sizes],['headingWeight','Header weight',headingWeights],['bodyWeight','Body weight',weights],['typeTracking','Letter spacing',sizes],['typeLeading','Line spacing',sizes],['eyebrowStyle','Label style',eyebrowStyles]];
 export {controls as designSettingControls};
 export function normalizeDesignSettings(value={}){
  const legacyWeight={small:'thin',medium:'regular',large:'bold'}[value?.typeWeight]||'regular';
- return Object.fromEntries(controls.map(([key,,options])=>[key,options.includes(value?.[key])?value[key]:key==='headingWeight'||key==='bodyWeight'?legacyWeight:key==='headingSize'?'auto':key==='eyebrowStyle'?'uppercase':'medium']));
+ return Object.fromEntries(controls.map(([key,,options])=>[key,options.includes(value?.[key])?value[key]:key==='headingWeight'||key==='bodyWeight'?legacyWeight:key==='headingSize'?'auto':key==='eyebrowStyle'?'uppercase':key==='fontFamily'?'system':'medium']));
 }
 export function applyDesignSettings(root,value){
  const settings=normalizeDesignSettings(value);for(const [key] of controls)root.dataset[key]=settings[key];return settings;

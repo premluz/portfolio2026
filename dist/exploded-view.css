@@ -22,6 +22,10 @@
 .exploded-view-lead{display:none}
 :root[data-hero-project-lead="on"] .exploded-view-lead{display:grid;justify-items:inherit;gap:var(--space-4)}
 :root[data-hero-project-lead="on"] .exploded-view-title{font-size:var(--exploded-lead-name-size);letter-spacing:var(--letter-spacing-heading);line-height:var(--line-height-heading)}
+:root[data-hero-project-title-size="xsmall"]{--exploded-lead-title-size:var(--exploded-lead-title-size-xsmall)}
+:root[data-hero-project-title-size="small"]{--exploded-lead-title-size:var(--exploded-lead-title-size-small)}
+:root[data-hero-project-title-size="medium"]{--exploded-lead-title-size:var(--exploded-lead-title-size-medium)}
+:root[data-hero-project-title-size="large"]{--exploded-lead-title-size:var(--exploded-lead-title-size-large)}
 .exploded-view-lead-title{font-size:var(--exploded-lead-title-size);font-weight:var(--exploded-title-weight);letter-spacing:var(--exploded-title-tracking);line-height:var(--exploded-title-leading);text-wrap:balance}
 .exploded-view-lead-sentence{max-width:var(--exploded-lead-sentence-max);font-size:var(--font-size-body);line-height:var(--line-height-body);color:var(--body-ink);text-wrap:pretty}
 .exploded-view[data-exploded-mirrored="true"] .exploded-view-lead .hero-project-tags{justify-content:flex-end}
