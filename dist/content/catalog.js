@@ -594,7 +594,7 @@ export const catalog={
       "type": "portfolio-item",
       "status": "published",
       "slug": "tracr",
-      "title": "Hired for a design system; expanded the remit into a strategic platform redesign",
+      "title": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign  ",
       "name": "Blockchain traceability",
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
       "category": "Blockchain traceability",
@@ -843,7 +843,7 @@ export const catalog={
       ],
       "featured": true,
       "client": "Tracr",
-      "pageTitle": "Hired for a design system; expanded the remit into a strategic platform redesign",
+      "pageTitle": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign",
       "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
       "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
       "prototype": {
@@ -1108,6 +1108,27 @@ export const catalog={
           }
         },
         {
+          "id": "merlin-assets-ask",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-asset-1",
+              "type": "image",
+              "mediaId": "merlin-asset-01",
+              "title": "Prompt first entry",
+              "caption": "Merlin opens with one question bar and two live signals: portfolio value and market regime. Starter prompts remove the blank screen and take you straight into analysis.",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
           "id": "merlin-assets-reasoning",
           "type": "section",
           "title": "",
@@ -1119,8 +1140,8 @@ export const catalog={
               "id": "merlin-asset-2",
               "type": "image",
               "mediaId": "merlin-asset-02",
-              "title": "",
-              "caption": "",
+              "title": "Structured discovery inside an AI product",
+              "caption": "Browse and query share one system. The Screener filters bonds, real estate, credit, crypto, and equities using the same cards the agent creates in chat.",
               "layout": {
                 "span": 2,
                 "width": "page"
@@ -1140,8 +1161,8 @@ export const catalog={
               "id": "merlin-asset-3",
               "type": "image",
               "mediaId": "merlin-asset-03",
-              "title": "",
-              "caption": "",
+              "title": "Deep dive and live workspace side by side",
+              "caption": "Check price action, fundamentals, and bull or bear points while the agent builds a comparison panel next to it.",
               "layout": {
                 "span": 2,
                 "width": "page"
@@ -1161,8 +1182,8 @@ export const catalog={
               "id": "merlin-asset-4",
               "type": "image",
               "mediaId": "merlin-asset-04",
-              "title": "",
-              "caption": "",
+              "title": "Decision first portfolio summary",
+              "caption": "Leads with what needs attention instead of raw tables. Performance sits above recent changes, risk alerts, and attribution so shifts read at a glance.",
               "layout": {
                 "span": 2,
                 "width": "page"
@@ -1182,8 +1203,29 @@ export const catalog={
               "id": "merlin-asset-5",
               "type": "image",
               "mediaId": "merlin-asset-05",
-              "title": "",
-              "caption": "",
+              "title": "Clear risk checks",
+              "caption": "Turns concentration rules into plain visual status. It flags the breached Crypto limit (37.7% vs. 20%) and traces it to the positions behind it.",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-assets-screener",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-asset-6",
+              "type": "image",
+              "mediaId": "merlin-asset-06",
+              "title": "Live market context",
+              "caption": "Pairs macro benchmarks with anomaly flags and short notes for a quick pulse check before digging into individual assets.",
               "layout": {
                 "span": 2,
                 "width": "page"
@@ -1215,8 +1257,8 @@ export const catalog={
               "id": "merlin-asset-7",
               "type": "image",
               "mediaId": "merlin-asset-07",
-              "title": "",
-              "caption": "",
+              "title": "Safe generative UI architecture",
+              "caption": "The model outputs validated JSON scenes from a tested component registry instead of writing UI code. Steps stay traceable, unknown nodes fail safely, and external agents push live views over MCP.",
               "layout": {
                 "span": 2,
                 "width": "page"
@@ -1248,8 +1290,8 @@ export const catalog={
               "id": "merlin-asset-8",
               "type": "image",
               "mediaId": "merlin-asset-08",
-              "title": "",
-              "caption": "",
+              "title": "Theming with design tokens",
+              "caption": "The same Risk card switches across five visual modes through CSS tokens alone, keeping generated UI separate from styling.",
               "layout": {
                 "span": 2,
                 "width": "page"
@@ -3824,7 +3866,7 @@ export const catalog={
           "id": "overview-2-enterprise",
           "type": "text",
           "paragraphs": [
-            "10+ years designing complex, data-rich products across IoT, blockchain and DeFi, for startups, agencies and global companies."
+            "Leading design on data-rich systems and enterprise transformation across regulated sectors for startups and global companies."
           ]
         },
         {
@@ -4523,7 +4565,7 @@ export const catalog={
       "url": "assets/ui/merlin/merlin-asset-01.png",
       "alt": "Merlin landing page with a question box and three suggested investigations",
       "width": 3200,
-      "height": 2400
+      "height": 1960
     },
     {
       "id": "merlin-asset-02",

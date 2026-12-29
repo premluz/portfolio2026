@@ -4587,7 +4587,7 @@ export const catalog={
       "url": "assets/ui/merlin/merlin-asset-01.png",
       "alt": "Merlin landing page with a question box and three suggested investigations",
       "width": 3200,
-      "height": 2400
+      "height": 1960
     },
     {
       "id": "merlin-asset-02",
