@@ -5,7 +5,8 @@ import {HERO_SCENE_FRAMES,heroProjectShellScene,heroProjectShellMarkup,sizeHeroS
 import {content} from '../dist/content/local.js';
 import {extrusionFaces} from '../dist/gallery-extrusion.js';
 import {explodedScenes,heroProjectScenes,heroProjectCarousels} from '../dist/exploded-scenes.js';
-import {CAROUSEL_START,carouselTarget,swapMix,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
+import {CAROUSEL_START,carouselTarget,swapMix,swapDuration,slideProgress,assertCarousel,carouselMarkup,SLIDE} from '../dist/exploded-carousel.js';
+import {DURATION} from '../dist/motion-tokens.js';
 import {explodedCaptures as capturedRecords} from '../dist/exploded-captures.js';
 import {explodedManualCaptures} from '../dist/exploded-manual.js';
 import {HOME_SECTION_DEFAULTS} from '../dist/home-sections.js';
@@ -179,8 +180,12 @@ assert(clientStyles.includes('exploded-view.css'));
  assert.equal(explodedFlat(page(),{matches:true}),true,'Phones stay flat whatever the setting');
  assert.equal(explodedFlat(page(),null),false,'No media query, no setting: slanted');
  assert.match(await readFile(new URL('exploded-view.css',dist),'utf8'),/\.exploded-carousel\{[^}]*display:none/,'The picker is hidden unless the setting is on');}
-{const [carouselCode,carouselCss]=await Promise.all(['exploded-carousel.js','exploded-view.css'].map(file=>readFile(new URL(file,dist),'utf8')));
+{const [carouselCode,carouselCss,stageCode]=await Promise.all(['exploded-carousel.js','exploded-view.css','exploded-stage.js'].map(file=>readFile(new URL(file,dist),'utf8')));
  assert(carouselCode.includes("mountSelectionPill(this.group,{items:'[data-exploded-carousel-option]',current:'[aria-pressed=\"true\"]'})")&&carouselCode.includes('this.pill.destroy()'),'The scene picker mounts and cleans up the shared sliding selection pill');
+ assert(carouselCode.includes('this.view.restartClips?.(this.scenes[target])')&&stageCode.includes('restartClips(scene){'),'Switching scene with the pill restarts clips of the target scene from the beginning');
+ assert(stageCode.includes('this.swapping||!this.active||set.node.hidden||!set.ready'),'Clips pause while a carousel swap is in flight and resume on settle');
+ assert.equal(swapDuration({width:1760,height:990}),DURATION.explodedSwap,'Landscape scenes keep the full swap duration');
+ assert(swapDuration({width:393,height:852})<DURATION.explodedSwap&&swapDuration({width:393,height:852})===Math.round(DURATION.explodedSwap*SLIDE.minDurationShare),'Narrow portrait scenes scale down swap duration to the minimum share');
  assert(carouselCss.includes('--control-item-fill:var(--exploded-carousel-pressed)')&&carouselCss.includes(':root.section-cta-reverse .exploded-carousel{--control-item-fill:var(--button-reverse-fill)}'),'The scene picker pill uses the picker pressed fill and follows Reverse primary buttons');}
 const layout=await readFile(new URL('home-layout.js',dist),'utf8');
 assert(layout.includes('${homeOverviewMarkup()}<div class="hero-projects" data-home-section="hero-projects" hidden></div>'),'Hero projects follow the hero, hidden until a project is set to Exploded hero');

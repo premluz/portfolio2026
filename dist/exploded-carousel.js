@@ -10,7 +10,9 @@ import {mountSelectionPill} from './selection-pill.js';
 // click mid-swap plays it back from where it is. Off unless the setting is on (`data-exploded-carousel="on"` on <html>).
 // `travel`: how far a card slides, as a share of the scene width. `stagger`: the delay between neighbouring cards, as a share
 // of the swap; it shrinks for scenes with many layers so every card still gets at least `minSpan` of the swap to move.
-export const SLIDE=Object.freeze({travel:.45,stagger:.07,minSpan:.55});
+export const SLIDE=Object.freeze({travel:.45,stagger:.07,minSpan:.55,minDurationShare:.58});
+// Narrow portrait scenes (Bastion) travel a fraction of a desktop scene's width, so their swap scales down to keep pace.
+export const swapDuration=scene=>Math.round(DURATION.explodedSwap*Math.max(SLIDE.minDurationShare,Math.min(1,scene.width/scene.height)));
 
 // Scenes in one carousel share the plane, so they must share its size, fit and pose; anything else would jump on a swap.
 export function assertCarousel(scenes){
@@ -71,6 +73,7 @@ export class ExplodedCarousel{
   if(this.dead||!this.view.built)return;
   const next=carouselTarget(this.state,index);if(next===this.state)return;
   this.preload();this.state=next;const target=next.aim?next.to:next.from;
+  this.view.restartClips?.(this.scenes[target]);
   for(const option of this.group.querySelectorAll('[data-exploded-carousel-option]'))option.setAttribute('aria-pressed',String(Number(option.dataset.explodedCarouselOption)===target));
   // Reduced motion swaps at once.
   if(this.reduced()){this.state={...next,s:next.aim};this.apply();return;}
@@ -78,7 +81,7 @@ export class ExplodedCarousel{
  }
  tick(time){
   this.frame=0;if(this.dead)return;
-  const step=this.last===undefined?0:(time-this.last)/DURATION.explodedSwap,{s,aim}=this.state;this.last=time;
+  const duration=swapDuration(this.scenes[this.state.from]),step=this.last===undefined?0:(time-this.last)/duration,{s,aim}=this.state;this.last=time;
   this.state={...this.state,s:aim>s?Math.min(aim,s+step):Math.max(aim,s-step)};this.apply();
   if(this.state.s!==this.state.aim)this.frame=this.environment.requestAnimationFrame(next=>this.tick(next));
  }

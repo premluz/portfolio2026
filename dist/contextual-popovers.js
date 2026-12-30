@@ -33,13 +33,15 @@ export function contextualPopoverPosition(anchor,size,viewport,gap=CONTEXTUAL_PO
 export function mountContextualPopovers({root=document,reduced=()=>false,onRoute=()=>{}}={}){
  const panel=document.createElement('div');panel.id='contextualPopover';panel.className='contextual-popover glass-surface';panel.hidden=true;panel.tabIndex=-1;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','More context');document.body.append(panel);
  const entries=new Map(contextualEntries().map(entry=>[entry.id,entry]));
- let trigger=null,focusReturn=null,pinned=false,closing=false,timer=0,animation=null,epoch=0;
+ let trigger=null,focusReturn=null,pinned=false,closing=false,timer=0,animation=null,inAnim=null,outAnim=null,outgoing=null,epoch=0;
+ const canAnimate=()=>!reduced()&&document.documentElement?.dataset.animation!=='off'&&typeof panel.animate==='function';
+ const clearMorph=()=>{inAnim?.cancel();outAnim?.cancel();inAnim=null;outAnim=null;outgoing?.remove();outgoing=null;panel.style.height='';panel.style.overflow='';};
  const position=()=>{if(!trigger||!trigger.isConnected){close(true);return;}panel.style.maxHeight=(innerHeight-32)+'px';panel.style.width=Math.min(420,innerWidth-32)+'px';const rect=trigger.getBoundingClientRect(),size=panel.getBoundingClientRect(),next=contextualPopoverPosition(rect,size,{width:innerWidth,height:innerHeight});panel.style.left=next.left+'px';panel.style.top=next.top+'px';panel.style.transformOrigin=next.above?'bottom left':'top left';};
  const animate=(open,done=()=>{})=>{
   const generation=++epoch,current=animation?getComputedStyle(panel):null;
   const from=current?{opacity:current.opacity,transform:current.transform,clipPath:current.clipPath}:{opacity:open?0:1,transform:open?'translateY(5px) scale(.965)':'translateY(0) scale(1)',clipPath:open?'inset(40% 30% 40% 30% round 24px)':'inset(0% 0% 0% 0% round 24px)'};
-  animation?.cancel();animation=null;
-  if(reduced()||document.documentElement?.dataset.animation==='off'||!panel.animate){done();return;}
+  animation?.cancel();animation=null;clearMorph();
+  if(!canAnimate()){done();return;}
   const frames=open?[
    {...from,offset:0},
    {opacity:1,transform:'translateY(-1px) scale(1.025)',clipPath:'inset(0% 0% 0% 0% round 24px)',offset:.64},
@@ -49,8 +51,42 @@ export function mountContextualPopovers({root=document,reduced=()=>false,onRoute
   animation=panel.animate(frames,{duration:open?340:180,easing:open?EASE.settle:EASE.leave,fill:'both'});
   animation.finished.then(()=>{if(generation!==epoch)return;animation?.cancel();animation=null;done();},()=>{});
  };
- const close=(immediate=false)=>{clearTimeout(timer);pinned=false;closing=true;if(!trigger&&panel.hidden)return;trigger?.setAttribute('aria-expanded','false');trigger=null;delete document.documentElement.dataset.contextPopoverOpen;if(immediate){++epoch;animation?.cancel();animation=null;panel.hidden=true;}else animate(false,()=>{panel.hidden=true;});};
- const open=(node,{pin=false,focus=false}={})=>{clearTimeout(timer);const entry=entries.get(node?.dataset.contextId);if(!entry)return;if(trigger===node&&!panel.hidden){pinned=pinned||pin;if(focus)(panel.querySelector('a')||panel).focus({preventScroll:true});return;}const shouldEnter=panel.hidden||closing;closing=false;trigger?.setAttribute('aria-expanded','false');trigger=node;pinned=pin;node.setAttribute('aria-expanded','true');node.setAttribute('aria-controls',panel.id);panel.innerHTML=contextualPopoverMarkup(entry);panel.hidden=false;document.documentElement.dataset.contextPopoverOpen='true';position();if(shouldEnter)animate(true);if(focus)(panel.querySelector('a')||panel).focus({preventScroll:true});};
+ const morph=(prevRect,prevCopy,dir)=>{
+  const generation=++epoch,nextRect=panel.getBoundingClientRect();
+  const dx=prevRect.left-nextRect.left,dy=prevRect.top-nextRect.top,heightChanged=Math.abs(prevRect.height-nextRect.height)>1;
+  if(heightChanged){panel.style.overflow='hidden';}
+  const fromFrame={transform:`translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0)`,...(heightChanged?{height:`${prevRect.height.toFixed(1)}px`}:{})};
+  const toFrame={transform:'translate3d(0,0,0)',...(heightChanged?{height:`${nextRect.height.toFixed(1)}px`}:{})};
+  animation=panel.animate([fromFrame,toFrame],{duration:260,easing:EASE.settle,fill:'both'});
+  const nextCopy=panel.querySelector?.('.contextual-popover-copy');
+  if(prevCopy&&typeof panel.append==='function'&&typeof prevCopy.animate==='function'){
+   prevCopy.className='contextual-popover-copy contextual-popover-copy-leaving';prevCopy.setAttribute('aria-hidden','true');
+   outgoing=prevCopy;panel.append(prevCopy);
+   outAnim=prevCopy.animate([{opacity:1,transform:'translateX(0)',filter:'blur(0px)'},{opacity:0,transform:`translateX(${-dir*10}px)`,filter:'blur(2px)'}],{duration:140,easing:EASE.leave,fill:'forwards'});
+  }
+  if(nextCopy&&typeof nextCopy.animate==='function'){
+   inAnim=nextCopy.animate([{opacity:0,transform:`translateX(${dir*12}px)`,filter:'blur(2px)'},{opacity:1,transform:'translateX(0)',filter:'blur(0px)'}],{duration:240,easing:EASE.settle,fill:'both'});
+  }
+  animation.finished.then(()=>{if(generation!==epoch)return;animation?.cancel();animation=null;clearMorph();},()=>{});
+ };
+ const close=(immediate=false)=>{clearTimeout(timer);pinned=false;closing=true;if(!trigger&&panel.hidden)return;trigger?.setAttribute('aria-expanded','false');trigger=null;delete document.documentElement.dataset.contextPopoverOpen;if(immediate){++epoch;animation?.cancel();animation=null;clearMorph();panel.hidden=true;}else animate(false,()=>{panel.hidden=true;});};
+ const open=(node,{pin=false,focus=false}={})=>{
+  clearTimeout(timer);const entry=entries.get(node?.dataset.contextId);if(!entry)return;
+  if(trigger===node&&!panel.hidden){pinned=pinned||pin;if(focus)(panel.querySelector('a')||panel).focus({preventScroll:true});return;}
+  const prevTrigger=trigger,shouldEnter=panel.hidden||closing,shouldMorph=!shouldEnter&&Boolean(prevTrigger&&prevTrigger!==node)&&canAnimate();
+  const prevRect=shouldMorph?panel.getBoundingClientRect():null,prevCopy=shouldMorph?panel.querySelector?.('.contextual-popover-copy')||null:null;
+  const prevAnchor=shouldMorph?prevTrigger.getBoundingClientRect():null;
+  if(shouldMorph){animation?.cancel();animation=null;clearMorph();}
+  closing=false;trigger?.setAttribute('aria-expanded','false');trigger=node;pinned=pin;node.setAttribute('aria-expanded','true');node.setAttribute('aria-controls',panel.id);
+  panel.innerHTML=contextualPopoverMarkup(entry);panel.hidden=false;document.documentElement.dataset.contextPopoverOpen='true';position();
+  if(shouldEnter)animate(true);
+  else if(shouldMorph){
+   const nextAnchor=node.getBoundingClientRect();
+   const dir=Math.sign((nextAnchor.left+nextAnchor.width/2)-(prevAnchor.left+prevAnchor.width/2))||Math.sign((nextAnchor.top+nextAnchor.height/2)-(prevAnchor.top+prevAnchor.height/2))||1;
+   morph(prevRect,prevCopy,dir);
+  }
+  if(focus)(panel.querySelector('a')||panel).focus({preventScroll:true});
+ };
  const deferClose=()=>{clearTimeout(timer);if(!pinned)timer=setTimeout(()=>{if(!panel.contains(document.activeElement)&&document.activeElement!==trigger)close();},180);};
  const over=e=>{const node=e.target.closest?.('[data-context-id]');if(node&&!node.contains(e.relatedTarget))open(node);};
  const out=e=>{const node=e.target.closest?.('[data-context-id]');if(node&&!node.contains(e.relatedTarget)&&!panel.contains(e.relatedTarget))deferClose();};

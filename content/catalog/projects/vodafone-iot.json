@@ -3,7 +3,7 @@
   "type": "portfolio-item",
   "status": "published",
   "slug": "vodafone-iot",
-  "title": "Research-informed transformation of an IoT connectivity platform around how users actually work",
+  "title": "Research-informed transformation around how users actually work",
   "name": "IoT connectivity",
   "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
   "category": "Enterprise IoT platform",
@@ -273,7 +273,7 @@
   ],
   "featured": true,
   "client": "Vodafone",
-  "pageTitle": "Research-informed transformation of an IoT connectivity platform around how users actually work",
+  "pageTitle": "Research-informed transformation around how users actually work",
   "intro": "Led a workstream on an enterprise transformation programme to revamp an IoT connectivity platform supporting 240M+ devices. Owned the dashboard, analytics, and operational workflows.",
   "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
   "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier."

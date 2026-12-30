@@ -218,6 +218,11 @@ const CAPTURES={
   clips:[{route:'/',ready:'.astryx-card',cursor:true,steps:[
    {pause:300},
    {hover:'internal:role=button[name="Open assistant"s]',glide:380,dwell:350},{press:'Open assistant'},
+   {pause:300},
+   {hover:':text-is("Review Priya’s $240 payment request.")',glide:300,dwell:180},
+   {hover:':text-is("View market opportunities")',glide:260,dwell:180},
+   {hover:':text-is("View portfolio details")',glide:260,dwell:200},
+   {hover:'[aria-label="Message input"]',glide:340,dwell:140},
    {type:'Send $50 to Daniel for coffee',into:'Message input',delay:BASTION_TYPE_MS},{wait:'Which Daniel did you mean?'},
    // In the chat a pick only selects; Continue moves on.
    {hover:':text-is("Daniel Jones")',glide:380,dwell:140},{choose:'Daniel Jones'},...BASTION_CONTINUE,{wait:BASTION_SEND_FUNDS},

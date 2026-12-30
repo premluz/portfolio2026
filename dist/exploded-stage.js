@@ -166,12 +166,15 @@ export class ExplodedView{
  // and `fade`. Sets not listed are hidden. The prototype dialog grows from the ground image of the most visible set.
  setMix(mix){
   this.mix=mix;const top=mix.reduce((best,item)=>item.layers[0].fade>best.layers[0].fade?item:best,mix[0]);
+  const swapping=mix.length>1||mix.some(item=>item.layers.some(layer=>layer.fade<1));
   for(const set of this.sets){
    set.node.hidden=!mix.some(item=>item.set===set);
    const image=set.layers[0].image;
    if(set===top.set)image.dataset.explodedFocus='';else delete image.dataset.explodedFocus;
   }
-  this.syncClips();this.schedule();
+  const settled=swapping?null:top.set;
+  if(swapping!==this.swapping||settled!==this.settledSet){this.swapping=swapping;this.settledSet=settled;this.syncClips();}
+  this.schedule();
  }
  applyTheme(){
   if(this.dead)return;
@@ -185,14 +188,26 @@ export class ExplodedView{
   }
   this.syncClips();
  }
- // Clips hydrate and play only once stills are ready, while their set is shown and the section is near the screen.
+ // Clips hydrate and play only once stills are ready, while their set is shown, settled and near the screen.
+ restartClips(scene){
+  const set=this.sets?.find(item=>item.scene.id===scene.id);
+  if(!set)return;
+  set.restartPending=true;
+  for(const video of set.node.querySelectorAll(':scope .exploded-layer-clip')){
+   // Hide the old frame during the slide so the poster travels cleanly; seek runs once the swap settles.
+   delete video.dataset.playing;
+   if(!this.swapping&&!set.node.hidden&&video.currentTime!==0)video.currentTime=0;
+  }
+ }
  syncClips(){
   for(const set of this.sets||[])for(const video of set.node.querySelectorAll(':scope .exploded-layer-clip')){
-   if(!this.active||set.node.hidden||!set.ready){video.pause();continue;}
+   if(this.swapping||!this.active||set.node.hidden||!set.ready){video.pause();continue;}
    if(!video.getAttribute('src')&&video.dataset.clipSrc){video.preload='auto';video.src=video.dataset.clipSrc;}
+   if(set.restartPending&&video.currentTime!==0)video.currentTime=0;
    // A browser may refuse autoplay (the still then simply stays); pause() interrupting a pending play() is expected.
    video.play().catch(error=>{if(error.name!=='NotAllowedError'&&error.name!=='AbortError')throw error;});
   }
+  if(!this.swapping)for(const set of this.sets||[])if(!set.node.hidden&&set.ready)set.restartPending=false;
  }
  setActive(active){
   if(this.dead||active===this.active)return;this.active=active;

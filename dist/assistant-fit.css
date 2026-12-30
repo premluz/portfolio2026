@@ -16,7 +16,7 @@ tr[data-fit-status="partial"] .ask-fit-status{color:var(--fit-partial)}
 .ask-fit-evidence{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
 .ask-fit-table td.ask-fit-evidence{display:table-cell}
 .ask-fit-source{display:inline-block;margin:0 var(--space-2) var(--space-1) 0;color:var(--body-ink);text-decoration:underline;text-decoration-color:var(--dock-outline);text-underline-offset:.2em}
-a.ask-fit-source:is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor}
+a.ask-fit-source:is(:hover,:focus-visible){color:var(--link-hover-ink);text-decoration-color:transparent}
 @media(max-width:600px){
  .ask-fit-table thead{display:none}
  .ask-fit-table,.ask-fit-table tbody,.ask-fit-table tr,.ask-fit-table td,.ask-fit-table td.ask-fit-evidence{display:block}

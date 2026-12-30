@@ -843,8 +843,8 @@ export const catalog={
       ],
       "featured": true,
       "client": "Tracr",
-      "pageTitle": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign",
-      "intro": "Tracr brought me in to introduce a design system. Research showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
+      "pageTitle": "Hired for a design system, uncovered the core problem",
+      "intro": "Tracr brought me in to introduce a design system. My audit showed the problem ran deeper: an architecture built from bolted-on features. I used the design system as the vehicle for an incremental redesign, cut ten sections to three, and unified five workflows into one action model.",
       "challenge": "The technology was ambitious; the experience wasn't. Workflows and patterns were inconsistent, teams solved the same problems again and again, and every fix was custom and slow. The product was live, design maturity was low and stakeholder trust was fragile, so every change had to ship incrementally and show its value straight away.",
       "prototype": {
         "label": "View prototype"
@@ -937,7 +937,7 @@ export const catalog={
         {
           "id": "themes",
           "metric": "0 → MVP",
-          "claim": "Live market and portfolio data in beta — shipped via agentic coding on an AI-native design system with near-zero UI drift."
+          "claim": "Live market and portfolio data in beta, shipped via agentic coding on an AI-native design system with near-zero UI drift."
         }
       ],
       "shortCategory": "AI financial analysis",
@@ -958,7 +958,7 @@ export const catalog={
         }
       ],
       "intro": "I designed an AI-native investment workspace for asset discovery, risk analysis, and portfolio review, with traceable reasoning and generative UI built around each query. It started as an experiment, and became the foundation of a real product, now in beta.",
-      "challenge": "Most AI finance tools answer in a chat bubble with a chart attached. The answer scrolls away, and its numbers are hard to trace. I wanted answers an analyst could check, keep and build on, in a tool calm and premium enough to spend a working day in.",
+      "challenge": "Financial software sits at two extremes: dense terminals built for speed, or AI chat apps where an answer scrolls away and its numbers can’t be traced. There is nothing in between, a workspace where you can ask a question in natural language and get a verifiable, lasting artefact you can actually work with.",
       "role": "Sole designer and builder",
       "impact": "AI-native, Generative UI, Design system, Prototype in code",
       "keyWork": "React 19, TypeScript, Vite, Zod, Zustand, Meta's Astryx, Recharts, D3, Lightweight Charts, pdf.js, MCP, a Node data gateway, OpenAI, Anthropic or Ollama, Storybook, Playwright, Vitest.",
@@ -976,11 +976,11 @@ export const catalog={
           "label": "Raw colour values in 730 source files"
         },
         {
-          "value": "~40",
+          "value": "45",
           "label": "Generated component types with schema and story"
         }
       ],
-      "lesson": "Agents follow what the build checks and drift from everything else. Writing the rules took a day; making the build enforce them is what kept 37 phases looking like one product. I still can't build everything I can imagine, so each phase had to leave Merlin useful on its own.",
+      "lesson": "",
       "heroMediaId": "merlin-cover",
       "hoverVideoId": "merlin-walkthrough",
       "hoverVideo": "on",
@@ -999,112 +999,6 @@ export const catalog={
           "layout": {
             "columns": 2,
             "mediaFit": "contain"
-          }
-        },
-        {
-          "id": "merlin-overview",
-          "type": "text",
-          "label": "Overview",
-          "title": "Overview",
-          "paragraphs": [
-            "Merlin is a generative intelligence workspace for analysts and portfolio managers. Instead of loading static dashboards or dumping text into a chat window, you ask a question in natural language, watch the agent’s reasoning stream step by step, and see the interface assemble itself from live components.",
-            "It’s built around Solent Markets, a fictional EU-regulated venue for tokenized real-world assets, bringing research, market activity, compliance, and risk into a single workspace."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
-          "id": "merlin-why",
-          "type": "text",
-          "label": "Why I built it",
-          "title": "Merlin started as an experiment",
-          "paragraphs": [
-            "I follow financial markets closely, and the tools I used were either dense terminals or chat apps. I wanted something calm and premium that still gets to an answer fast.",
-            "Merlin started as an experiment with two ideas: a design system that AI agents can build with, and generative UI inside a conversation. I believed early that interfaces would assemble themselves around a question and fall away once it was answered. The parts worth keeping should outlive the chat. A good answer becomes an artefact, its components stay usable, and analysis can be built up in one workspace and shared with others.",
-            "The limit was always time. I'm one person and could imagine far more than I could build, so I treated Merlin as a test of how far one designer, a strict system and coding agents can push a real product, and kept it useful at every step."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
-          "id": "merlin-role",
-          "type": "text",
-          "label": "My role",
-          "title": "My role",
-          "paragraphs": [
-            "I architected, designed, and directed Merlin from scratch: the scene contract, component registry, visual system, theme architecture, MCP server, and the fictional Solent Markets universe (seven source systems and recurring entities across 11 scenes so the numbers always agree).",
-            "I worked with AI coding agents as the executor across gated phases, each closed with automated checks and visual review before moving on. The product direction, what to cut, and how the interface should feel were my calls."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
-          "id": "merlin-personas",
-          "type": "text",
-          "label": "Personas",
-          "title": "Three synthetic personas shaping the workspace",
-          "paragraphs": [
-            "To keep the workspace grounded across experience levels, I used three synthetic personas: the Retail Growth Builder, a novice looking for high-conviction entries and catalysts through visual breakdowns rather than dense 10-K tables; and the Retired Wealth Preserver, a seasoned investor focused on capital protection, steady yield, and low drawdown risk.",
-            "At the institutional end, the Cross-Asset Risk Analyst tracks intraday anomalies, filings, and FX volatility and expects zero-wait, source-linked evidence."
-          ],
-          "layout": {
-            "columns": 2
-          }
-        },
-        {
-          "id": "merlin-assets-personas",
-          "type": "section",
-          "title": "",
-          "layout": {
-            "columns": 2
-          },
-          "items": [
-            {
-              "id": "merlin-personas-video",
-              "type": "video",
-              "mediaId": "merlin-personas",
-              "autoplay": true,
-              "title": "",
-              "caption": "",
-              "layout": {
-                "span": 2,
-                "width": "page"
-              }
-            }
-          ]
-        },
-        {
-          "id": "merlin-decisions",
-          "type": "text",
-          "title": "Decisions and trade-offs",
-          "paragraphs": [],
-          "bullets": [
-            {
-              "lead": "Stream the reasoning, then get out of the way.",
-              "text": "Every step streams into a visible trail with its timing and sources, then folds into one line once the view mounts. Live replay is capped at 300ms per step so it doesn't double the wait time, and a generation counter ensures new queries always supersede stale runs."
-            },
-            {
-              "lead": "Consistent visual language across every surface.",
-              "text": "Assets share the same UI primitives everywhere: table rows, mover strips, Discover cards, chat answers, and detail pages. Generated views reuse the exact same cards as the rest of the workspace rather than introducing a separate \"AI look.\""
-            },
-            {
-              "lead": "Clear boundaries between data and AI.",
-              "text": "Merlin is advisory only, with no order tickets or execution buttons. Short AI notes explain what moved a number alongside its source and confidence, set in a dedicated typeface so the agent's voice is always distinct from raw data."
-            },
-            {
-              "lead": "Privacy-first portfolio analysis.",
-              "text": "Broker statement PDFs are parsed entirely in the browser and never leave your machine. Merlin prices positions locally, maps allocation, and plots risk limits on dials scaled to twice the threshold so breaches read at a glance."
-            },
-            {
-              "lead": "Public data feeds, never personal queries.",
-              "text": "Prices, fundamentals, FX, filings, and news flow through one gateway into a shared cache, pulling from CoinGecko, Finnhub, Twelve Data, SEC EDGAR, ECB rates, and Yahoo Finance RSS. The browser only ever requests public universe-wide lists, never a specific holding. If an upstream feed or API key drops out, Merlin disables the source openly or falls back to mock data so the prototype stays usable without hiding the gap."
-            }
-          ],
-          "layout": {
-            "columns": 2
           }
         },
         {
@@ -1127,6 +1021,53 @@ export const catalog={
               }
             }
           ]
+        },
+        {
+          "id": "merlin-opportunity",
+          "type": "text",
+          "label": "Opportunity",
+          "title": "Two gaps in AI-assisted analysis",
+          "paragraphs": [],
+          "bullets": [
+            {
+              "lead": "Answers that disappear:",
+              "text": "Chat bubbles are built for conversation, not investigation. Once you scroll past a chart or table, it’s dead, you can’t inspect its sources, keep the useful pieces, or build a broader view around it."
+            },
+            {
+              "lead": "Fragile, inconsistent AI UI:",
+              "text": "Letting a model generate raw interface code creates visual drift, broken states, and a jarring \"AI layer\" that feels bolted onto the rest of the product."
+            }
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-product",
+          "type": "text",
+          "label": "Product",
+          "title": "What I built",
+          "paragraphs": [
+            "Merlin is a generative workspace built around Solent Markets, a fictional EU-regulated venue for tokenized real-world assets, backed by eight source systems and recurring entities across 12 scenes so every number agrees.",
+            "Instead of navigating static dashboards, you ask a question, watch the agent’s reasoning stream step by step, and see the workspace assemble itself from live components:"
+          ],
+          "bullets": [
+            {
+              "lead": "Cross-asset screening:",
+              "text": "Filter and compare bonds, real estate, credit, crypto, and equities, despite their different underlying data structures, using one normalized card system."
+            },
+            {
+              "lead": "Side-by-side investigation:",
+              "text": "Inspect price action, fundamentals, and bull or bear points while the agent builds a comparison panel next to it."
+            },
+            {
+              "lead": "Anomaly-first portfolio views:",
+              "text": "Surface performance, recent shifts, and concentration breaches (such as exceeding the 20% Crypto limit) at the top, traced directly to the holdings behind them."
+            }
+          ],
+          "layout": {
+            "columns": 2
+          }
         },
         {
           "id": "merlin-assets-reasoning",
@@ -1213,6 +1154,86 @@ export const catalog={
           ]
         },
         {
+          "id": "merlin-personas",
+          "type": "text",
+          "label": "Users",
+          "title": "Three users, one workspace",
+          "paragraphs": [
+            "I designed Merlin to hold up across three different levels of depth without splitting into separate tools:"
+          ],
+          "bullets": [
+            {
+              "lead": "Visual catalysts over 10-K tables:",
+              "text": "For retail investors looking for high-conviction entries through clear breakdowns rather than raw filings."
+            },
+            {
+              "lead": "Capital protection and yield:",
+              "text": "For wealth preservers tracking steady income and low drawdown risk."
+            },
+            {
+              "lead": "Zero-wait, source-linked evidence:",
+              "text": "For cross-asset risk analysts monitoring intraday anomalies, filings, and FX volatility."
+            }
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-assets-personas",
+          "type": "section",
+          "title": "",
+          "layout": {
+            "columns": 2
+          },
+          "items": [
+            {
+              "id": "merlin-personas-video",
+              "type": "video",
+              "mediaId": "merlin-personas",
+              "autoplay": true,
+              "title": "",
+              "caption": "",
+              "layout": {
+                "span": 2,
+                "width": "page"
+              }
+            }
+          ]
+        },
+        {
+          "id": "merlin-decisions",
+          "type": "text",
+          "label": "Design",
+          "title": "Decisions and trade-offs",
+          "paragraphs": [],
+          "bullets": [
+            {
+              "lead": "Traceable reasoning, clean answer.",
+              "text": "In finance, an answer you can’t verify is useless. Every step streams into a visible trail with its timing and sources, then folds into a single line once the view mounts, giving you full provenance without cluttering the screen."
+            },
+            {
+              "lead": "Shared visual language for generative UI.",
+              "text": "Table rows, mover strips, Discover cards, chat answers, and detail pages all use the same UI primitives. Generated views are native to the workspace rather than styled like a separate chat layer."
+            },
+            {
+              "lead": "Hard line between data and AI.",
+              "text": "Merlin is advisory only, no order tickets, no execution buttons. Short AI notes explain what moved a number alongside its source and confidence, visually separated from raw data so the agent’s voice is never mistaken for a market figure."
+            },
+            {
+              "lead": "Privacy-first by default, local models optional.",
+              "text": "Broker statement PDFs are parsed entirely in the browser and never leave your machine. Merlin prices positions locally, maps allocation, and can run on local Llama models so sensitive financial data never has to be exposed to external providers."
+            },
+            {
+              "lead": "Public feeds, never personal queries.",
+              "text": "Prices, fundamentals, FX, filings, and news flow through one gateway into a shared cache (CoinGecko, Finnhub, Twelve Data, SEC EDGAR, ECB rates, Yahoo Finance RSS). The browser only requests universe-wide lists, never a specific holding, and question wording stays local unless explicitly opted in. If an upstream feed drops out, Merlin disables the source openly or falls back to mock data without hiding the gap."
+            }
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
           "id": "merlin-assets-screener",
           "type": "section",
           "title": "",
@@ -1236,10 +1257,11 @@ export const catalog={
         {
           "id": "merlin-system",
           "type": "text",
-          "label": "How it’s built",
-          "title": "A strict JSON contract for the UI",
+          "label": "How I Built It",
+          "title": "AI-powered, build-first approach",
           "paragraphs": [
-            "The model never writes UI code. It outputs a JSON scene validated by Zod and rendered through a 36-component registry of pure, stateless components. Malformed or unknown nodes degrade into fallback cards without crashing the screen, and external agents can push new scenes live over MCP."
+            "Instead of designing static screens in Figma and handing them off, I architected and directed Merlin directly in code with AI coding agents across dozens of gated phases, each closed with automated checks and visual review before moving on. What to build, what to cut, and how every interaction should behave were my calls.",
+            "The model never writes UI code. It outputs a Zod-validated JSON scene rendered through a 45-component registry of pure, stateless components. Unknown or malformed nodes degrade safely into fallback cards without crashing the screen, and external agents can push live scenes over MCP."
           ],
           "layout": {
             "columns": 2
@@ -1270,9 +1292,9 @@ export const catalog={
           "id": "merlin-themes",
           "type": "text",
           "label": "Design system",
-          "title": "A constitution against agent drift",
+          "title": "Design system",
           "paragraphs": [
-            "To stop coding agents from inlining colours or refactoring across layers, Merlin runs on a strict rulebook (CLAUDE.md) enforcing one-way dependencies, a 200-line file cap, and zero raw hex values. Five themes cascade through semantic tokens across 576 Playwright visual baselines, and the engine was clean enough to be forked directly for Bastion, a later mobile crypto wallet prototype."
+            "Merlin’s design system acts as a constitution against agent drift. A strict rulebook (CLAUDE.md) enforces one-way dependencies, a 200-line file cap, and zero raw hex values so coding agents can’t inline colours or refactor across layers. Five built-in themes (plus user overrides) cascade through semantic CSS tokens alone, tracked against 601 Playwright visual baselines, clean enough that the engine forked directly into Bastion, a later mobile crypto wallet prototype."
           ],
           "layout": {
             "columns": 2
@@ -1298,6 +1320,39 @@ export const catalog={
               }
             }
           ]
+        },
+        {
+          "id": "merlin-learnings",
+          "type": "text",
+          "label": "Learnings",
+          "title": "What building this way taught me",
+          "paragraphs": [],
+          "bullets": [
+            {
+              "lead": "Agents follow what the build checks and drift from everything else.",
+              "text": "Writing the design system rules took a day; making the build enforce them is what kept dozens of phases looking like one product."
+            },
+            {
+              "lead": "Ship useful increments, not grand plans.",
+              "text": "One person can always imagine more than they can build. Gating every phase so Merlin stayed usable on its own prevented half-finished features from piling up."
+            }
+          ],
+          "layout": {
+            "columns": 2
+          }
+        },
+        {
+          "id": "merlin-next",
+          "type": "text",
+          "label": "Where It Is Now & Looking Ahead",
+          "title": "From generated turns to persistent workspaces",
+          "paragraphs": [
+            "Merlin is a working beta with live public market feeds, browser-local PDF parsing, and graceful fallbacks to mock data when an upstream feed drops out. There is no backend database yet, saved state (the last 30 turns, generated artifacts, and imported holdings) persists locally in the browser via localStorage.",
+            "The next step is card-level pinning, letting analysts graduate individual generated views into persistent, data-wired workspaces backed by IndexedDB or a dedicated store."
+          ],
+          "layout": {
+            "columns": 2
+          }
         }
       ],
       "prototype": {
@@ -1352,7 +1407,7 @@ export const catalog={
       "type": "portfolio-item",
       "status": "published",
       "slug": "vodafone-iot",
-      "title": "Research-informed transformation of an IoT connectivity platform around how users actually work",
+      "title": "Research-informed transformation around how users actually work",
       "name": "IoT connectivity",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "category": "Enterprise IoT platform",
@@ -1625,7 +1680,7 @@ export const catalog={
       ],
       "featured": true,
       "client": "Vodafone",
-      "pageTitle": "Research-informed transformation of an IoT connectivity platform around how users actually work",
+      "pageTitle": "Research-informed transformation around how users actually work",
       "intro": "Led a workstream on an enterprise transformation programme to revamp an IoT connectivity platform supporting 240M+ devices. Owned the dashboard, analytics, and operational workflows.",
       "challenge": "One operator told me in research they dreaded opening the tool they needed every day. The platform was built for early adopters and grew on feature requests, with no shared model and no design system. Network experts and occasional operators shared the same screens, and anomalies in high-volume data had to be caught fast in a tool that gave no reliable way to catch them.",
       "lesson": "Optimistic delivery assumptions led to slow, painful descoping, a pattern I've seen across product teams since. Next time I'd argue for simplicity harder and earlier.",

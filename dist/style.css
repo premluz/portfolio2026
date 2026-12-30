@@ -463,7 +463,7 @@ header .theme-toggle{height:40px;padding:0 14px;border-radius:var(--radius-heade
 .site-tooltip{position:fixed;z-index:100;max-width:min(280px,calc(100vw - 24px));padding:8px 11px;border-radius:10px;background:var(--chrome);color:var(--ink);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 4px 24px #00000012;font-size:12px;line-height:1.5;pointer-events:none}
 .site-tooltip[hidden]{display:none}
 @keyframes site-tooltip-arrive{0%{opacity:0;transform:translateY(2px) scale(.96)}64%{opacity:1;transform:translateY(-1px) scale(1.025)}83%{opacity:1;transform:translateY(0) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.site-tooltip:not([hidden]){animation:site-tooltip-arrive var(--duration-tooltip-arrive) var(--ease-settle) both}
+.site-tooltip:not([hidden]):not([data-sliding="true"]){animation:site-tooltip-arrive var(--duration-tooltip-arrive) var(--ease-settle) both}
 :root[data-animation="off"] .site-tooltip:not([hidden]){animation:none!important}
 @media(prefers-reduced-motion:reduce){.site-tooltip:not([hidden]){animation:none!important}}
 :root[data-animation="off"]{scroll-behavior:auto}
@@ -496,6 +496,11 @@ header .theme-toggle{height:40px;padding:0 14px;border-radius:var(--radius-heade
 .content-video{display:block;max-width:100%;width:100%;border-radius:var(--radius-visual)}
 .content-quote{margin:0}.content-quote blockquote{margin:0}.content-quote figcaption,.block-caption{color:var(--muted);font-size:var(--font-size-small)}
 .content-link{text-decoration:underline;text-underline-offset:.2em}
+/* Global text-link hover: accent fill sweeps left-to-right behind the text and flips ink to page colour. */
+:is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a){padding:0 var(--link-hover-pad-x);margin-inline:calc(0px - var(--link-hover-pad-x));border-radius:var(--link-hover-radius);background-image:linear-gradient(var(--link-hover-fill),var(--link-hover-fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size var(--duration-link-hover) var(--ease-standard),color var(--duration-link-hover) var(--ease-standard)}
+:is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a):is(:hover,:focus-visible){background-size:100% 100%;color:var(--link-hover-ink);text-decoration-color:transparent}
+@media(prefers-reduced-motion:reduce){:is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a){transition:none}}
+:root[data-animation="off"] :is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a){transition:none}
 
 /* Case-study pane controls are authored on each block. One column is the
    default span; two columns use the full content width. */

@@ -15,7 +15,7 @@ main.home-canvas:not(.home-view-split) .homepage-layout:not(:has(.hero-about>:is
 .home-overview-title{margin:0 0 var(--overview-list-gap)}
 .home-overview-list{display:grid;gap:calc(var(--overview-list-gap) * .6);margin:0;padding:0;list-style:none;font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .home-overview-list a{color:inherit;text-decoration:none}
-.home-overview-list a:is(:hover,:focus-visible){color:var(--ink)}
+.home-overview-list a:is(:hover,:focus-visible){color:var(--link-hover-ink)}
 .home-overview-row{display:grid;grid-template-columns:var(--overview-label-width) minmax(0,1fr);column-gap:var(--overview-list-gap)}
 .home-overview-label{color:var(--muted)}
 .home-overview-2-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--overview-column-gap);row-gap:calc(var(--overview-column-gap) * .75)}
@@ -43,6 +43,9 @@ main.home-canvas:not(.home-view-split) .homepage-layout:not(:has(.hero-about>:is
 }
 /* Two-column homepage rail (dev setting, off by default): mirrors the project-details sticky left rail with work and sections in column 2. */
 @media(min-width:1001px){
+ /* Pin the brand header automatically above the desktop rail without needing Pin logo (which also pins on mobile). */
+ :root.brand-scrolls[data-home-detail-rail="on"]:has(#main.home-canvas:not(.home-view-split) .homepage-layout>.home-overview:not([hidden])) header{position:fixed;left:50%;right:auto;margin-inline:0;transform:translateX(-50%)}
+ :root.brand-scrolls.assistant-sidebar-open[data-home-detail-rail="on"]:has(#main.home-canvas:not(.home-view-split) .homepage-layout>.home-overview:not([hidden])) header{left:calc((100% - var(--assistant-sidebar-width)) / 2)}
  :root[data-home-detail-rail="on"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden])){--home-rail-top:max(var(--detail-tall-sticky-top),var(--page-content-top));display:grid;grid-template-columns:var(--detail-facts-rail-width) minmax(0,1fr);column-gap:var(--detail-facts-rail-gap);align-items:start}
  :root[data-home-detail-rail="on"][data-hero-heading-space="roomy"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden])){--home-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-roomy))}
  :root[data-home-detail-rail="on"][data-hero-heading-space="spacious"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden])){--home-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-spacious))}
@@ -66,9 +69,11 @@ main.home-canvas:not(.home-view-split) .homepage-layout:not(:has(.hero-about>:is
  :root[data-rail-footer="on"] .site-footer .footer-links,:root[data-rail-footer="on"] .site-footer .footer-links[hidden]{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:var(--space-4);margin-top:var(--space-2)}
  :root[data-rail-footer="on"] .site-footer .footer-links svg{display:none}
  :root[data-rail-footer="on"] .site-footer .footer-link-label{display:inline}
- :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]){display:inline;width:auto;height:auto;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:inherit;font-size:var(--rail-footer-font-size);font-weight:var(--font-weight-body);line-height:var(--rail-footer-line-height);letter-spacing:var(--letter-spacing-body);color:var(--body-ink);text-decoration:none;cursor:pointer}
+ :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]){display:inline;width:auto;height:auto;min-height:0;padding:0 var(--link-hover-pad-x);margin:0 calc(0px - var(--link-hover-pad-x));border:0;border-radius:var(--link-hover-radius);background:linear-gradient(var(--link-hover-fill),var(--link-hover-fill)) 0 0 / 0% 100% no-repeat;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:inherit;font-size:var(--rail-footer-font-size);font-weight:var(--font-weight-body);line-height:var(--rail-footer-line-height);letter-spacing:var(--letter-spacing-body);color:var(--body-ink);text-decoration:none;cursor:pointer;transition:background-size var(--duration-link-hover) var(--ease-standard),color var(--duration-link-hover) var(--ease-standard)}
  :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button):is(::before,::after){display:none}
- :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button):is(:hover,:focus-visible),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]):is(:hover,:focus-visible){color:var(--ink);background:transparent;box-shadow:none;transform:none}
+ :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button):is(:hover,:focus-visible),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]):is(:hover,:focus-visible){color:var(--link-hover-ink);background:linear-gradient(var(--link-hover-fill),var(--link-hover-fill)) 0 0 / 100% 100% no-repeat;box-shadow:none;transform:none}
+ :root[data-rail-footer="on"][data-animation="off"] .site-footer .footer-links :is(a,button){transition:none}
+ @media(prefers-reduced-motion:reduce){:root[data-rail-footer="on"] .site-footer .footer-links :is(a,button){transition:none}}
  :root[data-rail-footer="on"] .site-footer .footer-credit{display:none}
  :root[data-home-detail-rail="on"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden]))>.home-overview:not([hidden]) :is(.home-overview-columns,.home-overview-2-columns){grid-template-columns:minmax(0,1fr);row-gap:calc(var(--space-base) * 8)}
  :root[data-home-detail-rail="on"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden]))>.home-overview:not([hidden]) .home-overview-title{margin:0 0 var(--space-base)}

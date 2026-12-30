@@ -69,7 +69,7 @@
       "id": "tracr",
       "type": "portfolio-item",
       "title": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign  ",
-      "pageTitle": "Hired for a design system, uncovered the core problem, and expanded the remit into a strategic platform redesign",
+      "pageTitle": "Hired for a design system, uncovered the core problem",
       "summary": "Design System 0→1 + platform redesign • ~2× faster dev & QA",
       "domains": [
         "Enterprise",
@@ -130,8 +130,8 @@
     {
       "id": "vodafone-iot",
       "type": "portfolio-item",
-      "title": "Research-informed transformation of an IoT connectivity platform around how users actually work",
-      "pageTitle": "Research-informed transformation of an IoT connectivity platform around how users actually work",
+      "title": "Research-informed transformation around how users actually work",
+      "pageTitle": "Research-informed transformation around how users actually work",
       "summary": "180+ regions · 240M+ devices · NPS –33 → +62",
       "domains": [
         "Enterprise",

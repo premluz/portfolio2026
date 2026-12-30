@@ -187,6 +187,13 @@
   --button-reverse-fill: var(--ink);
   --button-reverse-ink: var(--page);
   --button-reverse-hover-fill: color-mix(in oklch, var(--ink) 86%, var(--page));
+  /* Inline & footer text links: accent fill sweeps left-to-right behind the text and inverts its ink. */
+  --link-hover-fill: var(--button-reverse-fill);
+  --link-hover-ink: var(--button-reverse-ink);
+  --link-hover-pad-x: .12em;
+  --link-hover-radius: .24em;
+  --duration-link-hover: 220ms;
+  --context-marker-fill: oklch(.76 .025 295 / .15);
   --card-hover-scale: .985;
   /* Project cards lift on hover so they read as raised above their neighbours; controls keep the slight press above. */
   --card-lift-scale: 1.015;
@@ -345,8 +352,8 @@
   --space-hero-heading-gap: var(--space-4);
   --space-text-media: var(--space-8);
   --space-card-copy: var(--space-4);
-  /* A card's title to its summary: the title's tight heading line leaves the summary almost touching it without this. */
-  --space-card-title-summary: var(--space-2);
+  /* A card's title to its summary: compensates for the title's tighter heading line without scaling up under roomy spacing density. */
+  --space-card-title-summary: var(--space-base);
   --space-paragraph: var(--space-5);
   --space-detail-columns: clamp(var(--space-8), 4vw, calc(var(--space-unit) * 20));
   --space-hero-top: clamp(calc(var(--space-unit) * 24), 17vh, calc(var(--space-unit) * 48));
@@ -1264,7 +1271,7 @@ header .theme-toggle{height:40px;padding:0 14px;border-radius:var(--radius-heade
 .site-tooltip{position:fixed;z-index:100;max-width:min(280px,calc(100vw - 24px));padding:8px 11px;border-radius:10px;background:var(--chrome);color:var(--ink);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 4px 24px #00000012;font-size:12px;line-height:1.5;pointer-events:none}
 .site-tooltip[hidden]{display:none}
 @keyframes site-tooltip-arrive{0%{opacity:0;transform:translateY(2px) scale(.96)}64%{opacity:1;transform:translateY(-1px) scale(1.025)}83%{opacity:1;transform:translateY(0) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.site-tooltip:not([hidden]){animation:site-tooltip-arrive var(--duration-tooltip-arrive) var(--ease-settle) both}
+.site-tooltip:not([hidden]):not([data-sliding="true"]){animation:site-tooltip-arrive var(--duration-tooltip-arrive) var(--ease-settle) both}
 :root[data-animation="off"] .site-tooltip:not([hidden]){animation:none!important}
 @media(prefers-reduced-motion:reduce){.site-tooltip:not([hidden]){animation:none!important}}
 :root[data-animation="off"]{scroll-behavior:auto}
@@ -1297,6 +1304,11 @@ header .theme-toggle{height:40px;padding:0 14px;border-radius:var(--radius-heade
 .content-video{display:block;max-width:100%;width:100%;border-radius:var(--radius-visual)}
 .content-quote{margin:0}.content-quote blockquote{margin:0}.content-quote figcaption,.block-caption{color:var(--muted);font-size:var(--font-size-small)}
 .content-link{text-decoration:underline;text-underline-offset:.2em}
+/* Global text-link hover: accent fill sweeps left-to-right behind the text and flips ink to page colour. */
+:is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a){padding:0 var(--link-hover-pad-x);margin-inline:calc(0px - var(--link-hover-pad-x));border-radius:var(--link-hover-radius);background-image:linear-gradient(var(--link-hover-fill),var(--link-hover-fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size var(--duration-link-hover) var(--ease-standard),color var(--duration-link-hover) var(--ease-standard)}
+:is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a):is(:hover,:focus-visible){background-size:100% 100%;color:var(--link-hover-ink);text-decoration-color:transparent}
+@media(prefers-reduced-motion:reduce){:is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a){transition:none}}
+:root[data-animation="off"] :is(.content-link,.contextual-popover a,.home-overview-list a,.article-series a,.article-sources a,.ask-fit-source,.ask-sources a,.timeline-track a){transition:none}
 
 /* Case-study pane controls are authored on each block. One column is the
    default span; two columns use the full content width. */
@@ -2761,7 +2773,7 @@ html[data-detail-ratio-layout="on"] .surface.detail[data-detail-shape="square"][
 /* Body images and videos are plain figures: they keep their own proportions at whatever width the block sets. */
 .block-media{margin:var(--space-text-media) 0 0}
 .block-media :is(img,video){display:block;width:100%;height:auto;border-radius:var(--image-rounding)}
-.block-media .block-caption{margin:var(--space-3) 0 0;line-height:var(--line-height-body)}
+.block-media .block-caption{margin:var(--space-3) 0 0;font-size:var(--font-size-body);line-height:var(--line-height-body)}
 .block-caption-title{display:block;color:var(--ink);font-weight:var(--font-weight-strong)}
 .page-block-group+.page-block-group,.page-block-group+.article-section,.article-section+.page-block-group{margin-top:var(--space-page-rhythm-sm)}
 /* Design → Images → "Wrap images and videos in cards": the media sits centred on the card surface, with the card rounding;
@@ -3492,18 +3504,20 @@ html[data-detail-ratio-layout] .surface.detail[data-card-orientation]:not(.text-
 
 /* contextual-popovers.css */
 .context-marker{display:inline;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;white-space:normal;cursor:pointer}
-.context-marker-text{display:inline;padding:0 .12em;border-radius:.24em;background:oklch(.76 .025 295 / .15);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 180ms ease}
-.context-marker:is(:hover,:focus-visible)>.context-marker-text{background:oklch(.76 .035 295 / .18)}
-.context-marker:focus-visible{outline:1px solid var(--muted);outline-offset:3px;border-radius:.24em}
+.context-marker-text{display:inline;padding:0 var(--link-hover-pad-x);border-radius:var(--link-hover-radius);background-color:var(--context-marker-fill);background-image:linear-gradient(var(--link-hover-fill),var(--link-hover-fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size var(--duration-link-hover) var(--ease-standard),color var(--duration-link-hover) var(--ease-standard)}
+.context-marker:is(:hover,:focus-visible)>.context-marker-text{background-size:100% 100%;color:var(--link-hover-ink)}
+.context-marker:focus-visible{outline:1px solid var(--muted);outline-offset:3px;border-radius:var(--link-hover-radius)}
 .contextual-popover{position:fixed;z-index:165;max-width:calc(100vw - 32px);overflow:auto;overscroll-behavior:contain;padding:24px;border:1px solid var(--dock-outline);border-radius:24px;box-shadow:inset 0 1px 0 var(--nav-highlight),0 8px 32px var(--nav-shadow);color:var(--muted);font-size:var(--composer-font-size);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .contextual-popover[hidden]{display:none}
+.contextual-popover-copy-leaving{position:absolute;inset:24px;pointer-events:none;user-select:none}
 .contextual-popover-copy p{margin:0}
 .contextual-popover-copy p+p{margin-top:16px}
 .contextual-popover a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.contextual-popover a:hover{opacity:.75}
 @media(prefers-reduced-motion:reduce){.context-marker-text{transition:none}}
+:root[data-animation="off"] .context-marker-text{transition:none}
 /* The highlight is only a background: the hero text colours every span in full ink, which must not reach it. */
 :root .hero-copy p :is(.context-marker,.context-marker-text){color:inherit}
+:root .hero-copy p .context-marker:is(:hover,:focus-visible)>.context-marker-text{color:var(--link-hover-ink)}
 
 /* agent.css */
 /* The agent's body (MOTION.md → Character). Script writes only --agent-x/--agent-y; the shell carries emerge,
@@ -3592,7 +3606,7 @@ tr[data-fit-status="partial"] .ask-fit-status{color:var(--fit-partial)}
 .ask-fit-evidence{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
 .ask-fit-table td.ask-fit-evidence{display:table-cell}
 .ask-fit-source{display:inline-block;margin:0 var(--space-2) var(--space-1) 0;color:var(--body-ink);text-decoration:underline;text-decoration-color:var(--dock-outline);text-underline-offset:.2em}
-a.ask-fit-source:is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor}
+a.ask-fit-source:is(:hover,:focus-visible){color:var(--link-hover-ink);text-decoration-color:transparent}
 @media(max-width:600px){
  .ask-fit-table thead{display:none}
  .ask-fit-table,.ask-fit-table tbody,.ask-fit-table tr,.ask-fit-table td,.ask-fit-table td.ask-fit-evidence{display:block}
@@ -3684,7 +3698,7 @@ main.home-canvas:not(.home-view-split) .homepage-layout:not(:has(.hero-about>:is
 .home-overview-title{margin:0 0 var(--overview-list-gap)}
 .home-overview-list{display:grid;gap:calc(var(--overview-list-gap) * .6);margin:0;padding:0;list-style:none;font-size:var(--font-size-body);font-weight:var(--font-weight-body);line-height:var(--line-height-body);color:var(--body-ink)}
 .home-overview-list a{color:inherit;text-decoration:none}
-.home-overview-list a:is(:hover,:focus-visible){color:var(--ink)}
+.home-overview-list a:is(:hover,:focus-visible){color:var(--link-hover-ink)}
 .home-overview-row{display:grid;grid-template-columns:var(--overview-label-width) minmax(0,1fr);column-gap:var(--overview-list-gap)}
 .home-overview-label{color:var(--muted)}
 .home-overview-2-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--overview-column-gap);row-gap:calc(var(--overview-column-gap) * .75)}
@@ -3712,6 +3726,9 @@ main.home-canvas:not(.home-view-split) .homepage-layout:not(:has(.hero-about>:is
 }
 /* Two-column homepage rail (dev setting, off by default): mirrors the project-details sticky left rail with work and sections in column 2. */
 @media(min-width:1001px){
+ /* Pin the brand header automatically above the desktop rail without needing Pin logo (which also pins on mobile). */
+ :root.brand-scrolls[data-home-detail-rail="on"]:has(#main.home-canvas:not(.home-view-split) .homepage-layout>.home-overview:not([hidden])) header{position:fixed;left:50%;right:auto;margin-inline:0;transform:translateX(-50%)}
+ :root.brand-scrolls.assistant-sidebar-open[data-home-detail-rail="on"]:has(#main.home-canvas:not(.home-view-split) .homepage-layout>.home-overview:not([hidden])) header{left:calc((100% - var(--assistant-sidebar-width)) / 2)}
  :root[data-home-detail-rail="on"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden])){--home-rail-top:max(var(--detail-tall-sticky-top),var(--page-content-top));display:grid;grid-template-columns:var(--detail-facts-rail-width) minmax(0,1fr);column-gap:var(--detail-facts-rail-gap);align-items:start}
  :root[data-home-detail-rail="on"][data-hero-heading-space="roomy"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden])){--home-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-roomy))}
  :root[data-home-detail-rail="on"][data-hero-heading-space="spacious"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden])){--home-rail-top:max(var(--detail-tall-sticky-top),var(--space-detail-heading-spacious))}
@@ -3735,9 +3752,11 @@ main.home-canvas:not(.home-view-split) .homepage-layout:not(:has(.hero-about>:is
  :root[data-rail-footer="on"] .site-footer .footer-links,:root[data-rail-footer="on"] .site-footer .footer-links[hidden]{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:var(--space-4);margin-top:var(--space-2)}
  :root[data-rail-footer="on"] .site-footer .footer-links svg{display:none}
  :root[data-rail-footer="on"] .site-footer .footer-link-label{display:inline}
- :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]){display:inline;width:auto;height:auto;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:inherit;font-size:var(--rail-footer-font-size);font-weight:var(--font-weight-body);line-height:var(--rail-footer-line-height);letter-spacing:var(--letter-spacing-body);color:var(--body-ink);text-decoration:none;cursor:pointer}
+ :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]){display:inline;width:auto;height:auto;min-height:0;padding:0 var(--link-hover-pad-x);margin:0 calc(0px - var(--link-hover-pad-x));border:0;border-radius:var(--link-hover-radius);background:linear-gradient(var(--link-hover-fill),var(--link-hover-fill)) 0 0 / 0% 100% no-repeat;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-family:inherit;font-size:var(--rail-footer-font-size);font-weight:var(--font-weight-body);line-height:var(--rail-footer-line-height);letter-spacing:var(--letter-spacing-body);color:var(--body-ink);text-decoration:none;cursor:pointer;transition:background-size var(--duration-link-hover) var(--ease-standard),color var(--duration-link-hover) var(--ease-standard)}
  :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button):is(::before,::after){display:none}
- :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button):is(:hover,:focus-visible),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]):is(:hover,:focus-visible){color:var(--ink);background:transparent;box-shadow:none;transform:none}
+ :root[data-rail-footer="on"] .site-footer .footer-links :is(a,button):is(:hover,:focus-visible),:root.section-cta-reverse[data-rail-footer="on"] .site-footer .footer-links :is(a,button,[data-section-cta]):is(:hover,:focus-visible){color:var(--link-hover-ink);background:linear-gradient(var(--link-hover-fill),var(--link-hover-fill)) 0 0 / 100% 100% no-repeat;box-shadow:none;transform:none}
+ :root[data-rail-footer="on"][data-animation="off"] .site-footer .footer-links :is(a,button){transition:none}
+ @media(prefers-reduced-motion:reduce){:root[data-rail-footer="on"] .site-footer .footer-links :is(a,button){transition:none}}
  :root[data-rail-footer="on"] .site-footer .footer-credit{display:none}
  :root[data-home-detail-rail="on"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden]))>.home-overview:not([hidden]) :is(.home-overview-columns,.home-overview-2-columns){grid-template-columns:minmax(0,1fr);row-gap:calc(var(--space-base) * 8)}
  :root[data-home-detail-rail="on"] #main.home-canvas:not(.home-view-split) .homepage-layout:has(>.home-overview:not([hidden]))>.home-overview:not([hidden]) .home-overview-title{margin:0 0 var(--space-base)}

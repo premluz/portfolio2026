@@ -186,6 +186,13 @@
   --button-reverse-fill: var(--ink);
   --button-reverse-ink: var(--page);
   --button-reverse-hover-fill: color-mix(in oklch, var(--ink) 86%, var(--page));
+  /* Inline & footer text links: accent fill sweeps left-to-right behind the text and inverts its ink. */
+  --link-hover-fill: var(--button-reverse-fill);
+  --link-hover-ink: var(--button-reverse-ink);
+  --link-hover-pad-x: .12em;
+  --link-hover-radius: .24em;
+  --duration-link-hover: 220ms;
+  --context-marker-fill: oklch(.76 .025 295 / .15);
   --card-hover-scale: .985;
   /* Project cards lift on hover so they read as raised above their neighbours; controls keep the slight press above. */
   --card-lift-scale: 1.015;
@@ -344,8 +351,8 @@
   --space-hero-heading-gap: var(--space-4);
   --space-text-media: var(--space-8);
   --space-card-copy: var(--space-4);
-  /* A card's title to its summary: the title's tight heading line leaves the summary almost touching it without this. */
-  --space-card-title-summary: var(--space-2);
+  /* A card's title to its summary: compensates for the title's tighter heading line without scaling up under roomy spacing density. */
+  --space-card-title-summary: var(--space-base);
   --space-paragraph: var(--space-5);
   --space-detail-columns: clamp(var(--space-8), 4vw, calc(var(--space-unit) * 20));
   --space-hero-top: clamp(calc(var(--space-unit) * 24), 17vh, calc(var(--space-unit) * 48));

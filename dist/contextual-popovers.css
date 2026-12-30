@@ -1,13 +1,15 @@
 .context-marker{display:inline;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;white-space:normal;cursor:pointer}
-.context-marker-text{display:inline;padding:0 .12em;border-radius:.24em;background:oklch(.76 .025 295 / .15);box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 180ms ease}
-.context-marker:is(:hover,:focus-visible)>.context-marker-text{background:oklch(.76 .035 295 / .18)}
-.context-marker:focus-visible{outline:1px solid var(--muted);outline-offset:3px;border-radius:.24em}
+.context-marker-text{display:inline;padding:0 var(--link-hover-pad-x);border-radius:var(--link-hover-radius);background-color:var(--context-marker-fill);background-image:linear-gradient(var(--link-hover-fill),var(--link-hover-fill));background-repeat:no-repeat;background-position:0 0;background-size:0% 100%;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size var(--duration-link-hover) var(--ease-standard),color var(--duration-link-hover) var(--ease-standard)}
+.context-marker:is(:hover,:focus-visible)>.context-marker-text{background-size:100% 100%;color:var(--link-hover-ink)}
+.context-marker:focus-visible{outline:1px solid var(--muted);outline-offset:3px;border-radius:var(--link-hover-radius)}
 .contextual-popover{position:fixed;z-index:165;max-width:calc(100vw - 32px);overflow:auto;overscroll-behavior:contain;padding:24px;border:1px solid var(--dock-outline);border-radius:24px;box-shadow:inset 0 1px 0 var(--nav-highlight),0 8px 32px var(--nav-shadow);color:var(--muted);font-size:var(--composer-font-size);font-weight:var(--font-weight-body);line-height:var(--line-height-body);letter-spacing:var(--letter-spacing-body)}
 .contextual-popover[hidden]{display:none}
+.contextual-popover-copy-leaving{position:absolute;inset:24px;pointer-events:none;user-select:none}
 .contextual-popover-copy p{margin:0}
 .contextual-popover-copy p+p{margin-top:16px}
 .contextual-popover a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.contextual-popover a:hover{opacity:.75}
 @media(prefers-reduced-motion:reduce){.context-marker-text{transition:none}}
+:root[data-animation="off"] .context-marker-text{transition:none}
 /* The highlight is only a background: the hero text colours every span in full ink, which must not reach it. */
 :root .hero-copy p :is(.context-marker,.context-marker-text){color:inherit}
+:root .hero-copy p .context-marker:is(:hover,:focus-visible)>.context-marker-text{color:var(--link-hover-ink)}
